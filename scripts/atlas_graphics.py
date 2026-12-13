@@ -32,18 +32,18 @@ def make_overlay(title, kicker, stat, detail, out):
     d = ImageDraw.Draw(im)
     # Top editorial slug
     d.rounded_rectangle((54, 70, 1026, 232), radius=28, fill=YELLOW, outline=(20,20,20,255), width=5)
-    d.text((88, 88), kicker.upper(), font=font(27, True), fill=(24,28,31,255))
-    d.text((88, 127), title.upper(), font=font(48, True), fill=(10,14,18,255))
+    d.text((88, 100), kicker.upper(), font=font(25, True), fill=(24,28,31,255))
+    d.text((88, 142), title.upper(), font=font(39, True), fill=(10,14,18,255))
     # Small chapter marker
     d.rounded_rectangle((900, 91, 990, 145), radius=16, fill=(15,20,25,255))
     d.text((922, 99), "ATLAS", font=font(22, True), fill=YELLOW)
     # Lower fact card, designed to leave map visible
     d.rounded_rectangle((54, 1450, 1026, 1838), radius=30, fill=INK, outline=(255,255,255,215), width=3)
     d.text((92, 1490), stat, font=font(76, True), fill=YELLOW)
-    d.text((94, 1600), detail, font=font(34, True), fill=WHITE)
-    d.line((92, 1680, 988, 1680), fill=(255,255,255,100), width=2)
-    d.text((94, 1710), "THE MAP IS NOT THE TERRITORY", font=font(25, True), fill=MUTED)
-    d.text((94, 1760), "GEOGRAPHY • SCALE • PROJECTION", font=font(21), fill=MUTED)
+    d.text((94, 1605), detail, font=font(29, True), fill=WHITE)
+    d.line((92, 1680, 988, 1680), fill=(255,255,255,70), width=2)
+    
+    
     im.save(out)
 
 def main():
