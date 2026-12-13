@@ -5,25 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/maplibre/maplibre-gl.css">
 <style>
-*{box-sizing:border-box}html,body,#map{margin:0;width:100%;height:100%;overflow:hidden;background:#06111b;font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html,body,#map{margin:0;width:100%;height:100%;overflow:hidden;background:#071018;font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+:root{--ink:#071018;--panel:rgba(7,16,24,.82);--line:rgba(236,243,246,.2);--paper:#f3f1e9;--muted:#aab7bd;--gold:#d8b56d;--gold-soft:#f0d59c}
 #map{position:absolute;inset:0}#overlay{position:absolute;inset:0;z-index:4;pointer-events:none}
-#shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 22%,transparent 62%,rgba(0,0,0,.5))}
-#banner{position:absolute;z-index:6;top:64px;left:54px;right:54px;background:#ffd400;color:#111;border:5px solid #111;border-radius:18px;padding:22px 26px;display:flex;align-items:center;gap:18px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-#count{font-size:54px;font-weight:900;white-space:nowrap}
-#flags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#flags img{width:74px;height:50px;object-fit:cover;border:3px solid #111;border-radius:6px;background:#fff}
-#vs{font-size:42px;font-weight:900}
-#title{position:absolute;z-index:6;top:224px;left:64px;right:64px;color:#fff;font-size:44px;font-weight:900;letter-spacing:1px;text-shadow:0 3px 14px #000;text-align:center}
-#card{position:absolute;z-index:6;left:54px;right:54px;bottom:120px;background:rgba(8,14,22,.93);border:3px solid rgba(255,255,255,.85);border-radius:26px;color:#fff;padding:34px 40px;box-shadow:0 14px 36px rgba(0,0,0,.5)}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin:10px 0}
-.name{font-size:36px;font-weight:800}.value{font-size:58px;font-weight:900;color:#ffd400;white-space:nowrap}
-#verdict{margin-top:20px;padding-top:20px;border-top:2px solid rgba(255,255,255,.35);font-size:40px;font-weight:900}
-#verdict .ok{color:#35e065}#verdict .no{color:#ff4655}
+#shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(2,8,14,.68) 0%,rgba(2,8,14,.12) 19%,transparent 42%,rgba(2,8,14,.08) 61%,rgba(2,8,14,.78) 100%)}
+#banner{position:absolute;z-index:6;top:64px;left:64px;right:64px;display:flex;align-items:center;gap:22px;color:var(--paper);min-height:56px}
+#brand{font-size:20px;font-weight:700;letter-spacing:5px;color:var(--gold-soft);white-space:nowrap}
+#brand:after{content:" / GEOGRAPHIC FILMS";font-size:12px;letter-spacing:2.4px;color:rgba(243,241,233,.66);font-weight:500}
+#count{margin-left:auto;font-size:16px;font-weight:600;letter-spacing:2px;color:var(--paper);font-variant-numeric:tabular-nums;border:1px solid var(--line);padding:10px 15px;border-radius:2px;background:rgba(5,12,18,.45)}
+#flags{display:flex;align-items:center;gap:9px;order:2;margin-left:10px}
+#flags img{width:42px;height:28px;object-fit:cover;border:1px solid rgba(255,255,255,.5);border-radius:2px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+#vs{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold);padding:0 3px}
+#title{position:absolute;z-index:6;top:158px;left:64px;right:64px;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:58px;line-height:1.02;font-weight:500;letter-spacing:-1.5px;text-shadow:0 3px 24px rgba(0,0,0,.65);text-align:left;max-width:860px}
+#title:before{content:"THE ATLAS SERIES";display:block;font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:13px;line-height:1.2;font-weight:700;letter-spacing:4px;color:var(--gold-soft);margin-bottom:17px}
+#card{position:absolute;z-index:6;left:64px;right:64px;bottom:82px;background:linear-gradient(115deg,rgba(5,13,20,.91),rgba(9,22,30,.78));border:1px solid rgba(230,238,240,.24);border-top:1px solid rgba(240,213,156,.75);border-radius:3px;color:var(--paper);padding:24px 30px 20px;box-shadow:0 20px 70px rgba(0,0,0,.34);backdrop-filter:blur(16px)}
+#card:before{content:"AREA COMPARISON";display:block;font-size:11px;letter-spacing:3px;font-weight:700;color:var(--gold);margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin:7px 0}
+.name{font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:500;letter-spacing:.1px;color:rgba(243,241,233,.92)}
+.value{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:38px;font-weight:650;letter-spacing:-1px;color:var(--gold-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+#verdict{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:17px;font-weight:500;letter-spacing:.2px;color:rgba(243,241,233,.88)}
+#verdict .ok{color:#c6d7c2}#verdict .no{color:#e4a39a}
+@media(max-width:700px){#banner{left:36px;right:36px;top:42px;gap:12px}#brand{font-size:15px;letter-spacing:3px}#brand:after{display:none}#title{left:36px;right:36px;top:130px;font-size:43px}#card{left:36px;right:36px;bottom:58px;padding:18px 20px}.name{font-size:22px}.value{font-size:30px}#flags img{width:34px;height:23px}}
 </style>
 </head>
 <body>
 <div id="map"></div><div id="shade"></div><canvas id="overlay" width="1080" height="1920"></canvas>
-<div id="banner"><div id="count">1/7</div><div id="flags"></div></div>
+<div id="banner"><div id="brand">ATLAS</div><div id="flags"></div><div id="count">01 / 07</div></div>
 <div id="title">COUNTRIES ARE NOT THE SIZE YOU THINK</div>
 <div id="card">
   <div class="row"><div class="name" id="leftName"></div><div class="value" id="leftValue"></div></div>
@@ -150,14 +157,14 @@ let currentScene = -1;
 function updateUI(scene, index, progress) {
   if (index !== currentScene) {
     currentScene = index;
-    document.getElementById("count").textContent = (index + 1) + "/" + episode.scenes.length;
+    document.getElementById("count").textContent = String(index + 1).padStart(2, "0") + " / " + String(episode.scenes.length).padStart(2, "0");
     document.getElementById("flags").innerHTML =
       flagImgs(scene.left) + `<span id="vs">VS</span>` + flagImgs(scene.right);
     document.getElementById("leftName").textContent = scene.left.name;
     document.getElementById("rightName").textContent = scene.right.name;
     const leftWins = scene.left.value >= scene.right.value;
     document.getElementById("verdict").innerHTML =
-      `<span class="${leftWins ? "ok" : "no"}">${leftWins ? "✓" : "✗"}</span> ${scene.verdict}`;
+      `<span class="${leftWins ? "ok" : "no"}">${leftWins ? "—" : "—"}</span> ${scene.verdict}`;
   }
   const p = smooth(clamp01(progress / 0.55));
   document.getElementById("leftValue").textContent = fmt(scene.left.value * p) + " " + scene.left.unit;
