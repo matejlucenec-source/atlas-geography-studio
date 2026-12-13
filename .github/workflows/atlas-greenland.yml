@@ -56,7 +56,7 @@ jobs:
         run: |
           python scripts/make_subtitles.py episodes/greenland/script.json output/voice.wav output/captions.srt
           printf "file '01_globe.mp4'\nfile '02_africa.mp4'\nfile '03_mercator.mp4'\n" > output/concat.txt
-          ffmpeg -y -f concat -safe 0 -i output/concat.txt -i output/voice.wav -vf "subtitles=output/captions.srt:force_style='FontName=DejaVu Sans,FontSize=18,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=190'" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart output/atlas-greenland-short.mp4
+          ffmpeg -y -f concat -safe 0 -i output/concat.txt -i output/voice.wav -vf "subtitles=output/captions.srt:force_style='FontName=DejaVu Sans,FontSize=18,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=500'" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart output/atlas-greenland-short.mp4
           ffprobe -v error -show_entries format=duration:stream=width,height,codec_name -of json output/atlas-greenland-short.mp4
       - name: Upload review video
         uses: actions/upload-artifact@v4
