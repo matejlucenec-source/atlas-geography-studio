@@ -47,10 +47,9 @@ def make_overlay(title, kicker, stat, detail, out):
     im.save(out)
 
 def main():
-    if len(sys.argv) != 3:
-        raise SystemExit("usage: atlas_graphics.py input-scenes.json output-dir")
-    config_path, outdir = Path(sys.argv[1]), Path(sys.argv[2])
-    config = json.loads(config_path.read_text())
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: atlas_graphics.py output-dir")
+    outdir = Path(sys.argv[1])
     outdir.mkdir(parents=True, exist_ok=True)
     scenes = [
         ("01_globe.mp4", "THE GREENLAND ILLUSION", "WHY MAPS MISLEAD", "2.17 MILLION km²", "GREENLAND'S REAL AREA"),
