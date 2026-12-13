@@ -9,7 +9,7 @@
 #shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 23%,transparent 66%,rgba(0,0,0,.46))}
 </style></head><body><div id="map"></div><div id="shade"></div><div id="top"><span id="step">01</span><span id="title">GREENLAND IS NOT AFRICA</span></div><div id="lower"><div id="metric">2.17 MILLION km²</div><div id="detail">Greenland's real area</div></div><div id="country">GREENLAND</div>
 <script src="/maplibre-gl.js"></script><script>
-const worldUrl='https://raw.githubusercontent.com/sachinontrip/map-my-trip/main/data/countries.geojson';
+const worldUrl='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson';
 const map=new maplibregl.Map({container:'map',style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},world:{type:'geojson',data:worldUrl}},layers:[{id:'satellite',type:'raster',source:'sat'},{id:'country-fill',type:'fill',source:'world',paint:{'fill-color':'#ffd400','fill-opacity':0.26},filter:['==',['get','ADMIN'],'Greenland']},{id:'country-line',type:'line',source:'world',paint:{'line-color':'#ffffff','line-width':2.8,'line-opacity':0.98}}]},center:[-42,72],zoom:1.2,pitch:0,bearing:0,projection:'globe',antialias:true,fadeDuration:0,interactive:false});
 const smooth=t=>t*t*(3-2*t), mix=(a,b,t)=>a+(b-a)*t;
 map.on('load',()=>{map.setFog({color:'rgb(7,18,30)','high-color':'rgb(20,50,75)','space-color':'rgb(2,7,16)','star-intensity':0.25});window.atlasReady=true;});
