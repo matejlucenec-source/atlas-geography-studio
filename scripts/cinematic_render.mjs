@@ -6,15 +6,14 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-// import.meta.resolve returns the ESM build (.mjs). The HTML loads MapLibre
-// as a classic browser script, so serve the UMD build (.js) instead.
+// Serve MapLibre using its ESM browser entry.
 const maplibreEntry = fileURLToPath(import.meta.resolve("maplibre-gl"));
+const maplibreModule = maplibreEntry;
 const maplibreDistDir = path.dirname(maplibreEntry);
-const maplibreJs = path.join(maplibreDistDir, "maplibre-gl.js");
 const maplibreCss = path.join(maplibreDistDir, "maplibre-gl.css");
 const htmlEntry = path.join(root, "render", "cinematic.html");
 
-for (const file of [maplibreJs, maplibreCss, htmlEntry]) {
+for (const file of [maplibreModule, maplibreCss, htmlEntry]) {
   if (!fs.existsSync(file)) {
     throw new Error("Required renderer asset is missing: " + file);
   }
@@ -26,6 +25,7 @@ fs.mkdirSync(out, { recursive: true });
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".geojson": "application/geo+json; charset=utf-8",
@@ -46,7 +46,7 @@ const server = http.createServer((req, res) => {
 
   let file;
   if (pathname === "/") file = htmlEntry;
-  else if (pathname === "/maplibre-gl.js") file = maplibreJs;
+  else if (pathname === "/maplibre-gl.mjs") file = maplibreModule;
   else if (pathname === "/maplibre-gl.css") file = maplibreCss;
   else {
     let relative;
@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
     file = path.resolve(root, relative);
   }
 
-  const allowedExact = file === maplibreJs || file === maplibreCss || file === htmlEntry;
+  const allowedExact = file === maplibreModule || file === maplibreCss || file === htmlEntry;
   const insideRoot = file.startsWith(root + path.sep);
   if (!allowedExact && !insideRoot) {
     res.writeHead(403).end("Forbidden");
@@ -81,7 +81,7 @@ await new Promise((resolve, reject) => {
 let browser;
 try {
   console.log("Local renderer server started.");
-  console.log("MapLibre UMD JS:", maplibreJs);
+  console.log("MapLibre ESM:", maplibreModule);
   console.log("MapLibre CSS:", maplibreCss);
 
   browser = await chromium.launch({
