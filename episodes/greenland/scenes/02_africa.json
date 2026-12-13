@@ -1,0 +1,18 @@
+{
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "duration": 10,
+  "fps": 24,
+  "camera": "zoom-in",
+  "basemap": "bluemarble",
+  "highlights": [
+    {
+      "country": "Africa",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": "AFRICA",
+      "capital": false
+    }
+  ]
+}
