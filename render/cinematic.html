@@ -86,8 +86,10 @@
   </div>
   <div id="country">GREENLAND</div>
 
-  <script src="/maplibre-gl.js"></script>
-  <script>
+  <script type="module">
+    import maplibregl from "/maplibre-gl.mjs";
+    window.maplibregl = maplibregl;
+
     const worldUrl = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson";
 
     const map = new maplibregl.Map({
