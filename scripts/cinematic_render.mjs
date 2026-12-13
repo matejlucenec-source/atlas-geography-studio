@@ -46,8 +46,11 @@ const server = http.createServer((req, res) => {
 
   let file;
   if (pathname === "/") file = htmlEntry;
-  else if (pathname === "/maplibre-gl.mjs") file = maplibreModule;
-  else if (pathname === "/maplibre-gl.css") file = maplibreCss;
+  else if (pathname.startsWith("/maplibre/")) {
+    // Serve the whole dist directory so the module can load its worker
+    // (maplibre-gl-worker.mjs) relative to its own URL.
+    file = path.resolve(maplibreDistDir, pathname.slice("/maplibre/".length));
+  }
   else {
     let relative;
     try {
@@ -59,9 +62,10 @@ const server = http.createServer((req, res) => {
     file = path.resolve(root, relative);
   }
 
-  const allowedExact = file === maplibreModule || file === maplibreCss || file === htmlEntry;
+  const allowedExact = file === htmlEntry;
   const insideRoot = file.startsWith(root + path.sep);
-  if (!allowedExact && !insideRoot) {
+  const insideMaplibreDist = file.startsWith(maplibreDistDir + path.sep);
+  if (!allowedExact && !insideRoot && !insideMaplibreDist) {
     res.writeHead(403).end("Forbidden");
     return;
   }
@@ -86,6 +90,7 @@ try {
 
   browser = await chromium.launch({
     headless: true,
+    executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: [
       "--no-sandbox",
       "--disable-dev-shm-usage",
@@ -124,7 +129,7 @@ try {
     throw new Error("Renderer HTML failed to load: " + (response?.status() ?? "no response"));
   }
 
-  const mapLibreResponse = await page.request.get("http://127.0.0.1:4173/maplibre-gl.js");
+  const mapLibreResponse = await page.request.get("http://127.0.0.1:4173/maplibre/maplibre-gl.mjs");
   if (!mapLibreResponse.ok()) {
     throw new Error("MapLibre browser bundle failed to load: HTTP " + mapLibreResponse.status());
   }
@@ -155,7 +160,8 @@ try {
   console.log("MapLibre, WebGL and ATLAS renderer initialized successfully.");
 
   const fps = 24;
-  const total = 24 * fps;
+  const smokeFrames = Number.parseInt(process.env.ATLAS_SMOKE_FRAMES || "", 10);
+  const total = Number.isFinite(smokeFrames) && smokeFrames > 0 ? smokeFrames : 24 * fps;
   for (let i = 0; i < total; i++) {
     await page.evaluate(t => window.renderFrame(t), i / fps);
     const framePath = path.join(out, "frame_" + String(i).padStart(5, "0") + ".jpg");
