@@ -31,7 +31,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: ATLAS,DejaVu Sans, sixty,&H00FFFFFF,&H0000D7FF,&H0010141B,&H96000000,-1,0,1,5,2,2,80,80,390,1
+Style: ATLAS,DejaVu Sans, sixty,&H00FFFFFF,&H0000D7FF,&H0010141B,&H96000000,-1,0,1,5,2,2,80,80,500,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
