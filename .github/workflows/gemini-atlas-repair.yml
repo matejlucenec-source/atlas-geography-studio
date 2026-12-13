@@ -1,0 +1,63 @@
+name: Gemini – repair failed ATLAS render
+
+on:
+  workflow_run:
+    workflows: ["ATLAS – Greenland Cinematic Prototype"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: gemini-atlas-repair
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Give Gemini the failed run, logs and repository
+        uses: google-github-actions/run-gemini-cli@v0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED_RUN_ID: ${{ github.event.workflow_run.id }}
+          FAILED_SHA: ${{ github.event.workflow_run.head_sha }}
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_cli_version: latest
+          prompt: |
+            You are the autonomous senior engineer responsible for fixing the ATLAS geography video pipeline in this repository.
+            The latest run of workflow "ATLAS – Greenland Cinematic Prototype" failed.
+            Failed run ID: ${{ github.event.workflow_run.id }}
+            Failed commit: ${{ github.event.workflow_run.head_sha }}
+            Repository: ${{ github.repository }}
+
+            TASK:
+            1. Inspect the entire repository, especially render/cinematic.html, scripts/cinematic_render.mjs,
+               scripts/gemini_tts.py, scripts/make_subtitles.py, episodes/greenland/script.json and
+               .github/workflows/atlas-greenland.yml.
+            2. Retrieve and read the complete logs for the failed run using:
+               gh run view "${{ github.event.workflow_run.id }}" --repo "${{ github.repository }}" --log
+               Do not assume the previous failure is the only problem.
+            3. Diagnose the actual root cause(s). Fix the code and workflow, not just the symptom.
+            4. Run all feasible local checks: syntax checks, imports, static validation, and any available tests.
+               Add a small smoke test for asset serving and browser startup if appropriate.
+            5. Preserve the intended output: polished 1080x1920 cinematic satellite/globe video,
+               smooth camera movement, accurate country outlines/highlights, narration, subtitles and MP4 artifact.
+            6. Do not remove features, replace the video with a placeholder, skip failing stages, or claim success
+               without evidence. Never print secrets or credentials.
+            7. Only modify this repository. Keep changes focused and explain every important change.
+            8. If checks pass, commit the fix to main with a clear message. Use the checked-out git credentials.
+               If a full render cannot be run locally, say so and rely on the next GitHub Actions run for validation.
+            9. Finish with a concise report: root cause, files changed, checks run, commit SHA, and any remaining blocker.
+          upload_artifacts: true
