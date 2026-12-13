@@ -2,17 +2,604 @@
   "aspect": "9:16",
   "width": 1080,
   "height": 1920,
-  "duration": 10,
+  "duration": 12,
   "fps": 24,
-  "camera": "zoom-in",
+  "camera": "static",
   "basemap": "bluemarble",
   "highlights": [
     {
-      "country": "Africa",
+      "country": "Algeria",
       "style": "solid",
       "color": "#F2B84B",
-      "label": "AFRICA",
-      "capital": false
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Angola",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Benin",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Botswana",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Burkina Faso",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Burundi",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Cabo Verde",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Cameroon",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Central African Republic",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Chad",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Comoros",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Republic of the Congo",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Côte d’Ivoire",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Democratic Republic of the Congo",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Djibouti",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Egypt",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Equatorial Guinea",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Eritrea",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Eswatini",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Ethiopia",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Gabon",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Gambia",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Ghana",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Guinea",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Guinea-Bissau",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Kenya",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Lesotho",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Liberia",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Libya",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Madagascar",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Malawi",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Mali",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Mauritania",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Mauritius",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Morocco",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Mozambique",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Namibia",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Niger",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Nigeria",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Rwanda",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "São Tomé and Príncipe",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Senegal",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Seychelles",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Sierra Leone",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Somalia",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "South Africa",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "South Sudan",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Sudan",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Tanzania",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Togo",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Tunisia",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Uganda",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Zambia",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
+    },
+    {
+      "country": "Zimbabwe",
+      "style": "solid",
+      "color": "#F2B84B",
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
     }
   ]
 }
