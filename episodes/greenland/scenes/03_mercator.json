@@ -2,7 +2,7 @@
   "aspect": "9:16",
   "width": 1080,
   "height": 1920,
-  "duration": 10,
+  "duration": 12,
   "fps": 24,
   "camera": "push-in",
   "basemap": "satellite",
@@ -11,20 +11,18 @@
       "country": "Greenland",
       "style": "highlight",
       "color": "#25C6DA",
-      "label": "GREENLAND",
-      "capital": false
+      "label": "GREENLAND"
     },
     {
-      "country": "Africa",
-      "style": "outline",
+      "country": "Algeria",
+      "style": "solid",
       "color": "#F2B84B",
-      "label": "AFRICA",
-      "capital": false
+      "label": false,
+      "border": {
+        "color": "#fff",
+        "width": 1,
+        "glow": 0
+      }
     }
-  ],
-  "effects": {
-    "grade": "natural",
-    "vignette": 0.35,
-    "grid": false
-  }
+  ]
 }
