@@ -35,7 +35,7 @@ import * as maplibregl from "/maplibre/maplibre-gl.mjs";
 window.maplibregl = maplibregl;
 
 const DURATION = Number.parseFloat(new URLSearchParams(location.search).get("duration")) || 44;
-const WORLD_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson";
+const WORLD_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson";
 const DATA_URL = "/episodes/greenland/comparisons.json";
 
 const map = new maplibregl.Map({
@@ -180,7 +180,8 @@ map.on("load", async () => {
   try {
     map.setFog({color: "rgb(7,18,30)", "high-color": "rgb(20,50,75)", "space-color": "rgb(2,7,16)", "star-intensity": 0.25});
   } catch (err) { console.warn("setFog skipped:", err.message || err); }
-  await preload();
+  try { await preload(); }
+  catch (err) { console.error("Preload failed:", err.message || err); }
   window.atlasReady = true;
 });
 

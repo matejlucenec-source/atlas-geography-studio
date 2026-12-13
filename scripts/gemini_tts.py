@@ -29,7 +29,12 @@ def main():
             print(f"Gemini TTS succeeded ({model}, voice {voice}); key not displayed.")
             return
         except urllib.error.HTTPError as exc:
-            errors.append(f"{model}: HTTP {exc.code}")
+            detail = ""
+            try:
+                detail = json.load(exc).get("error", {}).get("message", "")[:200]
+            except Exception:
+                pass
+            errors.append(f"{model}: HTTP {exc.code} {detail}".strip())
         except Exception as exc:
             errors.append(f"{model}: {type(exc).__name__}")
     raise SystemExit("Gemini TTS failed safely: "+"; ".join(errors))
