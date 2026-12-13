@@ -4,8 +4,8 @@
   "height": 1920,
   "duration": 14,
   "fps": 24,
-  "camera": "static",
-  "basemap": "bluemarble",
+  "camera": "push-in",
+  "basemap": "satellite",
   "highlights": [
     {
       "country": "Algeria",
