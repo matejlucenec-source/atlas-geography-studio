@@ -45,7 +45,7 @@ jobs:
       - name: Apply ATLAS editorial graphics
         run: |
           python -m pip install --quiet pillow
-          python scripts/atlas_graphics.py episodes/greenland/graphics.json output
+          python scripts/atlas_graphics.py output
       - name: Generate Gemini narration
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
