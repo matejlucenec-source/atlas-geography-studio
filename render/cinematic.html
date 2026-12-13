@@ -1,251 +1,208 @@
 <!doctype html>
 <html>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="stylesheet" href="/maplibre/maplibre-gl.css">
-  <style>
-    * { box-sizing: border-box; }
-    html, body, #map {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #06111b;
-    }
-    #map { position: absolute; inset: 0; }
-    #top {
-      position: absolute;
-      z-index: 5;
-      top: 76px;
-      left: 66px;
-      right: 66px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      color: #fff;
-      font: 700 30px Arial, sans-serif;
-      text-shadow: 0 2px 12px #000;
-    }
-    #step {
-      background: #ffd400;
-      color: #111;
-      padding: 12px 18px;
-      border-radius: 3px;
-      font-size: 26px;
-      flex: none;
-    }
-    #title { font-size: 36px; letter-spacing: 1.5px; }
-    #lower {
-      position: absolute;
-      z-index: 5;
-      left: 66px;
-      right: 66px;
-      bottom: 150px;
-      color: #fff;
-      text-shadow: 0 2px 10px #000;
-      font-family: Arial, sans-serif;
-    }
-    #metric {
-      font-size: 82px;
-      font-weight: 800;
-      line-height: 1;
-      margin-bottom: 14px;
-    }
-    #detail { font-size: 34px; font-weight: 600; }
-    #country {
-      position: absolute;
-      z-index: 6;
-      display: none;
-      left: 50%;
-      top: 53%;
-      transform: translate(-50%, -50%);
-      font: 800 42px Arial, sans-serif;
-      color: #fff;
-      text-shadow: 0 3px 12px #000, 0 0 4px #000;
-      letter-spacing: 2px;
-    }
-    #shade {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 23%, transparent 66%, rgba(0,0,0,.46));
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/maplibre/maplibre-gl.css">
+<style>
+*{box-sizing:border-box}html,body,#map{margin:0;width:100%;height:100%;overflow:hidden;background:#06111b;font-family:Arial,Helvetica,sans-serif}
+#map{position:absolute;inset:0}#overlay{position:absolute;inset:0;z-index:4;pointer-events:none}
+#shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 22%,transparent 62%,rgba(0,0,0,.5))}
+#banner{position:absolute;z-index:6;top:64px;left:54px;right:54px;background:#ffd400;color:#111;border:5px solid #111;border-radius:18px;padding:22px 26px;display:flex;align-items:center;gap:18px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#count{font-size:54px;font-weight:900;white-space:nowrap}
+#flags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#flags img{width:74px;height:50px;object-fit:cover;border:3px solid #111;border-radius:6px;background:#fff}
+#vs{font-size:42px;font-weight:900}
+#title{position:absolute;z-index:6;top:224px;left:64px;right:64px;color:#fff;font-size:44px;font-weight:900;letter-spacing:1px;text-shadow:0 3px 14px #000;text-align:center}
+#card{position:absolute;z-index:6;left:54px;right:54px;bottom:120px;background:rgba(8,14,22,.93);border:3px solid rgba(255,255,255,.85);border-radius:26px;color:#fff;padding:34px 40px;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin:10px 0}
+.name{font-size:36px;font-weight:800}.value{font-size:58px;font-weight:900;color:#ffd400;white-space:nowrap}
+#verdict{margin-top:20px;padding-top:20px;border-top:2px solid rgba(255,255,255,.35);font-size:40px;font-weight:900}
+#verdict .ok{color:#35e065}#verdict .no{color:#ff4655}
+</style>
 </head>
 <body>
-  <div id="map"></div>
-  <div id="shade"></div>
-  <div id="top">
-    <span id="step">01</span>
-    <span id="title">THE MAP DISTORTS SIZE</span>
-  </div>
-  <div id="lower">
-    <div id="metric">2.17 MILLION km²</div>
-    <div id="detail">Greenland</div>
-  </div>
-  <div id="country">GREENLAND</div>
+<div id="map"></div><div id="shade"></div><canvas id="overlay" width="1080" height="1920"></canvas>
+<div id="banner"><div id="count">1/7</div><div id="flags"></div></div>
+<div id="title">COUNTRIES ARE NOT THE SIZE YOU THINK</div>
+<div id="card">
+  <div class="row"><div class="name" id="leftName"></div><div class="value" id="leftValue"></div></div>
+  <div class="row"><div class="name" id="rightName"></div><div class="value" id="rightValue"></div></div>
+  <div id="verdict"></div>
+</div>
+<script type="module">
+import * as maplibregl from "/maplibre/maplibre-gl.mjs";
+window.maplibregl = maplibregl;
 
-  <script type="module">
-    import * as maplibregl from "/maplibre/maplibre-gl.mjs";
-    window.maplibregl = maplibregl;
+const DURATION = Number.parseFloat(new URLSearchParams(location.search).get("duration")) || 44;
+const WORLD_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson";
+const DATA_URL = "/episodes/greenland/comparisons.json";
 
-    const worldUrl = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson";
+const map = new maplibregl.Map({
+  container: "map",
+  style: {version: 8, sources: {sat: {type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, attribution: "Imagery © Esri, Maxar, Earthstar Geographics"}},
+    layers: [{id: "satellite", type: "raster", source: "sat"}]},
+  center: [12, 18], zoom: 2.1, pitch: 28, bearing: -6,
+  projection: "globe", antialias: true, fadeDuration: 0, interactive: false
+});
+map.on("error", e => { if (e && e.error) console.error("MapLibre error:", e.error.message || e.error); });
 
-    const map = new maplibregl.Map({
-      container: "map",
-      style: {
-        version: 8,
-        sources: {
-          sat: {
-            type: "raster",
-            tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
-            tileSize: 256,
-            attribution: "Imagery © Esri, Maxar, Earthstar Geographics"
-          },
-          world: {
-            type: "geojson",
-            data: worldUrl
-          }
-        },
-        layers: [
-          { id: "satellite", type: "raster", source: "sat" },
-          {
-            id: "country-fill",
-            type: "fill",
-            source: "world",
-            paint: { "fill-color": "#ffd400", "fill-opacity": 0.26 },
-            filter: ["==", ["get", "ADMIN"], "Greenland"]
-          },
-          {
-            id: "country-line",
-            type: "line",
-            source: "world",
-            paint: { "line-color": "#ffffff", "line-width": 2.8, "line-opacity": 0.98 }
-          }
-        ]
-      },
-      center: [-42, 72],
-      zoom: 1.2,
-      pitch: 0,
-      bearing: 0,
-      projection: "globe",
-      antialias: true,
-      fadeDuration: 0,
-      interactive: false
-    });
+const smooth = t => t * t * (3 - 2 * t);
+const clamp01 = t => Math.max(0, Math.min(1, t));
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-    const smooth = t => t * t * (3 - 2 * t);
-    const mix = (a, b, t) => a + (b - a) * t;
+let episode = null, features = new Map(), flagImages = new Map();
 
-    function waitForMapIdle(maxWaitMs = 1500) {
-      return new Promise(resolve => {
-        let done = false;
-        const finish = () => {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          map.off("idle", finish);
-          resolve();
-        };
-        const timer = setTimeout(finish, maxWaitMs);
-        map.once("idle", finish);
-      });
+function flagUrl(code) { return "https://flagcdn.com/w640/" + code + ".png"; }
+function loadImage(src) {
+  return new Promise(resolve => {
+    const img = new Image(); img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img); img.onerror = () => resolve(null); img.src = src;
+  });
+}
+async function preload() {
+  const [ep, world] = await Promise.all([
+    fetch(DATA_URL).then(r => r.json()),
+    fetch(WORLD_URL).then(r => r.json())
+  ]);
+  episode = ep;
+  for (const f of world.features) features.set(f.properties.ADMIN, f);
+  const codes = new Set();
+  for (const s of ep.scenes) {
+    for (const side of [s.left, s.right]) {
+      if (side.flag) codes.add(side.flag);
+      for (const c of side.flags || []) codes.add(c);
     }
+    if (s.overlay && s.overlay.flag) codes.add(s.overlay.flag);
+  }
+  await Promise.all([...codes].map(async c => flagImages.set(c, await loadImage(flagUrl(c)))));
+  document.getElementById("title").textContent = ep.title;
+}
 
-    function nextFrames(count = 2) {
-      return new Promise(resolve => {
-        let n = 0;
-        const step = () => {
-          n += 1;
-          if (n >= count) resolve();
-          else requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
+function ringsOf(feature) {
+  const g = feature.geometry, out = [];
+  if (g.type === "Polygon") out.push(g.coordinates[0]);
+  else if (g.type === "MultiPolygon") {
+    // keep the largest polygons so island nations stay readable
+    const polys = g.coordinates.map(p => p[0]).sort((a, b) => b.length - a.length).slice(0, 6);
+    out.push(...polys);
+  }
+  return out;
+}
+function centroid(rings) {
+  let x = 0, y = 0, n = 0;
+  for (const ring of rings) for (const [lon, lat] of ring) { x += lon; y += lat; n++; }
+  return [x / n, y / n];
+}
+function transformRing(ring, from, to, scale, rotateDeg) {
+  const a = (rotateDeg || 0) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+  const latCorr = Math.cos(from[1] * Math.PI / 180) / Math.max(0.25, Math.cos(to[1] * Math.PI / 180));
+  return ring.map(([lon, lat]) => {
+    let dx = (lon - from[0]) * latCorr * scale, dy = (lat - from[1]) * scale;
+    return [to[0] + dx * cos - dy * sin, to[1] + dx * sin + dy * cos];
+  });
+}
+
+const canvas = document.getElementById("overlay"), ctx = canvas.getContext("2d");
+function drawOverlay(scene, progress) {
+  ctx.clearRect(0, 0, 1080, 1920);
+  const ov = scene.overlay; if (!ov) return;
+  const feature = features.get(ov.admin); if (!feature) return;
+  const rings = ringsOf(feature), from = centroid(rings);
+  const grow = 0.82 + 0.18 * smooth(clamp01(progress / 0.35));
+  const paths = rings.map(ring => transformRing(ring, from, ov.to, (ov.scale || 1) * grow, ov.rotate)
+    .map(([lon, lat]) => map.project([lon, lat])));
+  let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  for (const path of paths) for (const p of path) {
+    minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+    minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+  }
+  const trace = () => {
+    ctx.beginPath();
+    for (const path of paths) {
+      path.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.closePath();
     }
+  };
+  ctx.save(); trace(); ctx.clip();
+  const img = flagImages.get(ov.flag);
+  if (img) ctx.drawImage(img, minX, minY, Math.max(1, maxX - minX), Math.max(1, maxY - minY));
+  else { ctx.fillStyle = "rgba(255,212,0,.75)"; ctx.fillRect(minX, minY, maxX - minX, maxY - minY); }
+  ctx.restore();
+  trace();
+  ctx.lineWidth = 7; ctx.strokeStyle = "#ffffff"; ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 12; ctx.stroke();
+  ctx.shadowBlur = 0;
+  // label pill at shape centre
+  const c = map.project(ov.to);
+  ctx.font = "900 40px Arial"; const w = ctx.measureText(ov.label).width + 44;
+  ctx.fillStyle = "rgba(8,14,22,.92)";
+  ctx.beginPath(); ctx.roundRect(c.x - w / 2, c.y - 34, w, 68, 16); ctx.fill();
+  ctx.strokeStyle = "#ffd400"; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(ov.label, c.x, c.y + 2);
+}
 
-    map.on("error", e => {
-      if (e && e.error) console.error("MapLibre error:", e.error.message || e.error);
-    });
+function flagImgs(side) {
+  const codes = side.flags || (side.flag ? [side.flag] : []);
+  return codes.map(c => `<img src="${flagUrl(c)}" alt="">`).join("");
+}
+let currentScene = -1;
+function updateUI(scene, index, progress) {
+  if (index !== currentScene) {
+    currentScene = index;
+    document.getElementById("count").textContent = (index + 1) + "/" + episode.scenes.length;
+    document.getElementById("flags").innerHTML =
+      flagImgs(scene.left) + `<span id="vs">VS</span>` + flagImgs(scene.right);
+    document.getElementById("leftName").textContent = scene.left.name;
+    document.getElementById("rightName").textContent = scene.right.name;
+    const leftWins = scene.left.value >= scene.right.value;
+    document.getElementById("verdict").innerHTML =
+      `<span class="${leftWins ? "ok" : "no"}">${leftWins ? "✓" : "✗"}</span> ${scene.verdict}`;
+  }
+  const p = smooth(clamp01(progress / 0.55));
+  document.getElementById("leftValue").textContent = fmt(scene.left.value * p) + " " + scene.left.unit;
+  document.getElementById("rightValue").textContent = fmt(scene.right.value * p) + " " + scene.right.unit;
+}
 
-    map.on("load", () => {
-      try {
-        map.setFog({
-          color: "rgb(7,18,30)",
-          "high-color": "rgb(20,50,75)",
-          "space-color": "rgb(2,7,16)",
-          "star-intensity": 0.25
-        });
-      } catch (err) {
-        console.warn("setFog skipped:", err.message || err);
-      }
-      window.atlasReady = true;
-    });
+function waitIdle(ms = 1200) {
+  return new Promise(resolve => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; clearTimeout(t); map.off("idle", finish); resolve(); } };
+    const t = setTimeout(finish, ms); map.once("idle", finish);
+  });
+}
+const nextFrames = (n = 2) => new Promise(resolve => {
+  const step = () => --n <= 0 ? resolve() : requestAnimationFrame(step);
+  requestAnimationFrame(step);
+});
 
-    const stepEl = document.getElementById("step");
-    const titleEl = document.getElementById("title");
-    const metricEl = document.getElementById("metric");
-    const detailEl = document.getElementById("detail");
-    const countryEl = document.getElementById("country");
+map.on("load", async () => {
+  try {
+    map.setFog({color: "rgb(7,18,30)", "high-color": "rgb(20,50,75)", "space-color": "rgb(2,7,16)", "star-intensity": 0.25});
+  } catch (err) { console.warn("setFog skipped:", err.message || err); }
+  await preload();
+  window.atlasReady = true;
+});
 
-    const DURATION_SECONDS =
-      Number.parseFloat(new URLSearchParams(location.search).get("duration")) || 48;
-
-    window.renderFrame = async sec => {
-      const t = Math.max(0, Math.min(1, sec / DURATION_SECONDS));
-      let c;
-      if (t < 0.30) {
-        const p = smooth(t / 0.30);
-        c = {
-          center: [mix(-42, 18, p), mix(72, 12, p)],
-          zoom: mix(1.3, 2.35, p),
-          pitch: mix(0, 35, p),
-          bearing: mix(0, -8, p)
-        };
-      } else if (t < 0.62) {
-        const p = smooth((t - 0.30) / 0.32);
-        c = {
-          center: [mix(18, -42, p), mix(12, 72, p)],
-          zoom: mix(2.35, 2.0, p),
-          pitch: mix(35, 18, p),
-          bearing: mix(-8, 4, p)
-        };
-      } else {
-        const p = smooth((t - 0.62) / 0.38);
-        c = {
-          center: [mix(-42, -20, p), mix(72, 68, p)],
-          zoom: mix(2.0, 2.7, p),
-          pitch: mix(18, 38, p),
-          bearing: mix(4, -12, p)
-        };
-      }
-
-      map.jumpTo(c);
-      await waitForMapIdle(1500);
-
-      if (t < 0.30) {
-        stepEl.textContent = "01";
-        titleEl.textContent = "THE MAP DISTORTS SIZE";
-        metricEl.textContent = "2.17 MILLION km²";
-        detailEl.textContent = "Greenland";
-        countryEl.style.display = "block";
-      } else if (t < 0.62) {
-        stepEl.textContent = "02";
-        titleEl.textContent = "COMPARE THE REAL AREAS";
-        metricEl.textContent = "30 MILLION km²";
-        detailEl.textContent = "Africa — nearly 14× larger";
-        countryEl.style.display = "none";
-      } else {
-        stepEl.textContent = "03";
-        titleEl.textContent = "THE MERCATOR EFFECT";
-        metricEl.textContent = "14× LARGER";
-        detailEl.textContent = "Africa compared with Greenland";
-        countryEl.style.display = "block";
-      }
-
-      await nextFrames(2);
-    };
-  </script>
+window.renderFrame = async sec => {
+  if (!episode) return;
+  const scenes = episode.scenes;
+  const t = clamp01(sec / DURATION);
+  const index = Math.min(scenes.length - 1, Math.floor(t * scenes.length));
+  const progress = t * scenes.length - index;
+  const scene = scenes[index], cam = scene.camera;
+  const drift = smooth(progress);
+  map.jumpTo({
+    center: cam.center,
+    zoom: cam.zoom + 0.35 * drift,
+    pitch: cam.pitch || 0,
+    bearing: (cam.bearing || 0) + 4 * drift
+  });
+  await waitIdle(1200);
+  updateUI(scene, index, progress);
+  drawOverlay(scene, progress);
+  await nextFrames(2);
+};
+</script>
 </body>
 </html>

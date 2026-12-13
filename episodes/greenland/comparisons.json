@@ -1,0 +1,257 @@
+{
+  "title": "HOW BIG IS GREENLAND REALLY?",
+  "scenes": [
+    {
+      "left": {
+        "name": "Greenland",
+        "admin": "Greenland",
+        "flag": "gl",
+        "value": 2166000,
+        "unit": "km²"
+      },
+      "right": {
+        "name": "Africa",
+        "admin": null,
+        "flag": null,
+        "value": 30370000,
+        "unit": "km²"
+      },
+      "verdict": "Africa is about 14x larger",
+      "camera": {
+        "center": [
+          12,
+          18
+        ],
+        "zoom": 2.1,
+        "pitch": 26,
+        "bearing": -4
+      },
+      "overlay": {
+        "admin": "Greenland",
+        "flag": "gl",
+        "to": [
+          18,
+          8
+        ],
+        "scale": 1.0,
+        "label": "GREENLAND"
+      }
+    },
+    {
+      "left": {
+        "name": "Greenland",
+        "admin": "Greenland",
+        "flag": "gl",
+        "value": 2166000,
+        "unit": "km²"
+      },
+      "right": {
+        "name": "Madagascar",
+        "admin": "Madagascar",
+        "flag": "mg",
+        "value": 587041,
+        "unit": "km²"
+      },
+      "verdict": "Greenland is almost 4x larger",
+      "camera": {
+        "center": [
+          28,
+          8
+        ],
+        "zoom": 2.6,
+        "pitch": 26,
+        "bearing": -4
+      },
+      "overlay": {
+        "admin": "Greenland",
+        "flag": "gl",
+        "to": [
+          44,
+          -19
+        ],
+        "scale": 1.0,
+        "label": "GREENLAND"
+      }
+    },
+    {
+      "left": {
+        "name": "Greenland",
+        "admin": "Greenland",
+        "flag": "gl",
+        "value": 2166000,
+        "unit": "km²"
+      },
+      "right": {
+        "name": "Pakistan",
+        "admin": "Pakistan",
+        "flag": "pk",
+        "value": 881913,
+        "unit": "km²"
+      },
+      "verdict": "Greenland is about 2.5x larger",
+      "camera": {
+        "center": [
+          38,
+          42
+        ],
+        "zoom": 2.7,
+        "pitch": 26,
+        "bearing": -4
+      },
+      "overlay": {
+        "admin": "Greenland",
+        "flag": "gl",
+        "to": [
+          70,
+          30
+        ],
+        "scale": 1.0,
+        "label": "GREENLAND"
+      }
+    },
+    {
+      "left": {
+        "name": "Greenland",
+        "admin": "Greenland",
+        "flag": "gl",
+        "value": 2166000,
+        "unit": "km²"
+      },
+      "right": {
+        "name": "Kazakhstan",
+        "admin": "Kazakhstan",
+        "flag": "kz",
+        "value": 2724900,
+        "unit": "km²"
+      },
+      "verdict": "Kazakhstan is still larger",
+      "camera": {
+        "center": [
+          30,
+          52
+        ],
+        "zoom": 2.7,
+        "pitch": 26,
+        "bearing": -4
+      },
+      "overlay": {
+        "admin": "Greenland",
+        "flag": "gl",
+        "to": [
+          67,
+          48
+        ],
+        "scale": 1.0,
+        "label": "GREENLAND"
+      }
+    },
+    {
+      "left": {
+        "name": "Greenland",
+        "admin": "Greenland",
+        "flag": "gl",
+        "value": 2166000,
+        "unit": "km²"
+      },
+      "right": {
+        "name": "India",
+        "admin": "India",
+        "flag": "in",
+        "value": 3287263,
+        "unit": "km²"
+      },
+      "verdict": "India is about 1.5x larger",
+      "camera": {
+        "center": [
+          42,
+          40
+        ],
+        "zoom": 2.7,
+        "pitch": 26,
+        "bearing": -4
+      },
+      "overlay": {
+        "admin": "Greenland",
+        "flag": "gl",
+        "to": [
+          79,
+          22
+        ],
+        "scale": 1.0,
+        "label": "GREENLAND"
+      }
+    },
+    {
+      "left": {
+        "name": "Greenland",
+        "admin": "Greenland",
+        "flag": "gl",
+        "value": 2166000,
+        "unit": "km²"
+      },
+      "right": {
+        "name": "Australia",
+        "admin": "Australia",
+        "flag": "au",
+        "value": 7692024,
+        "unit": "km²"
+      },
+      "verdict": "Australia is about 3.5x larger",
+      "camera": {
+        "center": [
+          110,
+          -12
+        ],
+        "zoom": 2.6,
+        "pitch": 26,
+        "bearing": -4
+      },
+      "overlay": {
+        "admin": "Greenland",
+        "flag": "gl",
+        "to": [
+          134,
+          -26
+        ],
+        "scale": 1.0,
+        "label": "GREENLAND"
+      }
+    },
+    {
+      "left": {
+        "name": "Greenland",
+        "admin": "Greenland",
+        "flag": "gl",
+        "value": 2166000,
+        "unit": "km²"
+      },
+      "right": {
+        "name": "Europe",
+        "admin": null,
+        "flag": null,
+        "value": 10180000,
+        "unit": "km²"
+      },
+      "verdict": "Europe is almost 5x larger",
+      "camera": {
+        "center": [
+          8,
+          42
+        ],
+        "zoom": 2.6,
+        "pitch": 26,
+        "bearing": -4
+      },
+      "overlay": {
+        "admin": "Greenland",
+        "flag": "gl",
+        "to": [
+          16,
+          47
+        ],
+        "scale": 1.0,
+        "label": "GREENLAND"
+      }
+    }
+  ]
+}

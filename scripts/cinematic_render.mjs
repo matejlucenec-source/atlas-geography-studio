@@ -122,7 +122,7 @@ try {
   });
 
   const durationSeconds =
-    Number.parseFloat(process.env.ATLAS_DURATION_SECONDS || "") || 48;
+    Number.parseFloat(process.env.ATLAS_DURATION_SECONDS || "") || 44;
 
   const response = await page.goto(
     "http://127.0.0.1:4173/?duration=" + encodeURIComponent(durationSeconds),
