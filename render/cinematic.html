@@ -199,12 +199,18 @@ window.renderFrame = async sec => {
   const index = Math.min(scenes.length - 1, Math.floor(t * scenes.length));
   const progress = t * scenes.length - index;
   const scene = scenes[index], cam = scene.camera;
-  const drift = smooth(progress);
+  const previous = index > 0 ? scenes[index - 1].camera : cam;
+  // Deterministic camera interpolation: each scene inherits the previous view
+  // and glides into its own framing instead of snapping at the scene boundary.
+  const travel = smooth(clamp01(progress / 0.46));
+  const mix = (a, b) => a + (b - a) * travel;
+  const longitudeDelta = ((cam.center[0] - previous.center[0] + 540) % 360) - 180;
+  const center = [previous.center[0] + longitudeDelta * travel, mix(previous.center[1], cam.center[1])];
   map.jumpTo({
-    center: cam.center,
-    zoom: cam.zoom + 0.35 * drift,
-    pitch: cam.pitch || 0,
-    bearing: (cam.bearing || 0) + 4 * drift
+    center,
+    zoom: mix(previous.zoom, cam.zoom) + 0.10 * smooth(progress),
+    pitch: mix(previous.pitch || 0, cam.pitch || 0),
+    bearing: mix(previous.bearing || 0, cam.bearing || 0) + 1.2 * smooth(progress)
   });
   await waitIdle(1200);
   updateUI(scene, index, progress);
