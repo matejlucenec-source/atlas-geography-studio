@@ -54,12 +54,15 @@ jobs:
           GEMINI_TTS_MODEL: gemini-2.5-flash-preview-tts
           GEMINI_TTS_VOICE: Kore
         run: python scripts/gemini_tts.py episodes/greenland/script.json output/voice.wav
-      - name: Assemble vertical video with subtitles
+      - name: Assemble vertical video with subtitles and verify media
         run: |
           python scripts/make_subtitles.py episodes/greenland/script.json output/voice.wav output/captions.ass
           test -s output/captions.ass
+          test -s output/voice.wav
           ffmpeg -y -i output/cinematic_base.mp4 -i output/voice.wav -vf "subtitles=output/captions.ass" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart output/atlas-greenland-short.mp4
-          ffprobe -v error -show_entries format=duration:stream=width,height,codec_name -of json output/atlas-greenland-short.mp4
+          test -s output/atlas-greenland-short.mp4
+          ffprobe -v error -show_entries format=duration:stream=index,codec_type,codec_name,width,height,channels -of json output/atlas-greenland-short.mp4
+          ffmpeg -y -ss 00:00:05 -i output/atlas-greenland-short.mp4 -frames:v 1 output/preview_05s.jpg
       - name: Upload review video
         uses: actions/upload-artifact@v4
         with:
@@ -69,5 +72,6 @@ jobs:
             output/cinematic_base.mp4
             output/voice.wav
             output/captions.ass
+            output/preview_05s.jpg
           if-no-files-found: error
           retention-days: 7
