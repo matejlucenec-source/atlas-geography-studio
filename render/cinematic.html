@@ -47,8 +47,13 @@ const DATA_URL = "/episodes/greenland/comparisons.json";
 
 const map = new maplibregl.Map({
   container: "map",
-  style: {version: 8, sources: {sat: {type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, attribution: "Imagery © Esri, Maxar, Earthstar Geographics"}},
-    layers: [{id: "satellite", type: "raster", source: "sat"}]},
+  style: {version: 8, sources: {
+    sat: {type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 19, attribution: "Imagery © Esri, Maxar, Earthstar Geographics"},
+    terrain: {type: "raster-dem", url: "https://tiles.mapterhorn.com/tilejson.json", tileSize: 512, encoding: "terrarium", attribution: "Terrain © Mapterhorn"}
+  }, layers: [
+    {id: "satellite", type: "raster", source: "sat", paint: {"raster-saturation": -0.12, "raster-contrast": 0.08, "raster-brightness-max": 0.92}},
+    {id: "terrain-hillshade", type: "hillshade", source: "terrain", paint: {"hillshade-exaggeration": 0.28, "hillshade-shadow-color": "#101820", "hillshade-highlight-color": "#e5dcc6", "hillshade-illumination-direction": 315}}
+  ]},
   center: [12, 18], zoom: 2.1, pitch: 28, bearing: -6,
   projection: "globe", antialias: true, fadeDuration: 0, interactive: false
 });
@@ -87,26 +92,36 @@ async function preload() {
 }
 
 function ringsOf(feature) {
-  const g = feature.geometry, out = [];
-  if (g.type === "Polygon") out.push(g.coordinates[0]);
-  else if (g.type === "MultiPolygon") {
-    // keep the largest polygons so island nations stay readable
-    const polys = g.coordinates.map(p => p[0]).sort((a, b) => b.length - a.length).slice(0, 6);
-    out.push(...polys);
-  }
-  return out;
+  const g = feature.geometry;
+  if (g.type === "Polygon") return g.coordinates;
+  if (g.type === "MultiPolygon") return g.coordinates.flatMap(polygon => polygon);
+  return [];
 }
 function centroid(rings) {
   let x = 0, y = 0, n = 0;
   for (const ring of rings) for (const [lon, lat] of ring) { x += lon; y += lat; n++; }
   return [x / n, y / n];
 }
+// Lambert azimuthal equal-area keeps the translated outline's area meaningful.
 function transformRing(ring, from, to, scale, rotateDeg) {
-  const a = (rotateDeg || 0) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
-  const latCorr = Math.cos(from[1] * Math.PI / 180) / Math.max(0.25, Math.cos(to[1] * Math.PI / 180));
+  const rad = Math.PI / 180, deg = 180 / Math.PI;
+  const lat0 = from[1] * rad, lon0 = from[0] * rad;
+  const a = (rotateDeg || 0) * rad, cosA = Math.cos(a), sinA = Math.sin(a);
   return ring.map(([lon, lat]) => {
-    let dx = (lon - from[0]) * latCorr * scale, dy = (lat - from[1]) * scale;
-    return [to[0] + dx * cos - dy * sin, to[1] + dx * sin + dy * cos];
+    const phi = lat * rad, lambda = lon * rad, dl = lambda - lon0;
+    const cosC = Math.max(-1, Math.min(1, Math.sin(lat0) * Math.sin(phi) + Math.cos(lat0) * Math.cos(phi) * Math.cos(dl)));
+    const k = Math.sqrt(2 / Math.max(1e-9, 1 + cosC));
+    let x = k * Math.cos(phi) * Math.sin(dl);
+    let y = k * (Math.cos(lat0) * Math.sin(phi) - Math.sin(lat0) * Math.cos(phi) * Math.cos(dl));
+    const rx = (x * cosA - y * sinA) * scale;
+    const ry = (x * sinA + y * cosA) * scale;
+    x = rx; y = ry;
+    const rho = Math.min(2, Math.hypot(x, y));
+    if (rho < 1e-10) return to;
+    const cc = 2 * Math.asin(rho / 2), sinc = Math.sin(cc), cosc = Math.cos(cc);
+    const lat2 = Math.asin(cosc * Math.sin(to[1] * rad) + y * sinc * Math.cos(to[1] * rad) / rho);
+    const lon2 = to[0] * rad + Math.atan2(x * sinc, rho * Math.cos(to[1] * rad) * cosc - y * Math.sin(to[1] * rad) * sinc);
+    return [lon2 * deg, lat2 * deg];
   });
 }
 
@@ -131,22 +146,20 @@ function drawOverlay(scene, progress) {
       ctx.closePath();
     }
   };
-  ctx.save(); trace(); ctx.clip();
+  ctx.save(); trace(); ctx.clip("evenodd");
   const img = flagImages.get(ov.flag);
   if (img) ctx.drawImage(img, minX, minY, Math.max(1, maxX - minX), Math.max(1, maxY - minY));
-  else { ctx.fillStyle = "rgba(255,212,0,.75)"; ctx.fillRect(minX, minY, maxX - minX, maxY - minY); }
+  else { ctx.fillStyle = "rgba(216,181,109,.72)"; ctx.fillRect(minX, minY, maxX - minX, maxY - minY); }
   ctx.restore();
   trace();
-  ctx.lineWidth = 7; ctx.strokeStyle = "#ffffff"; ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 12; ctx.stroke();
+  ctx.lineWidth = 3.2; ctx.strokeStyle = "rgba(255,255,255,.96)"; ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 8; ctx.stroke();
   ctx.shadowBlur = 0;
-  // label pill at shape centre
   const c = map.project(ov.to);
-  ctx.font = "900 40px Arial"; const w = ctx.measureText(ov.label).width + 44;
-  ctx.fillStyle = "rgba(8,14,22,.92)";
-  ctx.beginPath(); ctx.roundRect(c.x - w / 2, c.y - 34, w, 68, 16); ctx.fill();
-  ctx.strokeStyle = "#ffd400"; ctx.lineWidth = 4; ctx.stroke();
-  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillText(ov.label, c.x, c.y + 2);
+  ctx.font = "700 19px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.letterSpacing = "3px";
+  ctx.shadowColor = "rgba(0,0,0,.9)"; ctx.shadowBlur = 12;
+  ctx.fillStyle = "#fff"; ctx.fillText(ov.label, c.x, c.y);
+  ctx.shadowBlur = 0;
 }
 
 function flagImgs(side) {
@@ -185,10 +198,19 @@ const nextFrames = (n = 2) => new Promise(resolve => {
 
 map.on("load", async () => {
   try {
-    map.setFog({color: "rgb(7,18,30)", "high-color": "rgb(20,50,75)", "space-color": "rgb(2,7,16)", "star-intensity": 0.25});
+    map.setFog({color: "rgb(7,18,30)", "high-color": "rgb(20,50,75)", "space-color": "rgb(2,7,16)", "star-intensity": 0.32});
   } catch (err) { console.warn("setFog skipped:", err.message || err); }
+  try {
+    map.setTerrain({source: "terrain", exaggeration: 1.12});
+    console.log("3D elevation terrain enabled (Mapterhorn, Terrarium).");
+  } catch (err) { console.warn("3D terrain unavailable; retaining shaded satellite globe:", err.message || err); }
   try { await preload(); }
   catch (err) { console.error("Preload failed:", err.message || err); }
+  if (episode) {
+    map.addSource("country-outlines", {type: "geojson", data: WORLD_URL, tolerance: 0.15});
+    map.addLayer({id: "country-outlines", type: "line", source: "country-outlines",
+      paint: {"line-color": "rgba(248,246,238,.78)", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.45, 4, 1.15, 8, 1.7], "line-opacity": 0.82}});
+  }
   window.atlasReady = true;
 });
 
