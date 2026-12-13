@@ -29,7 +29,9 @@ The owner-selected reference is documented in `kreslene-videa/VIDEO_MAKER.md` un
 ## Rendering architecture
 
 - Keep the episode data separate from presentation: facts/source records → script → scene plan → deterministic render timeline → narration/captions → mix/master → QA.
-- Keep the current MapLibre renderer as the working prototype while evaluating a dedicated 3D globe/terrain path. MapLibre supports globe projection, GPU map rendering and terrain; CesiumJS is the candidate when true 3D terrain, camera flights and streamed 3D content are central.
+- Current prototype implementation: MapLibre GL JS 6.22.0, globe projection, Esri World Imagery, Mapterhorn Terrarium elevation, subtle hillshade, 1.12× terrain exaggeration, Natural Earth country outlines, eased deterministic camera interpolation and Lambert azimuthal equal-area country-shape translation. This is an initial implementation, not yet a quality-approved release.
+- Terrain attribution currently rendered by the map style: “Terrain © Mapterhorn”; verify provider attribution/terms for the final publishing context. Imagery attribution: “Imagery © Esri, Maxar, Earthstar Geographics”.
+- Keep evaluating CesiumJS as the candidate when true 3D terrain, camera flights and streamed 3D content are central; do not migrate until a rendered side-by-side test proves a meaningful improvement.
 - Do not add a paid imagery or terrain dependency without the owner's approval. Do not add new secrets or request API keys in chat.
 - Reuse licensed components only after checking the exact repository license and preserving notices. The TripTrail reference is MIT and may be adapted with attribution; MapMotion Studio had no root license in the reviewed snapshot and is reference-only unless its author provides permission.
 
@@ -43,11 +45,11 @@ The owner-selected reference is documented in `kreslene-videa/VIDEO_MAKER.md` un
 ## Release gate
 
 A render is not “finished” just because FFmpeg produced an MP4. Check:
-- full-length playback and frame sampling at opening, each transition, midpoint and ending;
+- full-length playback and frame sampling at opening, each transition, midpoint and ending; the workflow now emits a 3-second review contact sheet;
 - camera continuity, imagery sharpness, tile seams, labels, border geometry and safe areas;
 - factual values, units, area calculations, flags and attribution;
 - caption synchronization and intelligibility of the voice/music mix;
-- codec, resolution, frame rate, duration, loudness and true peak;
+- codec, resolution, frame rate, duration, loudness and true peak; final audio is loudness-normalized toward -16 LUFS / -1 dBTP;
 - a human visual score for composition, map quality, motion, typography and overall finish. Any critical cartographic error or obvious visual defect blocks release.
 
 ## External technical references reviewed
