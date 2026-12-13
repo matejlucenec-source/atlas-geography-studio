@@ -2,6 +2,12 @@ name: ATLAS – Greenland Cinematic Prototype
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'render/**'
+      - 'scripts/cinematic_render.mjs'
+      - '.github/workflows/atlas-greenland.yml'
 
 permissions:
   contents: read
