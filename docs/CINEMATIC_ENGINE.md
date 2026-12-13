@@ -1,0 +1,3 @@
+ATLAS Cinematic Engine prototype
+
+MapLibre GL JS + Playwright frame renderer, inspired by the MIT-licensed 016hiro/trail-render capture architecture and sachinontrip/map-my-trip scene/camera timeline. MapLibre renders satellite imagery, globe projection, country polygons and border strokes. Camera motion is time-based and eased; Playwright captures deterministic frames; FFmpeg assembles the vertical MP4. Imagery by Esri; country polygons from the MIT-licensed Map My Trip repository (Natural Earth-derived; see upstream credits). This is an ATLAS implementation, not a wholesale copy. Visual review is required before replacing the production pipeline.
