@@ -189,8 +189,11 @@
     const detailEl = document.getElementById("detail");
     const countryEl = document.getElementById("country");
 
+    const DURATION_SECONDS =
+      Number.parseFloat(new URLSearchParams(location.search).get("duration")) || 48;
+
     window.renderFrame = async sec => {
-      const t = Math.max(0, Math.min(1, sec / 24));
+      const t = Math.max(0, Math.min(1, sec / DURATION_SECONDS));
       let c;
       if (t < 0.30) {
         const p = smooth(t / 0.30);

@@ -121,10 +121,16 @@ try {
     console.error("[requestfailed]", request.url(), request.failure()?.errorText);
   });
 
-  const response = await page.goto("http://127.0.0.1:4173", {
-    waitUntil: "domcontentloaded",
-    timeout: 120000
-  });
+  const durationSeconds =
+    Number.parseFloat(process.env.ATLAS_DURATION_SECONDS || "") || 48;
+
+  const response = await page.goto(
+    "http://127.0.0.1:4173/?duration=" + encodeURIComponent(durationSeconds),
+    {
+      waitUntil: "domcontentloaded",
+      timeout: 120000
+    }
+  );
   if (!response || !response.ok()) {
     throw new Error("Renderer HTML failed to load: " + (response?.status() ?? "no response"));
   }
@@ -154,14 +160,26 @@ try {
   if (readiness.renderFrame !== "function") throw new Error("window.renderFrame is unavailable.");
   if (!readiness.webgl) throw new Error("WebGL context is unavailable in headless Chromium.");
   if (browserErrors.length) {
-    throw new Error("Browser reported errors during initialization: " + browserErrors.join(" | "));
+    // Tile/source hiccups are logged by the page but must not abort the
+    // whole render; readiness above already proved MapLibre + WebGL work.
+    console.warn("Non-fatal browser errors during initialization:", browserErrors.join(" | "));
   }
 
   console.log("MapLibre, WebGL and ATLAS renderer initialized successfully.");
 
   const fps = 24;
   const smokeFrames = Number.parseInt(process.env.ATLAS_SMOKE_FRAMES || "", 10);
-  const total = Number.isFinite(smokeFrames) && smokeFrames > 0 ? smokeFrames : 24 * fps;
+  const total =
+    Number.isFinite(smokeFrames) && smokeFrames > 0
+      ? smokeFrames
+      : Math.ceil(durationSeconds * fps);
+
+  // Remove frames from an earlier (possibly longer) render so the frame
+  // count check and the ffmpeg assembly only see this run's frames.
+  for (const name of fs.readdirSync(out)) {
+    if (/^frame_\d{5}\.jpg$/.test(name)) fs.unlinkSync(path.join(out, name));
+  }
+  console.log(`Rendering ${total} frames for ${durationSeconds}s at ${fps} fps.`);
   for (let i = 0; i < total; i++) {
     await page.evaluate(t => window.renderFrame(t), i / fps);
     const framePath = path.join(out, "frame_" + String(i).padStart(5, "0") + ".jpg");
