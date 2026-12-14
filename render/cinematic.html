@@ -234,7 +234,10 @@ window.renderFrame = async sec => {
     pitch: mix(previous.pitch || 0, cam.pitch || 0),
     bearing: mix(previous.bearing || 0, cam.bearing || 0) + 1.2 * smooth(progress)
   });
-  await waitIdle(1200);
+  // Do not block every frame on MapLibre's global idle event: terrain and remote
+  // raster tiles can keep it pending for the full timeout. The browser screenshot
+  // captures the next painted frame; only wait briefly when entering a new scene.
+  if (index !== currentScene) await waitIdle(250);
   updateUI(scene, index, progress);
   drawOverlay(scene, progress);
   await nextFrames(2);
