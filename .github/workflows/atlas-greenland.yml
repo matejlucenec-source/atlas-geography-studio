@@ -36,10 +36,6 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           EPISODE: ${{ inputs.episode }}
         run: python scripts/render.py "episodes/$EPISODE.json"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: video
-          path: output/video.mp4
       - name: Send to Telegram
         run: |
           curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendVideo" \
