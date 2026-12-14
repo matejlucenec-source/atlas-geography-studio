@@ -1,0 +1,82 @@
+name: ATLAS daily video
+on:
+  schedule:
+    - cron: "45 4 * * *"
+    - cron: "45 5 * * *"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional: your own topic, e.g. Why Is Norway So Long? (empty = automatic)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: atlas-daily
+  cancel-in-progress: false
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TOPIC: ${{ inputs.topic }}
+      FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+    steps:
+      - name: Gate (scheduled runs only at about 06:45 Zurich time)
+        id: gate
+        run: |
+          H=$(TZ=Europe/Zurich date +%H); M=$(TZ=Europe/Zurich date +%M)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$H" != "06" ] && ! { [ "$H" = "07" ] && [ "$M" -lt 30 ]; }; then
+            echo "run=no" >> "$GITHUB_OUTPUT"; echo "Not the right hour in Zurich ($H:$M), skipping."
+          else
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'yes'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'yes'
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-montserrat fonts-dejavu-core
+          pip install pillow numpy
+      - name: Check secrets
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          for v in GEMINI_API_KEY TG_TOKEN TG_CHAT; do
+            [ -n "${!v}" ] || { echo "::error::Missing secret for $v"; exit 1; }
+          done
+      - name: Pick topic and render video
+        if: steps.gate.outputs.run == 'yes'
+        run: python scripts/atlas_story.py auto
+      - name: Save episode and history
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          git config user.name "atlas-bot"
+          git config user.email "atlas-bot@users.noreply.github.com"
+          git add episodes
+          if ! git diff --cached --quiet; then
+            git commit -m "Add daily episode"
+            git pull --rebase
+            git push
+          fi
+      - name: Send to Telegram
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          [ -f output/video.mp4 ] || { echo "No video today (already made)."; exit 0; }
+          curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendPhoto" \
+            -F chat_id="$TG_CHAT" -F photo=@output/thumb.jpg > /dev/null
+          curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendVideo" \
+            -F chat_id="$TG_CHAT" -F video=@output/video.mp4 -F width=1080 -F height=1920 \
+            -F supports_streaming=true -F "caption=<output/caption.txt" > /dev/null
+      - name: Report failure to Telegram
+        if: failure()
+        run: |
+          curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" \
+            --data-urlencode "text=Daily video failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null || true
