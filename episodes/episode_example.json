@@ -1,0 +1,20 @@
+{
+  "title": "BIGGEST COUNTRIES|IN EUROPE",
+  "region": [-25, 45, 34, 72],
+  "hook": "Six biggest countries in Europe!",
+  "items": [
+    {"admin": "Finland", "flag": "fi", "name": "Finland", "rank": 6, "value": "338,145 km²", "unit": "approximate area", "demo": [26, 64],
+     "say": "Number six, Finland, with about three hundred thirty eight thousand square kilometers."},
+    {"admin": "Germany", "flag": "de", "name": "Germany", "rank": 5, "value": "357,022 km²", "unit": "approximate area", "demo": [10, 51],
+     "say": "Number five, Germany, with about three hundred fifty seven thousand square kilometers."},
+    {"admin": "Sweden", "flag": "se", "name": "Sweden", "rank": 4, "value": "450,295 km²", "unit": "approximate area", "demo": [16, 62],
+     "say": "Number four is Sweden, with about four hundred fifty thousand square kilometers."},
+    {"admin": "Spain", "flag": "es", "name": "Spain", "rank": 3, "value": "505,990 km²", "unit": "approximate area", "demo": [-3.5, 40],
+     "say": "Number three, Spain, with roughly five hundred six thousand square kilometers."},
+    {"admin": "France", "flag": "fr", "name": "France", "rank": 2, "value": "551,700 km²", "unit": "approximate area", "demo": [2, 46.5],
+     "say": "Number two is France, covering about five hundred fifty two thousand square kilometers."},
+    {"admin": "Ukraine", "flag": "ua", "name": "Ukraine", "rank": 1, "value": "603,550 km²", "unit": "approximate area", "demo": [31, 49],
+     "say": "And number one is Ukraine, the largest country entirely inside Europe!"}
+  ],
+  "outro": "Did you guess them all? Follow for more maps and rankings!"
+}
