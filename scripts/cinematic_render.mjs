@@ -183,9 +183,18 @@ try {
   for (let i = 0; i < total; i++) {
     await page.evaluate(t => window.renderFrame(t), i / fps);
     const framePath = path.join(out, "frame_" + String(i).padStart(5, "0") + ".jpg");
-    await page.screenshot({ path: framePath, type: "jpeg", quality: 92 });
-    if (i % 48 === 0 || i === total - 1) {
-      console.log(`Captured ${i + 1}/${total}`);
+    const captureStarted = Date.now();
+    await page.screenshot({
+      path: framePath,
+      type: "jpeg",
+      quality: 88,
+      timeout: 120000,
+      animations: "disabled",
+      caret: "hide"
+    });
+    const captureMs = Date.now() - captureStarted;
+    if (i % 12 === 0 || i === total - 1) {
+      console.log(`Captured ${i + 1}/${total} (screenshot ${captureMs}ms)`);
     }
   }
 
