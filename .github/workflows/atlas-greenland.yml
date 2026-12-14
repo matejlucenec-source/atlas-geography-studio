@@ -1,13 +1,8 @@
 name: ATLAS – Greenland Cinematic Prototype
 
 on:
+  # Manual runs only. Editing source files must never start a costly full render.
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'render/**'
-      - 'scripts/cinematic_render.mjs'
-      - '.github/workflows/atlas-greenland.yml'
 
 permissions:
   contents: read
@@ -19,7 +14,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
