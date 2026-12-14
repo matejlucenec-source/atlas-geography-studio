@@ -1,0 +1,11 @@
+{"title":"BIGGEST COUNTRIES|IN EUROPE",
+"hook":"Which is the biggest country entirely in Europe?",
+"outro":"Did you guess number one? Follow for more.",
+"items":[
+{"admin":"Ukraine","name":"Ukraine","flag":"ua","rank":1,"value":"603,500 km²","unit":"approximate area","say":"First, Ukraine, the biggest country entirely in Europe."},
+{"admin":"France","name":"France","flag":"fr","rank":2,"value":"551,700 km²","unit":"approximate area","say":"Second is mainland France."},
+{"admin":"Spain","name":"Spain","flag":"es","rank":3,"value":"506,000 km²","unit":"approximate area","say":"Third, Spain."},
+{"admin":"Sweden","name":"Sweden","flag":"se","rank":4,"value":"450,300 km²","unit":"approximate area","say":"Fourth is Sweden."},
+{"admin":"Germany","name":"Germany","flag":"de","rank":5,"value":"357,600 km²","unit":"approximate area","say":"Fifth, Germany."},
+{"admin":"Finland","name":"Finland","flag":"fi","rank":6,"value":"338,500 km²","unit":"approximate area","say":"And sixth, Finland."}
+]}
