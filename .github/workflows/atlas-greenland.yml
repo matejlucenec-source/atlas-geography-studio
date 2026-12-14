@@ -35,7 +35,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           EPISODE: ${{ inputs.episode }}
-        run: python scripts/render.py "episodes/$EPISODE.json"
+        run: python scripts/atlas_graphycs.py "episodes/$EPISODE.json"
       - name: Send to Telegram
         run: |
           curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendVideo" \
