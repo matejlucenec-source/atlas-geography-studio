@@ -1,0 +1,952 @@
+[
+ {
+  "topic": "Why Is Switzerland So Small but So Important?",
+  "title": "WHY IS SWITZERLAND|SO IMPORTANT?",
+  "caption": "Smaller than most US states, yet the world keeps coming to Switzerland. Here's why. #geography #switzerland #maps #europe #didyouknow",
+  "scenes": [
+   {
+    "say": "Smaller than most US states, no coast, no oil. So why does the world need Switzerland?",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     }
+    ]
+   },
+   {
+    "say": "It covers just forty one thousand square kilometers, squeezed between five neighbors.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     },
+     {
+      "type": "group",
+      "label": "",
+      "countries": [
+       "France",
+       "Germany",
+       "Italy",
+       "Austria",
+       "Liechtenstein"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 47,
+     "lon": 8.5,
+     "span_deg": 18
+    }
+   },
+   {
+    "say": "Sixty percent of the country is Alps, a natural fortress that was very hard to conquer.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Matterhorn",
+      "lat": 45.976,
+      "lon": 7.658
+     },
+     {
+      "type": "point",
+      "name": "Gotthard Pass",
+      "lat": 46.56,
+      "lon": 8.57
+     }
+    ],
+    "view": {
+     "lat": 46.6,
+     "lon": 8.2,
+     "span_deg": 8
+    }
+   },
+   {
+    "say": "Since eighteen fifteen, Switzerland has stayed neutral, and it has not fought a foreign war since.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     }
+    ],
+    "stat": {
+     "value": "1815",
+     "unit": "year of permanent neutrality"
+    }
+   },
+   {
+    "say": "That made Geneva a world capital of diplomacy: the United Nations, the Red Cross and the WHO.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Geneva",
+      "lat": 46.2,
+      "lon": 6.14
+     }
+    ],
+    "view": {
+     "lat": 46.5,
+     "lon": 7.0,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "Neutral and stable, it attracted global money. Zurich became one of the world's biggest banking centers.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Zurich",
+      "lat": 47.37,
+      "lon": 8.54
+     },
+     {
+      "type": "point",
+      "name": "Basel",
+      "lat": 47.56,
+      "lon": 7.59
+     }
+    ],
+    "view": {
+     "lat": 47.4,
+     "lon": 8.0,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "Add pharma giants in Basel, and each person produces close to one hundred thousand dollars a year.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     }
+    ],
+    "stat": {
+     "value": "~$100,000",
+     "unit": "GDP per person, 2023"
+    }
+   },
+   {
+    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Why Is Russia So Huge?",
+  "title": "WHY IS RUSSIA|SO HUGE?",
+  "caption": "Russia is bigger than the surface of Pluto. How did one country get this big? #geography #russia #maps #siberia #didyouknow",
+  "scenes": [
+   {
+    "say": "Russia is bigger than the surface of Pluto. How did one country get this huge?",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     }
+    ],
+    "view": {
+     "lat": 62,
+     "lon": 95,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Seventeen million square kilometers, over eleven percent of all land on Earth.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     }
+    ],
+    "stat": {
+     "value": "17.1 million km²",
+     "unit": "largest country on Earth"
+    },
+    "view": {
+     "lat": 62,
+     "lon": 95,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "It crosses eleven time zones. When it's eight in the morning in Moscow, it's five in the afternoon in Kamchatka.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Moscow",
+      "lat": 55.75,
+      "lon": 37.62
+     },
+     {
+      "type": "point",
+      "name": "Kamchatka",
+      "lat": 53.04,
+      "lon": 158.65
+     }
+    ],
+    "view": {
+     "lat": 58,
+     "lon": 100,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "It began in fifteen eighty one, when Cossacks crossed the Ural Mountains and attacked the Siberian Khanate.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Ural Mountains",
+      "lat": 60,
+      "lon": 60
+     },
+     {
+      "type": "point",
+      "name": "Siberian Khanate",
+      "lat": 58.2,
+      "lon": 68.3
+     }
+    ],
+    "view": {
+     "lat": 58,
+     "lon": 65,
+     "span_deg": 50
+    }
+   },
+   {
+    "say": "In under sixty years, they reached the Pacific, chasing valuable sable furs.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sea of Okhotsk",
+      "lat": 55,
+      "lon": 150
+     }
+    ],
+    "view": {
+     "lat": 58,
+     "lon": 120,
+     "span_deg": 110
+    }
+   },
+   {
+    "say": "Siberia is so cold and empty that most Russians still live in the west.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     }
+    ],
+    "view": {
+     "lat": 62,
+     "lon": 95,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Russia even reached Alaska, then sold it to the United States in eighteen sixty seven for about seven million dollars.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Alaska",
+      "lat": 64.2,
+      "lon": -149.5
+     }
+    ],
+    "view": {
+     "lat": 62,
+     "lon": -150,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     }
+    ],
+    "view": {
+     "lat": 62,
+     "lon": 95,
+     "span_deg": 140
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Does Chile Have Such a Strange Shape?",
+  "title": "WHY IS CHILE|SO THIN?",
+  "caption": "Chile is over 24 times longer than it is wide. Here's the geology behind it. #geography #chile #andes #maps #didyouknow",
+  "scenes": [
+   {
+    "say": "Chile is more than twenty four times longer than it is wide. Why is it so thin?",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Chile",
+      "flag": "cl"
+     }
+    ]
+   },
+   {
+    "say": "It stretches over four thousand kilometers, but averages just one hundred seventy seven kilometers wide.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Chile",
+      "flag": "cl"
+     }
+    ],
+    "stat": {
+     "value": "4,270 km",
+     "unit": "long, only 177 km wide on average"
+    }
+   },
+   {
+    "say": "To the east, the towering Andes form a natural wall, rising to almost seven thousand meters.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Ojos del Salado",
+      "lat": -27.11,
+      "lon": -68.54
+     }
+    ],
+    "view": {
+     "lat": -27,
+     "lon": -69,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "To the west lies the Pacific Ocean, so Chile has nowhere to grow but north and south.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Chile",
+      "flag": "cl"
+     }
+    ]
+   },
+   {
+    "say": "Why the Andes? The Nazca plate dives under South America, several centimeters every year, pushing the mountains up.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Peru-Chile Trench",
+      "lat": -23.0,
+      "lon": -71.6
+     }
+    ],
+    "view": {
+     "lat": -24,
+     "lon": -72,
+     "span_deg": 25
+    }
+   },
+   {
+    "say": "In the north lies the Atacama, one of the driest places on Earth, where some areas get almost no rain.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atacama Desert",
+      "lat": -24.5,
+      "lon": -69.25
+     }
+    ],
+    "view": {
+     "lat": -23,
+     "lon": -69,
+     "span_deg": 18
+    }
+   },
+   {
+    "say": "In the far south, glaciers and fjords break the coast into thousands of islands, ending at Cape Horn.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Cape Horn",
+      "lat": -55.98,
+      "lon": -67.27
+     },
+     {
+      "type": "point",
+      "name": "Strait of Magellan",
+      "lat": -53.8,
+      "lon": -70.9
+     }
+    ],
+    "view": {
+     "lat": -52,
+     "lon": -72,
+     "span_deg": 20
+    }
+   },
+   {
+    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Chile",
+      "flag": "cl"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "topic": "Why Is Africa So Hot?",
+  "title": "WHY IS AFRICA|SO HOT?",
+  "caption": "The only continent crossed by the equator AND both tropics. #geography #africa #sahara #climate #didyouknow",
+  "scenes": [
+   {
+    "say": "Africa is the only continent crossed by the equator and both tropics. No wonder it's hot.",
+    "show": [
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 1,
+     "lon": 17,
+     "span_deg": 105
+    }
+   },
+   {
+    "say": "The equator cuts through the middle, and the two tropics frame the north and south.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Equator",
+      "lat": 0.0,
+      "lon": 25.0
+     },
+     {
+      "type": "point",
+      "name": "Tropic of Cancer",
+      "lat": 23.44,
+      "lon": 25.0
+     },
+     {
+      "type": "point",
+      "name": "Tropic of Capricorn",
+      "lat": -23.44,
+      "lon": 25.0
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 20,
+     "span_deg": 85
+    }
+   },
+   {
+    "say": "Hot air rises at the equator, then sinks near thirty degrees, drying the sky and creating huge deserts.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sahara",
+      "lat": 23.0,
+      "lon": 12.0
+     },
+     {
+      "type": "point",
+      "name": "Kalahari",
+      "lat": -23.0,
+      "lon": 21.0
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 18,
+     "span_deg": 85
+    }
+   },
+   {
+    "say": "The Sahara alone covers more than nine million square kilometers, nearly the size of the United States.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sahara",
+      "lat": 23.0,
+      "lon": 12.0
+     }
+    ],
+    "stat": {
+     "value": "9.2 million km²",
+     "unit": "Sahara, largest hot desert"
+    },
+    "view": {
+     "lat": 23,
+     "lon": 12,
+     "span_deg": 60
+    }
+   },
+   {
+    "say": "In Ethiopia's Danakil Depression, Dallol has the hottest year-round average on Earth, around thirty four degrees Celsius.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Dallol",
+      "lat": 14.24,
+      "lon": 40.3
+     }
+    ],
+    "view": {
+     "lat": 14,
+     "lon": 40,
+     "span_deg": 9
+    }
+   },
+   {
+    "say": "But Africa is not all desert. The Congo Basin holds the second largest rainforest on Earth.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Congo Basin",
+      "lat": -1.0,
+      "lon": 22.0
+     }
+    ],
+    "view": {
+     "lat": -1,
+     "lon": 22,
+     "span_deg": 40
+    }
+   },
+   {
+    "say": "And the hottest temperature ever officially recorded wasn't in Africa. It was Death Valley, California.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Death Valley",
+      "lat": 36.46,
+      "lon": -116.87
+     }
+    ],
+    "stat": {
+     "value": "56.7°C",
+     "unit": "Death Valley, 1913"
+    },
+    "view": {
+     "lat": 36,
+     "lon": -117,
+     "span_deg": 40
+    }
+   },
+   {
+    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "show": [
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 1,
+     "lon": 17,
+     "span_deg": 105
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Are There So Many Countries in Europe?",
+  "title": "WHY SO MANY|COUNTRIES IN EUROPE?",
+  "caption": "Canada is nearly as big as Europe, but Europe has 40+ countries. #geography #europe #maps #history #didyouknow",
+  "scenes": [
+   {
+    "say": "Canada is nearly as big as Europe, but Europe has over forty countries. Why?",
+    "show": [
+     {
+      "type": "group",
+      "label": "EUROPE",
+      "countries": [
+       "Albania",
+       "Andorra",
+       "Austria",
+       "Belarus",
+       "Belgium",
+       "Bosnia and Herzegovina",
+       "Bulgaria",
+       "Croatia",
+       "Czechia",
+       "Denmark",
+       "Estonia",
+       "Finland",
+       "France",
+       "Germany",
+       "Greece",
+       "Hungary",
+       "Iceland",
+       "Ireland",
+       "Italy",
+       "Kosovo",
+       "Latvia",
+       "Liechtenstein",
+       "Lithuania",
+       "Luxembourg",
+       "Moldova",
+       "Monaco",
+       "Montenegro",
+       "Netherlands",
+       "North Macedonia",
+       "Norway",
+       "Poland",
+       "Portugal",
+       "Romania",
+       "San Marino",
+       "Serbia",
+       "Slovakia",
+       "Slovenia",
+       "Spain",
+       "Sweden",
+       "Switzerland",
+       "Ukraine",
+       "United Kingdom",
+       "Vatican"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 51,
+     "lon": 12,
+     "span_deg": 88
+    }
+   },
+   {
+    "say": "Mountains, seas and rivers split Europe into pockets, so peoples grew up apart, each with its own language.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Alps",
+      "lat": 46.6,
+      "lon": 9.5
+     },
+     {
+      "type": "point",
+      "name": "Pyrenees",
+      "lat": 42.7,
+      "lon": 0.5
+     },
+     {
+      "type": "point",
+      "name": "Carpathians",
+      "lat": 47.0,
+      "lon": 25.0
+     }
+    ],
+    "view": {
+     "lat": 51,
+     "lon": 12,
+     "span_deg": 88
+    }
+   },
+   {
+    "say": "For centuries, Germany and Italy were dozens of small states. They united only in eighteen seventy one, and eighteen sixty one.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Germany",
+      "flag": "de"
+     },
+     {
+      "type": "country",
+      "admin": "Italy",
+      "flag": "it"
+     }
+    ],
+    "view": {
+     "lat": 48,
+     "lon": 10,
+     "span_deg": 28
+    }
+   },
+   {
+    "say": "After World War One, empires collapsed, and new countries appeared or came back, like Poland and Czechoslovakia.",
+    "show": [
+     {
+      "type": "group",
+      "label": "NEW AFTER 1918",
+      "countries": [
+       "Poland",
+       "Czechia",
+       "Slovakia",
+       "Hungary",
+       "Austria",
+       "Slovenia",
+       "Croatia",
+       "Bosnia and Herzegovina",
+       "Serbia",
+       "Montenegro",
+       "Finland",
+       "Estonia",
+       "Latvia",
+       "Lithuania"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 51,
+     "lon": 12,
+     "span_deg": 88
+    }
+   },
+   {
+    "say": "Then in nineteen ninety one, the Soviet Union split into fifteen countries, six of them in Europe.",
+    "show": [
+     {
+      "type": "group",
+      "label": "EX-SOVIET",
+      "countries": [
+       "Estonia",
+       "Latvia",
+       "Lithuania",
+       "Belarus",
+       "Ukraine",
+       "Moldova"
+      ]
+     }
+    ],
+    "stat": {
+     "value": "15",
+     "unit": "countries born from the USSR split"
+    },
+    "view": {
+     "lat": 54,
+     "lon": 28,
+     "span_deg": 35
+    }
+   },
+   {
+    "say": "Yugoslavia broke apart into at least six countries, and Czechoslovakia split peacefully in nineteen ninety three.",
+    "show": [
+     {
+      "type": "group",
+      "label": "EX-YUGOSLAVIA",
+      "countries": [
+       "Slovenia",
+       "Croatia",
+       "Bosnia and Herzegovina",
+       "Serbia",
+       "Montenegro",
+       "North Macedonia",
+       "Kosovo"
+      ]
+     },
+     {
+      "type": "group",
+      "label": "EX-CZECHOSLOVAKIA",
+      "countries": [
+       "Czechia",
+       "Slovakia"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 46,
+     "lon": 18,
+     "span_deg": 24
+    }
+   },
+   {
+    "say": "Even tiny states survive. Vatican City covers less than half a square kilometer.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Vatican City",
+      "lat": 41.903,
+      "lon": 12.453
+     }
+    ],
+    "stat": {
+     "value": "0.44 km²",
+     "unit": "Vatican City, smallest country"
+    },
+    "view": {
+     "lat": 41.9,
+     "lon": 12.5,
+     "span_deg": 4
+    }
+   },
+   {
+    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "show": [
+     {
+      "type": "group",
+      "label": "EUROPE",
+      "countries": [
+       "Albania",
+       "Andorra",
+       "Austria",
+       "Belarus",
+       "Belgium",
+       "Bosnia and Herzegovina",
+       "Bulgaria",
+       "Croatia",
+       "Czechia",
+       "Denmark",
+       "Estonia",
+       "Finland",
+       "France",
+       "Germany",
+       "Greece",
+       "Hungary",
+       "Iceland",
+       "Ireland",
+       "Italy",
+       "Kosovo",
+       "Latvia",
+       "Liechtenstein",
+       "Lithuania",
+       "Luxembourg",
+       "Moldova",
+       "Monaco",
+       "Montenegro",
+       "Netherlands",
+       "North Macedonia",
+       "Norway",
+       "Poland",
+       "Portugal",
+       "Romania",
+       "San Marino",
+       "Serbia",
+       "Slovakia",
+       "Slovenia",
+       "Spain",
+       "Sweden",
+       "Switzerland",
+       "Ukraine",
+       "United Kingdom",
+       "Vatican"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 51,
+     "lon": 12,
+     "span_deg": 88
+    }
+   }
+  ]
+ }
+]
