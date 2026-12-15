@@ -898,6 +898,16 @@ def generate_with_gemini(hist, today):
 
 BRAND = os.environ.get("BRAND", "ATLAS")
 
+def fit_size(path, limit=44 * 1024 * 1024):
+    """Telegram bots accept uploads up to 50 MB, so squeeze the video below that if it is bigger."""
+    path = Path(path)
+    if path.stat().st_size <= limit: return
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout)
+    vb = max(300_000, int(limit * 8 / dur - 180_000)); tmp = path.with_name("video_small.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-c:v", "libx264", "-preset", "veryfast", "-b:v", str(vb), "-maxrate", str(int(vb * 1.25)),
+                    "-bufsize", str(vb * 2), "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(tmp)], check=True)
+    tmp.replace(path)
+
 def emph_set(scene, elems):
     out = set()
     for e in elems:
@@ -996,8 +1006,8 @@ def main():
         print("total", total, "scenes", [round(x, 1) for x in starts]); return
 
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-i", str(OUT / "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-        "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+        "-i", str(OUT / "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+        "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
         "-shortest", "-movflags", "+faststart", str(OUT / "video.mp4")], stdin=subprocess.PIPE)
     LOOP = 0.6      # the last moments dissolve into the first frames, so the video loops seamlessly
     for f in range(math.ceil(total * FPS)):
@@ -1006,6 +1016,7 @@ def main():
         ff.stdin.write(fr.tobytes())
     ff.stdin.close()
     if ff.wait(): raise SystemExit("ffmpeg failed")
+    fit_size(OUT / "video.mp4")
     (OUT / "caption.txt").write_text(ep["caption"] + ("\n\n" + base.credit if base.credit else ""), encoding="utf-8")
 
 main()
