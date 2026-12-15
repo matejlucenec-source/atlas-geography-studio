@@ -265,6 +265,13 @@ def paste_rgba(frame, im, cxy, a, scale=1.0):
     frame.paste(im.convert("RGB"), (int(cxy[0]-im.width/2), int(cxy[1]-im.height/2)), m)
 
 # ---------- title, captions, overlays ----------
+PARTS = np.random.default_rng(11).random((46, 5))
+def draw_particles(d, t):
+    for px, py, sp, sz, ph in PARTS:
+        x = (px * W + 40 * math.sin(t * .6 + ph * 6)) % W; y = (py * H - t * (30 + 50 * sp)) % H
+        a = int(30 + 60 * (.5 + .5 * math.sin(t * 1.3 + ph * 9)))
+        r = 1.5 + 3.0 * sz; d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, a))
+
 def build_vignette():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     r = np.sqrt(((xx-W/2)/(W*.75))**2 + ((yy-H/2)/(H*.62))**2)
@@ -273,13 +280,20 @@ def build_vignette():
     bot = np.clip((yy-1130)/380, 0, 1) * np.clip((1700-yy)/200 + .2, 0, 1) * .5
     return Image.fromarray((np.clip(v + top + bot, 0, .85) * 255).astype("uint8"))
 
-def draw_title(frame, title, t, t_end):
+def draw_title(frame, title, t, t_end, shine=True):
     a = (.55 + .45 * ease(t / 0.25)) * (1 - ease((t - (t_end - 0.3)) / 0.3))
     if a <= 0.01: return
     lines = title.split("|"); tmp = Image.new("RGBA", (W, 130*len(lines)+40), (0, 0, 0, 0)); d = ImageDraw.Draw(tmp)
     for j, l in enumerate(lines):
         f = fit_font(l, 104, W-120)
         d.text((W/2, 70+j*130), l, font=f, fill=GOLD if j else WHITE, anchor="mm", stroke_width=7, stroke_fill=(8, 12, 20))
+    if shine and 0.5 < t < 2.2:
+        p = ease((t - .5) / 1.5) * (W + 500) - 250
+        yy, xx = np.mgrid[0:tmp.height, 0:tmp.width].astype(np.float32)
+        band = np.exp(-(((xx + .45 * yy) - p) / 55.0) ** 2) * 0.75
+        al_ = np.asarray(tmp.getchannel("A"), dtype=np.float32) / 255 * band
+        sh_ = Image.new("RGBA", tmp.size, (255, 255, 255, 0)); sh_.putalpha(Image.fromarray((al_ * 255).astype("uint8")))
+        tmp = Image.alpha_composite(tmp, sh_)
     paste_rgba(frame, tmp, (W/2, 330 + tmp.height/2 - 40), a, 1.1 - .1 * ease(t / 0.35))
 
 EMPH = (120, 225, 255)
@@ -722,6 +736,10 @@ def build_elements(scene, world):
             e = {"kind": "group", "polys": polys, "cols": [PALETTE[i % len(PALETTE)] for i in range(len(polys))],
                  "_pts": np.concatenate([r for p in polys for r in p])}
             if sh.get("label"): e["pill"] = label_pill(sh["label"].upper())
+            if len(sh["countries"]) <= 8 and sh.get("labels", True) and sh.get("style") != "heat":
+                e["tags"] = []
+                for nm, pg in zip(sh["countries"], polys):
+                    big = max(pg, key=lambda r: np.ptp(r[:, 0]) * np.ptp(r[:, 1])); e["tags"].append((nm.upper(), big.mean(0)))
             e["names"] = {sh["label"].lower()} if sh.get("label") else set()
             if sh.get("style") == "heat":
                 e["cols"] = []
@@ -751,8 +769,17 @@ def draw_group(canvas, e, cam, pop):
             p = (r - (cx, cy)) * k + (FW / 2, FH / 2)
             if p[:, 0].max() < -50 or p[:, 0].min() > FW + 50 or p[:, 1].max() < -50 or p[:, 1].min() > FH + 50: continue
             pl = [tuple(q) for q in p.tolist()]
-            d.polygon(pl, fill=col + (int((205 + (22 * math.sin(time_now * 3) if e.get('heat') else 0)) * al),))
-            d.line(pl + [pl[0]], fill=(255, 255, 255, int(235 * al)), width=3, joint="curve")
+            d.polygon(pl, fill=col + (int((142 + (30 * math.sin(time_now * 3) if e.get('heat') else 0) + (40 if e.get('heat') else 0)) * al),))
+            d.line(pl + [pl[0]], fill=(255, 255, 255, int(70 * al)), width=9, joint="curve")
+            d.line(pl + [pl[0]], fill=(255, 255, 255, int(240 * al)), width=3, joint="curve")
+
+def group_tags(frame, d, e, cam, pop, alpha):
+    if "tags" not in e or alpha < .02: return
+    cx, cy, span = cam; k = FW / span; f = font(40)
+    for nm, c in e["tags"]:
+        x, y = project(TO_SCREEN, (c[0] - cx) * k + FW / 2, (c[1] - cy) * k + FH / 2)
+        if not (60 < x < W - 60 and 380 < y < 1500): continue
+        d.text((x, y), nm, font=fit_font(nm, 40, 300), fill=(255, 255, 255, int(255 * min(1, pop * 1.6))), anchor="mm", stroke_width=6, stroke_fill=(8, 12, 20, int(230 * min(1, pop * 1.6))))
 
 def callout_el(frame, d, e, cam, pop, alpha):
     if "pill" not in e or alpha < .02: return
@@ -762,9 +789,10 @@ def callout_el(frame, d, e, cam, pop, alpha):
     if not (40 < x < W - 40 and 330 < y < 1560): return
     hw = e["pill"].width / 2 - 40
     px = min(W - hw - 30, max(hw + 30, x)); py = y - (95 if e["kind"] == "point" else 130)
-    r = 14 + 10 * (math.sin(time_now * 4) * .5 + .5)
     d.line([(x, y), (px, py + 40)], fill=(255, 255, 255, int(190 * alpha)), width=3)
-    d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 255, 255, int(120 * alpha)), width=3)
+    for ph in (0.0, .5):
+        u = (time_now * .9 + ph) % 1; r = 12 + 62 * u
+        d.ellipse([x - r, y - r, x + r, y + r], outline=GOLD + (int(200 * (1 - u) * alpha),), width=4)
     d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(255, 255, 255, int(255 * alpha)), outline=GOLD + (int(255 * alpha),), width=3)
     paste_rgba(frame, e["pill"], (px, py), alpha, 0.9 + 0.1 * alpha)
 
@@ -925,6 +953,18 @@ def emph_set(scene, elems):
             out |= {w for w in re.findall(r"[a-z]+", nm) if len(w) >= 4 and w not in ("tropic", "north", "south")}
     return out | {norm(w) for w in scene.get("emph", [])}
 
+CORE_TAGS = ["#geography", "#geographyfacts", "#maps", "#didyouknow", "#funfacts", "#learnontiktok", "#shorts"]
+GENERIC = {"geography", "maps", "didyouknow", "facts", "funfacts", "shorts", "learnontiktok", "geographyfacts"}
+def write_post(ep, credit=""):
+    cap = str(ep.get("caption", "")); desc = re.sub(r"\s*#\w+", "", cap).strip()
+    topic = [t for t in re.findall(r"#(\w+)", cap) if t.lower() not in GENERIC]
+    topic += [t.strip("# ").replace(" ", "") for t in ep.get("tags", [])]
+    topic = list(dict.fromkeys("#" + t.lower() for t in topic))[:3]
+    tags = " ".join(topic + CORE_TAGS)
+    title = str(ep.get("topic") or ep["title"].replace("|", " ")).strip()
+    post = f"TITLE\n{title}\n\nDESCRIPTION\n{desc}" + (f"\n\n{credit}" if credit else "") + f"\n\nHASHTAGS\n{tags}\n"
+    (OUT / "post.txt").write_text(post, encoding="utf-8"); (OUT / "caption.txt").write_text(post, encoding="utf-8")
+
 def main():
     global time_now
     time_now = 0.0
@@ -969,7 +1009,7 @@ def main():
         prev, cur = views[max(0, s - 1)], views[s]; m = ease(local / 1.2)
         zoom = math.exp(math.log(prev[2]) + (math.log(cur[2]) - math.log(prev[2])) * m) * (1 - 0.035 * local / max(.1, ends[s] - starts[s]))
         if s == 0: zoom *= 1 + .45 * (1 - ease(local / max(.1, ends[0] - starts[0])))
-        cam = (prev[0] + (cur[0] - prev[0]) * m, prev[1] + (cur[1] - prev[1]) * m, zoom)
+        cam = (prev[0] + (cur[0] - prev[0]) * m + zoom * .006 * math.sin(t * .55), prev[1] + (cur[1] - prev[1]) * m + zoom * .004 * math.cos(t * .45), zoom)
         flat = base.view(*cam); draws = []
         for j, e in enumerate(elems[s]):
             x = t - starts[s] - POP - .25 * j; draws.append((e, ease(x / .5), ease(x / .45)))
@@ -983,7 +1023,8 @@ def main():
         for f, x, al in fx_now: draw_fx(flat, f, cam, x, al)
         frame = flat.transform((W, H), Image.PERSPECTIVE, TO_FLAT, Image.BILINEAR)
         frame.paste((5, 9, 16), mask=vig); d = ImageDraw.Draw(frame, "RGBA")
-        for e, pop, al in draws: callout_el(frame, d, e, cam, pop, al)
+        draw_particles(d, t)
+        for e, pop, al in draws: group_tags(frame, d, e, cam, pop, al); callout_el(frame, d, e, cam, pop, al)
         for f, x, al in fx_now: fx_label(frame, f, cam, x, al)
         for ic in icons[s]: draw_icon(frame, ic, cam, t, 1.0)
         if s > 0 and out_a > .02:
@@ -992,12 +1033,12 @@ def main():
         if sd is not None:
             x0 = starts[s] + POP + .9; a = ease((t - x0) / .4)
             if a > 0: paste_rgba(frame, stat_cached(count_value(sd[0], (t - x0 - .1) / 1.0), sd[1]), (W / 2, 400), a, .85 + .15 * out_back((t - x0) / .5))
-        if thumb: draw_title(frame, ep["title"], 1.0, 1e9)
+        if thumb: draw_title(frame, ep["title"], 1.0, 1e9, shine=False)
         else:
             if s == 0:
                 draw_title(frame, ep["title"], t, ends[0])
                 if ep.get("teaser"):
-                    a = ease((t - .9) / .4) * (1 - ease((t - (ends[0] - .3)) / .3)); paste_rgba(frame, teaser_pill(ep["teaser"]), (W / 2, 660), a, 1 + .03 * math.sin(t * 6))
+                    a = ease((t - .9) / .4) * (1 - ease((t - (ends[0] - .3)) / .3)); paste_rgba(frame, teaser_pill(ep["teaser"]), (W / 2, 232), a, 1 + .03 * math.sin(t * 6))
             if s == ns - 1:
                 x = t - starts[s] - POP - .6; paste_rgba(frame, end_card(BRAND), (W / 2, 470), ease(x / .4), .85 + .15 * out_back(x / .5))
                 if ep.get("ask"):
@@ -1030,6 +1071,6 @@ def main():
     ff.stdin.close()
     if ff.wait(): raise SystemExit("ffmpeg failed")
     fit_size(OUT / "video.mp4")
-    (OUT / "caption.txt").write_text(ep["caption"] + ("\n\n" + base.credit if base.credit else ""), encoding="utf-8")
+    write_post(ep, base.credit)
 
 main()
