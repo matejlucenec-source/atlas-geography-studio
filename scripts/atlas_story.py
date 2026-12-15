@@ -206,9 +206,10 @@ def draw_country(canvas, it, cam, pop):
     x0, y0, x1, y1 = max(x0, -200), max(y0, -200), min(x1, FW+200), min(y1, FH+200)
     if x1 <= x0 or y1 <= y0: return
     size = (int(x1-x0), int(y1-y0)); lift = int(26 * pop)
-    mask = Image.new("L", (size[0]*2, size[1]*2)); d = ImageDraw.Draw(mask)
-    for r in polys: d.polygon([((x-x0)*2, (y-y0)*2) for x, y in r], fill=255)
-    mask = mask.resize(size, Image.LANCZOS)
+    ss = 2 if size[0] * size[1] < 700000 else 1
+    mask = Image.new("L", (size[0]*ss, size[1]*ss)); d = ImageDraw.Draw(mask)
+    for r in polys: d.polygon([((x-x0)*ss, (y-y0)*ss) for x, y in r], fill=255)
+    if ss > 1: mask = mask.resize(size, Image.LANCZOS)
     al = min(1, pop * 1.5)
     a = mask.point(lambda v: int(v * al))
     canvas.paste((0, 0, 0), (x0+18, y0+26), a.filter(ImageFilter.GaussianBlur(18)).point(lambda v: v*55//100))
@@ -344,24 +345,49 @@ def gen_text(prompt, search=False, json_mode=False):
             print("model unavailable, trying next:", model, str(e.code)[:120])
     raise last
 
+EDGE_VOICES = [v for v in [os.environ.get("EDGE_VOICE"), "en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-AndrewNeural", "en-US-GuyNeural"] if v]
+
+def tts_edge(text):
+    import asyncio, edge_tts
+    last = None
+    for voice in EDGE_VOICES:
+        for i in range(3):
+            mp3 = CACHE / "edge_tmp.mp3"
+            try:
+                asyncio.run(edge_tts.Communicate(text, voice, rate=os.environ.get("EDGE_RATE", "-3%")).save(str(mp3)))
+                pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-af", "highpass=f=70,equalizer=f=140:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=3",
+                                      "-f", "s16le", "-ac", "1", "-ar", "24000", "-"],
+                                     capture_output=True, check=True).stdout
+                if len(pcm) > 4800: return pcm
+            except Exception as e:
+                last = e; time.sleep(2 + 3 * i)
+    raise RuntimeError(f"edge-tts failed: {last}")
+
+def tts_gemini(text):
+    body = {"contents": [{"parts": [{"text": f"{STYLE} {text}"}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
+    for model in TTS_MODELS:
+        for i in range(3):
+            try: r = gemini(model, body, soft=True)
+            except SystemExit as e:
+                if "HTTP 404" in str(e.code): break
+                raise
+            try: return base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            except (KeyError, IndexError): time.sleep(3)
+    raise RuntimeError("Gemini TTS returned no audio")
+
 def tts_pcm(text):
-    cp = CACHE / ("v_" + hashlib.sha1((STYLE + VOICE + text).encode()).hexdigest()[:16] + ".pcm")
+    cp = CACHE / ("v_" + hashlib.sha1(("edge" + ",".join(EDGE_VOICES) + text).encode()).hexdigest()[:16] + ".pcm")
     if not cp.exists():
-        body = {"contents": [{"parts": [{"text": f"{STYLE} {text}"}]}],
-                "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
-        pcm = None
-        for model in TTS_MODELS:
-            for i in range(4):
-                try: r = gemini(model, body, soft=True)
-                except SystemExit as e:
-                    if "HTTP 404" in str(e.code): print("tts model unavailable:", model); break
-                    raise
-                try:
-                    pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]); break
-                except (KeyError, IndexError): time.sleep(3)
-            if pcm: break
-        if not pcm: raise SystemExit("Gemini TTS returned no audio (set GEMINI_TTS_MODEL to a model that is available for your key)")
-        cp.write_bytes(pcm); time.sleep(float(os.environ.get("TTS_GAP", "4")))
+        pcm, err = None, None
+        try: pcm = tts_edge(text)
+        except Exception as e:
+            err = e; print("edge-tts failed:", e)
+            if os.environ.get("GEMINI_API_KEY"):
+                try: pcm = tts_gemini(text)
+                except Exception as e2: err = e2
+        if not pcm: raise SystemExit(f"No voice available: {err}")
+        cp.write_bytes(pcm)
     return np.frombuffer(cp.read_bytes(), "<i2").astype(np.float32)
 
 def trim(a):
@@ -647,32 +673,40 @@ def pick_topic(hist, today):
 def generate_episode():
     today = datetime.now(ZoneInfo("Europe/Zurich")).date()
     ed = Path("episodes"); ed.mkdir(exist_ok=True)
-    out = ed / f"story_{today.isoformat()}.json"
-    if out.exists() and not os.environ.get("FORCE"):
-        print("Today's episode already exists, nothing to do."); sys.exit(0)
     hp = ed / "history.json"; hist = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else []
+    if any(h.get("date") == str(today) for h in hist) and not os.environ.get("FORCE"):
+        print("Today's episode already exists, nothing to do."); sys.exit(0)
+    qp = ed / "queue.json"; queue = json.loads(qp.read_text(encoding="utf-8")) if qp.exists() else []
+    done = {h.get("topic", "") for h in hist}; want = (os.environ.get("TOPIC") or "").strip().lower()
+    ep = None
+    for cand in queue:
+        t = cand.get("topic", "")
+        if want and want not in t.lower(): continue
+        if not want and t in done: continue
+        ep = validate_story(cand); break
+    if ep is None:
+        if not os.environ.get("GEMINI_API_KEY"):
+            raise SystemExit("The episode queue is empty. Add new episodes to episodes/queue.json.")
+        ep = generate_with_gemini(hist, today)
+    out = Path("output"); out.mkdir(exist_ok=True)
+    (out / "episode.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2), encoding="utf-8")
+    hist.append({"date": str(today), "topic": ep["topic"], "title": ep["title"].replace("|", " ")})
+    hp.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+    return str(out / "episode.json")
+
+def generate_with_gemini(hist, today):
     topic = pick_topic(hist, today)
-    if topic: topic_line = f'Topic: "{topic}"'
-    else:
-        topic_line = ("Invent ONE new topic in the same style as these examples: " + "; ".join(FIRST_FIVE + POOL[:12]) +
-                      ". It must be visual on a map (geography, borders, nature, extremes, why a place is the way it is, strange places), "
-                      "and different from these already made: " + "; ".join(h.get("topic", "") for h in hist[-60:]))
+    topic_line = f'Topic: "{topic}"' if topic else ("Invent ONE new geography topic in the same style as: " + "; ".join(FIRST_FIVE) +
+                 ". Different from: " + "; ".join(h.get("topic", "") for h in hist[-60:]))
     research = gen_text(RESEARCH.replace("{date}", str(today)).replace("{topic_line}", topic_line), search=True)
-    print("RESEARCH:\n", research)
     ep, err = None, None
     for _ in range(3):
         raw = gen_text(WRITE.replace("{research}", research).replace("{topic}", topic or "(the topic you invented)"), json_mode=True)
         try:
-            raw = raw[raw.index("{"): raw.rindex("}") + 1]
-            ep = validate_story(json.loads(raw)); break
-        except Exception as e:
-            err = e; print("Invalid episode, retrying:", repr(e))
+            raw = raw[raw.index("{"): raw.rindex("}") + 1]; ep = validate_story(json.loads(raw)); break
+        except Exception as e: err = e
     if ep is None: raise SystemExit(f"Could not generate a valid episode: {err}")
-    ep["topic"] = topic or ep.get("topic", "")
-    out.write_text(json.dumps(ep, ensure_ascii=False, indent=2), encoding="utf-8")
-    hist.append({"date": str(today), "topic": ep["topic"], "title": ep["title"].replace("|", " ")})
-    hp.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
-    return str(out)
+    ep["topic"] = topic or ep.get("topic", ""); return ep
 
 def main():
     global time_now
