@@ -115,18 +115,18 @@ def find_feature(world, it):
     raise SystemExit(f"Country not found in map data: {it.get('admin') or it.get('name')}")
 
 class Base:
-    def __init__(self, x0, y0, x1, y1, minspan, borders):
-        self.credit = ""
+    def __init__(self, x0, y0, x1, y1, minspan, borders, want=None, cap=900):
+        self.credit = ""; self.want = want
         if DEMO:
             self.Z, maxz = 6, 8
         else:
-            self.src = self.pick_source(((x0+x1)/2, (y0+y1)/2)); maxz = self.src[2]; self.credit = self.src[3]
+            self.src = self.pick_source(((x0+x1)/2, (y0+y1)/2), want); maxz = self.src[2]; self.credit = self.src[3]
             self.Z = int(min(maxz, max(4, math.ceil(math.log2(FW / (minspan * 256))))))
         while True:
             n = 2 ** self.Z
             tx0, ty0 = math.floor(x0*n), max(0, int(y0*n)); tx1, ty1 = math.floor(x1*n), min(n-1, int(y1*n))
             if not CENTER_LON: tx0, tx1 = max(0, tx0), min(n-1, tx1)
-            if (tx1-tx0+1) * (ty1-ty0+1) <= 900 or self.Z <= 4: break
+            if (tx1-tx0+1) * (ty1-ty0+1) <= cap or self.Z <= 4: break
             self.Z -= 1
         self.ox, self.oy, self.s = tx0/n, ty0/n, n*256
         w, h = (tx1-tx0+1)*256, (ty1-ty0+1)*256
@@ -154,14 +154,15 @@ class Base:
         self.grade()
         self.draw_borders(borders)
 
-    def pick_source(self, center):
-        want = os.environ.get("MAP_SOURCE")
+    def pick_source(self, center, want=None):
+        want = want or os.environ.get("MAP_SOURCE")
         for src in TILE_SOURCES:
             if want and src[0] != want: continue
             z = min(5, src[2]); n = 2 ** z
             try:
                 fetch([src[1].format(z=z, x=int(center[0]*n) % n, y=min(n-1, max(0, int(center[1]*n))))], f"probe_{src[0]}.jpg", tries=2); return src
             except RuntimeError: print("map source unavailable:", src[0])
+        if want and not os.environ.get("MAP_SOURCE"): return self.pick_source(center, None)
         raise SystemExit("No map source reachable. Check internet / MAP_SOURCE.")
 
     def grade(self):
@@ -633,15 +634,48 @@ def build_icons(scene, elems):
                 if at and at in e.get("names", ()): xy, kind = e["xy"], e["kind"]; break
             if xy is None and elems: xy, kind = elems[0]["xy"], elems[0]["kind"]
         if xy is None: continue
-        out.append({"img": img, "xy": xy, "dx": ic.get("dx", 0), "dy": ic.get("dy", 120 if kind == "point" else 0), "word": ic.get("word"), "t": ic.get("t", .6)})
+        out.append({"img": img, "xy": xy, "dx": ic.get("dx", 0), "dy": ic.get("dy", 150 if kind == "point" else 120), "word": ic.get("word"), "t": ic.get("t", .6)})
+    if len(out) < 5:
+        for a_ in auto_icons(scene, elems, [i.get("word") or "" for i in scene.get("icons", [])]):
+            if len(out) >= 5: break
+            out.append(a_)
     return out
 
-def draw_icon(frame, ic, cam, t, alpha):
+AUTO = [("hot", "🔥"), ("heat", "🔥"), ("sun", "☀️"), ("degree", "🌡️"), ("temperat", "🌡️"), ("celsius", "🌡️"), ("cold", "🥶"), ("freez", "🧊"), ("frozen", "🧊"),
+        ("ice", "🧊"), ("glacier", "🧊"), ("snow", "❄️"), ("rain", "🌧️"), ("storm", "⛈️"), ("thunder", "⛈️"), ("lightning", "⚡"), ("wind", "💨"), ("cloud", "☁️"),
+        ("mountain", "🏔️"), ("alps", "🏔️"), ("andes", "🏔️"), ("peak", "🏔️"), ("volcan", "🌋"), ("lava", "🌋"), ("river", "🏞️"), ("lake", "💧"), ("water", "💧"),
+        ("ocean", "🌊"), ("sea", "🌊"), ("coast", "🏖️"), ("island", "🏝️"), ("desert", "🏜️"), ("sahara", "🏜️"), ("dry", "🏜️"), ("forest", "🌳"), ("jungle", "🌴"),
+        ("rainforest", "🌴"), ("animal", "🦁"), ("wildlife", "🦁"), ("elephant", "🐘"), ("lemur", "🐒"), ("fish", "🐟"), ("farm", "🌾"), ("money", "💰"), ("rich", "💰"),
+        ("wealth", "💰"), ("bank", "🏦"), ("oil", "🛢️"), ("chocolate", "🍫"), ("watch", "⌚"), ("pharma", "💊"), ("cheese", "🧀"), ("people", "👥"), ("populat", "👥"),
+        ("million", "👥"), ("city", "🏙️"), ("cities", "🏙️"), ("capital", "🏛️"), ("train", "🚂"), ("railway", "🚂"), ("plane", "✈️"), ("flight", "✈️"), ("ship", "🚢"),
+        ("boat", "⛵"), ("border", "🚧"), ("king", "👑"), ("empire", "👑"), ("treaty", "📜"), ("law", "⚖️"), ("legal", "⚖️"), ("time", "⏰"), ("clock", "⏰"), ("year", "⏳"),
+        ("ago", "⏳"), ("old", "⏳"), ("map", "🗺️"), ("planet", "🌍"), ("earth", "🌍"), ("world", "🌍"), ("satellite", "🛰️"), ("tall", "📏"), ("height", "📏"), ("kilomet", "📏"),
+        ("deep", "⬇️"), ("huge", "🤯"), ("giant", "🤯"), ("largest", "🤯"), ("biggest", "🤯"), ("percent", "📊"), ("salt", "🧂"), ("neutral", "🕊️"), ("peace", "🕊️"),
+        ("trade", "📦"), ("flood", "🌊"), ("tropic", "🌴"), ("equator", "🌍"), ("oxygen", "🫁"), ("plate", "🌐"), ("carved", "⛏️"), ("evaporat", "☀️"), ("language", "🗣️")]
+AUTO_OFF = [(-260, 190), (260, 150), (-250, -40), (265, -30), (0, 300), (-120, 380), (140, 400)]
+def auto_icons(scene, elems, have):
+    if not elems or scene.get("auto_icons") is False: return []
+    used = {ic["emoji"] for ic in scene.get("icons", [])}; out = []; anchor = elems[0]; n = 0
+    for tok in scene["say"].split():
+        w = re.sub(r"[^a-z]", "", tok.lower())
+        if len(w) < 3 or any(norm(w).startswith(norm(h)) or norm(h).startswith(w) for h in have): continue
+        for key, em in AUTO:
+            if w.startswith(key) and em not in used:
+                img = emoji_img(em)
+                if img is None: break
+                dx, dy = AUTO_OFF[n % len(AUTO_OFF)]; n += 1; used.add(em)
+                out.append({"img": img, "xy": anchor["xy"], "dx": dx, "dy": dy, "word": w, "t": .8 + .5 * n}); break
+        if n >= 4: break
+    return out
+
+def draw_icon(frame, ic, cam, t, alpha, avoid=None):
     x = t - ic["t_abs"]
     if x < 0 or alpha < .02: return
     cx, cy, span = cam; k = FW / span
     sx, sy = project(TO_SCREEN, (ic["xy"][0] - cx) * k + FW / 2, (ic["xy"][1] - cy) * k + FH / 2)
-    sx, sy = min(W - 120, max(120, sx + ic["dx"])), min(1500, max(420, sy + ic["dy"] - 5 * math.sin(t * 3)))
+    sx, sy = min(W - 120, max(120, sx + ic["dx"])), min(1300, max(420, sy + ic["dy"]))
+    if avoid is not None: sy = _place(sx, sy, 80, 80, avoid, step=90, hi=1300, lo=420)
+    sy -= 5 * math.sin(t * 3)
     paste_rgba(frame, ic["img"], (sx, sy), alpha, max(.01, out_back(x / .45)) * (1 + .04 * math.sin(t * 5)))
 
 FXCOL = {"gold": (255, 205, 60), "cyan": (120, 225, 255), "red": (255, 90, 90), "white": (255, 255, 255), "orange": (255, 150, 50)}
@@ -692,14 +726,16 @@ def draw_fx(flat, f, cam, x, alpha):
         d.polygon([(x1 + math.cos(ang) * s_, y1 + math.sin(ang) * s_), (x1 + math.cos(ang + 2.5) * s_, y1 + math.sin(ang + 2.5) * s_),
                    (x1 + math.cos(ang - 2.5) * s_, y1 + math.sin(ang - 2.5) * s_)], fill=col + (int(255 * alpha),))
 
-def fx_label(frame, f, cam, x, alpha):
+def fx_label(frame, f, cam, x, alpha, avoid=None):
     path, p = _fx_path(f, cam, x)
     if path is None or "pill" not in f or p < .55 or alpha < .02: return
     cx, cy, span = cam; k = FW / span; mid = f["pts"][len(f["pts"]) // 2] if len(f["pts"]) > 2 else (f["pts"][0] + f["pts"][-1]) / 2
     sx, sy = project(TO_SCREEN, (mid[0] - cx) * k + FW / 2, (mid[1] - cy) * k + FH / 2)
     if not (60 < sx < W - 60 and 330 < sy < 1560): return
     hw = f["pill"].width / 2 - 40
-    paste_rgba(frame, f["pill"], (min(W - hw - 30, max(hw + 30, sx)), sy - 55), alpha * ease((p - .55) / .3), .95)
+    px_, py_ = min(W - hw - 30, max(hw + 30, sx)), sy - 55
+    if avoid is not None: py_ = _place(px_, py_, hw, f["pill"].height / 2 - 40, avoid, step=-70)
+    paste_rgba(frame, f["pill"], (px_, py_), alpha * ease((p - .55) / .3), .95)
 
 @lru_cache(None)
 def end_card(brand):
@@ -781,7 +817,18 @@ def group_tags(frame, d, e, cam, pop, alpha):
         if not (60 < x < W - 60 and 380 < y < 1500): continue
         d.text((x, y), nm, font=fit_font(nm, 40, 300), fill=(255, 255, 255, int(255 * min(1, pop * 1.6))), anchor="mm", stroke_width=6, stroke_fill=(8, 12, 20, int(230 * min(1, pop * 1.6))))
 
-def callout_el(frame, d, e, cam, pop, alpha):
+def _hit(r, avoid):
+    return any(r[0] < b[2] and r[2] > b[0] and r[1] < b[3] and r[3] > b[1] for b in avoid)
+
+def _place(cx, cy, hw, hh, avoid, step=70, tries=8, lo=330, hi=1300):
+    """Move a box down until it clears everything already drawn; returns the final centre."""
+    for _ in range(tries):
+        r = (cx - hw, cy - hh, cx + hw, cy + hh)
+        if not _hit(r, avoid): break
+        cy += step
+    cy = min(hi, max(lo, cy)); avoid.append((cx - hw, cy - hh, cx + hw, cy + hh)); return cy
+
+def callout_el(frame, d, e, cam, pop, alpha, avoid=None):
     if "pill" not in e or alpha < .02: return
     cx, cy, span = cam; k = FW / span
     x, y = project(TO_SCREEN, (e["xy"][0] - cx) * k + FW / 2, (e["xy"][1] - cy) * k + FH / 2)
@@ -789,6 +836,7 @@ def callout_el(frame, d, e, cam, pop, alpha):
     if not (40 < x < W - 40 and 330 < y < 1560): return
     hw = e["pill"].width / 2 - 40
     px = min(W - hw - 30, max(hw + 30, x)); py = y - (95 if e["kind"] == "point" else 130)
+    if avoid is not None: py = _place(px, py, hw, e["pill"].height / 2 - 40, avoid, lo=330)
     d.line([(x, y), (px, py + 40)], fill=(255, 255, 255, int(190 * alpha)), width=3)
     for ph in (0.0, .5):
         u = (time_now * .9 + ph) % 1; r = 12 + 62 * u
@@ -962,8 +1010,9 @@ def write_post(ep, credit=""):
     topic = list(dict.fromkeys("#" + t.lower() for t in topic))[:3]
     tags = " ".join(topic + CORE_TAGS)
     title = str(ep.get("topic") or ep["title"].replace("|", " ")).strip()
-    post = f"TITLE\n{title}\n\nDESCRIPTION\n{desc}" + (f"\n\n{credit}" if credit else "") + f"\n\nHASHTAGS\n{tags}\n"
-    (OUT / "post.txt").write_text(post, encoding="utf-8"); (OUT / "caption.txt").write_text(post, encoding="utf-8")
+    body = desc + (f"\n\n{credit}" if credit else "") + f"\n\n{tags}"
+    (OUT / "post_title.txt").write_text(title, encoding="utf-8"); (OUT / "post_desc.txt").write_text(body, encoding="utf-8")
+    (OUT / "caption.txt").write_text(title + "\n\n" + body, encoding="utf-8")
 
 def main():
     global time_now
@@ -976,6 +1025,7 @@ def main():
     elems = [build_elements(s, world) for s in scenes]
     icons = [build_icons(s, e) for s, e in zip(scenes, elems)]
     fxs = [build_fx(s) for s in scenes]
+    print("icons per scene:", [len(i) for i in icons])
     for s in scenes:
         if s.get("stat"): s["_statdef"] = (s["stat"]["value"], s["stat"]["unit"])
     views, v = [], (*merc(10, 30), .3)
@@ -997,9 +1047,18 @@ def main():
     dings = [starts[i] + POP + .9 for i in range(ns) if scenes[i].get("stat")]
     mix_audio(OUT / "mix.wav", pcms, vst, starts, total, impacts, dings, pops)
     chunks = make_chunks(word_times); cstarts = [c[0][0] for c in chunks]
-    xs = [c for vv in views for c in (vv[0] - vv[2] / 2, vv[0] + vv[2] / 2)]; ys = [c for vv in views for c in (vv[1] - vv[2] * .7, vv[1] + vv[2] * .7)]
-    pad = max(vv[2] for vv in views[:1]) * .5
-    base = Base(min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad, min(vv[2] for vv in views), borders)
+    BASES = {}; CREDITS = []
+    def get_base(i):
+        if i in BASES: return BASES[i]
+        vs = [views[max(0, i - 1)], views[i]]
+        if i + 1 < ns: vs.append(tuple(views[i][j] + (views[i + 1][j] - views[i][j]) * .3 for j in range(3)))
+        xs = [c for vv in vs for c in (vv[0] - vv[2] / 2, vv[0] + vv[2] / 2)]; ys = [c for vv in vs for c in (vv[1] - vv[2] * .7, vv[1] + vv[2] * .7)]
+        pad = max(vv[2] for vv in vs) * .35; ms = min(vv[2] for vv in vs)
+        want = "eox" if (ms * 360 < 9 and os.environ.get("DETAIL_SOURCE") == "eox") else "nasa"
+        for k in [k for k in BASES if k not in (0, i, i - 1)]: del BASES[k]
+        b = Base(min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad, ms, borders, want=want, cap=700)
+        if b.credit and b.credit not in CREDITS: CREDITS.append(b.credit)
+        BASES[i] = b; return b
     vig = build_vignette()
 
     def render(t, thumb=False):
@@ -1010,7 +1069,9 @@ def main():
         zoom = math.exp(math.log(prev[2]) + (math.log(cur[2]) - math.log(prev[2])) * m) * (1 - 0.035 * local / max(.1, ends[s] - starts[s]))
         if s == 0: zoom *= 1 + .45 * (1 - ease(local / max(.1, ends[0] - starts[0])))
         cam = (prev[0] + (cur[0] - prev[0]) * m + zoom * .006 * math.sin(t * .55), prev[1] + (cur[1] - prev[1]) * m + zoom * .004 * math.cos(t * .45), zoom)
-        flat = base.view(*cam); draws = []
+        bs = get_base(s); flat = bs.view(*cam); draws = []
+        if s > 0 and local < .35 and (s - 1) in BASES and BASES[s - 1] is not bs:
+            flat = Image.blend(BASES[s - 1].view(*cam), flat, ease(local / .35))
         for j, e in enumerate(elems[s]):
             x = t - starts[s] - POP - .25 * j; draws.append((e, ease(x / .5), ease(x / .45)))
         out_a = 1 - ease((t - starts[s]) / .4) if s > 0 else 0
@@ -1024,11 +1085,17 @@ def main():
         frame = flat.transform((W, H), Image.PERSPECTIVE, TO_FLAT, Image.BILINEAR)
         frame.paste((5, 9, 16), mask=vig); d = ImageDraw.Draw(frame, "RGBA")
         draw_particles(d, t)
-        for e, pop, al in draws: group_tags(frame, d, e, cam, pop, al); callout_el(frame, d, e, cam, pop, al)
-        for f, x, al in fx_now: fx_label(frame, f, cam, x, al)
-        for ic in icons[s]: draw_icon(frame, ic, cam, t, 1.0)
+        avoid = [(0, 1330, W, 1520)]
+        if s == 0: avoid.append((0, 280, W, 680))
+        if scenes[s].get("_statdef") is not None and t > starts[s] + POP + .9: avoid.append((60, 200, W - 60, 610))
+        lab = 1.0
+        if s == ns - 1 and not thumb: lab = 1 - ease((t - starts[s] - POP - .35) / .4)
+        for e, pop, al in draws: group_tags(frame, d, e, cam, pop, al * lab)
+        for e, pop, al in draws: callout_el(frame, d, e, cam, pop, al * lab, avoid)
+        for f, x, al in fx_now: fx_label(frame, f, cam, x, al * lab, avoid)
+        for ic in icons[s]: draw_icon(frame, ic, cam, t, lab, avoid)
         if s > 0 and out_a > .02:
-            for ic in icons[s - 1]: draw_icon(frame, ic, cam, t, out_a)
+            for ic in icons[s - 1]: draw_icon(frame, ic, cam, t, out_a, avoid)
         sd = scenes[s].get("_statdef")
         if sd is not None:
             x0 = starts[s] + POP + .9; a = ease((t - x0) / .4)
@@ -1045,7 +1112,6 @@ def main():
                     xa = t - starts[s] - POP - 1.2; paste_rgba(frame, ask_card(ep["ask"]), (W / 2, 800), ease(xa / .35), (.85 + .15 * out_back(xa / .5)) * (1 + .025 * math.sin(t * 5)))
             draw_progress(d, t / total)
             draw_caption(d, chunks[max(0, bisect_right(cstarts, t) - 1)], t)
-        if BRAND: d.text((W / 2, 108), " ".join(BRAND), font=font(30), fill=(255, 255, 255, 150), anchor="mm", stroke_width=3, stroke_fill=(8, 12, 20, 150))
         if not thumb:
             if t < .3: frame = Image.blend(frame, Image.new("RGB", (W, H), (255, 255, 255)), .5 * (1 - t / .3))
             if t < .6:
@@ -1071,6 +1137,6 @@ def main():
     ff.stdin.close()
     if ff.wait(): raise SystemExit("ffmpeg failed")
     fit_size(OUT / "video.mp4")
-    write_post(ep, base.credit)
+    write_post(ep, " · ".join(CREDITS))
 
 main()
