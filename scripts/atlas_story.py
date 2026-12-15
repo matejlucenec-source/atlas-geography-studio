@@ -278,10 +278,12 @@ def draw_title(frame, title, t, t_end):
         d.text((W/2, 70+j*130), l, font=f, fill=GOLD if j else WHITE, anchor="mm", stroke_width=7, stroke_fill=(8, 12, 20))
     paste_rgba(frame, tmp, (W/2, 330 + tmp.height/2 - 40), a, 1.1 - .1 * ease(t / 0.35))
 
+EMPH = (120, 225, 255)
+
 def make_chunks(word_times):
     chunks, cur = [], []
-    for at, w in word_times:
-        cur.append((at, w.strip(".,!?;:").upper()))
+    for at, w, em in word_times:
+        cur.append((at, w.strip(".,!?;:").upper(), em))
         if len(cur) >= 3 or w[-1:] in ".!?,;:" or sum(len(x[1]) for x in cur) > 16:
             chunks.append(cur); cur = []
     if cur: chunks.append(cur)
@@ -289,16 +291,16 @@ def make_chunks(word_times):
 
 def draw_caption(d, chunk, t, y=1420):
     size = 96
-    while size > 50 and sum(font(size).getlength(w) for _, w in chunk) + 34*(len(chunk)-1) > W-110: size -= 4
-    f = font(size); widths = [f.getlength(w) for _, w in chunk]
+    while size > 50 and sum(font(size).getlength(w) for _, w, _e in chunk) + 34*(len(chunk)-1) > W-110: size -= 4
+    f = font(size); widths = [f.getlength(w) for _, w, _e in chunk]
     x = W/2 - (sum(widths) + 34*(len(chunk)-1)) / 2
-    act = max([i for i, (at, _) in enumerate(chunk) if at <= t] or [0])
-    for i, ((at, w), wd) in enumerate(zip(chunk, widths)):
+    act = max([i for i, (at, _, _e) in enumerate(chunk) if at <= t] or [0])
+    for i, ((at, w, em), wd) in enumerate(zip(chunk, widths)):
         cx = x + wd/2
         if i == act:
             sc = 1 + .10 * (1 - ease((t - at) / .18))
             ff = font(int(size*sc)); col = GOLD
-        else: ff = f; col = WHITE
+        else: ff = f; col = EMPH if em else WHITE
         d.text((cx, y+7), w, font=ff, fill=(0, 0, 0, 120), anchor="mm", stroke_width=10, stroke_fill=(0, 0, 0, 120))
         d.text((cx, y), w, font=ff, fill=col, anchor="mm", stroke_width=8, stroke_fill=(8, 12, 20))
         x += wd + 34
@@ -349,16 +351,22 @@ EDGE_VOICES = [v for v in [os.environ.get("EDGE_VOICE"), "en-US-AndrewMultilingu
 
 def tts_edge(text):
     import asyncio, edge_tts
-    last = None
+    last = None; rate = os.environ.get("EDGE_RATE", "-3%")
     for voice in EDGE_VOICES:
         for i in range(3):
-            mp3 = CACHE / "edge_tmp.mp3"
+            mp3 = CACHE / "edge_tmp.mp3"; words = []
+            async def go():
+                try: com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+                except TypeError: com = edge_tts.Communicate(text, voice, rate=rate)
+                with open(mp3, "wb") as fh:
+                    async for ch in com.stream():
+                        if ch["type"] == "audio": fh.write(ch["data"])
+                        elif ch["type"] == "WordBoundary": words.append((ch["offset"] / 1e7, ch["duration"] / 1e7, ch["text"]))
             try:
-                asyncio.run(edge_tts.Communicate(text, voice, rate=os.environ.get("EDGE_RATE", "-3%")).save(str(mp3)))
+                asyncio.run(go())
                 pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-af", "highpass=f=70,equalizer=f=140:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=3",
-                                      "-f", "s16le", "-ac", "1", "-ar", "24000", "-"],
-                                     capture_output=True, check=True).stdout
-                if len(pcm) > 4800: return pcm
+                                      "-f", "s16le", "-ac", "1", "-ar", "24000", "-"], capture_output=True, check=True).stdout
+                if len(pcm) > 4800: return pcm, words
             except Exception as e:
                 last = e; time.sleep(2 + 3 * i)
     raise RuntimeError(f"edge-tts failed: {last}")
@@ -377,23 +385,47 @@ def tts_gemini(text):
     raise RuntimeError("Gemini TTS returned no audio")
 
 def tts_pcm(text):
-    cp = CACHE / ("v_" + hashlib.sha1(("edge" + ",".join(EDGE_VOICES) + text).encode()).hexdigest()[:16] + ".pcm")
+    cp = CACHE / ("v_" + hashlib.sha1(("edge" + ",".join(EDGE_VOICES) + text).encode()).hexdigest()[:16] + ".pcm"); wp = cp.with_suffix(".json")
     if not cp.exists():
-        pcm, err = None, None
-        try: pcm = tts_edge(text)
+        pcm, words, err = None, [], None
+        try: pcm, words = tts_edge(text)
         except Exception as e:
             err = e; print("edge-tts failed:", e)
             if os.environ.get("GEMINI_API_KEY"):
                 try: pcm = tts_gemini(text)
                 except Exception as e2: err = e2
         if not pcm: raise SystemExit(f"No voice available: {err}")
-        cp.write_bytes(pcm)
-    return np.frombuffer(cp.read_bytes(), "<i2").astype(np.float32)
+        wp.write_text(json.dumps(words)); cp.write_bytes(pcm)
+    words = json.loads(wp.read_text()) if wp.exists() else []
+    return np.frombuffer(cp.read_bytes(), "<i2").astype(np.float32), words
 
 def trim(a):
-    if len(a) == 0 or np.abs(a).max() == 0: return a
-    idx = np.where(np.abs(a) > max(150, np.abs(a).max() * .02))[0]
-    return a[max(0, idx[0] - 1200): idx[-1] + 2400]
+    if len(a) == 0 or np.abs(a).max() == 0: return a, 0
+    idx = np.where(np.abs(a) > max(150, np.abs(a).max() * .02))[0]; st = max(0, idx[0] - 1200)
+    return a[st: idx[-1] + 2400], st
+
+def norm(w): return re.sub(r"[^a-z0-9]", "", str(w).lower())
+
+def scene_words(line, bw, off, d, vstart, emph):
+    """(absolute time, token, emphasised) for every spoken word; exact when the voice engine gave word timings."""
+    toks = line.split(); n = len(toks); times = [None] * n; j = 0
+    for st, du, w in bw:
+        nw = norm(w)
+        if not nw: continue
+        for k in range(j, min(n, j + 4)):
+            nt = norm(toks[k])
+            if nt and (nt == nw or nt.startswith(nw) or nw.startswith(nt)):
+                times[k] = max(0.0, st - off / 24000); j = k + 1; break
+    if sum(t is not None for t in times) < max(1, int(n * .6)):
+        c = np.cumsum([0] + [len(w) + 2 for w in toks]); times = list(c[:-1] / c[-1] * d)
+    else:
+        known = [i for i, t in enumerate(times) if t is not None]
+        for i in range(n):
+            if times[i] is None:
+                lo = max([k for k in known if k < i], default=None); hi = min([k for k in known if k > i], default=None)
+                t0, i0 = (times[lo], lo) if lo is not None else (0.0, -1); t1, i1 = (times[hi], hi) if hi is not None else (d, n)
+                times[i] = t0 + (t1 - t0) * (i - i0) / (i1 - i0)
+    return [(vstart + t, tok, norm(tok) in emph) for t, tok in zip(times, toks)]
 
 # ---------- timeline + sound ----------
 def _whoosh(sr, dur=.75):
@@ -409,6 +441,10 @@ def _impact(sr):
     ph = 2 * np.pi * np.cumsum(42 + 95 * np.exp(-t * 14)) / sr
     click = np.random.default_rng(2).standard_normal(n) * np.exp(-t * 90) * .22
     return (np.sin(ph) * np.exp(-t * 6.5) * .75 + click).astype(np.float32)
+
+def _pop(sr):
+    n = int(sr * .25); t = np.arange(n) / sr
+    return (np.sin(2 * np.pi * np.cumsum(500 + 1400 * np.exp(-t * 25)) / sr) * np.exp(-t * 18) * .35).astype(np.float32)
 
 def _ding(sr):
     n = int(sr * 1.6); t = np.arange(n) / sr
@@ -427,7 +463,7 @@ def _music(sr, total):
     fade = np.clip(np.minimum(t, total - t) / 1.2, 0, 1)
     return (bed * fade).astype(np.float32)
 
-def mix_audio(path, pcms, vst, starts, total, impacts, dings):
+def mix_audio(path, pcms, vst, starts, total, impacts, dings, pops=()):
     sr = 48000; n = int(total * sr) + sr // 2
     vo = np.zeros(n, np.float32); sfx = np.zeros(n, np.float32)
     def put(buf, at, x):
@@ -441,6 +477,8 @@ def mix_audio(path, pcms, vst, starts, total, impacts, dings):
     for s in range(1, len(starts)): put(sfx, starts[s] - .08, wh)
     for at in impacts: put(sfx, at, im)
     for at in dings: put(sfx, at, di)
+    pp = _pop(sr)
+    for at in pops: put(sfx, at, pp)
     bed = np.zeros(n, np.float32)
     if os.environ.get("MUSIC", "1") != "0":
         bed[: int(total * sr)] = _music(sr, total)
@@ -518,6 +556,146 @@ def stat_card(value, unit):
     d.text((M + PW/2, M + PH - 58), unit, font=fit_font(unit, 40, PW - 90), fill=WHITE, anchor="mm")
     return lay
 
+def count_value(value, prog):
+    m = re.match(r"^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$", value)
+    if not m or prog >= 1: return value
+    pre, num, suf = m.groups(); dec = len(num.split(".")[1]) if "." in num else 0; n = float(num.replace(",", ""))
+    if 1000 <= n <= 2100 and "," not in num and dec == 0: return value
+    cur = n * ease(prog)
+    return pre + (f"{cur:,.{dec}f}" if "," in num else f"{cur:.{dec}f}") + suf
+
+_STAT = {}
+def stat_cached(value, unit):
+    k = (value, unit)
+    if k not in _STAT:
+        if len(_STAT) > 200: _STAT.clear()
+        _STAT[k] = stat_card(value, unit)
+    return _STAT[k]
+
+# ---------- icons, lines, arrows ----------
+@lru_cache(None)
+def emoji_img(ch, size=150):
+    base = None; fp = None
+    for c in ("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", "/usr/share/fonts/noto/NotoColorEmoji.ttf"):
+        if Path(c).exists(): fp = c; break
+    if fp is None:
+        try:
+            out = subprocess.run(["fc-match", "-f", "%{file}", "Noto Color Emoji"], capture_output=True, text=True, timeout=5).stdout
+            if "Emoji" in out: fp = out
+        except Exception: pass
+    if fp:
+        try:
+            im = Image.new("RGBA", (160, 150), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((80, 75), ch, font=ImageFont.truetype(fp, 109), embedded_color=True, anchor="mm")
+            base = im.crop(im.getbbox())
+        except Exception: base = None
+    if base is None:
+        try:
+            cp = "-".join(f"{ord(c):x}" for c in ch if ord(c) != 0xfe0f)
+            base = Image.open(fetch([f"https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/72x72/{cp}.png"], f"tw_{cp}.png")).convert("RGBA")
+        except Exception: return None
+    k = size / max(base.size); base = base.resize((max(1, int(base.width * k)), max(1, int(base.height * k))), Image.LANCZOS)
+    D = int(size * 1.4); S = D + 60; out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([30, 42, 30 + D, 42 + D], fill=(0, 0, 0, 150))
+    out = Image.alpha_composite(out, sh.filter(ImageFilter.GaussianBlur(10)))
+    ImageDraw.Draw(out).ellipse([30, 30, 30 + D, 30 + D], fill=(9, 13, 22, 222), outline=(255, 255, 255, 110), width=3)
+    out.alpha_composite(base, ((S - base.width) // 2, (S - base.height) // 2))
+    return out
+
+def build_icons(scene, elems):
+    out = []
+    for ic in scene.get("icons", []):
+        img = emoji_img(ic["emoji"])
+        if img is None: print("icon skipped:", ic.get("emoji")); continue
+        xy, kind = None, "country"
+        if "lat" in ic: xy, kind = merc(ic["lon"], ic["lat"]), "point"
+        else:
+            at = str(ic.get("at") or "").lower()
+            for e in elems:
+                if at and at in e.get("names", ()): xy, kind = e["xy"], e["kind"]; break
+            if xy is None and elems: xy, kind = elems[0]["xy"], elems[0]["kind"]
+        if xy is None: continue
+        out.append({"img": img, "xy": xy, "dx": ic.get("dx", 0), "dy": ic.get("dy", 120 if kind == "point" else 0), "word": ic.get("word"), "t": ic.get("t", .6)})
+    return out
+
+def draw_icon(frame, ic, cam, t, alpha):
+    x = t - ic["t_abs"]
+    if x < 0 or alpha < .02: return
+    cx, cy, span = cam; k = FW / span
+    sx, sy = project(TO_SCREEN, (ic["xy"][0] - cx) * k + FW / 2, (ic["xy"][1] - cy) * k + FH / 2)
+    sx, sy = min(W - 120, max(120, sx + ic["dx"])), min(1500, max(420, sy + ic["dy"] - 5 * math.sin(t * 3)))
+    paste_rgba(frame, ic["img"], (sx, sy), alpha, max(.01, out_back(x / .45)) * (1 + .04 * math.sin(t * 5)))
+
+FXCOL = {"gold": (255, 205, 60), "cyan": (120, 225, 255), "red": (255, 90, 90), "white": (255, 255, 255), "orange": (255, 150, 50)}
+
+def build_fx(scene):
+    out = []
+    for f in scene.get("fx", []):
+        pts = np.array([merc(p[1], p[0]) for p in f["points"]]) if "points" in f else np.array([merc(f["from"][1], f["from"][0]), merc(f["to"][1], f["to"][0])])
+        L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+        e = {"type": f.get("type", "line"), "pts": pts, "L": L, "col": FXCOL.get(f.get("color", "gold"), FXCOL["gold"]),
+             "dur": f.get("draw", 1.4), "delay": f.get("delay", .5), "label": f.get("label")}
+        if e["label"]: e["pill"] = label_pill(e["label"].upper(), dot=True, size=40)
+        out.append(e)
+    return out
+
+def _dashed(d, path, fill, width, dash=34, gap=22, phase=0.0):
+    period = dash + gap; s = (-phase) % period
+    for (x0, y0), (x1, y1) in zip(path[:-1], path[1:]):
+        seg = math.hypot(x1 - x0, y1 - y0)
+        if seg < 1e-6: continue
+        ux, uy = (x1 - x0) / seg, (y1 - y0) / seg; pos = 0.0
+        while pos < seg:
+            ph = (s + pos) % period
+            if ph < dash:
+                ln = min(dash - ph, seg - pos); d.line([(x0 + ux*pos, y0 + uy*pos), (x0 + ux*(pos+ln), y0 + uy*(pos+ln))], fill=fill, width=width); pos += ln
+            else: pos += period - ph
+        s = (s + seg) % period
+
+def _fx_path(f, cam, x):
+    p = ease((x - f["delay"]) / f["dur"])
+    if p <= 0: return None, 0
+    cx, cy, span = cam; k = FW / span
+    pts = (f["pts"] - (cx, cy)) * k + (FW / 2, FH / 2); L = f["L"]; target = p * L[-1]; path = [tuple(pts[0])]
+    for i in range(1, len(pts)):
+        if L[i] <= target: path.append(tuple(pts[i]))
+        else:
+            r = (target - L[i-1]) / max(1e-12, L[i] - L[i-1]); path.append(tuple(pts[i-1] + (pts[i] - pts[i-1]) * r)); break
+    return path, p
+
+def draw_fx(flat, f, cam, x, alpha):
+    path, p = _fx_path(f, cam, x)
+    if path is None or alpha < .02 or len(path) < 2: return
+    d = ImageDraw.Draw(flat, "RGBA"); col = f["col"]
+    d.line(path, fill=col + (int(70 * alpha),), width=18, joint="curve")
+    _dashed(d, path, col + (int(255 * alpha),), 7, phase=x * 70)
+    if f["type"] == "arrow":
+        (x0, y0), (x1, y1) = path[-2], path[-1]; ang = math.atan2(y1 - y0, x1 - x0); s_ = 42
+        d.polygon([(x1 + math.cos(ang) * s_, y1 + math.sin(ang) * s_), (x1 + math.cos(ang + 2.5) * s_, y1 + math.sin(ang + 2.5) * s_),
+                   (x1 + math.cos(ang - 2.5) * s_, y1 + math.sin(ang - 2.5) * s_)], fill=col + (int(255 * alpha),))
+
+def fx_label(frame, f, cam, x, alpha):
+    path, p = _fx_path(f, cam, x)
+    if path is None or "pill" not in f or p < .55 or alpha < .02: return
+    cx, cy, span = cam; k = FW / span; mid = f["pts"][len(f["pts"]) // 2] if len(f["pts"]) > 2 else (f["pts"][0] + f["pts"][-1]) / 2
+    sx, sy = project(TO_SCREEN, (mid[0] - cx) * k + FW / 2, (mid[1] - cy) * k + FH / 2)
+    if not (60 < sx < W - 60 and 330 < sy < 1560): return
+    hw = f["pill"].width / 2 - 40
+    paste_rgba(frame, f["pill"], (min(W - hw - 30, max(hw + 30, sx)), sy - 55), alpha * ease((p - .55) / .3), .95)
+
+@lru_cache(None)
+def end_card(brand):
+    PW, PH, M = 760, 250, 40
+    lay = panel((PW + 2*M, PH + 2*M), (M, M, M + PW, M + PH), 60); d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([M + 150, M + 38, M + PW - 150, M + 130], 46, fill=GOLD + (255,))
+    d.text((M + PW/2, M + 86), "+  FOLLOW", font=font(54), fill=(24, 20, 10), anchor="mm")
+    d.text((M + PW/2, M + 178), "A NEW GEOGRAPHY MYSTERY EVERY DAY", font=fit_font("A NEW GEOGRAPHY MYSTERY EVERY DAY", 30, PW - 80), fill=WHITE, anchor="mm")
+    if brand: d.text((M + PW/2, M + 218), " ".join(brand), font=font(26), fill=(255, 205, 60), anchor="mm")
+    return lay
+
+@lru_cache(None)
+def teaser_pill(text): return label_pill(text.upper(), size=40)
+
 def build_elements(scene, world):
     out = []
     for sh in scene["show"]:
@@ -527,6 +705,7 @@ def build_elements(scene, world):
             small = np.asarray(img.resize((16, 10), Image.BILINEAR), dtype=np.float32).reshape(-1, 3).mean(0)
             e = {"kind": "country", "rings": [r.tolist() for r in rings], "img": img, "side": tuple(int(v) for v in small), "_pts": np.concatenate(rings)}
             e["pill"] = label_pill((sh.get("label") or sh.get("name") or sh["admin"]).upper(), chip=img)
+            e["names"] = {str(x).lower() for x in (sh.get("label"), sh.get("name"), sh["admin"]) if x}
         elif k == "group":
             polys = []
             for name in sh["countries"]:
@@ -536,8 +715,15 @@ def build_elements(scene, world):
             e = {"kind": "group", "polys": polys, "cols": [PALETTE[i % len(PALETTE)] for i in range(len(polys))],
                  "_pts": np.concatenate([r for p in polys for r in p])}
             if sh.get("label"): e["pill"] = label_pill(sh["label"].upper())
+            e["names"] = {sh["label"].lower()} if sh.get("label") else set()
+            if sh.get("style") == "heat":
+                e["cols"] = []
+                for p_ in polys:
+                    yy = np.concatenate(p_)[:, 1].mean(); lat = math.degrees(math.atan(math.sinh((0.5 - yy) * 2 * math.pi)))
+                    h = min(1, max(0, 1 - abs(lat - 18) / 42)); e["cols"].append(tuple(int(a_ + (b_ - a_) * h) for a_, b_ in zip((255, 214, 80), (255, 70, 40))))
+                e["heat"] = True
         else:
-            e = {"kind": "point", "xy": merc(sh["lon"], sh["lat"]), "pill": label_pill(sh["name"].upper(), dot=True)}
+            e = {"kind": "point", "xy": merc(sh["lon"], sh["lat"]), "pill": label_pill(sh["name"].upper(), dot=True), "names": {sh["name"].lower()}}
             e["_pts"] = np.array([e["xy"]])
         lo, hi = e["_pts"].min(0), e["_pts"].max(0); e["center"] = (lo + hi) / 2; e["size"] = hi - lo
         if k != "point": e["xy"] = e["center"]
@@ -558,7 +744,7 @@ def draw_group(canvas, e, cam, pop):
             p = (r - (cx, cy)) * k + (FW / 2, FH / 2)
             if p[:, 0].max() < -50 or p[:, 0].min() > FW + 50 or p[:, 1].max() < -50 or p[:, 1].min() > FH + 50: continue
             pl = [tuple(q) for q in p.tolist()]
-            d.polygon(pl, fill=col + (int(205 * al),))
+            d.polygon(pl, fill=col + (int((205 + (22 * math.sin(time_now * 3) if e.get('heat') else 0)) * al),))
             d.line(pl + [pl[0]], fill=(255, 255, 255, int(235 * al)), width=3, joint="curve")
 
 def callout_el(frame, d, e, cam, pop, alpha):
@@ -654,6 +840,8 @@ def validate_story(ep):
         if s.get("stat"):
             assert i > 0 and s["stat"].get("value") and s["stat"].get("unit"), "stat"; stats += 1
         else: s.pop("stat", None)
+        for ic in s.get("icons", []): assert str(ic.get("emoji", "")).strip(), "icon emoji"
+        for fx in s.get("fx", []): assert "points" in fx or ("from" in fx and "to" in fx), "fx points"
         if s.get("view"):
             v = s["view"]; v["lat"], v["lon"], v["span_deg"] = float(v["lat"]), float(v["lon"]), float(v["span_deg"]); assert 1 <= v["span_deg"] <= 140, "span"
         else: s.pop("view", None)
@@ -708,6 +896,15 @@ def generate_with_gemini(hist, today):
     if ep is None: raise SystemExit(f"Could not generate a valid episode: {err}")
     ep["topic"] = topic or ep.get("topic", ""); return ep
 
+BRAND = os.environ.get("BRAND", "ATLAS")
+
+def emph_set(scene, elems):
+    out = set()
+    for e in elems:
+        for nm in e.get("names", ()):
+            out |= {w for w in re.findall(r"[a-z]+", nm) if len(w) >= 4 and w not in ("tropic", "north", "south")}
+    return out | {norm(w) for w in scene.get("emph", [])}
+
 def main():
     global time_now
     time_now = 0.0
@@ -716,20 +913,28 @@ def main():
     ep = json.loads(Path(arg).read_text(encoding="utf-8")); scenes = ep["scenes"]; ns = len(scenes)
     world, borders = load_world()
     elems = [build_elements(s, world) for s in scenes]
-    for s, e in zip(scenes, elems):
-        if s.get("stat"): s["_stat"] = stat_card(s["stat"]["value"], s["stat"]["unit"])
+    icons = [build_icons(s, e) for s, e in zip(scenes, elems)]
+    fxs = [build_fx(s) for s in scenes]
+    for s in scenes:
+        if s.get("stat"): s["_statdef"] = (s["stat"]["value"], s["stat"]["unit"])
     views, v = [], (*merc(10, 30), .3)
     for s, e in zip(scenes, elems): v = scene_view(s, e, v); views.append(v)
     lines = [s["say"] for s in scenes]
-    pcms = [np.zeros(int(len(l.split()) / 2.6 * 24000), np.float32) if DEMO else trim(tts_pcm(l)) for l in lines]
+    res = [(np.zeros(int(len(l.split()) / 2.6 * 24000), np.float32), []) if DEMO else tts_pcm(l) for l in lines]
+    tr = [trim(r[0]) for r in res]; pcms = [x[0] for x in tr]; offs = [x[1] for x in tr]; bws = [r[1] for r in res]
     starts, ends, vst, durs = timeline(pcms); total = ends[-1]
+    swt = [scene_words(lines[i], bws[i], offs[i], durs[i], vst[i], emph_set(scenes[i], elems[i])) for i in range(ns)]
+    word_times = [w for sw in swt for w in sw]
+    for i in range(ns):
+        for ic in icons[i]:
+            ic["t_abs"] = vst[i] + ic["t"]
+            if ic["word"]:
+                for tt, tok, _ in swt[i]:
+                    if norm(tok).startswith(norm(ic["word"])): ic["t_abs"] = tt; break
+    pops = [ic["t_abs"] for i in range(ns) for ic in icons[i]]
     impacts = [starts[i] + POP + .25 * j for i in range(ns) for j in range(len(elems[i]))][:40]
     dings = [starts[i] + POP + .9 for i in range(ns) if scenes[i].get("stat")]
-    mix_audio(OUT / "mix.wav", pcms, vst, starts, total, impacts, dings)
-    word_times = []
-    for line, a, d in zip(lines, vst, durs):
-        ws = line.split(); c = np.cumsum([0] + [len(w) + 2 for w in ws]); c = a + c / c[-1] * d
-        word_times += [(float(c[i]), w) for i, w in enumerate(ws)]
+    mix_audio(OUT / "mix.wav", pcms, vst, starts, total, impacts, dings, pops)
     chunks = make_chunks(word_times); cstarts = [c[0][0] for c in chunks]
     xs = [c for vv in views for c in (vv[0] - vv[2] / 2, vv[0] + vv[2] / 2)]; ys = [c for vv in views for c in (vv[1] - vv[2] * .7, vv[1] + vv[2] * .7)]
     pad = max(vv[2] for vv in views[:1]) * .5
@@ -747,25 +952,41 @@ def main():
         flat = base.view(*cam); draws = []
         for j, e in enumerate(elems[s]):
             x = t - starts[s] - POP - .25 * j; draws.append((e, ease(x / .5), ease(x / .45)))
-        if s > 0:
-            po = 1 - ease((t - starts[s]) / .4)
-            if po > .02: draws += [(e, po, po) for e in elems[s - 1]]
+        out_a = 1 - ease((t - starts[s]) / .4) if s > 0 else 0
+        if s > 0 and out_a > .02: draws += [(e, out_a, out_a) for e in elems[s - 1]]
         for e, pop, al in draws:
             if pop <= 0: continue
             if e["kind"] == "country": draw_country(flat, e, cam, pop)
             elif e["kind"] == "group": draw_group(flat, e, cam, pop)
+        fx_now = [(f, t - starts[s], 1.0) for f in fxs[s]] + ([(f, t - starts[s - 1], out_a) for f in fxs[s - 1]] if s > 0 and out_a > .02 else [])
+        for f, x, al in fx_now: draw_fx(flat, f, cam, x, al)
         frame = flat.transform((W, H), Image.PERSPECTIVE, TO_FLAT, Image.BILINEAR)
         frame.paste((5, 9, 16), mask=vig); d = ImageDraw.Draw(frame, "RGBA")
         for e, pop, al in draws: callout_el(frame, d, e, cam, pop, al)
-        st = scenes[s].get("_stat")
-        if st is not None:
-            a = ease((t - starts[s] - POP - .9) / .4)
-            if s < ns - 1 or True: paste_rgba(frame, st, (W / 2, 400), a, .85 + .15 * out_back((t - starts[s] - POP - .9) / .5))
+        for f, x, al in fx_now: fx_label(frame, f, cam, x, al)
+        for ic in icons[s]: draw_icon(frame, ic, cam, t, 1.0)
+        if s > 0 and out_a > .02:
+            for ic in icons[s - 1]: draw_icon(frame, ic, cam, t, out_a)
+        sd = scenes[s].get("_statdef")
+        if sd is not None:
+            x0 = starts[s] + POP + .9; a = ease((t - x0) / .4)
+            if a > 0: paste_rgba(frame, stat_cached(count_value(sd[0], (t - x0 - .1) / 1.0), sd[1]), (W / 2, 400), a, .85 + .15 * out_back((t - x0) / .5))
         if thumb: draw_title(frame, ep["title"], 1.0, 1e9)
         else:
-            if s == 0: draw_title(frame, ep["title"], t, ends[0])
+            if s == 0:
+                draw_title(frame, ep["title"], t, ends[0])
+                if ep.get("teaser"):
+                    a = ease((t - .9) / .4) * (1 - ease((t - (ends[0] - .3)) / .3)); paste_rgba(frame, teaser_pill(ep["teaser"]), (W / 2, 660), a, 1 + .03 * math.sin(t * 6))
+            if s == ns - 1:
+                x = t - starts[s] - POP - .6; paste_rgba(frame, end_card(BRAND), (W / 2, 470), ease(x / .4), .85 + .15 * out_back(x / .5))
             draw_progress(d, t / total)
             draw_caption(d, chunks[max(0, bisect_right(cstarts, t) - 1)], t)
+        if BRAND: d.text((W / 2, 108), " ".join(BRAND), font=font(30), fill=(255, 255, 255, 150), anchor="mm", stroke_width=3, stroke_fill=(8, 12, 20, 150))
+        if not thumb:
+            if t < .3: frame = Image.blend(frame, Image.new("RGB", (W, H), (255, 255, 255)), .5 * (1 - t / .3))
+            if t < .6:
+                k = 1 + .10 * (1 - ease(t / .6)); w_, h_ = int(W / k), int(H / k); x_, y_ = (W - w_) // 2, (H - h_) // 2
+                frame = frame.crop((x_, y_, x_ + w_, y_ + h_)).resize((W, H), Image.BILINEAR)
         return frame
 
     t_thumb = min(ends[0] - .05, starts[0] + 3.0)
@@ -778,7 +999,11 @@ def main():
         "-i", str(OUT / "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
         "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
         "-shortest", "-movflags", "+faststart", str(OUT / "video.mp4")], stdin=subprocess.PIPE)
-    for f in range(math.ceil(total * FPS)): ff.stdin.write(render(f / FPS).tobytes())
+    LOOP = 0.6      # the last moments dissolve into the first frames, so the video loops seamlessly
+    for f in range(math.ceil(total * FPS)):
+        t = f / FPS; fr = render(t)
+        if t > total - LOOP: fr = Image.blend(fr, render(t - (total - LOOP)), ease((t - (total - LOOP)) / LOOP))
+        ff.stdin.write(fr.tobytes())
     ff.stdin.close()
     if ff.wait(): raise SystemExit("ffmpeg failed")
     (OUT / "caption.txt").write_text(ep["caption"] + ("\n\n" + base.credit if base.credit else ""), encoding="utf-8")
