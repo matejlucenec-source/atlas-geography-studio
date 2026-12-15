@@ -2,6 +2,7 @@
  {
   "topic": "Why Is Switzerland So Small but So Important?",
   "title": "WHY IS SWITZERLAND|SO IMPORTANT?",
+  "teaser": "The last fact surprised me",
   "caption": "Smaller than most US states, yet the world keeps coming to Switzerland. Here's why. #geography #switzerland #maps #europe #didyouknow",
   "scenes": [
    {
@@ -56,6 +57,19 @@
       "lon": 8.57
      }
     ],
+    "icons": [
+     {
+      "emoji": "⛰️",
+      "at": "matterhorn",
+      "word": "Alps"
+     },
+     {
+      "emoji": "🏰",
+      "at": "gotthard pass",
+      "word": "fortress",
+      "dx": 140
+     }
+    ],
     "view": {
      "lat": 46.6,
      "lon": 8.2,
@@ -71,6 +85,13 @@
       "flag": "ch"
      }
     ],
+    "icons": [
+     {
+      "emoji": "🕊️",
+      "at": "switzerland",
+      "word": "neutral"
+     }
+    ],
     "stat": {
      "value": "1815",
      "unit": "year of permanent neutrality"
@@ -84,6 +105,20 @@
       "name": "Geneva",
       "lat": 46.2,
       "lon": 6.14
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏛️",
+      "at": "geneva",
+      "word": "diplomacy",
+      "dx": -110
+     },
+     {
+      "emoji": "🌍",
+      "at": "geneva",
+      "word": "United",
+      "dx": 110
      }
     ],
     "view": {
@@ -108,6 +143,19 @@
       "lon": 7.59
      }
     ],
+    "icons": [
+     {
+      "emoji": "🏦",
+      "at": "zurich",
+      "word": "banking"
+     },
+     {
+      "emoji": "💰",
+      "at": "zurich",
+      "word": "money",
+      "dx": 140
+     }
+    ],
     "view": {
      "lat": 47.4,
      "lon": 8.0,
@@ -121,11 +169,29 @@
       "type": "country",
       "admin": "Switzerland",
       "flag": "ch"
+     },
+     {
+      "type": "point",
+      "name": "Basel",
+      "lat": 47.56,
+      "lon": 7.59
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "💊",
+      "at": "basel",
+      "word": "pharma"
      }
     ],
     "stat": {
      "value": "~$100,000",
      "unit": "GDP per person, 2023"
+    },
+    "view": {
+     "lat": 46.9,
+     "lon": 8.2,
+     "span_deg": 12
     }
    },
    {
@@ -143,6 +209,7 @@
  {
   "topic": "Why Is Russia So Huge?",
   "title": "WHY IS RUSSIA|SO HUGE?",
+  "teaser": "Bigger than a planet?",
   "caption": "Russia is bigger than the surface of Pluto. How did one country get this big? #geography #russia #maps #siberia #didyouknow",
   "scenes": [
    {
@@ -195,6 +262,37 @@
       "lon": 158.65
      }
     ],
+    "icons": [
+     {
+      "emoji": "⏰",
+      "at": "moscow",
+      "word": "morning"
+     },
+     {
+      "emoji": "🌇",
+      "at": "kamchatka",
+      "word": "afternoon"
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        56,
+        37.6
+       ],
+       [
+        56,
+        158.6
+       ]
+      ],
+      "label": "9 HOURS APART",
+      "color": "cyan",
+      "delay": 0.9,
+      "draw": 2.0
+     }
+    ],
     "view": {
      "lat": 58,
      "lon": 100,
@@ -217,6 +315,14 @@
       "lon": 68.3
      }
     ],
+    "icons": [
+     {
+      "emoji": "⚔️",
+      "at": "siberian khanate",
+      "word": "attacked",
+      "dy": 110
+     }
+    ],
     "view": {
      "lat": 58,
      "lon": 65,
@@ -231,6 +337,37 @@
       "name": "Sea of Okhotsk",
       "lat": 55,
       "lon": 150
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧥",
+      "at": "sea of okhotsk",
+      "word": "sable",
+      "dx": -130
+     },
+     {
+      "emoji": "🌊",
+      "at": "sea of okhotsk",
+      "word": "Pacific",
+      "dx": 130
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       58.5,
+       60
+      ],
+      "to": [
+       59.4,
+       143
+      ],
+      "label": "UNDER 60 YEARS",
+      "color": "gold",
+      "delay": 0.6,
+      "draw": 2.6
      }
     ],
     "view": {
@@ -264,6 +401,14 @@
       "lon": -149.5
      }
     ],
+    "icons": [
+     {
+      "emoji": "💵",
+      "at": "alaska",
+      "word": "million",
+      "dy": 110
+     }
+    ],
     "view": {
      "lat": 62,
      "lon": -150,
@@ -290,6 +435,7 @@
  {
   "topic": "Why Does Chile Have Such a Strange Shape?",
   "title": "WHY IS CHILE|SO THIN?",
+  "teaser": "Wait for the desert fact",
   "caption": "Chile is over 24 times longer than it is wide. Here's the geology behind it. #geography #chile #andes #maps #didyouknow",
   "scenes": [
    {
@@ -326,6 +472,14 @@
       "lon": -68.54
      }
     ],
+    "icons": [
+     {
+      "emoji": "🏔️",
+      "at": "ojos del salado",
+      "word": "towering",
+      "dy": 110
+     }
+    ],
     "view": {
      "lat": -27,
      "lon": -69,
@@ -340,6 +494,14 @@
       "admin": "Chile",
       "flag": "cl"
      }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "chile",
+      "word": "Pacific",
+      "dx": -200
+     }
     ]
    },
    {
@@ -350,6 +512,31 @@
       "name": "Peru-Chile Trench",
       "lat": -23.0,
       "lon": -71.6
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌋",
+      "at": "peru-chile trench",
+      "word": "mountains",
+      "dx": 150
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       -23,
+       -92
+      ],
+      "to": [
+       -23,
+       -73
+      ],
+      "label": "NAZCA PLATE",
+      "color": "red",
+      "delay": 0.5,
+      "draw": 1.8
      }
     ],
     "view": {
@@ -366,6 +553,21 @@
       "name": "Atacama Desert",
       "lat": -24.5,
       "lon": -69.25
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏜️",
+      "at": "atacama desert",
+      "word": "driest",
+      "dy": 110
+     },
+     {
+      "emoji": "🌵",
+      "at": "atacama desert",
+      "word": "rain",
+      "dy": 110,
+      "dx": 150
      }
     ],
     "view": {
@@ -390,6 +592,20 @@
       "lon": -70.9
      }
     ],
+    "icons": [
+     {
+      "emoji": "🧊",
+      "at": "strait of magellan",
+      "word": "glaciers",
+      "dx": -120
+     },
+     {
+      "emoji": "⛵",
+      "at": "cape horn",
+      "word": "Horn",
+      "dx": 120
+     }
+    ],
     "view": {
      "lat": -52,
      "lon": -72,
@@ -411,6 +627,7 @@
  {
   "topic": "Why Is Africa So Hot?",
   "title": "WHY IS AFRICA|SO HOT?",
+  "teaser": "The last one will surprise you",
   "caption": "The only continent crossed by the equator AND both tropics. #geography #africa #sahara #climate #didyouknow",
   "scenes": [
    {
@@ -470,7 +687,8 @@
        "Zambia",
        "Zimbabwe",
        "Western Sahara"
-      ]
+      ],
+      "style": "heat"
      }
     ],
     "view": {
@@ -483,22 +701,121 @@
     "say": "The equator cuts through the middle, and the two tropics frame the north and south.",
     "show": [
      {
-      "type": "point",
-      "name": "Equator",
-      "lat": 0.0,
-      "lon": 25.0
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "☀️",
+      "at": "africa",
+      "word": "equator",
+      "dy": 0
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0,
+        -25
+       ],
+       [
+        0,
+        58
+       ]
+      ],
+      "label": "EQUATOR",
+      "color": "red",
+      "delay": 0.7,
+      "draw": 1.2
      },
      {
-      "type": "point",
-      "name": "Tropic of Cancer",
-      "lat": 23.44,
-      "lon": 25.0
+      "type": "line",
+      "points": [
+       [
+        23.44,
+        -25
+       ],
+       [
+        23.44,
+        58
+       ]
+      ],
+      "label": "TROPIC OF CANCER",
+      "color": "gold",
+      "delay": 1.9,
+      "draw": 1.2
      },
      {
-      "type": "point",
-      "name": "Tropic of Capricorn",
-      "lat": -23.44,
-      "lon": 25.0
+      "type": "line",
+      "points": [
+       [
+        -23.44,
+        -25
+       ],
+       [
+        -23.44,
+        58
+       ]
+      ],
+      "label": "TROPIC OF CAPRICORN",
+      "color": "gold",
+      "delay": 3.1,
+      "draw": 1.2
      }
     ],
     "view": {
@@ -523,6 +840,46 @@
       "lon": 21.0
      }
     ],
+    "icons": [
+     {
+      "emoji": "🔥",
+      "at": "sahara",
+      "word": "Hot",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       2,
+       8
+      ],
+      "to": [
+       29,
+       8
+      ],
+      "label": "SINKING DRY AIR",
+      "color": "orange",
+      "delay": 0.8,
+      "draw": 1.6
+     },
+     {
+      "type": "arrow",
+      "from": [
+       -2,
+       24
+      ],
+      "to": [
+       -29,
+       24
+      ],
+      "label": "",
+      "color": "orange",
+      "delay": 1.4,
+      "draw": 1.6
+     }
+    ],
     "view": {
      "lat": 0,
      "lon": 18,
@@ -537,6 +894,22 @@
       "name": "Sahara",
       "lat": 23.0,
       "lon": 12.0
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏜️",
+      "at": "sahara",
+      "word": "Sahara",
+      "dy": 110,
+      "dx": -150
+     },
+     {
+      "emoji": "🇺🇸",
+      "at": "sahara",
+      "word": "United",
+      "dy": 110,
+      "dx": 150
      }
     ],
     "stat": {
@@ -559,6 +932,14 @@
       "lon": 40.3
      }
     ],
+    "icons": [
+     {
+      "emoji": "🌡️",
+      "at": "dallol",
+      "word": "hottest",
+      "dy": 110
+     }
+    ],
     "view": {
      "lat": 14,
      "lon": 40,
@@ -575,6 +956,14 @@
       "lon": 22.0
      }
     ],
+    "icons": [
+     {
+      "emoji": "🌴",
+      "at": "congo basin",
+      "word": "rainforest",
+      "dy": 110
+     }
+    ],
     "view": {
      "lat": -1,
      "lon": 22,
@@ -589,6 +978,14 @@
       "name": "Death Valley",
       "lat": 36.46,
       "lon": -116.87
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🔥",
+      "at": "death valley",
+      "word": "Death",
+      "dy": 110
      }
     ],
     "stat": {
@@ -658,7 +1055,8 @@
        "Zambia",
        "Zimbabwe",
        "Western Sahara"
-      ]
+      ],
+      "style": "heat"
      }
     ],
     "view": {
@@ -672,6 +1070,7 @@
  {
   "topic": "Why Are There So Many Countries in Europe?",
   "title": "WHY SO MANY|COUNTRIES IN EUROPE?",
+  "teaser": "One country is smaller than a park",
   "caption": "Canada is nearly as big as Europe, but Europe has 40+ countries. #geography #europe #maps #history #didyouknow",
   "scenes": [
    {
@@ -755,6 +1154,21 @@
       "lon": 25.0
      }
     ],
+    "icons": [
+     {
+      "emoji": "⛰️",
+      "at": "alps",
+      "word": "Mountains",
+      "dy": 110
+     },
+     {
+      "emoji": "🌊",
+      "at": "pyrenees",
+      "word": "seas",
+      "dy": 110,
+      "dx": -100
+     }
+    ],
     "view": {
      "lat": 51,
      "lon": 12,
@@ -773,6 +1187,13 @@
       "type": "country",
       "admin": "Italy",
       "flag": "it"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏰",
+      "at": "germany",
+      "word": "dozens"
      }
     ],
     "view": {
@@ -805,6 +1226,13 @@
       ]
      }
     ],
+    "icons": [
+     {
+      "emoji": "💥",
+      "at": "new after 1918",
+      "word": "collapsed"
+     }
+    ],
     "view": {
      "lat": 51,
      "lon": 12,
@@ -825,6 +1253,14 @@
        "Ukraine",
        "Moldova"
       ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "✂️",
+      "at": "ex-soviet",
+      "word": "split",
+      "dy": 110
      }
     ],
     "stat": {
@@ -862,6 +1298,14 @@
       ]
      }
     ],
+    "icons": [
+     {
+      "emoji": "🧩",
+      "at": "ex-yugoslavia",
+      "word": "apart",
+      "dy": 110
+     }
+    ],
     "view": {
      "lat": 46,
      "lon": 18,
@@ -876,6 +1320,14 @@
       "name": "Vatican City",
       "lat": 41.903,
       "lon": 12.453
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛪",
+      "at": "vatican city",
+      "word": "Vatican",
+      "dy": 110
      }
     ],
     "stat": {
