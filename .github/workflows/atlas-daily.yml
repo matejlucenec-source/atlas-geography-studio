@@ -70,11 +70,16 @@ jobs:
         if: steps.gate.outputs.run == 'yes'
         run: |
           [ -f output/video.mp4 ] || { echo "No video today (already made)."; exit 0; }
+          # 1) thumbnail
           curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendPhoto" \
             -F chat_id="$TG_CHAT" -F photo=@output/thumb.jpg > /dev/null
+          # 2) video
           curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendVideo" \
             -F chat_id="$TG_CHAT" -F video=@output/video.mp4 -F width=1080 -F height=1920 \
-            -F supports_streaming=true -F "caption=<output/caption.txt" > /dev/null
+            -F supports_streaming=true > /dev/null
+          # 3) title + description + hashtags as one separate, copy-ready message
+          curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendMessage" \
+            -d chat_id="$TG_CHAT" --data-urlencode "text@output/post.txt" > /dev/null
       - name: Report failure to Telegram
         if: failure()
         run: |
