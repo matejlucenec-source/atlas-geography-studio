@@ -6,7 +6,7 @@
   "caption": "Smaller than most US states, yet the world keeps coming to Switzerland. Here's why. #geography #switzerland #maps #europe #didyouknow",
   "scenes": [
    {
-    "say": "Smaller than most US states, no coast, no oil. So why does the world need Switzerland?",
+    "say": "Switzerland has no coast and no oil. So why does the whole world need it?",
     "show": [
      {
       "type": "country",
@@ -195,7 +195,7 @@
     }
    },
    {
-    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "say": "Neutrality or banking: which one made Switzerland powerful? Comment A or B!",
     "show": [
      {
       "type": "country",
@@ -204,7 +204,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ask": "NEUTRALITY OR BANKS?"
  },
  {
   "topic": "Why Is Russia So Huge?",
@@ -416,7 +417,7 @@
     }
    },
    {
-    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "say": "Russia is number one. Which country is number two? Comment your guess!",
     "show": [
      {
       "type": "country",
@@ -430,7 +431,8 @@
      "span_deg": 140
     }
    }
-  ]
+  ],
+  "ask": "WHICH COUNTRY IS #2?"
  },
  {
   "topic": "Why Does Chile Have Such a Strange Shape?",
@@ -439,7 +441,7 @@
   "caption": "Chile is over 24 times longer than it is wide. Here's the geology behind it. #geography #chile #andes #maps #didyouknow",
   "scenes": [
    {
-    "say": "Chile is more than twenty four times longer than it is wide. Why is it so thin?",
+    "say": "Chile is twenty four times longer than it is wide. Why is it so thin?",
     "show": [
      {
       "type": "country",
@@ -613,7 +615,7 @@
     }
    },
    {
-    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "say": "Atacama desert or Patagonian glaciers: which would you visit first? Comment A or B!",
     "show": [
      {
       "type": "country",
@@ -622,7 +624,8 @@
      }
     ]
    }
-  ]
+  ],
+  "ask": "DESERT OR GLACIERS?"
  },
  {
   "topic": "Why Is Africa So Hot?",
@@ -999,7 +1002,7 @@
     }
    },
    {
-    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "say": "Humid heat or dry heat: which one would you survive? Comment H or D!",
     "show": [
      {
       "type": "group",
@@ -1065,7 +1068,8 @@
      "span_deg": 105
     }
    }
-  ]
+  ],
+  "ask": "HUMID OR DRY HEAT?"
  },
  {
   "topic": "Why Are There So Many Countries in Europe?",
@@ -1341,7 +1345,7 @@
     }
    },
    {
-    "say": "Which country should I explain next? Comment it, and follow for tomorrow's geography mystery!",
+    "say": "Name a European country you can't find on a blank map. Comment it!",
     "show": [
      {
       "type": "group",
@@ -1397,6 +1401,7707 @@
      "lat": 51,
      "lon": 12,
      "span_deg": 88
+    }
+   }
+  ],
+  "ask": "WHICH ONE CAN'T YOU FIND?"
+ },
+ {
+  "topic": "Which Country Has the Most Time Zones?",
+  "title": "WHICH COUNTRY HAS|MOST TIME ZONES?",
+  "teaser": "Not Russia, not the USA",
+  "caption": "France has twelve time zones when its overseas territories are counted. #geography #france #timezones #maps #didyouknow",
+  "ask": "USA: HOW MANY ZONES?",
+  "scenes": [
+   {
+    "say": "Which country has the most time zones? It is not Russia.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇷🇺",
+      "at": "russia",
+      "word": "Russia",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 60,
+     "lon": 95,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Russia stretches across eleven time zones, from Kaliningrad to Kamchatka.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Kaliningrad",
+      "lat": 54.7,
+      "lon": 20.5
+     },
+     {
+      "type": "point",
+      "name": "Kamchatka",
+      "lat": 53.04,
+      "lon": 158.65
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⏰",
+      "at": "kamchatka",
+      "word": "Kamchatka",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "11",
+     "unit": "time zones in Russia"
+    },
+    "view": {
+     "lat": 58,
+     "lon": 95,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "The winner is France. In Europe, it uses just one time zone.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "France",
+      "flag": "fr"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇫🇷",
+      "at": "france",
+      "word": "France",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 46.5,
+     "lon": 2.5,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "In the Atlantic, French Guiana, Martinique and Saint-Pierre keep clocks far behind Paris.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Cayenne",
+      "lat": 4.94,
+      "lon": -52.33
+     },
+     {
+      "type": "point",
+      "name": "Martinique",
+      "lat": 14.64,
+      "lon": -61.02
+     },
+     {
+      "type": "point",
+      "name": "Saint-Pierre",
+      "lat": 46.78,
+      "lon": -56.18
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌴",
+      "at": "martinique",
+      "word": "Martinique",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 25,
+     "lon": -50,
+     "span_deg": 70
+    }
+   },
+   {
+    "say": "In the Indian Ocean, Réunion and Mayotte run ahead of Paris.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Reunion",
+      "lat": -21.1,
+      "lon": 55.5
+     },
+     {
+      "type": "point",
+      "name": "Mayotte",
+      "lat": -12.8,
+      "lon": 45.17
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏝️",
+      "at": "reunion",
+      "word": "Réunion",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -15,
+     "lon": 55,
+     "span_deg": 50
+    }
+   },
+   {
+    "say": "And in the Pacific, Tahiti, New Caledonia and Wallis stretch the clock twenty two hours apart.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Tahiti",
+      "lat": -17.65,
+      "lon": -149.45
+     },
+     {
+      "type": "point",
+      "name": "New Caledonia",
+      "lat": -22.27,
+      "lon": 166.45
+     },
+     {
+      "type": "point",
+      "name": "Wallis",
+      "lat": -13.28,
+      "lon": -176.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌺",
+      "at": "tahiti",
+      "word": "Tahiti",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "22 h",
+     "unit": "from Tahiti to Wallis"
+    },
+    "view": {
+     "lat": -18,
+     "lon": -165,
+     "span_deg": 90
+    }
+   },
+   {
+    "say": "Counting overseas territories, France has twelve time zones, the most of any country.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "France",
+      "flag": "fr"
+     },
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏆",
+      "at": "france",
+      "word": "twelve",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "12",
+     "unit": "time zones, the world's most"
+    },
+    "view": {
+     "lat": 35,
+     "lon": 50,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Guess how many time zones the USA has. Comment your number!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "France",
+      "flag": "fr"
+     },
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     }
+    ],
+    "view": {
+     "lat": 35,
+     "lon": 50,
+     "span_deg": 140
+    }
+   }
+  ],
+  "center_lon": 60
+ },
+ {
+  "topic": "How Many Islands Does Indonesia Have?",
+  "title": "17,380 ISLANDS|ONE COUNTRY",
+  "teaser": "Can you name three?",
+  "caption": "Indonesia officially recorded 17,380 islands in 2024. #geography #indonesia #islands #maps #didyouknow",
+  "ask": "NAME 3 ISLANDS, NO BALI",
+  "scenes": [
+   {
+    "say": "Name a country with more than seventeen thousand islands. Hint: it's not Japan.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Indonesia",
+      "flag": "id"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏝️",
+      "at": "indonesia",
+      "word": "islands",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -2,
+     "lon": 118,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "It's Indonesia, and its official count for twenty twenty four is seventeen thousand three hundred eighty.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Indonesia",
+      "flag": "id"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇮🇩",
+      "at": "indonesia",
+      "word": "Indonesia",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "17,380",
+     "unit": "islands, official count 2024"
+    },
+    "view": {
+     "lat": -2,
+     "lon": 118,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "That makes it the largest island country on Earth.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Indonesia",
+      "flag": "id"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏆",
+      "at": "indonesia",
+      "word": "largest"
+     }
+    ],
+    "view": {
+     "lat": -2,
+     "lon": 118,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "Its islands stretch more than five thousand kilometers from west to east.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Indonesia",
+      "flag": "id"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "indonesia",
+      "word": "stretch"
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       -3,
+       95
+      ],
+      "to": [
+       -3,
+       141
+      ],
+      "label": "5,000+ KM",
+      "color": "gold",
+      "delay": 0.6,
+      "draw": 2.2
+     }
+    ],
+    "view": {
+     "lat": -2,
+     "lon": 118,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "Five big islands hold most of the land: Sumatra, Java, Borneo, Sulawesi and New Guinea.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sumatra",
+      "lat": -0.6,
+      "lon": 101.5
+     },
+     {
+      "type": "point",
+      "name": "Java",
+      "lat": -7.5,
+      "lon": 110
+     },
+     {
+      "type": "point",
+      "name": "Borneo",
+      "lat": 0.5,
+      "lon": 114
+     },
+     {
+      "type": "point",
+      "name": "Sulawesi",
+      "lat": -2,
+      "lon": 121
+     },
+     {
+      "type": "point",
+      "name": "New Guinea",
+      "lat": -4.3,
+      "lon": 138.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌋",
+      "at": "java",
+      "word": "Java",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -2,
+     "lon": 118,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "Yet most islands are tiny, and thousands of them have nobody living on them.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Indonesia",
+      "flag": "id"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏝️",
+      "at": "indonesia",
+      "word": "tiny"
+     }
+    ],
+    "view": {
+     "lat": -2,
+     "lon": 118,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "The total keeps changing as new islands are mapped, named and verified.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Indonesia",
+      "flag": "id"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📍",
+      "at": "indonesia",
+      "word": "mapped"
+     }
+    ],
+    "view": {
+     "lat": -2,
+     "lon": 118,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "Name three Indonesian islands in the comments. Bali doesn't count!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Indonesia",
+      "flag": "id"
+     }
+    ],
+    "view": {
+     "lat": -2,
+     "lon": 118,
+     "span_deg": 55
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Is Greenland Really as Big as Africa?",
+  "title": "GREENLAND ISN'T|AS BIG AS AFRICA",
+  "teaser": "14 times smaller",
+  "caption": "Greenland looks as big as Africa on many maps. Africa is about 14 times bigger. #geography #maps #greenland #africa #didyouknow",
+  "ask": "WHICH LOOKS TOO BIG?",
+  "scenes": [
+   {
+    "say": "On most maps, Greenland looks as big as Africa. In reality, Africa is fourteen times bigger.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Greenland",
+      "flag": "gl"
+     },
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧊",
+      "at": "greenland",
+      "word": "Greenland",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 32,
+     "lon": -5,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Greenland covers two point one seven million square kilometers.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Greenland",
+      "flag": "gl"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "❄️",
+      "at": "greenland",
+      "word": "covers"
+     }
+    ],
+    "stat": {
+     "value": "2.17 million km²",
+     "unit": "Greenland"
+    },
+    "view": {
+     "lat": 72,
+     "lon": -40,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "Africa covers thirty point four million square kilometers.",
+    "show": [
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌍",
+      "at": "africa",
+      "word": "Africa",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "30.4 million km²",
+     "unit": "Africa"
+    },
+    "view": {
+     "lat": 2,
+     "lon": 18,
+     "span_deg": 100
+    }
+   },
+   {
+    "say": "The trick is the Mercator map. It stretches shapes more and more toward the poles.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Greenland",
+      "flag": "gl"
+     },
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📐",
+      "at": "greenland",
+      "word": "stretches",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0,
+        -60
+       ],
+       [
+        0,
+        70
+       ]
+      ],
+      "label": "EQUATOR: ACCURATE",
+      "color": "cyan",
+      "delay": 0.8,
+      "draw": 1.2
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        72,
+        -60
+       ],
+       [
+        72,
+        70
+       ]
+      ],
+      "label": "FAR NORTH: STRETCHED",
+      "color": "red",
+      "delay": 2.0,
+      "draw": 1.2
+     }
+    ],
+    "view": {
+     "lat": 32,
+     "lon": -5,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Near the equator, sizes are right. Near the poles, they are exaggerated the most.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Greenland",
+      "flag": "gl"
+     },
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 32,
+     "lon": -5,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Greenland is really about the size of Saudi Arabia.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Greenland",
+      "flag": "gl"
+     },
+     {
+      "type": "country",
+      "admin": "Saudi Arabia",
+      "flag": "sa"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇸🇦",
+      "at": "saudi arabia",
+      "word": "Saudi"
+     }
+    ],
+    "view": {
+     "lat": 48,
+     "lon": 3,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Africa is bigger than the United States, China and India put together.",
+    "show": [
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🤯",
+      "at": "africa",
+      "word": "bigger",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 2,
+     "lon": 18,
+     "span_deg": 100
+    }
+   },
+   {
+    "say": "Name one country that looks much bigger on maps than it really is. Comment it!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Greenland",
+      "flag": "gl"
+     },
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 32,
+     "lon": -5,
+     "span_deg": 140
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Does the Nile Flow North?",
+  "title": "WHY DOES THE NILE|FLOW UP THE MAP?",
+  "teaser": "It flows north",
+  "caption": "The Nile flows north because its sources are higher than the Mediterranean. #geography #nile #africa #rivers #didyouknow",
+  "ask": "NAME A NORTH-FLOWING RIVER",
+  "scenes": [
+   {
+    "say": "Look at a map. Why does Africa's longest river flow upward?",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Egypt",
+      "flag": "eg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "egypt",
+      "word": "river",
+      "dy": 0
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0.43,
+        33.2
+       ],
+       [
+        4.0,
+        31.6
+       ],
+       [
+        9.5,
+        31.7
+       ],
+       [
+        15.6,
+        32.55
+       ],
+       [
+        18.0,
+        33.9
+       ],
+       [
+        22.0,
+        31.4
+       ],
+       [
+        24.09,
+        32.9
+       ],
+       [
+        30.04,
+        31.24
+       ],
+       [
+        31.2,
+        31.0
+       ]
+      ],
+      "label": "NILE",
+      "color": "cyan",
+      "delay": 0.7,
+      "draw": 2.4
+     }
+    ],
+    "view": {
+     "lat": 18,
+     "lon": 31,
+     "span_deg": 40
+    }
+   },
+   {
+    "say": "It is the Nile, and it flows north for over six thousand kilometers.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Egypt",
+      "flag": "eg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧭",
+      "at": "egypt",
+      "word": "north",
+      "dy": 0
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0.43,
+        33.2
+       ],
+       [
+        4.0,
+        31.6
+       ],
+       [
+        9.5,
+        31.7
+       ],
+       [
+        15.6,
+        32.55
+       ],
+       [
+        18.0,
+        33.9
+       ],
+       [
+        22.0,
+        31.4
+       ],
+       [
+        24.09,
+        32.9
+       ],
+       [
+        30.04,
+        31.24
+       ],
+       [
+        31.2,
+        31.0
+       ]
+      ],
+      "label": "NILE",
+      "color": "cyan",
+      "delay": 0.5,
+      "draw": 2.0
+     }
+    ],
+    "view": {
+     "lat": 15,
+     "lon": 32,
+     "span_deg": 40
+    }
+   },
+   {
+    "say": "Rivers don't care about north. They only flow downhill, from high ground to low.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Victoria",
+      "lat": -1.0,
+      "lon": 33.0
+     },
+     {
+      "type": "point",
+      "name": "Nile Delta",
+      "lat": 31.0,
+      "lon": 31.0
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⬇️",
+      "at": "lake victoria",
+      "word": "downhill",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 15,
+     "lon": 32,
+     "span_deg": 45
+    }
+   },
+   {
+    "say": "The White Nile starts near Lake Victoria, about one thousand one hundred meters above the sea.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Victoria",
+      "lat": -1.0,
+      "lon": 33.0
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛰️",
+      "at": "lake victoria",
+      "word": "Victoria",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "~1,130 m",
+     "unit": "Lake Victoria, above sea level"
+    },
+    "view": {
+     "lat": -1,
+     "lon": 33,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "The Blue Nile rises in Ethiopia at Lake Tana, even higher, at about one thousand eight hundred meters.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Tana",
+      "lat": 11.6,
+      "lon": 37.3
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏔️",
+      "at": "lake tana",
+      "word": "Ethiopia",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 11.6,
+     "lon": 37.3,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "The two meet in Khartoum, Sudan, then flow together through the desert.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Khartoum",
+      "lat": 15.6,
+      "lon": 32.55
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏜️",
+      "at": "khartoum",
+      "word": "desert",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 15.6,
+     "lon": 32.55,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "The sea is at zero meters, so the whole river runs downhill to the Mediterranean.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Nile Delta",
+      "lat": 31.0,
+      "lon": 31.0
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "nile delta",
+      "word": "Mediterranean",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 30.5,
+     "lon": 31,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Name another big river that flows north. Comment your answer!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Egypt",
+      "flag": "eg"
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0.43,
+        33.2
+       ],
+       [
+        4.0,
+        31.6
+       ],
+       [
+        9.5,
+        31.7
+       ],
+       [
+        15.6,
+        32.55
+       ],
+       [
+        18.0,
+        33.9
+       ],
+       [
+        22.0,
+        31.4
+       ],
+       [
+        24.09,
+        32.9
+       ],
+       [
+        30.04,
+        31.24
+       ],
+       [
+        31.2,
+        31.0
+       ]
+      ],
+      "label": "NILE",
+      "color": "cyan",
+      "delay": 0.3,
+      "draw": 1.5
+     }
+    ],
+    "view": {
+     "lat": 18,
+     "lon": 31,
+     "span_deg": 40
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Does One Lake Hold 20% of Fresh Water?",
+  "title": "ONE LAKE HOLDS|20% OF FRESH WATER",
+  "teaser": "Bigger than Belgium",
+  "caption": "Lake Baikal holds about 20% of Earth's unfrozen surface fresh water. #geography #baikal #russia #lakes #didyouknow",
+  "ask": "BAIKAL OR TRENCH?",
+  "scenes": [
+   {
+    "say": "One lake in Siberia holds about one fifth of all unfrozen fresh water on Earth's surface.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     },
+     {
+      "type": "point",
+      "name": "Lake Baikal",
+      "lat": 53.5,
+      "lon": 108.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "💧",
+      "at": "lake baikal",
+      "word": "fresh",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 58,
+     "lon": 100,
+     "span_deg": 70
+    }
+   },
+   {
+    "say": "It is shaped like a giant crescent, more than six hundred kilometers long.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Baikal",
+      "lat": 53.5,
+      "lon": 108.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌙",
+      "at": "lake baikal",
+      "word": "crescent",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 53.5,
+     "lon": 108.2,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "And it is deep: one thousand six hundred forty two meters at its deepest point.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Baikal",
+      "lat": 53.5,
+      "lon": 108.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "lake baikal",
+      "word": "deep",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "1,642 m",
+     "unit": "deepest lake on Earth"
+    },
+    "view": {
+     "lat": 53.5,
+     "lon": 108.2,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "That is more than a full mile straight down, the deepest lake on the planet.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Baikal",
+      "lat": 53.5,
+      "lon": 108.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏆",
+      "at": "lake baikal",
+      "word": "deepest",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 53.5,
+     "lon": 108.2,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "It is also about twenty five million years old, the oldest lake on Earth.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Baikal",
+      "lat": 53.5,
+      "lon": 108.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⏳",
+      "at": "lake baikal",
+      "word": "oldest",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 53.5,
+     "lon": 108.2,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "Its volume roughly equals all five Great Lakes of North America combined.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Baikal",
+      "lat": 53.5,
+      "lon": 108.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "lake baikal",
+      "word": "volume",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 53.5,
+     "lon": 108.2,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "Together, that is twenty percent of the world's unfrozen surface fresh water, in one place.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Baikal",
+      "lat": 53.5,
+      "lon": 108.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "💧",
+      "at": "lake baikal",
+      "word": "twenty",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "20%",
+     "unit": "of unfrozen surface fresh water"
+    },
+    "view": {
+     "lat": 53.5,
+     "lon": 108.2,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "Lake Baikal or the Mariana Trench: which would you rather explore? Comment A or B!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     },
+     {
+      "type": "point",
+      "name": "Lake Baikal",
+      "lat": 53.5,
+      "lon": 108.2
+     }
+    ],
+    "view": {
+     "lat": 58,
+     "lon": 100,
+     "span_deg": 70
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Which Island Changes Countries Every 6 Months?",
+  "title": "AN ISLAND THAT|CHANGES COUNTRIES",
+  "teaser": "Every six months",
+  "caption": "Pheasant Island belongs to France for six months, then to Spain for six. #geography #france #spain #borders #didyouknow",
+  "ask": "NAME ANOTHER SHARED PLACE",
+  "scenes": [
+   {
+    "say": "One tiny island belongs to France for six months, then Spain for the next six.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pheasant Island",
+      "lat": 43.3425,
+      "lon": -1.7885
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏝️",
+      "at": "pheasant island",
+      "word": "island",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 43.34,
+     "lon": -1.79,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "It sits in the Bidasoa River, right on the border between France and Spain.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "France",
+      "flag": "fr"
+     },
+     {
+      "type": "country",
+      "admin": "Spain",
+      "flag": "es"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇫🇷",
+      "at": "france",
+      "word": "France",
+      "dx": -100
+     },
+     {
+      "emoji": "🇪🇸",
+      "at": "spain",
+      "word": "Spain",
+      "dx": 100
+     }
+    ],
+    "view": {
+     "lat": 43.5,
+     "lon": -1.8,
+     "span_deg": 8
+    }
+   },
+   {
+    "say": "The island is only about two hundred meters long and forty wide.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pheasant Island",
+      "lat": 43.3425,
+      "lon": -1.7885
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "pheasant island",
+      "word": "meters",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "~200 m",
+     "unit": "length of the island"
+    },
+    "view": {
+     "lat": 43.34,
+     "lon": -1.79,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "In sixteen fifty nine, the Treaty of the Pyrenees was negotiated right on this island.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pheasant Island",
+      "lat": 43.3425,
+      "lon": -1.7885
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📜",
+      "at": "pheasant island",
+      "word": "Treaty",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 43.34,
+     "lon": -1.79,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "France and Spain agreed to share it, a rare arrangement called a condominium.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pheasant Island",
+      "lat": 43.3425,
+      "lon": -1.7885
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🤝",
+      "at": "pheasant island",
+      "word": "share",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 43.34,
+     "lon": -1.79,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "France governs from February to July, and Spain from August to January.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pheasant Island",
+      "lat": 43.3425,
+      "lon": -1.7885
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📅",
+      "at": "pheasant island",
+      "word": "February",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 43.34,
+     "lon": -1.79,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "Naval officers act as governors, and nobody lives on the island.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pheasant Island",
+      "lat": 43.3425,
+      "lon": -1.7885
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⚓",
+      "at": "pheasant island",
+      "word": "officers",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 43.34,
+     "lon": -1.79,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "Name another place shared by two countries. Comment your best one!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "France",
+      "flag": "fr"
+     },
+     {
+      "type": "country",
+      "admin": "Spain",
+      "flag": "es"
+     }
+    ],
+    "view": {
+     "lat": 43.5,
+     "lon": -1.8,
+     "span_deg": 8
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Is the Atacama the Driest Desert?",
+  "title": "THE DRIEST DESERT|ON EARTH",
+  "teaser": "NASA tests Mars gear",
+  "caption": "The Atacama is the driest non-polar desert. Three forces explain why. #geography #atacama #chile #desert #didyouknow",
+  "ask": "ATACAMA OR AMAZON?",
+  "scenes": [
+   {
+    "say": "Scientists test Mars equipment in this desert because it is so dry.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Chile",
+      "flag": "cl"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🪐",
+      "at": "chile",
+      "word": "Mars",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -23,
+     "lon": -69,
+     "span_deg": 22
+    }
+   },
+   {
+    "say": "The Atacama runs along the Pacific coast of northern Chile, between the ocean and the Andes.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atacama Desert",
+      "lat": -24.5,
+      "lon": -69.25
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏜️",
+      "at": "atacama desert",
+      "word": "Atacama",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -23,
+     "lon": -70,
+     "span_deg": 18
+    }
+   },
+   {
+    "say": "First, the cold Humboldt Current flows north along the coast and chills the air above the sea.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atacama Desert",
+      "lat": -24.5,
+      "lon": -69.25
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧊",
+      "at": "atacama desert",
+      "word": "cold",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       -38,
+       -79
+      ],
+      "to": [
+       -14,
+       -77
+      ],
+      "label": "HUMBOLDT CURRENT",
+      "color": "cyan",
+      "delay": 0.6,
+      "draw": 2.0
+     }
+    ],
+    "view": {
+     "lat": -24,
+     "lon": -76,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "Cold air holds little moisture, so clouds form but rain rarely falls on the coast.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atacama Desert",
+      "lat": -24.5,
+      "lon": -69.25
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "☁️",
+      "at": "atacama desert",
+      "word": "clouds",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -24,
+     "lon": -72,
+     "span_deg": 22
+    }
+   },
+   {
+    "say": "Second, a zone of sinking dry air sits over this latitude, blocking storms.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atacama Desert",
+      "lat": -24.5,
+      "lon": -69.25
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⬇️",
+      "at": "atacama desert",
+      "word": "sinking",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -24,
+     "lon": -70,
+     "span_deg": 40
+    }
+   },
+   {
+    "say": "Third, the Andes block rain clouds coming from the Amazon in the east.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atacama Desert",
+      "lat": -24.5,
+      "lon": -69.25
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛰️",
+      "at": "atacama desert",
+      "word": "Andes",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       -20,
+       -52
+      ],
+      "to": [
+       -21,
+       -66
+      ],
+      "label": "BLOCKED",
+      "color": "orange",
+      "delay": 0.6,
+      "draw": 1.8
+     }
+    ],
+    "view": {
+     "lat": -22,
+     "lon": -64,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "It is the driest desert outside the poles, with some places getting almost no rain at all.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Yungay",
+      "lat": -24.1,
+      "lon": -69.9
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌵",
+      "at": "yungay",
+      "word": "driest",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -24,
+     "lon": -70,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "Atacama or Amazon: which would you survive a week in? Comment A or B!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Chile",
+      "flag": "cl"
+     }
+    ],
+    "view": {
+     "lat": -23,
+     "lon": -69,
+     "span_deg": 22
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Is the Pacific Bigger Than All Land?",
+  "title": "THE PACIFIC IS|BIGGER THAN LAND",
+  "teaser": "All continents combined",
+  "caption": "The Pacific Ocean is larger than all of Earth's land combined. #geography #pacific #ocean #maps #didyouknow",
+  "ask": "WHICH OCEAN IS #2?",
+  "scenes": [
+   {
+    "say": "One ocean is bigger than all the land on Earth put together.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pacific Ocean",
+      "lat": 0,
+      "lon": -150
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "pacific ocean",
+      "word": "ocean",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": -150,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Many world maps cut the Pacific in two, so it looks smaller than it really is.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pacific Ocean",
+      "lat": 0,
+      "lon": -150
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "✂️",
+      "at": "pacific ocean",
+      "word": "cut",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": -150,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "In reality, the Pacific covers more than one hundred fifty five million square kilometers.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pacific Ocean",
+      "lat": 0,
+      "lon": -150
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "pacific ocean",
+      "word": "Pacific",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "155 million km²",
+     "unit": "Pacific Ocean, NOAA"
+    },
+    "view": {
+     "lat": 0,
+     "lon": -150,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "All the land on Earth adds up to about one hundred forty nine million.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Eurasia",
+      "lat": 50,
+      "lon": 85
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌍",
+      "at": "eurasia",
+      "word": "land",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "149 million km²",
+     "unit": "all land on Earth"
+    },
+    "view": {
+     "lat": 30,
+     "lon": 100,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "So the Pacific alone is larger than every continent combined.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pacific Ocean",
+      "lat": 0,
+      "lon": -150
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🤯",
+      "at": "pacific ocean",
+      "word": "larger",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": -150,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "It stretches from Asia and Australia all the way to the Americas.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pacific Ocean",
+      "lat": 0,
+      "lon": -150
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧭",
+      "at": "pacific ocean",
+      "word": "stretches",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       0,
+       125
+      ],
+      "to": [
+       0,
+       280
+      ],
+      "label": "ASIA TO AMERICAS",
+      "color": "gold",
+      "delay": 0.6,
+      "draw": 2.4
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": -150,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Its deepest point, the Mariana Trench, reaches almost eleven kilometers down.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Mariana Trench",
+      "lat": 11.37,
+      "lon": 142.59
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🤿",
+      "at": "mariana trench",
+      "word": "Mariana",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 11.4,
+     "lon": 142.6,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "Which ocean is the second largest? Comment your guess!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Pacific Ocean",
+      "lat": 0,
+      "lon": -150
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": -150,
+     "span_deg": 140
+    }
+   }
+  ],
+  "center_lon": 180
+ },
+ {
+  "topic": "Why Do 56% of Indonesians Live on One Island?",
+  "title": "56% OF A COUNTRY|LIVES ON ONE ISLAND",
+  "teaser": "Only 7% of the land",
+  "caption": "More than half of Indonesia's people live on Java, about 7% of its land. #geography #indonesia #java #population #didyouknow",
+  "ask": "JAVA OR SUMATRA?",
+  "scenes": [
+   {
+    "say": "More than half of Indonesia's people live on just seven percent of its land.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Indonesia",
+      "flag": "id"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "👥",
+      "at": "indonesia",
+      "word": "people",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -2,
+     "lon": 118,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "That island is Java, home to one hundred fifty one point six million people.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Java",
+      "lat": -7.5,
+      "lon": 110
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏝️",
+      "at": "java",
+      "word": "Java",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "151.6 million",
+     "unit": "people on Java, 2020 census"
+    },
+    "view": {
+     "lat": -7.5,
+     "lon": 110,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "In twenty twenty, Java held fifty six point one percent of the whole population.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Java",
+      "lat": -7.5,
+      "lon": 110
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📊",
+      "at": "java",
+      "word": "percent",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "56.1%",
+     "unit": "of Indonesia's people"
+    },
+    "view": {
+     "lat": -7.5,
+     "lon": 110,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "But Java is only about the size of England.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Java",
+      "lat": -7.5,
+      "lon": 110
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "java",
+      "word": "England",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -7.5,
+     "lon": 110,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "Rich volcanic soil and centuries of farming pulled people to Java.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Java",
+      "lat": -7.5,
+      "lon": 110
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌋",
+      "at": "java",
+      "word": "volcanic",
+      "dy": 110
+     },
+     {
+      "emoji": "🌾",
+      "at": "java",
+      "word": "farming",
+      "dy": 110,
+      "dx": 140
+     }
+    ],
+    "view": {
+     "lat": -7.5,
+     "lon": 110,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "Jakarta alone has about ten million people, and its metro area is far bigger.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Jakarta",
+      "lat": -6.2,
+      "lon": 106.8
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏙️",
+      "at": "jakarta",
+      "word": "Jakarta",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -6.5,
+     "lon": 107.5,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "Meanwhile, Kalimantan and Papua have very few people per square kilometer.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Kalimantan",
+      "lat": -0.5,
+      "lon": 114
+     },
+     {
+      "type": "point",
+      "name": "Papua",
+      "lat": -4.3,
+      "lon": 138.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌳",
+      "at": "kalimantan",
+      "word": "Kalimantan",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -3,
+     "lon": 125,
+     "span_deg": 60
+    }
+   },
+   {
+    "say": "Java or Sumatra: where would you live? Comment J or S!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Java",
+      "lat": -7.5,
+      "lon": 110
+     },
+     {
+      "type": "point",
+      "name": "Sumatra",
+      "lat": -0.6,
+      "lon": 101.5
+     }
+    ],
+    "view": {
+     "lat": -4,
+     "lon": 106,
+     "span_deg": 25
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Which Government Sits the Highest?",
+  "title": "THE HIGHEST SEAT|OF GOVERNMENT",
+  "teaser": "3,640 meters up",
+  "caption": "La Paz, Bolivia's seat of government, sits about 3,640 m above sea level. #geography #bolivia #lapaz #andes #didyouknow",
+  "ask": "HIGHEST PLACE YOU'VE BEEN?",
+  "scenes": [
+   {
+    "say": "At this altitude visitors get dizzy. And a whole government works here.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Bolivia",
+      "flag": "bo"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "😵",
+      "at": "bolivia",
+      "word": "dizzy",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -17,
+     "lon": -65,
+     "span_deg": 20
+    }
+   },
+   {
+    "say": "It is La Paz, Bolivia, the highest seat of government of any sovereign country.",
+    "show": [
+     {
+      "type": "point",
+      "name": "La Paz",
+      "lat": -16.5,
+      "lon": -68.15
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏙️",
+      "at": "la paz",
+      "word": "highest",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -16.5,
+     "lon": -68,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "The city sits at about three thousand six hundred forty meters above sea level.",
+    "show": [
+     {
+      "type": "point",
+      "name": "La Paz",
+      "lat": -16.5,
+      "lon": -68.15
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "la paz",
+      "word": "meters",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "3,640 m",
+     "unit": "above sea level"
+    },
+    "view": {
+     "lat": -16.5,
+     "lon": -68,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "That is higher than Europe's highest railway station, Jungfraujoch.",
+    "show": [
+     {
+      "type": "point",
+      "name": "La Paz",
+      "lat": -16.5,
+      "lon": -68.15
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🚂",
+      "at": "la paz",
+      "word": "railway",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -16.5,
+     "lon": -68,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "It is tucked into a deep Andean canyon, with the snowy Illimani peak towering above.",
+    "show": [
+     {
+      "type": "point",
+      "name": "La Paz",
+      "lat": -16.5,
+      "lon": -68.15
+     },
+     {
+      "type": "point",
+      "name": "Illimani",
+      "lat": -16.64,
+      "lon": -67.8
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏔️",
+      "at": "illimani",
+      "word": "Illimani",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -16.5,
+     "lon": -68,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "Officially, Bolivia has two capitals: Sucre is constitutional, La Paz is the seat of government.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sucre",
+      "lat": -19.03,
+      "lon": -65.26
+     },
+     {
+      "type": "point",
+      "name": "La Paz",
+      "lat": -16.5,
+      "lon": -68.15
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏛️",
+      "at": "sucre",
+      "word": "Sucre",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -17.8,
+     "lon": -66.6,
+     "span_deg": 8
+    }
+   },
+   {
+    "say": "Above La Paz, the city of El Alto climbs to about four thousand meters.",
+    "show": [
+     {
+      "type": "point",
+      "name": "La Paz",
+      "lat": -16.5,
+      "lon": -68.15
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⬆️",
+      "at": "la paz",
+      "word": "climbs",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -16.5,
+     "lon": -68,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "What is the highest place you have ever visited? Comment it!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Bolivia",
+      "flag": "bo"
+     }
+    ],
+    "view": {
+     "lat": -17,
+     "lon": -65,
+     "span_deg": 20
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Does Norway Have So Many Fjords?",
+  "title": "NORWAY'S FJORDS|WERE CARVED BY ICE",
+  "teaser": "Coast: 100,000 km",
+  "caption": "Glaciers carved Norway's fjords, then the sea flooded them. #geography #norway #fjords #glaciers #didyouknow",
+  "ask": "SOGNE OR GEIRANGER?",
+  "scenes": [
+   {
+    "say": "Norway's coast looks like it was cut by a giant claw. What did that?",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Norway",
+      "flag": "no"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇳🇴",
+      "at": "norway",
+      "word": "coast",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 62,
+     "lon": 8,
+     "span_deg": 16
+    }
+   },
+   {
+    "say": "Counting fjords and islands, the coastline is about one hundred thousand kilometers long.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Norway",
+      "flag": "no"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "norway",
+      "word": "coastline",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "~100,000 km",
+     "unit": "coastline incl. fjords and islands"
+    },
+    "view": {
+     "lat": 65,
+     "lon": 14,
+     "span_deg": 24
+    }
+   },
+   {
+    "say": "That is two and a half times around Earth's equator.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Norway",
+      "flag": "no"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌍",
+      "at": "norway",
+      "word": "equator",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 65,
+     "lon": 14,
+     "span_deg": 24
+    }
+   },
+   {
+    "say": "Ice ages covered Norway with thick glaciers, and ice flowed slowly down river valleys.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Jostedalsbreen",
+      "lat": 61.7,
+      "lon": 6.9
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧊",
+      "at": "jostedalsbreen",
+      "word": "glaciers",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 62,
+     "lon": 7.5,
+     "span_deg": 9
+    }
+   },
+   {
+    "say": "The moving ice carved those valleys deeper and wider, far below today's sea level.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sognefjord",
+      "lat": 61.1,
+      "lon": 6.6
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛏️",
+      "at": "sognefjord",
+      "word": "carved",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 61.4,
+     "lon": 6.8,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "When the ice melted, the sea rushed in and flooded the valleys. Those are fjords.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sognefjord",
+      "lat": 61.1,
+      "lon": 6.6
+     },
+     {
+      "type": "point",
+      "name": "Geirangerfjord",
+      "lat": 62.1,
+      "lon": 7.2
+     },
+     {
+      "type": "point",
+      "name": "Hardangerfjord",
+      "lat": 60.2,
+      "lon": 6.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "sognefjord",
+      "word": "flooded",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       61.3,
+       3.5
+      ],
+      "to": [
+       61.1,
+       6.5
+      ],
+      "label": "",
+      "color": "cyan",
+      "delay": 0.5,
+      "draw": 1.5
+     },
+     {
+      "type": "arrow",
+      "from": [
+       62.3,
+       4.2
+      ],
+      "to": [
+       62.1,
+       7.0
+      ],
+      "label": "",
+      "color": "cyan",
+      "delay": 0.9,
+      "draw": 1.5
+     }
+    ],
+    "view": {
+     "lat": 61.4,
+     "lon": 6.8,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Sognefjord, the longest, reaches two hundred five kilometers inland and is over a kilometer deep.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sognefjord",
+      "lat": 61.1,
+      "lon": 6.6
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "sognefjord",
+      "word": "inland",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "205 km",
+     "unit": "Sognefjord, Norway's longest"
+    },
+    "view": {
+     "lat": 61.2,
+     "lon": 6.5,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Sogne or Geiranger: which fjord would you sail first? Comment S or G!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sognefjord",
+      "lat": 61.1,
+      "lon": 6.6
+     },
+     {
+      "type": "point",
+      "name": "Geirangerfjord",
+      "lat": 62.1,
+      "lon": 7.2
+     }
+    ],
+    "view": {
+     "lat": 61.6,
+     "lon": 6.9,
+     "span_deg": 6
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Is So Much of the Netherlands Below Sea Level?",
+  "title": "A QUARTER OF A COUNTRY|BELOW SEA LEVEL",
+  "teaser": "Millions live there",
+  "caption": "About 26% of the Netherlands lies below sea level, protected by dikes, dunes and pumps. #geography #netherlands #water #engineering #didyouknow",
+  "ask": "LIVE BELOW SEA LEVEL?",
+  "scenes": [
+   {
+    "say": "A quarter of this country is below sea level, and millions of people live there.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Netherlands",
+      "flag": "nl"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "netherlands",
+      "word": "below",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 52.2,
+     "lon": 5.3,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "About twenty six percent of the Netherlands lies below sea level.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Netherlands",
+      "flag": "nl"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📉",
+      "at": "netherlands",
+      "word": "percent",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "26%",
+     "unit": "of the country below sea level"
+    },
+    "view": {
+     "lat": 52.2,
+     "lon": 5.3,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "The lowest point is almost seven meters below sea level.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lowest point",
+      "lat": 51.97,
+      "lon": 4.62
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⬇️",
+      "at": "lowest point",
+      "word": "lowest",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 52,
+     "lon": 4.6,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "Much of it was once sea or marsh. Dutch engineers built dikes and pumped the water out.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Netherlands",
+      "flag": "nl"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧱",
+      "at": "netherlands",
+      "word": "dikes",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 52.2,
+     "lon": 5.3,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Land reclaimed this way is called a polder, and the Netherlands has thousands of them.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Netherlands",
+      "flag": "nl"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🚰",
+      "at": "netherlands",
+      "word": "polder",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 52.2,
+     "lon": 5.3,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Flevoland, a whole province, was built from the seabed in the nineteen fifties and sixties.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Flevoland",
+      "lat": 52.5,
+      "lon": 5.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏗️",
+      "at": "flevoland",
+      "word": "province",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 52.5,
+     "lon": 5.5,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "A storm flood in nineteen fifty three killed one thousand eight hundred thirty six people. The Delta Works followed.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Zeeland",
+      "lat": 51.5,
+      "lon": 3.8
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "zeeland",
+      "word": "flood",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 51.7,
+     "lon": 4,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "Would you live below sea level? Comment yes or never!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Netherlands",
+      "flag": "nl"
+     }
+    ],
+    "view": {
+     "lat": 52.2,
+     "lon": 5.3,
+     "span_deg": 7
+    }
+   }
+  ]
+ },
+ {
+  "topic": "What Is the Coldest Place Where People Live?",
+  "title": "THE COLDEST TOWN|WHERE PEOPLE LIVE",
+  "teaser": "Minus 67.7 degrees",
+  "caption": "Oymyakon in Siberia recorded −67.7°C. About 500 people live there. #geography #siberia #oymyakon #cold #didyouknow",
+  "ask": "YOUR LIMIT IN °C?",
+  "scenes": [
+   {
+    "say": "Minus sixty seven point seven degrees. And people live here all year.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🥶",
+      "at": "russia",
+      "word": "Minus",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 62,
+     "lon": 120,
+     "span_deg": 70
+    }
+   },
+   {
+    "say": "This is Oymyakon, a village in Russia's Sakha Republic, deep in northeastern Siberia.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Oymyakon",
+      "lat": 63.46,
+      "lon": 142.79
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📍",
+      "at": "oymyakon",
+      "word": "Oymyakon",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 63.5,
+     "lon": 142.8,
+     "span_deg": 18
+    }
+   },
+   {
+    "say": "In nineteen thirty three, it recorded minus sixty seven point seven degrees Celsius.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Oymyakon",
+      "lat": 63.46,
+      "lon": 142.79
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌡️",
+      "at": "oymyakon",
+      "word": "recorded",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "−67.7°C",
+     "unit": "reported low, 1933"
+    },
+    "view": {
+     "lat": 63.5,
+     "lon": 142.8,
+     "span_deg": 18
+    }
+   },
+   {
+    "say": "That is about fifty degrees colder than a typical freezer.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Oymyakon",
+      "lat": 63.46,
+      "lon": 142.79
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧊",
+      "at": "oymyakon",
+      "word": "freezer",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 63.5,
+     "lon": 142.8,
+     "span_deg": 18
+    }
+   },
+   {
+    "say": "Only about five hundred people live there, where it stays freezing for much of the year.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Oymyakon",
+      "lat": 63.46,
+      "lon": 142.79
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "👥",
+      "at": "oymyakon",
+      "word": "people",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 63.5,
+     "lon": 142.8,
+     "span_deg": 18
+    }
+   },
+   {
+    "say": "Why so cold? It is far from any ocean, and cold air sinks and pools in the valley.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Oymyakon",
+      "lat": 63.46,
+      "lon": 142.79
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧭",
+      "at": "oymyakon",
+      "word": "ocean",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 63.5,
+     "lon": 142.8,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "In summer, highs can top thirty degrees, a swing of almost one hundred degrees.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Oymyakon",
+      "lat": 63.46,
+      "lon": 142.79
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "☀️",
+      "at": "oymyakon",
+      "word": "summer",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 63.5,
+     "lon": 142.8,
+     "span_deg": 18
+    }
+   },
+   {
+    "say": "What is your limit? Comment the coldest temperature you could handle!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Russia",
+      "flag": "ru"
+     }
+    ],
+    "view": {
+     "lat": 62,
+     "lon": 120,
+     "span_deg": 70
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Which Country Is in All Four Hemispheres?",
+  "title": "ONE COUNTRY IN|ALL FOUR HEMISPHERES",
+  "teaser": "Can you find it?",
+  "caption": "Kiribati lies in all four hemispheres of Earth. #geography #kiribati #pacific #maps #didyouknow",
+  "ask": "FIND KIRIBATI ON A MAP",
+  "scenes": [
+   {
+    "say": "Only one country on Earth lies in all four hemispheres. Can you find it?",
+    "show": [
+     {
+      "type": "point",
+      "name": "Tarawa",
+      "lat": 1.45,
+      "lon": 173.0
+     },
+     {
+      "type": "point",
+      "name": "Kiritimati",
+      "lat": 1.87,
+      "lon": -157.4
+     },
+     {
+      "type": "point",
+      "name": "Kanton",
+      "lat": -2.81,
+      "lon": -171.67
+     },
+     {
+      "type": "point",
+      "name": "Banaba",
+      "lat": -0.85,
+      "lon": 169.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "❓",
+      "at": "tarawa",
+      "word": "find",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 180,
+     "span_deg": 120
+    }
+   },
+   {
+    "say": "Kiribati is a Pacific nation of thirty three islands, scattered across a huge area of ocean.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Tarawa",
+      "lat": 1.45,
+      "lon": 173.0
+     },
+     {
+      "type": "point",
+      "name": "Kiritimati",
+      "lat": 1.87,
+      "lon": -157.4
+     },
+     {
+      "type": "point",
+      "name": "Kanton",
+      "lat": -2.81,
+      "lon": -171.67
+     },
+     {
+      "type": "point",
+      "name": "Banaba",
+      "lat": -0.85,
+      "lon": 169.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇰🇮",
+      "at": "tarawa",
+      "word": "Kiribati",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 180,
+     "span_deg": 120
+    }
+   },
+   {
+    "say": "Its ocean territory covers more than three million square kilometers, about the size of India.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Tarawa",
+      "lat": 1.45,
+      "lon": 173.0
+     },
+     {
+      "type": "point",
+      "name": "Kiritimati",
+      "lat": 1.87,
+      "lon": -157.4
+     },
+     {
+      "type": "point",
+      "name": "Kanton",
+      "lat": -2.81,
+      "lon": -171.67
+     },
+     {
+      "type": "point",
+      "name": "Banaba",
+      "lat": -0.85,
+      "lon": 169.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "kiritimati",
+      "word": "ocean",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "3.4 million km²",
+     "unit": "ocean territory"
+    },
+    "view": {
+     "lat": 0,
+     "lon": 180,
+     "span_deg": 120
+    }
+   },
+   {
+    "say": "The equator runs straight through it, so some islands are north and others south.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Tarawa",
+      "lat": 1.45,
+      "lon": 173.0
+     },
+     {
+      "type": "point",
+      "name": "Kiritimati",
+      "lat": 1.87,
+      "lon": -157.4
+     },
+     {
+      "type": "point",
+      "name": "Kanton",
+      "lat": -2.81,
+      "lon": -171.67
+     },
+     {
+      "type": "point",
+      "name": "Banaba",
+      "lat": -0.85,
+      "lon": 169.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌍",
+      "at": "tarawa",
+      "word": "equator",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0,
+        120
+       ],
+       [
+        0,
+        240
+       ]
+      ],
+      "label": "EQUATOR",
+      "color": "red",
+      "delay": 0.6,
+      "draw": 1.6
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 180,
+     "span_deg": 120
+    }
+   },
+   {
+    "say": "The one hundred eightieth meridian also crosses it, putting islands in the east and the west.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Tarawa",
+      "lat": 1.45,
+      "lon": 173.0
+     },
+     {
+      "type": "point",
+      "name": "Kiritimati",
+      "lat": 1.87,
+      "lon": -157.4
+     },
+     {
+      "type": "point",
+      "name": "Kanton",
+      "lat": -2.81,
+      "lon": -171.67
+     },
+     {
+      "type": "point",
+      "name": "Banaba",
+      "lat": -0.85,
+      "lon": 169.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧭",
+      "at": "kanton",
+      "word": "meridian",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -40,
+        180
+       ],
+       [
+        40,
+        180
+       ]
+      ],
+      "label": "180° MERIDIAN",
+      "color": "cyan",
+      "delay": 0.6,
+      "draw": 1.6
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 180,
+     "span_deg": 120
+    }
+   },
+   {
+    "say": "That puts Kiribati in the northern, southern, eastern and western hemispheres all at once.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Tarawa",
+      "lat": 1.45,
+      "lon": 173.0
+     },
+     {
+      "type": "point",
+      "name": "Kiritimati",
+      "lat": 1.87,
+      "lon": -157.4
+     },
+     {
+      "type": "point",
+      "name": "Kanton",
+      "lat": -2.81,
+      "lon": -171.67
+     },
+     {
+      "type": "point",
+      "name": "Banaba",
+      "lat": -0.85,
+      "lon": 169.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "4️⃣",
+      "at": "tarawa",
+      "word": "hemispheres",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 180,
+     "span_deg": 120
+    }
+   },
+   {
+    "say": "In nineteen ninety five, it even moved the date line, so the whole country shares one day.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Tarawa",
+      "lat": 1.45,
+      "lon": 173.0
+     },
+     {
+      "type": "point",
+      "name": "Kiritimati",
+      "lat": 1.87,
+      "lon": -157.4
+     },
+     {
+      "type": "point",
+      "name": "Kanton",
+      "lat": -2.81,
+      "lon": -171.67
+     },
+     {
+      "type": "point",
+      "name": "Banaba",
+      "lat": -0.85,
+      "lon": 169.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📅",
+      "at": "kiritimati",
+      "word": "date",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 180,
+     "span_deg": 120
+    }
+   },
+   {
+    "say": "Could you find Kiribati on a blank map? Comment where you would look!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Tarawa",
+      "lat": 1.45,
+      "lon": 173.0
+     },
+     {
+      "type": "point",
+      "name": "Kiritimati",
+      "lat": 1.87,
+      "lon": -157.4
+     },
+     {
+      "type": "point",
+      "name": "Kanton",
+      "lat": -2.81,
+      "lon": -171.67
+     },
+     {
+      "type": "point",
+      "name": "Banaba",
+      "lat": -0.85,
+      "lon": 169.5
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 180,
+     "span_deg": 120
+    }
+   }
+  ],
+  "center_lon": 180
+ },
+ {
+  "topic": "Why Do Three Countries Share Borneo?",
+  "title": "ONE ISLAND|THREE COUNTRIES",
+  "teaser": "One is tiny",
+  "caption": "Borneo is shared by Indonesia, Malaysia and Brunei. #geography #borneo #borders #asia #didyouknow",
+  "ask": "WHICH SHARE SURPRISED YOU?",
+  "scenes": [
+   {
+    "say": "One island, three flags. And one of those countries is tiny.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Borneo",
+      "lat": 0.5,
+      "lon": 114
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏝️",
+      "at": "borneo",
+      "word": "island",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 1,
+     "lon": 114,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "This is Borneo, the third largest island on Earth, about seven hundred forty three thousand square kilometers.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Borneo",
+      "lat": 0.5,
+      "lon": 114
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "borneo",
+      "word": "third",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "743,000 km²",
+     "unit": "Borneo, 3rd largest island"
+    },
+    "view": {
+     "lat": 1,
+     "lon": 114,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "Indonesia holds about three quarters of it, the southern and central part called Kalimantan.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Kalimantan",
+      "lat": -1,
+      "lon": 114
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇮🇩",
+      "at": "kalimantan",
+      "word": "Indonesia",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 114,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "Malaysia owns the north, in Sarawak and Sabah, about one quarter of the island.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sarawak",
+      "lat": 2.5,
+      "lon": 113
+     },
+     {
+      "type": "point",
+      "name": "Sabah",
+      "lat": 5.3,
+      "lon": 117
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇲🇾",
+      "at": "sarawak",
+      "word": "Malaysia",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 4,
+     "lon": 115,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "And between them sits Brunei, a rich little country on the northern coast.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Brunei",
+      "flag": "bn"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇧🇳",
+      "at": "brunei",
+      "word": "Brunei",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 4.6,
+     "lon": 114.7,
+     "span_deg": 4
+    }
+   },
+   {
+    "say": "Brunei is under one percent of the island, yet it is bigger than Luxembourg.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Brunei",
+      "flag": "bn"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "brunei",
+      "word": "bigger",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 4.6,
+     "lon": 114.7,
+     "span_deg": 4
+    }
+   },
+   {
+    "say": "The borders mostly follow the mountain watershed, set in colonial times by the British and Dutch.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Borneo",
+      "lat": 0.5,
+      "lon": 114
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📜",
+      "at": "borneo",
+      "word": "colonial",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 1,
+     "lon": 114,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "Which share surprised you most: Indonesia, Malaysia or Brunei? Comment it!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Borneo",
+      "lat": 0.5,
+      "lon": 114
+     }
+    ],
+    "view": {
+     "lat": 1,
+     "lon": 114,
+     "span_deg": 14
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Is the Caspian Sea Really a Sea?",
+  "title": "THE SEA THAT'S|REALLY A LAKE",
+  "teaser": "Five countries share it",
+  "caption": "The Caspian Sea has no natural outlet to the ocean. Sea or lake? #geography #caspiansea #maps #earth #didyouknow",
+  "ask": "SEA OR LAKE?",
+  "scenes": [
+   {
+    "say": "This sea has no connection to any ocean. So what is it?",
+    "show": [
+     {
+      "type": "point",
+      "name": "Caspian Sea",
+      "lat": 41.5,
+      "lon": 50.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "caspian sea",
+      "word": "sea",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 41,
+     "lon": 51,
+     "span_deg": 24
+    }
+   },
+   {
+    "say": "The Caspian touches five countries: Russia, Kazakhstan, Turkmenistan, Iran and Azerbaijan.",
+    "show": [
+     {
+      "type": "group",
+      "label": "CASPIAN COUNTRIES",
+      "countries": [
+       "Russia",
+       "Kazakhstan",
+       "Turkmenistan",
+       "Iran",
+       "Azerbaijan"
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌍",
+      "at": "caspian countries",
+      "word": "five",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 42,
+     "lon": 52,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "It covers about three hundred seventy one thousand square kilometers, bigger than Germany.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Caspian Sea",
+      "lat": 41.5,
+      "lon": 50.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "caspian sea",
+      "word": "Germany",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "371,000 km²",
+     "unit": "bigger than Germany"
+    },
+    "view": {
+     "lat": 41,
+     "lon": 51,
+     "span_deg": 24
+    }
+   },
+   {
+    "say": "Rivers pour in, mainly the Volga, but there is no natural channel out to the ocean.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Caspian Sea",
+      "lat": 41.5,
+      "lon": 50.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "➡️",
+      "at": "caspian sea",
+      "word": "Volga",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        56.3,
+        44
+       ],
+       [
+        48.7,
+        44.5
+       ],
+       [
+        46.3,
+        48.0
+       ]
+      ],
+      "label": "VOLGA RIVER",
+      "color": "cyan",
+      "delay": 0.6,
+      "draw": 2.0
+     }
+    ],
+    "view": {
+     "lat": 47,
+     "lon": 49,
+     "span_deg": 26
+    }
+   },
+   {
+    "say": "So water can only leave by evaporation, which keeps the Caspian salty.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Caspian Sea",
+      "lat": 41.5,
+      "lon": 50.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "☀️",
+      "at": "caspian sea",
+      "word": "evaporation",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 41,
+     "lon": 51,
+     "span_deg": 24
+    }
+   },
+   {
+    "say": "The water is brackish, about three times less salty than the ocean.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Caspian Sea",
+      "lat": 41.5,
+      "lon": 50.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧂",
+      "at": "caspian sea",
+      "word": "brackish",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 41,
+     "lon": 51,
+     "span_deg": 24
+    }
+   },
+   {
+    "say": "In twenty eighteen, the five countries gave it a special legal status, neither fully sea nor lake.",
+    "show": [
+     {
+      "type": "group",
+      "label": "CASPIAN COUNTRIES",
+      "countries": [
+       "Russia",
+       "Kazakhstan",
+       "Turkmenistan",
+       "Iran",
+       "Azerbaijan"
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⚖️",
+      "at": "caspian countries",
+      "word": "legal",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 42,
+     "lon": 52,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "Sea or lake? Comment what you would call the Caspian!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Caspian Sea",
+      "lat": 41.5,
+      "lon": 50.5
+     }
+    ],
+    "view": {
+     "lat": 41,
+     "lon": 51,
+     "span_deg": 24
+    }
+   }
+  ]
+ },
+ {
+  "topic": "What Is the Tallest Waterfall on Earth?",
+  "title": "THE TALLEST|WATERFALL ON EARTH",
+  "teaser": "Nearly 3 Eiffel Towers",
+  "caption": "Angel Falls in Venezuela is 979 meters tall, the world's tallest waterfall. #geography #angelfalls #venezuela #waterfall #didyouknow",
+  "ask": "YOUR TALLEST WATERFALL?",
+  "scenes": [
+   {
+    "say": "This waterfall is nearly three Eiffel Towers tall. Where on Earth is it?",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Venezuela",
+      "flag": "ve"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🗼",
+      "at": "venezuela",
+      "word": "Eiffel",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 7,
+     "lon": -66,
+     "span_deg": 22
+    }
+   },
+   {
+    "say": "Deep in Venezuela's jungle, inside Canaima National Park, stands Angel Falls.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Angel Falls",
+      "lat": 5.97,
+      "lon": -62.54
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌴",
+      "at": "angel falls",
+      "word": "jungle",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 6,
+     "lon": -63,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "It pours off a flat-topped mountain called Auyán-tepui.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Auyan-tepui",
+      "lat": 5.8,
+      "lon": -62.55
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛰️",
+      "at": "auyan-tepui",
+      "word": "mountain",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 5.9,
+     "lon": -62.5,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "The total height is nine hundred seventy nine meters.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Angel Falls",
+      "lat": 5.97,
+      "lon": -62.54
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "angel falls",
+      "word": "height",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "979 m",
+     "unit": "total height"
+    },
+    "view": {
+     "lat": 6,
+     "lon": -62.5,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "Its longest single drop is eight hundred seven meters, with no break.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Angel Falls",
+      "lat": 5.97,
+      "lon": -62.54
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "💧",
+      "at": "angel falls",
+      "word": "drop",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "807 m",
+     "unit": "longest single drop"
+    },
+    "view": {
+     "lat": 6,
+     "lon": -62.5,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "That is almost twenty times taller than Niagara Falls.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Angel Falls",
+      "lat": 5.97,
+      "lon": -62.54
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🤯",
+      "at": "angel falls",
+      "word": "twenty",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 6,
+     "lon": -62.5,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "Its name comes from Jimmie Angel, an American pilot who flew over it in nineteen thirty three.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Angel Falls",
+      "lat": 5.97,
+      "lon": -62.54
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "✈️",
+      "at": "angel falls",
+      "word": "pilot",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 6,
+     "lon": -62.5,
+     "span_deg": 3
+    }
+   },
+   {
+    "say": "What is the tallest waterfall you have ever seen? Comment it!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Venezuela",
+      "flag": "ve"
+     }
+    ],
+    "view": {
+     "lat": 7,
+     "lon": -66,
+     "span_deg": 22
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Is Lake Titicaca So High?",
+  "title": "A LAKE 3,812 METERS|ABOVE THE SEA",
+  "teaser": "Ships sail up there",
+  "caption": "Lake Titicaca sits 3,812 meters above sea level in the Andes. #geography #titicaca #andes #peru #didyouknow",
+  "ask": "BEACH OR 3,812 M LAKE?",
+  "scenes": [
+   {
+    "say": "Ships sail on a lake more than three and a half kilometers above the sea.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Titicaca",
+      "lat": -15.84,
+      "lon": -69.33
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛵",
+      "at": "lake titicaca",
+      "word": "Ships",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -16,
+     "lon": -69.3,
+     "span_deg": 8
+    }
+   },
+   {
+    "say": "Lake Titicaca lies on the border of Peru and Bolivia, high in the Andes.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Peru",
+      "flag": "pe"
+     },
+     {
+      "type": "country",
+      "admin": "Bolivia",
+      "flag": "bo"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇵🇪",
+      "at": "peru",
+      "word": "Peru",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -15,
+     "lon": -70,
+     "span_deg": 22
+    }
+   },
+   {
+    "say": "Its surface is three thousand eight hundred twelve meters above sea level.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Titicaca",
+      "lat": -15.84,
+      "lon": -69.33
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "lake titicaca",
+      "word": "above",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "3,812 m",
+     "unit": "above sea level"
+    },
+    "view": {
+     "lat": -16,
+     "lon": -69.3,
+     "span_deg": 8
+    }
+   },
+   {
+    "say": "That is higher than Europe's highest railway station, Jungfraujoch.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Titicaca",
+      "lat": -15.84,
+      "lon": -69.33
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🚂",
+      "at": "lake titicaca",
+      "word": "railway",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -16,
+     "lon": -69.3,
+     "span_deg": 8
+    }
+   },
+   {
+    "say": "It lies on the Altiplano, a high plateau between two ranges of the Andes.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Altiplano",
+      "lat": -17,
+      "lon": -68.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛰️",
+      "at": "altiplano",
+      "word": "Andes",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -17,
+     "lon": -68.5,
+     "span_deg": 16
+    }
+   },
+   {
+    "say": "The Andes rose as the Nazca plate pushed under South America, lifting the whole plateau.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Altiplano",
+      "lat": -17,
+      "lon": -68.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌋",
+      "at": "altiplano",
+      "word": "pushed",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       -17,
+       -85
+      ],
+      "to": [
+       -17,
+       -72
+      ],
+      "label": "NAZCA PLATE",
+      "color": "red",
+      "delay": 0.5,
+      "draw": 1.8
+     }
+    ],
+    "view": {
+     "lat": -17,
+     "lon": -72,
+     "span_deg": 26
+    }
+   },
+   {
+    "say": "It is often called the highest navigable lake for large vessels.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Titicaca",
+      "lat": -15.84,
+      "lon": -69.33
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🚢",
+      "at": "lake titicaca",
+      "word": "navigable",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -16,
+     "lon": -69.3,
+     "span_deg": 8
+    }
+   },
+   {
+    "say": "Mountain lake or beach holiday? Comment which one you would pick!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Titicaca",
+      "lat": -15.84,
+      "lon": -69.33
+     }
+    ],
+    "view": {
+     "lat": -16,
+     "lon": -69.3,
+     "span_deg": 8
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Is the Dead Sea So Salty?",
+  "title": "THE SEA WHERE|NOTHING FLOWS OUT",
+  "teaser": "Lowest place on land",
+  "caption": "The Dead Sea has no outlet, so it keeps getting saltier. #geography #deadsea #jordan #israel #didyouknow",
+  "ask": "FLOAT IN IT? YES OR NO",
+  "scenes": [
+   {
+    "say": "Rivers flow into this sea, but nothing flows out. So where does the water go?",
+    "show": [
+     {
+      "type": "point",
+      "name": "Dead Sea",
+      "lat": 31.5,
+      "lon": 35.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "❓",
+      "at": "dead sea",
+      "word": "where",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 31.5,
+     "lon": 35.5,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "The Jordan River feeds it from the north, carrying water from Galilee and the hills.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Dead Sea",
+      "lat": 31.5,
+      "lon": 35.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "➡️",
+      "at": "dead sea",
+      "word": "Jordan",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        32.7,
+        35.57
+       ],
+       [
+        32.0,
+        35.55
+       ],
+       [
+        31.77,
+        35.55
+       ]
+      ],
+      "label": "JORDAN RIVER",
+      "color": "cyan",
+      "delay": 0.6,
+      "draw": 1.8
+     }
+    ],
+    "view": {
+     "lat": 32,
+     "lon": 35.6,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "But the Dead Sea sits more than four hundred meters below sea level, in a closed basin.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Dead Sea",
+      "lat": 31.5,
+      "lon": 35.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⬇️",
+      "at": "dead sea",
+      "word": "below",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "−430 m",
+     "unit": "below sea level, lowest land on Earth"
+    },
+    "view": {
+     "lat": 31.5,
+     "lon": 35.5,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "So the water has no way out to any ocean. It can only evaporate.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Dead Sea",
+      "lat": 31.5,
+      "lon": 35.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "☀️",
+      "at": "dead sea",
+      "word": "evaporate",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 31.5,
+     "lon": 35.5,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "The desert sun evaporates it fast, and the salts and minerals stay behind.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Dead Sea",
+      "lat": 31.5,
+      "lon": 35.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧂",
+      "at": "dead sea",
+      "word": "salts",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 31.5,
+     "lon": 35.5,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "That makes it about ten times saltier than the ocean.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Dead Sea",
+      "lat": 31.5,
+      "lon": 35.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧂",
+      "at": "dead sea",
+      "word": "saltier",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "~34%",
+     "unit": "salinity, the ocean is ~3.5%"
+    },
+    "view": {
+     "lat": 31.5,
+     "lon": 35.5,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "It is so dense that people float easily, and almost nothing can live in it.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Dead Sea",
+      "lat": 31.5,
+      "lon": 35.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏊",
+      "at": "dead sea",
+      "word": "float",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 31.5,
+     "lon": 35.5,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "Would you float in the Dead Sea? Comment yes or no!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Dead Sea",
+      "lat": 31.5,
+      "lon": 35.5
+     }
+    ],
+    "view": {
+     "lat": 31.5,
+     "lon": 35.5,
+     "span_deg": 6
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Is the Gambia Shaped Like a River?",
+  "title": "A COUNTRY BUILT|AROUND A RIVER",
+  "teaser": "Under 50 km wide",
+  "caption": "The Gambia is a whole country shaped by one river. #geography #gambia #africa #borders #maps",
+  "ask": "RIVER OR OCEAN?",
+  "scenes": [
+   {
+    "say": "This country looks like a river with a border drawn around it.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Gambia",
+      "flag": "gm"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇬🇲",
+      "at": "gambia",
+      "word": "country",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 13.5,
+     "lon": -15.2,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Senegal wraps around it on three sides, leaving only a short Atlantic coast.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Gambia",
+      "flag": "gm"
+     },
+     {
+      "type": "country",
+      "admin": "Senegal",
+      "flag": "sn"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇸🇳",
+      "at": "senegal",
+      "word": "Senegal"
+     }
+    ],
+    "view": {
+     "lat": 13.8,
+     "lon": -14.8,
+     "span_deg": 9
+    }
+   },
+   {
+    "say": "The Gambia River flows through it for its last four hundred seventy kilometers to the ocean.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Banjul",
+      "lat": 13.45,
+      "lon": -16.58
+     },
+     {
+      "type": "point",
+      "name": "Basse Santa Su",
+      "lat": 13.31,
+      "lon": -14.21
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "banjul",
+      "word": "river",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        13.45,
+        -16.58
+       ],
+       [
+        13.5,
+        -15.9
+       ],
+       [
+        13.55,
+        -15.3
+       ],
+       [
+        13.67,
+        -14.88
+       ],
+       [
+        13.55,
+        -14.4
+       ],
+       [
+        13.31,
+        -14.21
+       ]
+      ],
+      "label": "GAMBIA RIVER",
+      "color": "cyan",
+      "delay": 0.6,
+      "draw": 2.2
+     }
+    ],
+    "view": {
+     "lat": 13.5,
+     "lon": -15.4,
+     "span_deg": 3.5
+    }
+   },
+   {
+    "say": "The country is only about three hundred thirty eight kilometers long.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Gambia",
+      "flag": "gm"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "gambia",
+      "word": "long"
+     }
+    ],
+    "stat": {
+     "value": "338 km",
+     "unit": "from the coast to the east"
+    },
+    "view": {
+     "lat": 13.5,
+     "lon": -15.2,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "At its widest, it is only forty seven kilometers across.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Gambia",
+      "flag": "gm"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "↔️",
+      "at": "gambia",
+      "word": "widest"
+     }
+    ],
+    "stat": {
+     "value": "47 km",
+     "unit": "at its widest point"
+    },
+    "view": {
+     "lat": 13.5,
+     "lon": -15.2,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Why this odd shape? In eighteen eighty nine, Britain and France drew the border along the river.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Gambia",
+      "flag": "gm"
+     },
+     {
+      "type": "country",
+      "admin": "Senegal",
+      "flag": "sn"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📜",
+      "at": "gambia",
+      "word": "border",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 13.7,
+     "lon": -15,
+     "span_deg": 9
+    }
+   },
+   {
+    "say": "Britain held the river, France the land around it, and independence in nineteen sixty five froze that map.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Gambia",
+      "flag": "gm"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇬🇧",
+      "at": "gambia",
+      "word": "Britain",
+      "dx": -120
+     }
+    ],
+    "view": {
+     "lat": 13.5,
+     "lon": -15.2,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Would you live by the river or on the ocean coast? Comment river or ocean!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Gambia",
+      "flag": "gm"
+     }
+    ],
+    "view": {
+     "lat": 13.5,
+     "lon": -15.2,
+     "span_deg": 7
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Which Caribbean Island Has Two Countries?",
+  "title": "ONE ISLAND|TWO COUNTRIES",
+  "teaser": "Can you name both?",
+  "caption": "Hispaniola is shared by Haiti and the Dominican Republic. #geography #caribbean #haiti #dominicanrepublic #didyouknow",
+  "ask": "NAME BOTH CAPITALS",
+  "scenes": [
+   {
+    "say": "One Caribbean island is split between two countries. Can you name them?",
+    "show": [
+     {
+      "type": "point",
+      "name": "Hispaniola",
+      "lat": 19,
+      "lon": -71
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "❓",
+      "at": "hispaniola",
+      "word": "name",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 19,
+     "lon": -71.5,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "It is Hispaniola, the second largest island in the Caribbean after Cuba.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Hispaniola",
+      "lat": 19,
+      "lon": -71
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏝️",
+      "at": "hispaniola",
+      "word": "Hispaniola",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 19,
+     "lon": -71.5,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "The island covers about seventy six thousand square kilometers.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Hispaniola",
+      "lat": 19,
+      "lon": -71
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "hispaniola",
+      "word": "covers",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "76,000 km²",
+     "unit": "Hispaniola"
+    },
+    "view": {
+     "lat": 19,
+     "lon": -71.5,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "Haiti holds the western third.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Haiti",
+      "flag": "ht"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇭🇹",
+      "at": "haiti",
+      "word": "Haiti",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 19,
+     "lon": -72,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "The Dominican Republic holds the east, about two thirds of the island.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Dominican Republic",
+      "flag": "do"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇩🇴",
+      "at": "dominican republic",
+      "word": "Dominican",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 19,
+     "lon": -70.5,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "Columbus landed here in fourteen ninety two, and Spain built its first New World settlements.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Hispaniola",
+      "lat": 19,
+      "lon": -71
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛵",
+      "at": "hispaniola",
+      "word": "Columbus",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 19,
+     "lon": -71.5,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "Later France took the western part, and that colonial split still shapes the border today.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Haiti",
+      "flag": "ht"
+     },
+     {
+      "type": "country",
+      "admin": "Dominican Republic",
+      "flag": "do"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📜",
+      "at": "haiti",
+      "word": "colonial",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 19,
+     "lon": -71.5,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "Name both capitals. Comment them, no cheating!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Haiti",
+      "flag": "ht"
+     },
+     {
+      "type": "country",
+      "admin": "Dominican Republic",
+      "flag": "do"
+     }
+    ],
+    "view": {
+     "lat": 19,
+     "lon": -71.5,
+     "span_deg": 10
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Does the Okavango River Never Reach the Sea?",
+  "title": "A RIVER THAT|ENDS IN A DESERT",
+  "teaser": "It never reaches the sea",
+  "caption": "The Okavango River ends in a huge inland delta in Botswana. #geography #okavango #botswana #africa #didyouknow",
+  "ask": "DESERT OR DELTA?",
+  "scenes": [
+   {
+    "say": "This river never reaches the sea. It simply spreads out and vanishes into a desert.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Botswana",
+      "flag": "bw"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏜️",
+      "at": "botswana",
+      "word": "desert",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -21,
+     "lon": 24,
+     "span_deg": 20
+    }
+   },
+   {
+    "say": "It is the Okavango, born in Angola's highlands and flowing southeast toward the Kalahari.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Angola highlands",
+      "lat": -12.8,
+      "lon": 15.7
+     },
+     {
+      "type": "point",
+      "name": "Okavango Delta",
+      "lat": -19.3,
+      "lon": 22.9
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "angola highlands",
+      "word": "Okavango",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -12.8,
+        15.7
+       ],
+       [
+        -17.9,
+        19.8
+       ],
+       [
+        -18.9,
+        22.4
+       ]
+      ],
+      "label": "OKAVANGO RIVER",
+      "color": "cyan",
+      "delay": 0.6,
+      "draw": 2.2
+     }
+    ],
+    "view": {
+     "lat": -16,
+     "lon": 19.5,
+     "span_deg": 20
+    }
+   },
+   {
+    "say": "In Botswana, it hits flat sand and fans out into a huge inland delta.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Okavango Delta",
+      "lat": -19.3,
+      "lon": 22.9
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌿",
+      "at": "okavango delta",
+      "word": "delta",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -19.3,
+     "lon": 22.9,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "The delta covers about twenty thousand square kilometers, and floods bring new water every year.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Okavango Delta",
+      "lat": -19.3,
+      "lon": 22.9
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🗺️",
+      "at": "okavango delta",
+      "word": "covers",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "20,200 km²",
+     "unit": "UNESCO World Heritage site"
+    },
+    "view": {
+     "lat": -19.3,
+     "lon": 22.9,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "The flood travels slowly, arriving months after Angola's rains, in Botswana's dry winter.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Okavango Delta",
+      "lat": -19.3,
+      "lon": 22.9
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⏳",
+      "at": "okavango delta",
+      "word": "months",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -19.3,
+     "lon": 22.9,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "Wildlife follows the water: elephants, hippos and lions gather around its channels and islands.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Okavango Delta",
+      "lat": -19.3,
+      "lon": 22.9
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🐘",
+      "at": "okavango delta",
+      "word": "elephants",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -19.3,
+     "lon": 22.9,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "Almost all of the water evaporates or soaks into the sand. Very little drains away.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Okavango Delta",
+      "lat": -19.3,
+      "lon": 22.9
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "☀️",
+      "at": "okavango delta",
+      "word": "evaporates",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -19.3,
+     "lon": 22.9,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "Desert or delta: where would you go on safari? Comment A or B!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Botswana",
+      "flag": "bw"
+     }
+    ],
+    "view": {
+     "lat": -21,
+     "lon": 24,
+     "span_deg": 20
+    }
+   }
+  ]
+ },
+ {
+  "topic": "What Is the World's Longest Border?",
+  "title": "THE LONGEST|BORDER ON EARTH",
+  "teaser": "8,891 kilometers",
+  "caption": "The US–Canada border is 8,891 km, the longest between two countries. #geography #canada #usa #borders #didyouknow",
+  "ask": "PICK THE NEXT BORDER",
+  "scenes": [
+   {
+    "say": "Two countries share a border almost nine thousand kilometers long. Can you name them?",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Canada",
+      "flag": "ca"
+     },
+     {
+      "type": "country",
+      "admin": "United States of America",
+      "flag": "us",
+      "parts": "all"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "❓",
+      "at": "canada",
+      "word": "name",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 52,
+     "lon": -100,
+     "span_deg": 80
+    }
+   },
+   {
+    "say": "It is Canada and the United States, and the line runs from the Atlantic to the Pacific.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Canada",
+      "flag": "ca"
+     },
+     {
+      "type": "country",
+      "admin": "United States of America",
+      "flag": "us",
+      "parts": "all"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇨🇦",
+      "at": "canada",
+      "word": "Canada",
+      "dy": 0
+     },
+     {
+      "emoji": "🇺🇸",
+      "at": "united states of america",
+      "word": "United",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 52,
+     "lon": -100,
+     "span_deg": 80
+    }
+   },
+   {
+    "say": "The length is eight thousand eight hundred ninety one kilometers, says the International Boundary Commission.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Canada",
+      "flag": "ca"
+     },
+     {
+      "type": "country",
+      "admin": "United States of America",
+      "flag": "us",
+      "parts": "all"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "canada",
+      "word": "length",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "8,891 km",
+     "unit": "US–Canada border"
+    },
+    "view": {
+     "lat": 52,
+     "lon": -100,
+     "span_deg": 80
+    }
+   },
+   {
+    "say": "Most of the western part follows a straight line, the forty ninth parallel.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Canada",
+      "flag": "ca"
+     },
+     {
+      "type": "country",
+      "admin": "United States of America",
+      "flag": "us",
+      "parts": "all"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📐",
+      "at": "canada",
+      "word": "straight",
+      "dy": 0
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        49,
+        -123.3
+       ],
+       [
+        49,
+        -95.15
+       ]
+      ],
+      "label": "49TH PARALLEL",
+      "color": "gold",
+      "delay": 0.6,
+      "draw": 2.2
+     }
+    ],
+    "view": {
+     "lat": 50,
+     "lon": -109,
+     "span_deg": 36
+    }
+   },
+   {
+    "say": "In the east, it zigzags through the Great Lakes and along rivers.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Great Lakes",
+      "lat": 45,
+      "lon": -83
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "great lakes",
+      "word": "Lakes",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 45,
+     "lon": -80,
+     "span_deg": 24
+    }
+   },
+   {
+    "say": "Alaska adds another long section, running straight north along the one hundred forty first meridian.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Alaska",
+      "lat": 64.2,
+      "lon": -149.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧭",
+      "at": "alaska",
+      "word": "meridian",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        60.3,
+        -141
+       ],
+       [
+        69.6,
+        -141
+       ]
+      ],
+      "label": "141° WEST",
+      "color": "gold",
+      "delay": 0.6,
+      "draw": 2.0
+     }
+    ],
+    "view": {
+     "lat": 64,
+     "lon": -141,
+     "span_deg": 28
+    }
+   },
+   {
+    "say": "That Alaska stretch alone is about two thousand five hundred kilometers.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Alaska",
+      "lat": 64.2,
+      "lon": -149.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "alaska",
+      "word": "stretch",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "2,475 km",
+     "unit": "Alaska–Canada section"
+    },
+    "view": {
+     "lat": 64,
+     "lon": -141,
+     "span_deg": 28
+    }
+   },
+   {
+    "say": "Which two countries would you compare next? Comment the pair!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Canada",
+      "flag": "ca"
+     },
+     {
+      "type": "country",
+      "admin": "United States of America",
+      "flag": "us",
+      "parts": "all"
+     }
+    ],
+    "view": {
+     "lat": 52,
+     "lon": -100,
+     "span_deg": 80
+    }
+   }
+  ]
+ },
+ {
+  "topic": "How Many People Live in Singapore?",
+  "title": "8,000 PEOPLE|PER SQUARE KM",
+  "teaser": "A whole country",
+  "caption": "Singapore has over 6 million people on about 740 km². #geography #singapore #cities #population #didyouknow",
+  "ask": "CITY OR VILLAGE?",
+  "scenes": [
+   {
+    "say": "More than eight thousand people per square kilometer. And it is an entire country.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Singapore",
+      "flag": "sg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "👥",
+      "at": "singapore",
+      "word": "people",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 1.35,
+     "lon": 103.82,
+     "span_deg": 2.5
+    }
+   },
+   {
+    "say": "This is Singapore, an island city-state at the southern tip of the Malay Peninsula.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Singapore",
+      "flag": "sg"
+     },
+     {
+      "type": "country",
+      "admin": "Malaysia",
+      "flag": "my"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇸🇬",
+      "at": "singapore",
+      "word": "Singapore",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 2.5,
+     "lon": 103.8,
+     "span_deg": 6
+    }
+   },
+   {
+    "say": "Its land area is only about seven hundred forty square kilometers.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Singapore",
+      "flag": "sg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "singapore",
+      "word": "land",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "~740 km²",
+     "unit": "land area, 2025"
+    },
+    "view": {
+     "lat": 1.35,
+     "lon": 103.82,
+     "span_deg": 2.5
+    }
+   },
+   {
+    "say": "Yet more than six million people live there.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Singapore",
+      "flag": "sg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "👥",
+      "at": "singapore",
+      "word": "million",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "6.11 million",
+     "unit": "residents, 2025"
+    },
+    "view": {
+     "lat": 1.35,
+     "lon": 103.82,
+     "span_deg": 2.5
+    }
+   },
+   {
+    "say": "Among countries, only tiny Monaco is more densely populated.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Singapore",
+      "flag": "sg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🇲🇨",
+      "at": "singapore",
+      "word": "Monaco",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 1.35,
+     "lon": 103.82,
+     "span_deg": 2.5
+    }
+   },
+   {
+    "say": "Because land is scarce, Singapore builds upward and reclaims land from the sea.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Singapore",
+      "flag": "sg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏗️",
+      "at": "singapore",
+      "word": "builds",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 1.3,
+     "lon": 103.85,
+     "span_deg": 1.6
+    }
+   },
+   {
+    "say": "Since the nineteen sixties, reclamation has grown its land area by about a quarter.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Singapore",
+      "flag": "sg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "singapore",
+      "word": "reclamation",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 1.3,
+     "lon": 103.85,
+     "span_deg": 1.6
+    }
+   },
+   {
+    "say": "City life or village life: which would you choose? Comment city or village!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Singapore",
+      "flag": "sg"
+     },
+     {
+      "type": "country",
+      "admin": "Malaysia",
+      "flag": "my"
+     }
+    ],
+    "view": {
+     "lat": 2.5,
+     "lon": 103.8,
+     "span_deg": 6
+    }
+   }
+  ]
+ },
+ {
+  "topic": "How Did Madagascar Become an Island?",
+  "title": "MADAGASCAR FLOATED|AWAY FROM AFRICA",
+  "teaser": "Millions of years ago",
+  "caption": "Madagascar split from Africa, then India, so its wildlife evolved alone. #geography #madagascar #lemurs #continents #didyouknow",
+  "ask": "NAME A MADAGASCAR ANIMAL",
+  "scenes": [
+   {
+    "say": "Most of this island's wildlife exists nowhere else on Earth. The reason is its journey.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Madagascar",
+      "flag": "mg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🐒",
+      "at": "madagascar",
+      "word": "wildlife",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -19,
+     "lon": 47,
+     "span_deg": 22
+    }
+   },
+   {
+    "say": "Madagascar lies off Africa's southeast coast, behind the Mozambique Channel, about four hundred kilometers wide.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Madagascar",
+      "flag": "mg"
+     },
+     {
+      "type": "country",
+      "admin": "Mozambique",
+      "flag": "mz"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "mozambique",
+      "word": "Channel",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -19,
+     "lon": 42,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "But more than one hundred million years ago, it was joined to Africa inside the supercontinent Gondwana.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Madagascar",
+      "flag": "mg"
+     },
+     {
+      "type": "country",
+      "admin": "Mozambique",
+      "flag": "mz"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌍",
+      "at": "madagascar",
+      "word": "Gondwana",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -19,
+     "lon": 42,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "As Gondwana broke apart, Madagascar and India drifted away from Africa together.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Madagascar",
+      "flag": "mg"
+     },
+     {
+      "type": "country",
+      "admin": "India",
+      "flag": "in"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "↔️",
+      "at": "madagascar",
+      "word": "drifted",
+      "dy": 0
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       -18,
+       48
+      ],
+      "to": [
+       -16,
+       62
+      ],
+      "label": "DRIFTING AWAY",
+      "color": "red",
+      "delay": 0.6,
+      "draw": 1.8
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 62,
+     "span_deg": 100
+    }
+   },
+   {
+    "say": "About eighty eight million years ago, Madagascar split from India too, and India raced north.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Madagascar",
+      "flag": "mg"
+     },
+     {
+      "type": "country",
+      "admin": "India",
+      "flag": "in"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧭",
+      "at": "india",
+      "word": "India",
+      "dy": 0
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       -8,
+       74
+      ],
+      "to": [
+       14,
+       78
+      ],
+      "label": "INDIA NORTHWARD",
+      "color": "gold",
+      "delay": 0.6,
+      "draw": 2.0
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 62,
+     "span_deg": 100
+    }
+   },
+   {
+    "say": "Since then, Madagascar has been alone, so its animals evolved in isolation.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Madagascar",
+      "flag": "mg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🦎",
+      "at": "madagascar",
+      "word": "isolation",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -19,
+     "lon": 47,
+     "span_deg": 22
+    }
+   },
+   {
+    "say": "That is why lemurs are found in the wild only on Madagascar and nearby islands.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Madagascar",
+      "flag": "mg"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🐒",
+      "at": "madagascar",
+      "word": "lemurs",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -19,
+     "lon": 47,
+     "span_deg": 22
+    }
+   },
+   {
+    "say": "Name an animal that lives only in Madagascar. Comment your answer!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Madagascar",
+      "flag": "mg"
+     }
+    ],
+    "view": {
+     "lat": -19,
+     "lon": 47,
+     "span_deg": 22
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Where Is Earth's Lightning Hotspot?",
+  "title": "EARTH'S LIGHTNING|HOTSPOT",
+  "teaser": "Storms that return",
+  "caption": "Venezuela's Catatumbo region is one of Earth's biggest lightning hotspots. #geography #venezuela #lightning #nature #didyouknow",
+  "ask": "BIGGEST STORM YOU'VE SEEN?",
+  "scenes": [
+   {
+    "say": "There is a place where massive thunderstorms return again and again, night after night.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Venezuela",
+      "flag": "ve"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⚡",
+      "at": "venezuela",
+      "word": "thunderstorms",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 8,
+     "lon": -68,
+     "span_deg": 22
+    }
+   },
+   {
+    "say": "It is where the Catatumbo River meets Lake Maracaibo, in northwestern Venezuela.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Maracaibo",
+      "lat": 9.8,
+      "lon": -71.5
+     },
+     {
+      "type": "point",
+      "name": "Catatumbo River",
+      "lat": 9.0,
+      "lon": -71.7
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📍",
+      "at": "lake maracaibo",
+      "word": "Catatumbo",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 9.5,
+     "lon": -71.5,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Lake Maracaibo is a huge warm lake, so warm, moist air rises from it all year.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Maracaibo",
+      "lat": 9.8,
+      "lon": -71.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "💨",
+      "at": "lake maracaibo",
+      "word": "moist",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 9.5,
+     "lon": -71.5,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "To the south and west, the Andes rise, trapping that air in a bowl of mountains.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Maracaibo",
+      "lat": 9.8,
+      "lon": -71.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛰️",
+      "at": "lake maracaibo",
+      "word": "Andes",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 9,
+     "lon": -72,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "Winds from the Caribbean push the moist air toward the mountains, and storms build.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Maracaibo",
+      "lat": 9.8,
+      "lon": -71.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⛈️",
+      "at": "lake maracaibo",
+      "word": "storms",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       11.5,
+       -68
+      ],
+      "to": [
+       9.5,
+       -71.5
+      ],
+      "label": "MOIST AIR",
+      "color": "cyan",
+      "delay": 0.6,
+      "draw": 1.8
+     }
+    ],
+    "view": {
+     "lat": 10,
+     "lon": -70,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "NASA satellite data show this region has some of the highest lightning rates on Earth.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Maracaibo",
+      "lat": 9.8,
+      "lon": -71.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🛰️",
+      "at": "lake maracaibo",
+      "word": "satellite",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 9.5,
+     "lon": -71.5,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "Sailors once used its flashes as a natural lighthouse, visible from far out at sea.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Maracaibo",
+      "lat": 9.8,
+      "lon": -71.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🔦",
+      "at": "lake maracaibo",
+      "word": "flashes",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 9.5,
+     "lon": -71.5,
+     "span_deg": 7
+    }
+   },
+   {
+    "say": "What is the biggest storm you have ever seen? Comment where!",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Venezuela",
+      "flag": "ve"
+     }
+    ],
+    "view": {
+     "lat": 8,
+     "lon": -68,
+     "span_deg": 22
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Does the Shortest Route Look Curved?",
+  "title": "THE SHORTEST ROUTE|LOOKS CURVED",
+  "teaser": "Maps hide the truth",
+  "caption": "The shortest route on a globe looks curved on a flat map. #geography #maps #greatcircle #flights #didyouknow",
+  "ask": "STRAIGHT OR CURVED?",
+  "scenes": [
+   {
+    "say": "Why do flights from London to Los Angeles pass over Greenland? Because maps lie.",
+    "show": [
+     {
+      "type": "point",
+      "name": "London",
+      "lat": 51.47,
+      "lon": -0.45
+     },
+     {
+      "type": "point",
+      "name": "Los Angeles",
+      "lat": 33.94,
+      "lon": -118.41
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "✈️",
+      "at": "london",
+      "word": "flights",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 45,
+     "lon": -55,
+     "span_deg": 110
+    }
+   },
+   {
+    "say": "On a flat map, the straight line between them runs across the Atlantic and the US.",
+    "show": [
+     {
+      "type": "point",
+      "name": "London",
+      "lat": 51.47,
+      "lon": -0.45
+     },
+     {
+      "type": "point",
+      "name": "Los Angeles",
+      "lat": 33.94,
+      "lon": -118.41
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "➖",
+      "at": "london",
+      "word": "straight",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        51.47,
+        -0.45
+       ],
+       [
+        33.94,
+        -118.41
+       ]
+      ],
+      "label": "STRAIGHT ON THE MAP",
+      "color": "gold",
+      "delay": 0.6,
+      "draw": 2.0
+     }
+    ],
+    "view": {
+     "lat": 45,
+     "lon": -55,
+     "span_deg": 110
+    }
+   },
+   {
+    "say": "But Earth is a sphere, and the shortest path on a sphere is called a great circle.",
+    "show": [
+     {
+      "type": "point",
+      "name": "London",
+      "lat": 51.47,
+      "lon": -0.45
+     },
+     {
+      "type": "point",
+      "name": "Los Angeles",
+      "lat": 33.94,
+      "lon": -118.41
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌍",
+      "at": "london",
+      "word": "sphere",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 45,
+     "lon": -55,
+     "span_deg": 110
+    }
+   },
+   {
+    "say": "Here is that route: it bends north, over Greenland and Canada.",
+    "show": [
+     {
+      "type": "point",
+      "name": "London",
+      "lat": 51.47,
+      "lon": -0.45
+     },
+     {
+      "type": "point",
+      "name": "Los Angeles",
+      "lat": 33.94,
+      "lon": -118.41
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧭",
+      "at": "los angeles",
+      "word": "bends",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        51.47,
+        -0.45
+       ],
+       [
+        55.0,
+        -7.79
+       ],
+       [
+        58.0,
+        -16.42
+       ],
+       [
+        60.32,
+        -26.44
+       ],
+       [
+        61.79,
+        -37.68
+       ],
+       [
+        62.27,
+        -49.65
+       ],
+       [
+        61.7,
+        -61.59
+       ],
+       [
+        60.15,
+        -72.74
+       ],
+       [
+        57.77,
+        -82.64
+       ],
+       [
+        54.71,
+        -91.16
+       ],
+       [
+        51.14,
+        -98.39
+       ],
+       [
+        47.2,
+        -104.54
+       ],
+       [
+        42.97,
+        -109.8
+       ],
+       [
+        38.53,
+        -114.38
+       ],
+       [
+        33.94,
+        -118.41
+       ]
+      ],
+      "label": "GREAT CIRCLE",
+      "color": "cyan",
+      "delay": 0.6,
+      "draw": 2.4
+     }
+    ],
+    "view": {
+     "lat": 48,
+     "lon": -55,
+     "span_deg": 110
+    }
+   },
+   {
+    "say": "The great circle route is about eight thousand seven hundred sixty kilometers.",
+    "show": [
+     {
+      "type": "point",
+      "name": "London",
+      "lat": 51.47,
+      "lon": -0.45
+     },
+     {
+      "type": "point",
+      "name": "Los Angeles",
+      "lat": 33.94,
+      "lon": -118.41
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "london",
+      "word": "route",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        51.47,
+        -0.45
+       ],
+       [
+        55.0,
+        -7.79
+       ],
+       [
+        58.0,
+        -16.42
+       ],
+       [
+        60.32,
+        -26.44
+       ],
+       [
+        61.79,
+        -37.68
+       ],
+       [
+        62.27,
+        -49.65
+       ],
+       [
+        61.7,
+        -61.59
+       ],
+       [
+        60.15,
+        -72.74
+       ],
+       [
+        57.77,
+        -82.64
+       ],
+       [
+        54.71,
+        -91.16
+       ],
+       [
+        51.14,
+        -98.39
+       ],
+       [
+        47.2,
+        -104.54
+       ],
+       [
+        42.97,
+        -109.8
+       ],
+       [
+        38.53,
+        -114.38
+       ],
+       [
+        33.94,
+        -118.41
+       ]
+      ],
+      "label": "GREAT CIRCLE",
+      "color": "cyan",
+      "delay": 0,
+      "draw": 0.1
+     }
+    ],
+    "stat": {
+     "value": "~8,760 km",
+     "unit": "great circle, London to Los Angeles"
+    },
+    "view": {
+     "lat": 48,
+     "lon": -55,
+     "span_deg": 110
+    }
+   },
+   {
+    "say": "The straight line on the map is longer, about nine thousand seven hundred kilometers.",
+    "show": [
+     {
+      "type": "point",
+      "name": "London",
+      "lat": 51.47,
+      "lon": -0.45
+     },
+     {
+      "type": "point",
+      "name": "Los Angeles",
+      "lat": 33.94,
+      "lon": -118.41
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📐",
+      "at": "london",
+      "word": "longer",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        51.47,
+        -0.45
+       ],
+       [
+        33.94,
+        -118.41
+       ]
+      ],
+      "label": "STRAIGHT ON THE MAP",
+      "color": "gold",
+      "delay": 0,
+      "draw": 0.1
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        51.47,
+        -0.45
+       ],
+       [
+        55.0,
+        -7.79
+       ],
+       [
+        58.0,
+        -16.42
+       ],
+       [
+        60.32,
+        -26.44
+       ],
+       [
+        61.79,
+        -37.68
+       ],
+       [
+        62.27,
+        -49.65
+       ],
+       [
+        61.7,
+        -61.59
+       ],
+       [
+        60.15,
+        -72.74
+       ],
+       [
+        57.77,
+        -82.64
+       ],
+       [
+        54.71,
+        -91.16
+       ],
+       [
+        51.14,
+        -98.39
+       ],
+       [
+        47.2,
+        -104.54
+       ],
+       [
+        42.97,
+        -109.8
+       ],
+       [
+        38.53,
+        -114.38
+       ],
+       [
+        33.94,
+        -118.41
+       ]
+      ],
+      "label": "GREAT CIRCLE",
+      "color": "cyan",
+      "delay": 0,
+      "draw": 0.1
+     }
+    ],
+    "view": {
+     "lat": 45,
+     "lon": -55,
+     "span_deg": 110
+    }
+   },
+   {
+    "say": "Mercator maps stretch the far north, so the shortest path looks bent when it is really straight.",
+    "show": [
+     {
+      "type": "point",
+      "name": "London",
+      "lat": 51.47,
+      "lon": -0.45
+     },
+     {
+      "type": "point",
+      "name": "Los Angeles",
+      "lat": 33.94,
+      "lon": -118.41
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📐",
+      "at": "los angeles",
+      "word": "stretch",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 48,
+     "lon": -55,
+     "span_deg": 110
+    }
+   },
+   {
+    "say": "Which route would you have guessed was shorter, straight or curved? Comment it!",
+    "show": [
+     {
+      "type": "point",
+      "name": "London",
+      "lat": 51.47,
+      "lon": -0.45
+     },
+     {
+      "type": "point",
+      "name": "Los Angeles",
+      "lat": 33.94,
+      "lon": -118.41
+     }
+    ],
+    "view": {
+     "lat": 45,
+     "lon": -55,
+     "span_deg": 110
+    }
+   }
+  ]
+ },
+ {
+  "topic": "How Much of Earth Is Actually Drinkable Water?",
+  "title": "EARTH IS 71% WATER|BUT NOT DRINKABLE",
+  "teaser": "Only 3% is fresh",
+  "caption": "Oceans cover 71% of Earth, but only about 3% of its water is fresh. #geography #earth #oceans #water #didyouknow",
+  "ask": "EARTH OR OCEAN?",
+  "scenes": [
+   {
+    "say": "Earth is seventy one percent ocean. But how much of its water can we drink?",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atlantic Ocean",
+      "lat": 0,
+      "lon": -25
+     },
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "💧",
+      "at": "atlantic ocean",
+      "word": "drink",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 10,
+     "lon": 0,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Oceans cover about seventy one percent of the planet. Land makes up the other twenty nine.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atlantic Ocean",
+      "lat": 0,
+      "lon": -25
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "atlantic ocean",
+      "word": "Oceans",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "71%",
+     "unit": "of Earth is ocean"
+    },
+    "view": {
+     "lat": 10,
+     "lon": 0,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Of all the water on Earth, about ninety seven percent is salty ocean water.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atlantic Ocean",
+      "lat": 0,
+      "lon": -25
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧂",
+      "at": "atlantic ocean",
+      "word": "salty",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 10,
+     "lon": 0,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Only about three percent is fresh water. And most of that is locked in ice.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Greenland",
+      "flag": "gl"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧊",
+      "at": "greenland",
+      "word": "ice",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "~3%",
+     "unit": "of Earth's water is fresh"
+    },
+    "view": {
+     "lat": 72,
+     "lon": -40,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "Glaciers and ice caps hold about two thirds of all fresh water, mostly in Antarctica and Greenland.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Greenland",
+      "flag": "gl"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "❄️",
+      "at": "greenland",
+      "word": "Glaciers",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": 72,
+     "lon": -40,
+     "span_deg": 55
+    }
+   },
+   {
+    "say": "One lake, Baikal in Siberia, holds about a fifth of the unfrozen surface fresh water.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Lake Baikal",
+      "lat": 53.5,
+      "lon": 108.2
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "💧",
+      "at": "lake baikal",
+      "word": "Baikal",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 53.5,
+     "lon": 108.2,
+     "span_deg": 20
+    }
+   },
+   {
+    "say": "Yet we call our planet Earth, not Ocean.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atlantic Ocean",
+      "lat": 0,
+      "lon": -25
+     },
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌍",
+      "at": "atlantic ocean",
+      "word": "Earth",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 10,
+     "lon": 0,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Should the planet be called Earth or Ocean? Vote in the comments!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Atlantic Ocean",
+      "lat": 0,
+      "lon": -25
+     },
+     {
+      "type": "group",
+      "label": "AFRICA",
+      "countries": [
+       "Algeria",
+       "Angola",
+       "Benin",
+       "Botswana",
+       "Burkina Faso",
+       "Burundi",
+       "Cameroon",
+       "Central African Republic",
+       "Chad",
+       "Democratic Republic of the Congo",
+       "Republic of the Congo",
+       "Djibouti",
+       "Egypt",
+       "Equatorial Guinea",
+       "Eritrea",
+       "eSwatini",
+       "Ethiopia",
+       "Gabon",
+       "Gambia",
+       "Ghana",
+       "Guinea",
+       "Guinea-Bissau",
+       "Ivory Coast",
+       "Kenya",
+       "Lesotho",
+       "Liberia",
+       "Libya",
+       "Madagascar",
+       "Malawi",
+       "Mali",
+       "Mauritania",
+       "Morocco",
+       "Mozambique",
+       "Namibia",
+       "Niger",
+       "Nigeria",
+       "Rwanda",
+       "Senegal",
+       "Sierra Leone",
+       "Somalia",
+       "South Africa",
+       "South Sudan",
+       "Sudan",
+       "Tanzania",
+       "Togo",
+       "Tunisia",
+       "Uganda",
+       "Zambia",
+       "Zimbabwe",
+       "Western Sahara"
+      ]
+     }
+    ],
+    "view": {
+     "lat": 10,
+     "lon": 0,
+     "span_deg": 140
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Isn't Earth Perfectly Round?",
+  "title": "EARTH ISN'T|PERFECTLY ROUND",
+  "teaser": "The gap is 43 km",
+  "caption": "Earth is about 43 km wider at the equator than pole to pole. #geography #earth #space #maps #didyouknow",
+  "ask": "EVEREST OR CHIMBORAZO?",
+  "scenes": [
+   {
+    "say": "Earth is about forty three kilometers wider at the equator than from pole to pole.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Equator",
+      "lat": 0,
+      "lon": 20
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌍",
+      "at": "equator",
+      "word": "Earth",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0,
+        -50
+       ],
+       [
+        0,
+        90
+       ]
+      ],
+      "label": "EQUATOR",
+      "color": "red",
+      "delay": 0.8,
+      "draw": 1.4
+     }
+    ],
+    "view": {
+     "lat": 8,
+     "lon": 20,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Earth spins once a day, so the equator moves at about one thousand six hundred seventy kilometers an hour.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Equator",
+      "lat": 0,
+      "lon": 20
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🔄",
+      "at": "equator",
+      "word": "spins",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 20,
+     "span_deg": 100
+    }
+   },
+   {
+    "say": "That spin pushes the planet outward around its middle, so it bulges a little.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Ecuador",
+      "flag": "ec"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "💨",
+      "at": "ecuador",
+      "word": "pushes",
+      "dy": 0
+     }
+    ],
+    "view": {
+     "lat": -1,
+     "lon": -78,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "The radius at the equator is six thousand three hundred seventy eight kilometers.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Ecuador",
+      "flag": "ec"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "ecuador",
+      "word": "radius",
+      "dy": 0
+     }
+    ],
+    "stat": {
+     "value": "6,378 km",
+     "unit": "radius at the equator"
+    },
+    "view": {
+     "lat": -1,
+     "lon": -78,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "At the poles, the radius is only six thousand three hundred fifty seven kilometers.",
+    "show": [
+     {
+      "type": "point",
+      "name": "North Pole",
+      "lat": 79.5,
+      "lon": 0
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🧊",
+      "at": "north pole",
+      "word": "poles"
+     }
+    ],
+    "stat": {
+     "value": "6,357 km",
+     "unit": "radius at the poles"
+    },
+    "view": {
+     "lat": 76,
+     "lon": 0,
+     "span_deg": 70
+    }
+   },
+   {
+    "say": "The gap is just twenty one kilometers, about one part in three hundred.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Equator",
+      "lat": 0,
+      "lon": 20
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📏",
+      "at": "equator",
+      "word": "gap",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 0,
+     "lon": 20,
+     "span_deg": 100
+    }
+   },
+   {
+    "say": "So the top of Ecuador's Chimborazo is farther from Earth's center than Everest's summit.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Chimborazo",
+      "lat": -1.47,
+      "lon": -78.82
+     },
+     {
+      "type": "point",
+      "name": "Mount Everest",
+      "lat": 27.99,
+      "lon": 86.93
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏔️",
+      "at": "chimborazo",
+      "word": "Chimborazo",
+      "dy": 110
+     },
+     {
+      "emoji": "⛰️",
+      "at": "mount everest",
+      "word": "Everest",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 14,
+     "lon": 4,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Highest above sea level, or farthest from Earth's center: which one counts? Comment E or C!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Chimborazo",
+      "lat": -1.47,
+      "lon": -78.82
+     },
+     {
+      "type": "point",
+      "name": "Mount Everest",
+      "lat": 27.99,
+      "lon": 86.93
+     }
+    ],
+    "view": {
+     "lat": 14,
+     "lon": 4,
+     "span_deg": 140
+    }
+   }
+  ]
+ },
+ {
+  "topic": "Why Isn't the Equator the Hottest Place?",
+  "title": "WHY ISN'T THE|EQUATOR THE HOTTEST?",
+  "teaser": "Singapore: never 38°C",
+  "caption": "Singapore sits almost on the equator but has never hit 38°C. #geography #climate #equator #heat #didyouknow",
+  "ask": "HUMID OR DRY HEAT?",
+  "scenes": [
+   {
+    "say": "Singapore sits almost on the equator, yet it has never reached thirty eight degrees.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌡️",
+      "at": "singapore",
+      "word": "degrees",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 1.3,
+     "lon": 103.8,
+     "span_deg": 10
+    }
+   },
+   {
+    "say": "Meanwhile, Death Valley in California hit fifty six point seven degrees in nineteen thirteen.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Death Valley",
+      "lat": 36.46,
+      "lon": -116.87
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🔥",
+      "at": "death valley",
+      "word": "Death",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "56.7°C",
+     "unit": "Death Valley, 1913"
+    },
+    "view": {
+     "lat": 36.5,
+     "lon": -117,
+     "span_deg": 30
+    }
+   },
+   {
+    "say": "So why isn't the hottest place on Earth on the equator, where the sun is strongest?",
+    "show": [
+     {
+      "type": "point",
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🤔",
+      "at": "singapore",
+      "word": "why",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0,
+        -80
+       ],
+       [
+        0,
+        160
+       ]
+      ],
+      "label": "EQUATOR",
+      "color": "red",
+      "delay": 0.6,
+      "draw": 1.6
+     }
+    ],
+    "view": {
+     "lat": 5,
+     "lon": 20,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Near the equator, hot air rises, cools and forms towering clouds that bring daily rain.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "☁️",
+      "at": "singapore",
+      "word": "clouds",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 5,
+     "lon": 20,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Clouds reflect sunlight, and rain cools the ground, which keeps equatorial heat in check.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌧️",
+      "at": "singapore",
+      "word": "rain",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 5,
+     "lon": 20,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "That rising air then sinks about thirty degrees north and south, drying out as it descends.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "⬇️",
+      "at": "singapore",
+      "word": "sinks",
+      "dy": 110
+     }
+    ],
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        30,
+        -80
+       ],
+       [
+        30,
+        160
+       ]
+      ],
+      "label": "SINKING DRY AIR",
+      "color": "orange",
+      "delay": 0.6,
+      "draw": 1.4
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -30,
+        -80
+       ],
+       [
+        -30,
+        160
+       ]
+      ],
+      "label": "SINKING DRY AIR",
+      "color": "orange",
+      "delay": 1.6,
+      "draw": 1.4
+     }
+    ],
+    "view": {
+     "lat": 5,
+     "lon": 20,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Under clear, dry skies, deserts like the Sahara and Death Valley heat up far more.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sahara",
+      "lat": 23,
+      "lon": 12
+     },
+     {
+      "type": "point",
+      "name": "Death Valley",
+      "lat": 36.46,
+      "lon": -116.87
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🏜️",
+      "at": "sahara",
+      "word": "deserts",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": 28,
+     "lon": -45,
+     "span_deg": 140
+    }
+   },
+   {
+    "say": "Humid heat or dry heat: which is worse? Comment H or D!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Sahara",
+      "lat": 23,
+      "lon": 12
+     },
+     {
+      "type": "point",
+      "name": "Singapore",
+      "lat": 1.35,
+      "lon": 103.82
+     }
+    ],
+    "view": {
+     "lat": 14,
+     "lon": 58,
+     "span_deg": 140
     }
    }
   ]
