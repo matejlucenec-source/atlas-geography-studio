@@ -195,7 +195,7 @@
     }
    },
    {
-    "say": "Neutrality or banking: which one made Switzerland powerful? Comment A or B!",
+    "say": "Neutrality or banking: which one made Switzerland powerful? Comment your pick!",
     "show": [
      {
       "type": "country",
@@ -615,7 +615,7 @@
     }
    },
    {
-    "say": "Atacama desert or Patagonian glaciers: which would you visit first? Comment A or B!",
+    "say": "Atacama desert or Patagonian glaciers: which would you visit first? Comment your pick!",
     "show": [
      {
       "type": "country",
@@ -1002,7 +1002,7 @@
     }
    },
    {
-    "say": "Humid heat or dry heat: which one would you survive? Comment H or D!",
+    "say": "Humid heat or dry heat: which one would you survive? Comment your pick!",
     "show": [
      {
       "type": "group",
@@ -2961,7 +2961,7 @@
     }
    },
    {
-    "say": "Lake Baikal or the Mariana Trench: which would you rather explore? Comment A or B!",
+    "say": "Lake Baikal or the Mariana Trench: which would you rather explore? Comment your pick!",
     "show": [
      {
       "type": "country",
@@ -3403,7 +3403,7 @@
     }
    },
    {
-    "say": "Atacama or Amazon: which would you survive a week in? Comment A or B!",
+    "say": "Atacama or Amazon: which would you survive a week in? Comment your pick!",
     "show": [
      {
       "type": "country",
@@ -3834,7 +3834,7 @@
     }
    },
    {
-    "say": "Java or Sumatra: where would you live? Comment J or S!",
+    "say": "Java or Sumatra: where would you live? Comment your pick!",
     "show": [
      {
       "type": "point",
@@ -4289,7 +4289,7 @@
     }
    },
    {
-    "say": "Sogne or Geiranger: which fjord would you sail first? Comment S or G!",
+    "say": "Sogne or Geiranger: which fjord would you sail first? Comment your pick!",
     "show": [
      {
       "type": "point",
@@ -6804,7 +6804,7 @@
     }
    },
    {
-    "say": "Desert or delta: where would you go on safari? Comment A or B!",
+    "say": "Desert or delta: where would you go on safari? Comment your pick!",
     "show": [
      {
       "type": "country",
@@ -8819,7 +8819,7 @@
     }
    },
    {
-    "say": "Highest above sea level, or farthest from Earth's center: which one counts? Comment E or C!",
+    "say": "Highest above sea level, or farthest from Earth's center: which one counts? Comment your pick!",
     "show": [
      {
       "type": "point",
@@ -9083,7 +9083,7 @@
     }
    },
    {
-    "say": "Humid heat or dry heat: which is worse? Comment H or D!",
+    "say": "Humid heat or dry heat: which is worse? Comment your pick!",
     "show": [
      {
       "type": "point",
