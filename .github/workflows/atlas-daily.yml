@@ -21,7 +21,7 @@ jobs:
     env:
       TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      EDGE_VOICE: ${{ vars.EDGE_VOICE }}
       TOPIC: ${{ inputs.topic }}
       FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
     steps:
@@ -45,11 +45,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-montserrat fonts-dejavu-core
-          pip install pillow numpy
+          pip install pillow numpy edge-tts
       - name: Check secrets
         if: steps.gate.outputs.run == 'yes'
         run: |
-          for v in GEMINI_API_KEY TG_TOKEN TG_CHAT; do
+          for v in TG_TOKEN TG_CHAT; do
             [ -n "${!v}" ] || { echo "::error::Missing secret for $v"; exit 1; }
           done
       - name: Pick topic and render video
