@@ -61,8 +61,11 @@ def fetch(urls, name, tries=3, timeout=45):
                 err = e; time.sleep(1.5 * (i + 1))
     raise RuntimeError(f"Download failed ({name}): {err}")
 
+CENTER_LON = 0.0   # episodes around the antimeridian (Pacific, Kiribati) set "center_lon": 180
 def merc(lon, lat):
     lat = max(-85.0, min(85.0, lat))
+    if CENTER_LON:
+        lo = CENTER_LON - 180; lon = lo + ((lon - lo) % 360)
     s = math.sin(math.radians(lat))
     return (lon + 180) / 360, 0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi)
 
@@ -121,7 +124,8 @@ class Base:
             self.Z = int(min(maxz, max(4, math.ceil(math.log2(FW / (minspan * 256))))))
         while True:
             n = 2 ** self.Z
-            tx0, ty0 = max(0, int(x0*n)), max(0, int(y0*n)); tx1, ty1 = min(n-1, int(x1*n)), min(n-1, int(y1*n))
+            tx0, ty0 = math.floor(x0*n), max(0, int(y0*n)); tx1, ty1 = math.floor(x1*n), min(n-1, int(y1*n))
+            if not CENTER_LON: tx0, tx1 = max(0, tx0), min(n-1, tx1)
             if (tx1-tx0+1) * (ty1-ty0+1) <= 900 or self.Z <= 4: break
             self.Z -= 1
         self.ox, self.oy, self.s = tx0/n, ty0/n, n*256
@@ -137,8 +141,8 @@ class Base:
             self.img = Image.new("RGB", (w, h), (12, 30, 52))
             name, tpl = self.src[0], self.src[1]
             def job(xy):
-                tx, ty = xy
-                try: return xy, Image.open(fetch([tpl.format(z=self.Z, x=tx, y=ty)], f"{name}_{self.Z}_{tx}_{ty}.jpg")).convert("RGB")
+                tx, ty = xy; wx = tx % (2 ** self.Z)
+                try: return xy, Image.open(fetch([tpl.format(z=self.Z, x=wx, y=ty)], f"{name}_{self.Z}_{wx}_{ty}.jpg")).convert("RGB")
                 except Exception as e: return xy, None
             todo = [(tx, ty) for tx in range(tx0, tx1+1) for ty in range(ty0, ty1+1)]
             miss = 0
@@ -156,7 +160,7 @@ class Base:
             if want and src[0] != want: continue
             z = min(5, src[2]); n = 2 ** z
             try:
-                fetch([src[1].format(z=z, x=int(center[0]*n), y=int(center[1]*n))], f"probe_{src[0]}.jpg", tries=2); return src
+                fetch([src[1].format(z=z, x=int(center[0]*n) % n, y=min(n-1, max(0, int(center[1]*n))))], f"probe_{src[0]}.jpg", tries=2); return src
             except RuntimeError: print("map source unavailable:", src[0])
         raise SystemExit("No map source reachable. Check internet / MAP_SOURCE.")
 
@@ -694,6 +698,9 @@ def end_card(brand):
     return lay
 
 @lru_cache(None)
+def ask_card(text): return label_pill(text.upper(), dot=True, size=54)
+
+@lru_cache(None)
 def teaser_pill(text): return label_pill(text.upper(), size=40)
 
 def build_elements(scene, world):
@@ -847,6 +854,9 @@ def validate_story(ep):
         else: s.pop("view", None)
     assert stats <= 3, "too many stats"
     for k in ("title", "caption"): assert str(ep[k]).strip(), f"empty {k}"
+    if ep.get("ask"): ep["ask"] = str(ep["ask"]).strip()[:34]
+    else: ep.pop("ask", None)
+    if ep.get("center_lon") is not None: ep["center_lon"] = float(ep["center_lon"])
     assert len(ep["title"].split("|")) <= 2, "title lines"
     return ep
 
@@ -921,6 +931,7 @@ def main():
     arg = sys.argv[1]
     if arg == "auto": arg = generate_episode()
     ep = json.loads(Path(arg).read_text(encoding="utf-8")); scenes = ep["scenes"]; ns = len(scenes)
+    globals()["CENTER_LON"] = float(ep.get("center_lon") or 0)
     world, borders = load_world()
     elems = [build_elements(s, world) for s in scenes]
     icons = [build_icons(s, e) for s, e in zip(scenes, elems)]
@@ -989,6 +1000,8 @@ def main():
                     a = ease((t - .9) / .4) * (1 - ease((t - (ends[0] - .3)) / .3)); paste_rgba(frame, teaser_pill(ep["teaser"]), (W / 2, 660), a, 1 + .03 * math.sin(t * 6))
             if s == ns - 1:
                 x = t - starts[s] - POP - .6; paste_rgba(frame, end_card(BRAND), (W / 2, 470), ease(x / .4), .85 + .15 * out_back(x / .5))
+                if ep.get("ask"):
+                    xa = t - starts[s] - POP - 1.2; paste_rgba(frame, ask_card(ep["ask"]), (W / 2, 800), ease(xa / .35), (.85 + .15 * out_back(xa / .5)) * (1 + .025 * math.sin(t * 5)))
             draw_progress(d, t / total)
             draw_caption(d, chunks[max(0, bisect_right(cstarts, t) - 1)], t)
         if BRAND: d.text((W / 2, 108), " ".join(BRAND), font=font(30), fill=(255, 255, 255, 150), anchor="mm", stroke_width=3, stroke_fill=(8, 12, 20, 150))
