@@ -982,7 +982,7 @@ def generate_with_gemini(hist, today):
     if ep is None: raise SystemExit(f"Could not generate a valid episode: {err}")
     ep["topic"] = topic or ep.get("topic", ""); return ep
 
-BRAND = os.environ.get("BRAND", "ATLAS")
+BRAND = os.environ.get("BRAND", "")   # no channel name on screen (owner 2026-12-16): small logo instead
 
 def fit_size(path, limit=44 * 1024 * 1024):
     """Telegram bots accept uploads up to 50 MB, so squeeze the video below that if it is bigger."""
@@ -1023,7 +1023,8 @@ def main():
     globals()["CENTER_LON"] = float(ep.get("center_lon") or 0)
     world, borders = load_world()
     elems = [build_elements(s, world) for s in scenes]
-    icons = [build_icons(s, e) for s, e in zip(scenes, elems)]
+    # emoji icons looked cheap (owner 2026-12-16): off unless ICONS=1
+    icons = [build_icons(s, e) for s, e in zip(scenes, elems)] if os.environ.get("ICONS") == "1" else [[] for _ in scenes]
     fxs = [build_fx(s) for s in scenes]
     print("icons per scene:", [len(i) for i in icons])
     for s in scenes:
@@ -1059,6 +1060,23 @@ def main():
         b = Base(min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad, ms, borders, want=want, cap=700)
         if b.credit and b.credit not in CREDITS: CREDITS.append(b.credit)
         BASES[i] = b; return b
+    DETAIL = {}
+    def get_detail(i):
+        """sharp close-up map for the scene's own view (Sentinel-2 when zoomed in), so zooms are never blurry"""
+        cx, cy, sp = views[i]
+        if sp * 360 > 40 or DEMO: return None
+        if i not in DETAIL:
+            for k in [k for k in DETAIL if k not in (i, i - 1)]: del DETAIL[k]
+            try:
+                DETAIL[i] = Base(cx - sp * .9, cy - sp * 1.25, cx + sp * .9, cy + sp * 1.25, sp, borders,
+                                 want="eox" if sp * 360 < 25 else "nasa", cap=900)
+                if DETAIL[i].credit and DETAIL[i].credit not in CREDITS: CREDITS.append(DETAIL[i].credit)
+            except SystemExit as e:
+                print("detail map skipped:", e); DETAIL[i] = None
+        return DETAIL[i]
+    LOGO = None
+    try: LOGO = Image.open(Path(__file__).resolve().parent.parent / "assets" / "logo.png").convert("RGBA").resize((104, 104), Image.LANCZOS)
+    except Exception: pass
     vig = build_vignette()
 
     def render(t, thumb=False):
@@ -1072,6 +1090,9 @@ def main():
         bs = get_base(s); flat = bs.view(*cam); draws = []
         if s > 0 and local < .35 and (s - 1) in BASES and BASES[s - 1] is not bs:
             flat = Image.blend(BASES[s - 1].view(*cam), flat, ease(local / .35))
+        dt = get_detail(s)
+        if dt is not None and m > .7:
+            flat = Image.blend(flat, dt.view(*cam), ease((m - .7) / .3))
         for j, e in enumerate(elems[s]):
             x = t - starts[s] - POP - .25 * j; draws.append((e, ease(x / .5), ease(x / .45)))
         out_a = 1 - ease((t - starts[s]) / .4) if s > 0 else 0
@@ -1111,6 +1132,7 @@ def main():
                 if ep.get("ask"):
                     xa = t - starts[s] - POP - 1.2; paste_rgba(frame, ask_card(ep["ask"]), (W / 2, 800), ease(xa / .35), (.85 + .15 * out_back(xa / .5)) * (1 + .025 * math.sin(t * 5)))
             draw_progress(d, t / total)
+            if LOGO is not None and s > 0: frame.paste(LOGO, (44, 92), LOGO)
             draw_caption(d, chunks[max(0, bisect_right(cstarts, t) - 1)], t)
         if not thumb:
             if t < .3: frame = Image.blend(frame, Image.new("RGB", (W, H), (255, 255, 255)), .5 * (1 - t / .3))

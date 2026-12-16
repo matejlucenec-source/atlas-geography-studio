@@ -1,0 +1,37 @@
+name: ATLAS preview stills (no video, nothing published)
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic from episodes/queue.json"
+        required: false
+        default: "Why Is Africa So Hot?"
+      times:
+        description: "Seconds to grab"
+        required: false
+        default: "1,6,11,17,23,29,35,41,47"
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat fonts-dejavu-core fonts-noto-color-emoji >/dev/null
+          pip install -q pillow numpy edge-tts
+      - name: Render stills
+        env:
+          TOPIC: ${{ inputs.topic }}
+          FORCE: "1"
+          DEBUG_T: ${{ inputs.times }}
+          EDGE_VOICE: ${{ vars.EDGE_VOICE }}
+        run: python scripts/atlas_story.py auto
+      - name: Put stills on the 'preview' branch (small JPGs, replaced every time)
+        run: |
+          mkdir -p /tmp/pv && for f in output/dbg_*.png output/thumb.jpg; do [ -f "$f" ] && python3 -c "import sys;from PIL import Image;Image.open(sys.argv[1]).convert('RGB').resize((540,960)).save(sys.argv[2],quality=80)" "$f" "/tmp/pv/$(basename ${f%.*}).jpg"; done
+          cd /tmp/pv && git init -q && git checkout -q -b preview && git add . && git -c user.name=atlas-bot -c user.email=atlas-bot@users.noreply.github.com commit -qm "preview stills"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview
