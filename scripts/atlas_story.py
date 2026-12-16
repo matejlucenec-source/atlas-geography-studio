@@ -166,9 +166,10 @@ class Base:
         raise SystemExit("No map source reachable. Check internet / MAP_SOURCE.")
 
     def grade(self):
-        im = ImageEnhance.Contrast(self.img).enhance(1.10)
-        im = ImageEnhance.Color(im).enhance(1.12)
-        self.img = ImageEnhance.Brightness(im).enhance(0.92)
+        eox = getattr(self, "src", ("",))[0] == "eox"   # Sentinel-2 deserts come out too bright: tone them down
+        im = ImageEnhance.Contrast(self.img).enhance(1.04 if eox else 1.10)
+        im = ImageEnhance.Color(im).enhance(0.95 if eox else 1.12)
+        self.img = ImageEnhance.Brightness(im).enhance(0.78 if eox else 0.92)
 
     def draw_borders(self, borders):
         if not borders: return
