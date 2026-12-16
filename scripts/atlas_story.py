@@ -686,7 +686,7 @@ def build_fx(scene):
         pts = np.array([merc(p[1], p[0]) for p in f["points"]]) if "points" in f else np.array([merc(f["from"][1], f["from"][0]), merc(f["to"][1], f["to"][0])])
         L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
         e = {"type": f.get("type", "line"), "pts": pts, "L": L, "col": FXCOL.get(f.get("color", "gold"), FXCOL["gold"]),
-             "dur": f.get("draw", 1.4), "delay": f.get("delay", .5), "label": f.get("label")}
+             "dur": f.get("draw", 1.4), "delay": f.get("delay", .5), "label": f.get("label"), "mover": f.get("mover")}
         if e["label"]: e["pill"] = label_pill(e["label"].upper(), dot=True, size=40)
         out.append(e)
     return out
@@ -715,12 +715,55 @@ def _fx_path(f, cam, x):
             r = (target - L[i-1]) / max(1e-12, L[i] - L[i-1]); path.append(tuple(pts[i-1] + (pts[i] - pts[i-1]) * r)); break
     return path, p
 
+def draw_zone(flat, e, cam, pop):
+    cx, cy, span = cam; k = FW / span
+    x, y = (e["xy"][0] - cx) * k + FW / 2, (e["xy"][1] - cy) * k + FH / 2; r = e["r"] * k * ease(pop / .8)
+    if r < 2: return
+    d = ImageDraw.Draw(flat, "RGBA"); col = e["col"]; pulse = .5 + .5 * math.sin(time_now * 3)
+    d.ellipse([x - r, y - r, x + r, y + r], fill=col + (int((55 + 35 * pulse) * min(1, pop)),), outline=col + (int(230 * min(1, pop)),), width=6)
+    u = (time_now * .6) % 1; rr = r * (1 + .35 * u)
+    d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=col + (int(160 * (1 - u) * min(1, pop)),), width=4)
+
+def draw_compare(flat, e, cam, pop):
+    cx, cy, span = cam; k = FW / span; d = ImageDraw.Draw(flat, "RGBA"); a = min(1, pop * 1.4)
+    for r_ in e["rings"]:
+        pts = [((x - cx) * k + FW / 2, (y - cy) * k + FH / 2) for x, y in r_]
+        if len(pts) < 3: continue
+        d.polygon(pts, fill=(255, 255, 255, int(70 * a)))
+        _dashed(d, pts + [pts[0]], (255, 255, 255, int(255 * a)), 6, phase=time_now * 60)
+
+def draw_mover(d, path, kind, col, alpha):
+    """a glowing traveller (dot, plane or ship) at the head of a growing line"""
+    if len(path) < 2: return
+    (x0, y0), (x1, y1) = path[-2], path[-1]; ang = math.atan2(y1 - y0, x1 - x0)
+    for r, a in ((34, 50), (22, 90), (12, 255)):
+        d.ellipse([x1 - r, y1 - r, x1 + r, y1 + r], fill=col + (int(a * alpha),))
+    if kind in ("plane", "ship"):
+        s_ = 30; c, sn = math.cos(ang), math.sin(ang)
+        if kind == "plane":
+            shape = [(26, 0), (-18, -6), (-6, -26), (-12, -26), (-24, -6), (-30, -6), (-34, -16), (-38, -16), (-34, 0)]
+            shape = shape + [(x, -y) for x, y in reversed(shape[1:-1])]
+        else:
+            shape = [(28, 0), (14, -12), (-26, -12), (-26, 12), (14, 12)]
+        pts = [(x1 + (px * c - py * sn) * s_ / 26, y1 + (px * sn + py * c) * s_ / 26) for px, py in shape]
+        d.polygon(pts, fill=(255, 255, 255, int(255 * alpha)), outline=(20, 20, 30, int(255 * alpha)))
+
 def draw_fx(flat, f, cam, x, alpha):
     path, p = _fx_path(f, cam, x)
     if path is None or alpha < .02 or len(path) < 2: return
     d = ImageDraw.Draw(flat, "RGBA"); col = f["col"]
     d.line(path, fill=col + (int(70 * alpha),), width=18, joint="curve")
     _dashed(d, path, col + (int(255 * alpha),), 7, phase=x * 70)
+    if p < 1 or f.get("mover"):
+        mp = path
+        if p >= 1:   # finished line: the traveller keeps looping along it
+            u = (x * .35) % 1; cx_, cy_, span_ = cam; k_ = FW / span_
+            pts_ = (f["pts"] - (cx_, cy_)) * k_ + (FW / 2, FH / 2); L_ = f["L"]; tg = u * L_[-1]; mp = [tuple(pts_[0])]
+            for i_ in range(1, len(pts_)):
+                if L_[i_] <= tg: mp.append(tuple(pts_[i_]))
+                else:
+                    r_ = (tg - L_[i_-1]) / max(1e-12, L_[i_] - L_[i_-1]); mp.append(tuple(pts_[i_-1] + (pts_[i_] - pts_[i_-1]) * r_)); break
+        draw_mover(d, mp, f.get("mover", "dot"), col, alpha)
     if f["type"] == "arrow":
         (x0, y0), (x1, y1) = path[-2], path[-1]; ang = math.atan2(y1 - y0, x1 - x0); s_ = 42
         d.polygon([(x1 + math.cos(ang) * s_, y1 + math.sin(ang) * s_), (x1 + math.cos(ang + 2.5) * s_, y1 + math.sin(ang + 2.5) * s_),
@@ -783,11 +826,30 @@ def build_elements(scene, world):
                     yy = np.concatenate(p_)[:, 1].mean(); lat = math.degrees(math.atan(math.sinh((0.5 - yy) * 2 * math.pi)))
                     h = min(1, max(0, 1 - abs(lat - 18) / 42)); e["cols"].append(tuple(int(a_ + (b_ - a_) * h) for a_, b_ in zip((255, 214, 80), (255, 70, 40))))
                 e["heat"] = True
+        elif k == "zone":
+            cx_, cy_ = merc(sh["lon"], sh["lat"]); r = float(sh.get("radius_km", 300)) / (40075 * max(.2, math.cos(math.radians(sh["lat"]))))
+            e = {"kind": "zone", "xy": (cx_, cy_), "r": r, "col": FXCOL.get(sh.get("color", "red"), FXCOL["red"]), "names": set()}
+            if sh.get("label"): e["pill"] = label_pill(sh["label"].upper(), dot=True); e["names"] = {sh["label"].lower()}
+            e["_pts"] = np.array([(cx_ - r, cy_ - r), (cx_ + r, cy_ + r)])
+        elif k == "compare":
+            rings = country_rings(world, sh, "main"); moved = []
+            allp = np.concatenate(rings); lo_, hi_ = allp.min(0), allp.max(0); cxm, cym = (lo_ + hi_) / 2
+            lon_c = cxm * 360 - 180; lat_c = math.degrees(math.atan(math.sinh((0.5 - cym) * 2 * math.pi)))
+            for r_ in rings:
+                out_r = []
+                for x_, y_ in r_:
+                    lon = x_ * 360 - 180; lat = math.degrees(math.atan(math.sinh((0.5 - y_) * 2 * math.pi)))
+                    dy = (lat - lat_c) * 111.2; dx = (lon - lon_c) * 111.2 * math.cos(math.radians(lat))
+                    nlat = max(-84, min(84, sh["to_lat"] + dy / 111.2)); nlon = sh["to_lon"] + dx / (111.2 * max(.05, math.cos(math.radians(nlat))))
+                    out_r.append(merc(nlon, nlat))
+                moved.append(np.array(out_r))
+            e = {"kind": "compare", "rings": [m.tolist() for m in moved], "names": {str(sh["admin"]).lower()}, "_pts": np.concatenate(moved)}
+            e["pill"] = label_pill((sh.get("label") or sh["admin"]).upper(), dot=True)
         else:
             e = {"kind": "point", "xy": merc(sh["lon"], sh["lat"]), "pill": label_pill(sh["name"].upper(), dot=True), "names": {sh["name"].lower()}}
             e["_pts"] = np.array([e["xy"]])
         lo, hi = e["_pts"].min(0), e["_pts"].max(0); e["center"] = (lo + hi) / 2; e["size"] = hi - lo
-        if k != "point": e["xy"] = e["center"]
+        if k not in ("point", "zone"): e["xy"] = e["center"]
         out.append(e)
     return out
 
@@ -902,6 +964,13 @@ Rules:
 - 7 to 9 scenes. Scene 1 is the hook, the last scene is the outro, the others each explain ONE clear idea in a logical order (cause and effect, a mini story).
 - say: spoken narration. Scene 1 (hook): max 16 words, a paradox or curiosity gap that makes people stay (e.g. "Switzerland has no coast, no oil... so why is it one of the richest countries on Earth?"). No greeting, no "welcome". Middle scenes: max 18 words, simple and vivid, one fact each, numbers spoken as words ("square kilometers", never symbols). Last scene: max 16 words, ask a question that triggers comments and say to follow for tomorrow's geography mystery.
 - show: what the map highlights while that sentence is spoken, it must illustrate the sentence. Every scene has at least one show item. Use "country" (flag-filled 3D country, add its ISO 3166-1 alpha-2 code in "flag"), "group" for a region or many countries (list English country names, max 60) and "point" for a specific place with real coordinates taken from the research. Use "parts": "all" ONLY when far-away parts of the country are the point (e.g. Alaska for the USA), otherwise omit it.
+- MOTION ON THE MAP (most important): the viewer must SEE the sentence happen. Use in at least 5 of the scenes one of:
+  "fx": [{"type": "arrow"|"line", "points": [[lat, lon], ...] or "from"/"to", "color": "gold|cyan|red|orange|white", "label": "...", "mover": "plane"|"ship"|"dot"}]
+  for movement, routes, rivers, winds, currents, migrations, distances (the mover travels along the line);
+  {"type": "zone", "lat": .., "lon": .., "radius_km": .., "color": "red|orange|cyan|gold", "label": "..."} for an area, a heat or cold zone, a crater, a city's size;
+  {"type": "compare", "admin": "Greenland", "to_lat": 2, "to_lon": 20, "label": "GREENLAND"} to lay a country's TRUE size over another place (size comparisons);
+  {"type": "group", ..., "style": "heat"} to colour hot/cold regions.
+  Never leave the map with only a dot and a label.
 - stat: optional big-number card, at most 3 in the whole video, never in scene 1. value short ("93,000 km", "-418 m", "5,895 m"), unit max 30 characters.
 - view: optional camera {lat, lon, span_deg}; span_deg = how many degrees of longitude are visible (e.g. 6 for a city area, 12 for a small country, 40 for a continent). Give it when the automatic fit to the show items would be wrong (points only, huge or long countries).
 - title: 2 lines separated by "|", ALL CAPS, max 22 characters per line, a bold question or promise that matches the topic.
@@ -915,7 +984,9 @@ def validate_story(ep):
         assert str(s["say"]).strip(), "empty say"; assert len(s["say"].split()) <= 30, "say too long"
         s.setdefault("show", []); assert s["show"], f"scene {i+1} has nothing to show"
         for sh in s["show"]:
-            assert sh["type"] in ("country", "group", "point"), "show type"
+            assert sh["type"] in ("country", "group", "point", "zone", "compare"), "show type"
+            if sh["type"] == "zone": sh["lat"], sh["lon"] = float(sh["lat"]), float(sh["lon"])
+            if sh["type"] == "compare": assert sh.get("admin"), "compare admin"; sh["to_lat"], sh["to_lon"] = float(sh["to_lat"]), float(sh["to_lon"])
             if sh["type"] == "country": assert sh.get("admin"), "country admin"; sh["flag"] = str(sh.get("flag", "")).strip().lower()
             if sh["type"] == "group": assert len(sh["countries"]) >= 2, "group too small"; sh["countries"] = sh["countries"][:60]
             if sh["type"] == "point":
@@ -1101,6 +1172,8 @@ def main():
             if pop <= 0: continue
             if e["kind"] == "country": draw_country(flat, e, cam, pop)
             elif e["kind"] == "group": draw_group(flat, e, cam, pop)
+            elif e["kind"] == "zone": draw_zone(flat, e, cam, pop)
+            elif e["kind"] == "compare": draw_compare(flat, e, cam, pop)
         fx_now = [(f, t - starts[s], 1.0) for f in fxs[s]] + ([(f, t - starts[s - 1], out_a) for f in fxs[s - 1]] if s > 0 and out_a > .02 else [])
         for f, x, al in fx_now: draw_fx(flat, f, cam, x, al)
         frame = flat.transform((W, H), Image.PERSPECTIVE, TO_FLAT, Image.BILINEAR)

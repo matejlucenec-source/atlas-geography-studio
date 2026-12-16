@@ -1965,7 +1965,25 @@
      "lat": 32,
      "lon": -5,
      "span_deg": 140
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       72,
+       -40
+      ],
+      "to": [
+       8,
+       15
+      ],
+      "color": "red",
+      "label": "14x BIGGER",
+      "mover": "dot",
+      "delay": 1.0,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "Greenland covers two point one seven million square kilometers.",
@@ -2249,12 +2267,19 @@
        "Zimbabwe",
        "Western Sahara"
       ]
+     },
+     {
+      "type": "compare",
+      "admin": "Greenland",
+      "to_lat": 2,
+      "to_lon": 20,
+      "label": "REAL SIZE"
      }
     ],
     "view": {
-     "lat": 32,
-     "lon": -5,
-     "span_deg": 140
+     "lat": 20,
+     "lon": 10,
+     "span_deg": 110
     }
    },
    {
@@ -2262,13 +2287,15 @@
     "show": [
      {
       "type": "country",
-      "admin": "Greenland",
-      "flag": "gl"
-     },
-     {
-      "type": "country",
       "admin": "Saudi Arabia",
       "flag": "sa"
+     },
+     {
+      "type": "compare",
+      "admin": "Greenland",
+      "to_lat": 24,
+      "to_lon": 45,
+      "label": "GREENLAND"
      }
     ],
     "icons": [
@@ -2279,9 +2306,9 @@
      }
     ],
     "view": {
-     "lat": 48,
-     "lon": 3,
-     "span_deg": 140
+     "lat": 24,
+     "lon": 45,
+     "span_deg": 60
     }
    },
    {
@@ -2342,6 +2369,27 @@
        "Zimbabwe",
        "Western Sahara"
       ]
+     },
+     {
+      "type": "compare",
+      "admin": "United States of America",
+      "to_lat": 16,
+      "to_lon": 8,
+      "label": "USA"
+     },
+     {
+      "type": "compare",
+      "admin": "China",
+      "to_lat": -2,
+      "to_lon": 28,
+      "label": "CHINA"
+     },
+     {
+      "type": "compare",
+      "admin": "India",
+      "to_lat": -18,
+      "to_lon": 24,
+      "label": "INDIA"
      }
     ],
     "icons": [
