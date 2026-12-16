@@ -850,7 +850,7 @@ def build_elements(scene, world):
                     st.append(np.stack([(nlon + 180) / 360, 0.5 - np.log(np.tan(np.pi / 4 + np.radians(nlat) / 2)) / (2 * np.pi)], 1))
                 steps.append(st)
             e = {"kind": "compare", "steps": steps, "names": {str(sh["admin"]).lower()}, "_pts": np.concatenate(steps[-1]),
-                 "col": FXCOL.get(sh.get("color", "red"), FXCOL["red"])}
+                 "col": FXCOL.get(sh.get("color") or ["red", "cyan", "gold", "orange"][sum(map(ord, sh["admin"])) % 4])}
             e["pill"] = label_pill((sh.get("label") or sh["admin"]).upper(), dot=True)
         else:
             e = {"kind": "point", "xy": merc(sh["lon"], sh["lat"]), "pill": label_pill(sh["name"].upper(), dot=True), "names": {sh["name"].lower()}}
@@ -1104,6 +1104,17 @@ def main():
     # emoji icons looked cheap (owner 2026-12-16): off unless ICONS=1
     icons = [build_icons(s, e) for s, e in zip(scenes, elems)] if os.environ.get("ICONS") == "1" else [[] for _ in scenes]
     fxs = [build_fx(s) for s in scenes]
+    # automatic motion (owner 2026-12-16: "nothing really happens on the map"): when a scene jumps to a new place,
+    # a glowing traveller flies there from the previous place
+    for i in range(1, len(scenes)):
+        if fxs[i] or not elems[i] or not elems[i - 1]: continue
+        a_, b_ = np.asarray(elems[i - 1][0]["xy"], float), np.asarray(elems[i][0]["xy"], float)
+        dist = float(np.hypot(*(b_ - a_)))
+        if dist < .004: continue
+        mid = (a_ + b_) / 2 + np.array([0, -dist * .25]); pts = np.array([a_ + (mid - a_) * u * 2 if u <= .5 else mid + (b_ - mid) * (u - .5) * 2 for u in np.linspace(0, 1, 2)])
+        pts = np.array([(1 - u) ** 2 * a_ + 2 * (1 - u) * u * mid + u ** 2 * b_ for u in np.linspace(0, 1, 24)])
+        L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+        fxs[i].append({"type": "arrow", "pts": pts, "L": L, "col": FXCOL["gold"], "dur": 1.1, "delay": .15, "label": None, "mover": None})
     print("icons per scene:", [len(i) for i in icons])
     for s in scenes:
         if s.get("stat"): s["_statdef"] = (s["stat"]["value"], s["stat"]["unit"])
