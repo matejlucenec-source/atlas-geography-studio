@@ -725,12 +725,15 @@ def draw_zone(flat, e, cam, pop):
     d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=col + (int(160 * (1 - u) * min(1, pop)),), width=4)
 
 def draw_compare(flat, e, cam, pop):
-    cx, cy, span = cam; k = FW / span; d = ImageDraw.Draw(flat, "RGBA"); a = min(1, pop * 1.4)
-    for r_ in e["rings"]:
+    if "_t0" not in e or time_now < e["_t0"]: e["_t0"] = time_now
+    u = ease((time_now - e["_t0"] - .3) / 1.8); st = e["steps"][int(round(u * (len(e["steps"]) - 1)))]
+    cx, cy, span = cam; k = FW / span; d = ImageDraw.Draw(flat, "RGBA"); a = min(1, pop * 1.4); col = e["col"]
+    for r_ in st:
         pts = [((x - cx) * k + FW / 2, (y - cy) * k + FH / 2) for x, y in r_]
         if len(pts) < 3: continue
-        d.polygon(pts, fill=(255, 255, 255, int(70 * a)))
-        _dashed(d, pts + [pts[0]], (255, 255, 255, int(255 * a)), 6, phase=time_now * 60)
+        d.polygon([(x + 10, y + 14) for x, y in pts], fill=(0, 0, 0, int(90 * a)))
+        d.polygon(pts, fill=col + (int(190 * a),))
+        d.line(pts + [pts[0]], fill=(255, 255, 255, int(255 * a)), width=5, joint="curve")
 
 def draw_mover(d, path, kind, col, alpha):
     """a glowing traveller (dot, plane or ship) at the head of a growing line"""
@@ -832,23 +835,27 @@ def build_elements(scene, world):
             if sh.get("label"): e["pill"] = label_pill(sh["label"].upper(), dot=True); e["names"] = {sh["label"].lower()}
             e["_pts"] = np.array([(cx_ - r, cy_ - r), (cx_ + r, cy_ + r)])
         elif k == "compare":
-            rings = country_rings(world, sh, "main"); moved = []
+            rings = country_rings(world, sh, "main")
             allp = np.concatenate(rings); lo_, hi_ = allp.min(0), allp.max(0); cxm, cym = (lo_ + hi_) / 2
             lon_c = cxm * 360 - 180; lat_c = math.degrees(math.atan(math.sinh((0.5 - cym) * 2 * math.pi)))
+            geo = []
             for r_ in rings:
-                out_r = []
-                for x_, y_ in r_:
-                    lon = x_ * 360 - 180; lat = math.degrees(math.atan(math.sinh((0.5 - y_) * 2 * math.pi)))
-                    dy = (lat - lat_c) * 111.2; dx = (lon - lon_c) * 111.2 * math.cos(math.radians(lat))
-                    nlat = max(-84, min(84, sh["to_lat"] + dy / 111.2)); nlon = sh["to_lon"] + dx / (111.2 * max(.05, math.cos(math.radians(nlat))))
-                    out_r.append(merc(nlon, nlat))
-                moved.append(np.array(out_r))
-            e = {"kind": "compare", "rings": [m.tolist() for m in moved], "names": {str(sh["admin"]).lower()}, "_pts": np.concatenate(moved)}
+                lon = r_[:, 0] * 360 - 180; lat = np.degrees(np.arctan(np.sinh((0.5 - r_[:, 1]) * 2 * np.pi)))
+                geo.append(((lat - lat_c) * 111.2, (lon - lon_c) * 111.2 * np.cos(np.radians(lat))))
+            steps = []
+            for u in np.linspace(0, 1, 16):   # the true-size outline slides from home to the target, shrinking/growing on the way
+                tl = lat_c + (sh["to_lat"] - lat_c) * u; tn = lon_c + (sh["to_lon"] - lon_c) * u; st = []
+                for dy, dx in geo:
+                    nlat = np.clip(tl + dy / 111.2, -84, 84); nlon = tn + dx / (111.2 * np.maximum(.05, np.cos(np.radians(nlat))))
+                    st.append(np.stack([(nlon + 180) / 360, 0.5 - np.log(np.tan(np.pi / 4 + np.radians(nlat) / 2)) / (2 * np.pi)], 1))
+                steps.append(st)
+            e = {"kind": "compare", "steps": steps, "names": {str(sh["admin"]).lower()}, "_pts": np.concatenate(steps[-1]),
+                 "col": FXCOL.get(sh.get("color", "red"), FXCOL["red"])}
             e["pill"] = label_pill((sh.get("label") or sh["admin"]).upper(), dot=True)
         else:
             e = {"kind": "point", "xy": merc(sh["lon"], sh["lat"]), "pill": label_pill(sh["name"].upper(), dot=True), "names": {sh["name"].lower()}}
             e["_pts"] = np.array([e["xy"]])
-        lo, hi = e["_pts"].min(0), e["_pts"].max(0); e["center"] = (lo + hi) / 2; e["size"] = hi - lo
+        lo, hi = np.asarray(e["_pts"]).min(0), np.asarray(e["_pts"]).max(0); e["center"] = (lo + hi) / 2; e["size"] = hi - lo
         if k not in ("point", "zone"): e["xy"] = e["center"]
         out.append(e)
     return out
@@ -1173,7 +1180,8 @@ def main():
             if e["kind"] == "country": draw_country(flat, e, cam, pop)
             elif e["kind"] == "group": draw_group(flat, e, cam, pop)
             elif e["kind"] == "zone": draw_zone(flat, e, cam, pop)
-            elif e["kind"] == "compare": draw_compare(flat, e, cam, pop)
+        for e, pop, al in draws:
+            if pop > 0 and e["kind"] == "compare": draw_compare(flat, e, cam, pop)
         fx_now = [(f, t - starts[s], 1.0) for f in fxs[s]] + ([(f, t - starts[s - 1], out_a) for f in fxs[s - 1]] if s > 0 and out_a > .02 else [])
         for f, x, al in fx_now: draw_fx(flat, f, cam, x, al)
         frame = flat.transform((W, H), Image.PERSPECTIVE, TO_FLAT, Image.BILINEAR)
