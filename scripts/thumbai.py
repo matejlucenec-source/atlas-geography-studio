@@ -98,13 +98,13 @@ def plan(title, lang, context=''):
     return {'prompt': title, 'l1': ' '.join(w[:2]), 'l2': ' '.join(w[2:4])}
 
 
-def auto(thumb, title, lang='en', context='', accent='#ffd400', cache=None):
+def auto(thumb, title, lang='en', context='', accent='#ffd400', cache=None, style=''):
     """Replace an existing thumbnail/cover with an AI one of the same size. Keeps the old one on any failure."""
     try:
         old = Image.open(thumb); tall = old.height > old.width
         p = plan(title, lang, context)
         if cache and os.path.exists(cache): bgp = json.load(open(cache))
-        else: bgp = {'prompt': p['prompt']}
+        else: bgp = {'prompt': p['prompt'] + style}
         if cache: json.dump(bgp, open(cache, 'w'))
         img = make({'prompt': bgp['prompt'], 'l1': p['l1'], 'l2': p.get('l2', ''), 'fmt': '9x16' if tall else '16x9', 'accent': accent}, seed=11)
         img.resize(old.size, Image.LANCZOS).save(thumb, quality=92); print('ai thumb', thumb, p['l1'], '/', p.get('l2')); return True
@@ -123,6 +123,16 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'dir':
         ctx = os.path.join(d, f'{slug}_{lang}_description.txt')
         auto(f, open(tf, encoding='utf-8').read().strip(), lang, open(ctx, encoding='utf-8').read() if os.path.exists(ctx) else '',
              cache=f'/tmp/thumbai_{slug}_{"v" if Image.open(f).height > Image.open(f).width else "h"}.json')
+    sys.exit(0)
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'ql':
+    # Quietly Legendary package folder: painted look, so it is never mistaken for a real archive photo
+    import glob, re
+    d = sys.argv[2]; md = open(os.path.join(d, 'popisy.md'), encoding='utf-8').read() if os.path.exists(os.path.join(d, 'popisy.md')) else ''
+    t = re.search(r'^### *(?:N[áa]zov|Title)\s*\n+(.+)', md, re.M | re.I)
+    if t:
+        for f in glob.glob(os.path.join(d, 'thumbnail.png')) + glob.glob(os.path.join(d, 'cover_vertical.png')):
+            auto(f, t.group(1).strip(), 'en', md[:1500], accent='#f2c14e', style=', painted historical illustration, oil painting style, not a photograph')
     sys.exit(0)
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'one':
