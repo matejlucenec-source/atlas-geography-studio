@@ -5290,7 +5290,43 @@
      "lat": -2,
      "lon": 118,
      "span_deg": 55
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -6.8,
+        105.4
+       ],
+       [
+        -6.9,
+        107.6
+       ],
+       [
+        -7.0,
+        109.5
+       ],
+       [
+        -7.5,
+        111.5
+       ],
+       [
+        -7.7,
+        113.5
+       ],
+       [
+        -8.2,
+        114.4
+       ]
+      ],
+      "color": "gold",
+      "label": "JAVA",
+      "mover": "dot",
+      "delay": 0.6,
+      "draw": 1.8
+     }
+    ]
    },
    {
     "say": "That island is Java, home to one hundred fifty one point six million people.",
@@ -5300,6 +5336,14 @@
       "name": "Java",
       "lat": -7.5,
       "lon": 110
+     },
+     {
+      "type": "zone",
+      "lat": -7.4,
+      "lon": 110,
+      "radius_km": 380,
+      "color": "gold",
+      "label": "151.6 MILLION"
      }
     ],
     "icons": [
@@ -5318,16 +5362,58 @@
      "lat": -7.5,
      "lon": 110,
      "span_deg": 14
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -6.8,
+        105.4
+       ],
+       [
+        -6.9,
+        107.6
+       ],
+       [
+        -7.0,
+        109.5
+       ],
+       [
+        -7.5,
+        111.5
+       ],
+       [
+        -7.7,
+        113.5
+       ],
+       [
+        -8.2,
+        114.4
+       ]
+      ],
+      "color": "gold",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "In twenty twenty, Java held fifty six point one percent of the whole population.",
     "show": [
      {
-      "type": "point",
-      "name": "Java",
-      "lat": -7.5,
-      "lon": 110
+      "type": "country",
+      "admin": "Indonesia",
+      "flag": "id"
+     },
+     {
+      "type": "zone",
+      "lat": -7.4,
+      "lon": 110,
+      "radius_km": 420,
+      "color": "red",
+      "label": "56.1% OF PEOPLE"
      }
     ],
     "icons": [
@@ -5343,9 +5429,9 @@
      "unit": "of Indonesia's people"
     },
     "view": {
-     "lat": -7.5,
-     "lon": 110,
-     "span_deg": 14
+     "lat": -3,
+     "lon": 115,
+     "span_deg": 45
     }
    },
    {
@@ -5369,8 +5455,180 @@
     "view": {
      "lat": -7.5,
      "lon": 110,
-     "span_deg": 14
-    }
+     "span_deg": 18
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -4.49,
+        109.99
+       ],
+       [
+        -5.27,
+        110.33
+       ],
+       [
+        -6.17,
+        111.12
+       ],
+       [
+        -6.67,
+        111.24
+       ],
+       [
+        -7.37,
+        111.38
+       ],
+       [
+        -7.31,
+        111.99
+       ],
+       [
+        -7.79,
+        112.29
+       ],
+       [
+        -8.31,
+        112.04
+       ],
+       [
+        -8.67,
+        111.83
+       ],
+       [
+        -8.88,
+        112.15
+       ],
+       [
+        -9.13,
+        112.09
+       ],
+       [
+        -9.54,
+        111.42
+       ],
+       [
+        -9.49,
+        110.56
+       ],
+       [
+        -9.67,
+        109.98
+       ],
+       [
+        -9.74,
+        109.7
+       ],
+       [
+        -9.67,
+        109.09
+       ],
+       [
+        -10.05,
+        108.93
+       ],
+       [
+        -10.31,
+        107.91
+       ],
+       [
+        -10.2,
+        107.59
+       ],
+       [
+        -9.77,
+        108.06
+       ],
+       [
+        -9.24,
+        108.38
+       ],
+       [
+        -9.06,
+        109.04
+       ],
+       [
+        -8.67,
+        109.58
+       ],
+       [
+        -8.27,
+        109.36
+       ],
+       [
+        -7.47,
+        109.31
+       ],
+       [
+        -7.06,
+        109.38
+       ],
+       [
+        -6.87,
+        109.35
+       ],
+       [
+        -6.22,
+        109.45
+       ],
+       [
+        -5.77,
+        109.05
+       ],
+       [
+        -5.31,
+        109.29
+       ],
+       [
+        -4.97,
+        109.7
+       ],
+       [
+        -4.49,
+        109.99
+       ]
+      ],
+      "color": "red",
+      "label": "ENGLAND, SAME AREA",
+      "delay": 0.5,
+      "draw": 2.0
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -6.8,
+        105.4
+       ],
+       [
+        -6.9,
+        107.6
+       ],
+       [
+        -7.0,
+        109.5
+       ],
+       [
+        -7.5,
+        111.5
+       ],
+       [
+        -7.7,
+        113.5
+       ],
+       [
+        -8.2,
+        114.4
+       ]
+      ],
+      "color": "gold",
+      "label": "JAVA",
+      "delay": 0.2,
+      "draw": 1.0
+     }
+    ]
    },
    {
     "say": "Rich volcanic soil and centuries of farming pulled people to Java.",
@@ -5380,6 +5638,28 @@
       "name": "Java",
       "lat": -7.5,
       "lon": 110
+     },
+     {
+      "type": "zone",
+      "lat": -7.54,
+      "lon": 110.45,
+      "radius_km": 45,
+      "color": "orange",
+      "label": "MERAPI VOLCANO"
+     },
+     {
+      "type": "zone",
+      "lat": -8.11,
+      "lon": 112.92,
+      "radius_km": 40,
+      "color": "orange"
+     },
+     {
+      "type": "zone",
+      "lat": -6.79,
+      "lon": 106.98,
+      "radius_km": 35,
+      "color": "orange"
      }
     ],
     "icons": [
@@ -5401,7 +5681,43 @@
      "lat": -7.5,
      "lon": 110,
      "span_deg": 14
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -6.8,
+        105.4
+       ],
+       [
+        -6.9,
+        107.6
+       ],
+       [
+        -7.0,
+        109.5
+       ],
+       [
+        -7.5,
+        111.5
+       ],
+       [
+        -7.7,
+        113.5
+       ],
+       [
+        -8.2,
+        114.4
+       ]
+      ],
+      "color": "gold",
+      "label": "FARMLAND",
+      "mover": "dot",
+      "delay": 1.4,
+      "draw": 1.8
+     }
+    ]
    },
    {
     "say": "Jakarta alone has about ten million people, and its metro area is far bigger.",
@@ -5411,6 +5727,22 @@
       "name": "Jakarta",
       "lat": -6.2,
       "lon": 106.8
+     },
+     {
+      "type": "zone",
+      "lat": -6.2,
+      "lon": 106.82,
+      "radius_km": 15,
+      "color": "cyan",
+      "label": "CITY: ~10 MILLION"
+     },
+     {
+      "type": "zone",
+      "lat": -6.3,
+      "lon": 106.85,
+      "radius_km": 50,
+      "color": "gold",
+      "label": "METRO AREA"
      }
     ],
     "icons": [
@@ -5441,6 +5773,27 @@
       "name": "Papua",
       "lat": -4.3,
       "lon": 138.2
+     },
+     {
+      "type": "zone",
+      "lat": -0.5,
+      "lon": 114,
+      "radius_km": 500,
+      "color": "cyan"
+     },
+     {
+      "type": "zone",
+      "lat": -4.3,
+      "lon": 138.2,
+      "radius_km": 450,
+      "color": "cyan"
+     },
+     {
+      "type": "zone",
+      "lat": -7.4,
+      "lon": 110,
+      "radius_km": 300,
+      "color": "red"
      }
     ],
     "icons": [
@@ -5455,7 +5808,30 @@
      "lat": -3,
      "lon": 125,
      "span_deg": 60
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -7.2,
+        110.5
+       ],
+       [
+        -3.5,
+        112.5
+       ],
+       [
+        -0.8,
+        113.6
+       ]
+      ],
+      "color": "white",
+      "mover": "dot",
+      "delay": 1.2,
+      "draw": 1.4
+     }
+    ]
    },
    {
     "say": "Java or Sumatra: where would you live? Comment your pick!",
@@ -5477,15 +5853,83 @@
      "lat": -4,
      "lon": 106,
      "span_deg": 25
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -6.8,
+        105.4
+       ],
+       [
+        -6.9,
+        107.6
+       ],
+       [
+        -7.0,
+        109.5
+       ],
+       [
+        -7.5,
+        111.5
+       ],
+       [
+        -7.7,
+        113.5
+       ],
+       [
+        -8.2,
+        114.4
+       ]
+      ],
+      "color": "gold",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 1.4
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        5.5,
+        95.3
+       ],
+       [
+        3.6,
+        98.7
+       ],
+       [
+        0.9,
+        100.4
+       ],
+       [
+        -2.0,
+        102.5
+       ],
+       [
+        -4.0,
+        104.0
+       ],
+       [
+        -5.7,
+        105.6
+       ]
+      ],
+      "color": "cyan",
+      "mover": "dot",
+      "delay": 0.8,
+      "draw": 1.4
+     }
+    ]
    }
   ]
  },
  {
   "topic": "Which Government Sits the Highest?",
   "title": "THE HIGHEST SEAT|OF GOVERNMENT",
-  "teaser": "3,640 meters up",
-  "caption": "La Paz, Bolivia's seat of government, sits about 3,640 m above sea level. #geography #bolivia #lapaz #andes #didyouknow",
+  "teaser": "3,600 meters up",
+  "caption": "La Paz, Bolivia's seat of government, sits about 3,600 m above sea level. #geography #bolivia #lapaz #andes #didyouknow",
   "ask": "HIGHEST PLACE YOU'VE BEEN?",
   "scenes": [
    {
@@ -5495,6 +5939,14 @@
       "type": "country",
       "admin": "Bolivia",
       "flag": "bo"
+     },
+     {
+      "type": "zone",
+      "lat": -16.5,
+      "lon": -68.15,
+      "radius_km": 80,
+      "color": "red",
+      "label": "LA PAZ"
      }
     ],
     "icons": [
@@ -5509,7 +5961,30 @@
      "lat": -17,
      "lon": -65,
      "span_deg": 20
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -17.8,
+        -63.2
+       ],
+       [
+        -17.6,
+        -65.5
+       ],
+       [
+        -16.6,
+        -68.0
+       ]
+      ],
+      "color": "gold",
+      "mover": "plane",
+      "delay": 0.6,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "It is La Paz, Bolivia, the highest seat of government of any sovereign country.",
@@ -5519,6 +5994,14 @@
       "name": "La Paz",
       "lat": -16.5,
       "lon": -68.15
+     },
+     {
+      "type": "zone",
+      "lat": -16.5,
+      "lon": -68.15,
+      "radius_km": 25,
+      "color": "gold",
+      "label": "SEAT OF GOVERNMENT"
      }
     ],
     "icons": [
@@ -5533,16 +6016,41 @@
      "lat": -16.5,
      "lon": -68,
      "span_deg": 6
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -16.3,
+        -65.8
+       ],
+       [
+        -16.5,
+        -68.05
+       ]
+      ],
+      "color": "gold",
+      "mover": "dot",
+      "delay": 0.5,
+      "draw": 1.0
+     }
+    ]
    },
    {
-    "say": "The city sits at about three thousand six hundred forty meters above sea level.",
+    "say": "The city sits at about three thousand six hundred meters above sea level.",
     "show": [
      {
       "type": "point",
       "name": "La Paz",
       "lat": -16.5,
       "lon": -68.15
+     },
+     {
+      "type": "point",
+      "name": "Arica (sea level)",
+      "lat": -18.48,
+      "lon": -70.32
      }
     ],
     "icons": [
@@ -5554,14 +6062,38 @@
      }
     ],
     "stat": {
-     "value": "3,640 m",
+     "value": "~3,600 m",
      "unit": "above sea level"
     },
     "view": {
-     "lat": -16.5,
-     "lon": -68,
-     "span_deg": 6
-    }
+     "lat": -17.4,
+     "lon": -69.2,
+     "span_deg": 7
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -18.48,
+        -70.32
+       ],
+       [
+        -17.6,
+        -69.6
+       ],
+       [
+        -16.55,
+        -68.2
+       ]
+      ],
+      "color": "cyan",
+      "label": "FROM THE SEA: 3,600 M UP",
+      "mover": "dot",
+      "delay": 0.6,
+      "draw": 1.8
+     }
+    ]
    },
    {
     "say": "That is higher than Europe's highest railway station, Jungfraujoch.",
@@ -5571,6 +6103,12 @@
       "name": "La Paz",
       "lat": -16.5,
       "lon": -68.15
+     },
+     {
+      "type": "point",
+      "name": "Jungfraujoch",
+      "lat": 46.55,
+      "lon": 7.98
      }
     ],
     "icons": [
@@ -5582,10 +6120,38 @@
      }
     ],
     "view": {
-     "lat": -16.5,
-     "lon": -68,
-     "span_deg": 6
-    }
+     "lat": 12,
+     "lon": -30,
+     "span_deg": 110
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        46.55,
+        7.98
+       ],
+       [
+        30,
+        -25
+       ],
+       [
+        5,
+        -55
+       ],
+       [
+        -16.5,
+        -68.15
+       ]
+      ],
+      "color": "gold",
+      "label": "JUNGFRAUJOCH: 3,454 M",
+      "mover": "plane",
+      "delay": 0.5,
+      "draw": 2.2
+     }
+    ]
    },
    {
     "say": "It is tucked into a deep Andean canyon, with the snowy Illimani peak towering above.",
@@ -5601,6 +6167,14 @@
       "name": "Illimani",
       "lat": -16.64,
       "lon": -67.8
+     },
+     {
+      "type": "zone",
+      "lat": -16.5,
+      "lon": -68.13,
+      "radius_km": 7,
+      "color": "cyan",
+      "label": "CANYON"
      }
     ],
     "icons": [
@@ -5615,7 +6189,30 @@
      "lat": -16.5,
      "lon": -68,
      "span_deg": 5
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -16.5,
+        -68.13
+       ],
+       [
+        -16.6,
+        -67.95
+       ],
+       [
+        -16.64,
+        -67.8
+       ]
+      ],
+      "color": "white",
+      "mover": "dot",
+      "delay": 0.8,
+      "draw": 1.4
+     }
+    ]
    },
    {
     "say": "Officially, Bolivia has two capitals: Sucre is constitutional, La Paz is the seat of government.",
@@ -5645,7 +6242,31 @@
      "lat": -17.8,
      "lon": -66.6,
      "span_deg": 8
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -19.03,
+        -65.26
+       ],
+       [
+        -17.8,
+        -66.9
+       ],
+       [
+        -16.5,
+        -68.15
+       ]
+      ],
+      "color": "gold",
+      "label": "TWO CAPITALS",
+      "mover": "dot",
+      "delay": 0.6,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "Above La Paz, the city of El Alto climbs to about four thousand meters.",
@@ -5654,7 +6275,13 @@
       "type": "point",
       "name": "La Paz",
       "lat": -16.5,
-      "lon": -68.15
+      "lon": -68.13
+     },
+     {
+      "type": "point",
+      "name": "El Alto",
+      "lat": -16.505,
+      "lon": -68.19
      }
     ],
     "icons": [
@@ -5667,9 +6294,29 @@
     ],
     "view": {
      "lat": -16.5,
-     "lon": -68,
-     "span_deg": 6
-    }
+     "lon": -68.16,
+     "span_deg": 1.2
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -16.5,
+        -68.13
+       ],
+       [
+        -16.505,
+        -68.19
+       ]
+      ],
+      "color": "gold",
+      "label": "UP TO ~4,000 M",
+      "mover": "dot",
+      "delay": 0.6,
+      "draw": 1.4
+     }
+    ]
    },
    {
     "say": "What is the highest place you have ever visited? Comment it!",
@@ -5678,6 +6325,13 @@
       "type": "country",
       "admin": "Bolivia",
       "flag": "bo"
+     },
+     {
+      "type": "zone",
+      "lat": -16.5,
+      "lon": -68.15,
+      "radius_km": 60,
+      "color": "gold"
      }
     ],
     "view": {
@@ -5950,6 +6604,13 @@
       "type": "country",
       "admin": "Netherlands",
       "flag": "nl"
+     },
+     {
+      "type": "zone",
+      "lat": 52.1,
+      "lon": 4.7,
+      "radius_km": 70,
+      "color": "red"
      }
     ],
     "icons": [
@@ -5964,7 +6625,26 @@
      "lat": 52.2,
      "lon": 5.3,
      "span_deg": 7
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        52.5,
+        3.0
+       ],
+       [
+        52.3,
+        4.2
+       ]
+      ],
+      "color": "cyan",
+      "mover": "dot",
+      "delay": 0.6,
+      "draw": 1.2
+     }
+    ]
    },
    {
     "say": "About twenty six percent of the Netherlands lies below sea level.",
@@ -5973,6 +6653,28 @@
       "type": "country",
       "admin": "Netherlands",
       "flag": "nl"
+     },
+     {
+      "type": "zone",
+      "lat": 52.0,
+      "lon": 4.6,
+      "radius_km": 60,
+      "color": "red",
+      "label": "BELOW SEA LEVEL"
+     },
+     {
+      "type": "zone",
+      "lat": 52.45,
+      "lon": 5.5,
+      "radius_km": 35,
+      "color": "red"
+     },
+     {
+      "type": "zone",
+      "lat": 53.25,
+      "lon": 5.9,
+      "radius_km": 35,
+      "color": "red"
      }
     ],
     "icons": [
@@ -5999,8 +6701,16 @@
      {
       "type": "point",
       "name": "Lowest point",
-      "lat": 51.97,
-      "lon": 4.62
+      "lat": 51.986,
+      "lon": 4.632
+     },
+     {
+      "type": "zone",
+      "lat": 51.986,
+      "lon": 4.632,
+      "radius_km": 6,
+      "color": "red",
+      "label": "-6.76 M"
      }
     ],
     "icons": [
@@ -6012,10 +6722,29 @@
      }
     ],
     "view": {
-     "lat": 52,
-     "lon": 4.6,
+     "lat": 51.99,
+     "lon": 4.5,
      "span_deg": 3
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        51.98,
+        4.05
+       ],
+       [
+        51.986,
+        4.6
+       ]
+      ],
+      "color": "cyan",
+      "label": "SEA LEVEL",
+      "delay": 0.6,
+      "draw": 1.2
+     }
+    ]
    },
    {
     "say": "Much of it was once sea or marsh. Dutch engineers built dikes and pumped the water out.",
@@ -6038,7 +6767,52 @@
      "lat": 52.2,
      "lon": 5.3,
      "span_deg": 7
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        52.935,
+        5.04
+       ],
+       [
+        53.0,
+        5.2
+       ],
+       [
+        53.07,
+        5.33
+       ]
+      ],
+      "color": "white",
+      "label": "DIKE",
+      "delay": 0.4,
+      "draw": 1.0
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        52.3,
+        4.72
+       ],
+       [
+        52.37,
+        4.5
+       ],
+       [
+        52.42,
+        4.4
+       ]
+      ],
+      "color": "cyan",
+      "label": "PUMPED OUT",
+      "mover": "dot",
+      "delay": 1.4,
+      "draw": 1.4
+     }
+    ]
    },
    {
     "say": "Land reclaimed this way is called a polder, and the Netherlands has thousands of them.",
@@ -6047,6 +6821,42 @@
       "type": "country",
       "admin": "Netherlands",
       "flag": "nl"
+     },
+     {
+      "type": "zone",
+      "lat": 52.3,
+      "lon": 4.7,
+      "radius_km": 12,
+      "color": "gold",
+      "label": "POLDER"
+     },
+     {
+      "type": "zone",
+      "lat": 52.55,
+      "lon": 4.9,
+      "radius_km": 8,
+      "color": "gold"
+     },
+     {
+      "type": "zone",
+      "lat": 52.85,
+      "lon": 5.0,
+      "radius_km": 12,
+      "color": "gold"
+     },
+     {
+      "type": "zone",
+      "lat": 52.7,
+      "lon": 5.75,
+      "radius_km": 18,
+      "color": "gold"
+     },
+     {
+      "type": "zone",
+      "lat": 52.45,
+      "lon": 5.5,
+      "radius_km": 25,
+      "color": "gold"
      }
     ],
     "icons": [
@@ -6085,7 +6895,59 @@
      "lat": 52.5,
      "lon": 5.5,
      "span_deg": 3
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        52.37,
+        5.2
+       ],
+       [
+        52.33,
+        5.54
+       ],
+       [
+        52.35,
+        5.62
+       ],
+       [
+        52.45,
+        5.83
+       ],
+       [
+        52.55,
+        5.85
+       ],
+       [
+        52.62,
+        5.72
+       ],
+       [
+        52.55,
+        5.42
+       ],
+       [
+        52.42,
+        5.17
+       ],
+       [
+        52.33,
+        5.08
+       ],
+       [
+        52.37,
+        5.2
+       ]
+      ],
+      "color": "gold",
+      "label": "BUILT FROM THE SEABED",
+      "mover": "dot",
+      "delay": 0.5,
+      "draw": 2.0
+     }
+    ]
    },
    {
     "say": "A storm flood in nineteen fifty three killed one thousand eight hundred thirty six people. The Delta Works followed.",
@@ -6095,6 +6957,13 @@
       "name": "Zeeland",
       "lat": 51.5,
       "lon": 3.8
+     },
+     {
+      "type": "zone",
+      "lat": 51.55,
+      "lon": 3.9,
+      "radius_km": 40,
+      "color": "red"
      }
     ],
     "icons": [
@@ -6109,7 +6978,48 @@
      "lat": 51.7,
      "lon": 4,
      "span_deg": 5
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        52.3,
+        2.4
+       ],
+       [
+        51.8,
+        3.2
+       ],
+       [
+        51.55,
+        3.85
+       ]
+      ],
+      "color": "red",
+      "label": "STORM FLOOD 1953",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 1.4
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        51.66,
+        3.69
+       ],
+       [
+        51.6,
+        3.72
+       ]
+      ],
+      "color": "gold",
+      "label": "DELTA WORKS",
+      "delay": 2.4,
+      "draw": 0.8
+     }
+    ]
    },
    {
     "say": "Would you live below sea level? Comment yes or never!",
@@ -6118,6 +7028,13 @@
       "type": "country",
       "admin": "Netherlands",
       "flag": "nl"
+     },
+     {
+      "type": "zone",
+      "lat": 52.0,
+      "lon": 4.6,
+      "radius_km": 60,
+      "color": "red"
      }
     ],
     "view": {
@@ -6142,6 +7059,14 @@
       "type": "country",
       "admin": "Russia",
       "flag": "ru"
+     },
+     {
+      "type": "zone",
+      "lat": 63.46,
+      "lon": 142.79,
+      "radius_km": 350,
+      "color": "cyan",
+      "label": "OYMYAKON"
      }
     ],
     "icons": [
@@ -6166,6 +7091,13 @@
       "name": "Oymyakon",
       "lat": 63.46,
       "lon": 142.79
+     },
+     {
+      "type": "zone",
+      "lat": 63.46,
+      "lon": 142.79,
+      "radius_km": 60,
+      "color": "cyan"
      }
     ],
     "icons": [
@@ -6180,7 +7112,31 @@
      "lat": 63.5,
      "lon": 142.8,
      "span_deg": 18
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        62.03,
+        129.73
+       ],
+       [
+        63.2,
+        136.5
+       ],
+       [
+        63.46,
+        142.7
+       ]
+      ],
+      "color": "white",
+      "label": "FROM YAKUTSK",
+      "mover": "plane",
+      "delay": 0.6,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "In nineteen thirty three, it recorded minus sixty seven point seven degrees Celsius.",
@@ -6190,6 +7146,14 @@
       "name": "Oymyakon",
       "lat": 63.46,
       "lon": 142.79
+     },
+     {
+      "type": "zone",
+      "lat": 63.46,
+      "lon": 142.79,
+      "radius_km": 120,
+      "color": "cyan",
+      "label": "-67.7°C"
      }
     ],
     "icons": [
@@ -6218,6 +7182,14 @@
       "name": "Oymyakon",
       "lat": 63.46,
       "lon": 142.79
+     },
+     {
+      "type": "zone",
+      "lat": 63.46,
+      "lon": 142.79,
+      "radius_km": 120,
+      "color": "cyan",
+      "label": "~50° COLDER THAN A FREEZER"
      }
     ],
     "icons": [
@@ -6242,6 +7214,14 @@
       "name": "Oymyakon",
       "lat": 63.46,
       "lon": 142.79
+     },
+     {
+      "type": "zone",
+      "lat": 63.46,
+      "lon": 142.79,
+      "radius_km": 20,
+      "color": "gold",
+      "label": "~500 PEOPLE"
      }
     ],
     "icons": [
@@ -6255,17 +7235,25 @@
     "view": {
      "lat": 63.5,
      "lon": 142.8,
-     "span_deg": 18
+     "span_deg": 6
     }
    },
    {
-    "say": "Why so cold? It is far from any ocean, and cold air sinks and pools in the valley.",
+    "say": "Why so cold? Mountains block warmer winds, and cold air sinks and pools in the valley.",
     "show": [
      {
       "type": "point",
       "name": "Oymyakon",
       "lat": 63.46,
       "lon": 142.79
+     },
+     {
+      "type": "zone",
+      "lat": 63.46,
+      "lon": 142.79,
+      "radius_km": 40,
+      "color": "cyan",
+      "label": "COLD AIR POOLS"
      }
     ],
     "icons": [
@@ -6280,16 +7268,73 @@
      "lat": 63.5,
      "lon": 142.8,
      "span_deg": 30
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        61.5,
+        139.0
+       ],
+       [
+        62.3,
+        141.5
+       ],
+       [
+        62.9,
+        144.5
+       ],
+       [
+        63.6,
+        146.5
+       ]
+      ],
+      "color": "white",
+      "label": "MOUNTAINS",
+      "delay": 0.3,
+      "draw": 1.2
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        57.5,
+        147.0
+       ],
+       [
+        60.5,
+        145.5
+       ],
+       [
+        62.2,
+        144.2
+       ]
+      ],
+      "color": "orange",
+      "label": "WARM AIR BLOCKED",
+      "mover": "dot",
+      "delay": 1.2,
+      "draw": 1.4
+     }
+    ]
    },
    {
-    "say": "In summer, highs can top thirty degrees, a swing of almost one hundred degrees.",
+    "say": "In summer, highs can top thirty degrees, a swing of about one hundred degrees.",
     "show": [
      {
       "type": "point",
       "name": "Oymyakon",
       "lat": 63.46,
       "lon": 142.79
+     },
+     {
+      "type": "zone",
+      "lat": 63.46,
+      "lon": 142.79,
+      "radius_km": 120,
+      "color": "orange",
+      "label": "SUMMER: +30°C"
      }
     ],
     "icons": [
@@ -6313,6 +7358,13 @@
       "type": "country",
       "admin": "Russia",
       "flag": "ru"
+     },
+     {
+      "type": "zone",
+      "lat": 63.46,
+      "lon": 142.79,
+      "radius_km": 350,
+      "color": "cyan"
      }
     ],
     "view": {
@@ -6718,6 +7770,13 @@
       "name": "Borneo",
       "lat": 0.5,
       "lon": 114
+     },
+     {
+      "type": "zone",
+      "lat": 0.5,
+      "lon": 114,
+      "radius_km": 650,
+      "color": "gold"
      }
     ],
     "icons": [
@@ -6732,7 +7791,73 @@
      "lat": 1,
      "lon": 114,
      "span_deg": 14
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        2.03,
+        109.63
+       ],
+       [
+        1.34,
+        109.94
+       ],
+       [
+        1.02,
+        110.94
+       ],
+       [
+        1.11,
+        111.92
+       ],
+       [
+        1.55,
+        112.99
+       ],
+       [
+        1.26,
+        113.68
+       ],
+       [
+        1.47,
+        114.55
+       ],
+       [
+        2.02,
+        114.82
+       ],
+       [
+        2.52,
+        115.18
+       ],
+       [
+        2.97,
+        115.19
+       ],
+       [
+        3.36,
+        115.52
+       ],
+       [
+        4.33,
+        115.84
+       ],
+       [
+        4.37,
+        116.51
+       ],
+       [
+        4.17,
+        117.57
+       ]
+      ],
+      "color": "red",
+      "delay": 0.8,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "This is Borneo, the third largest island on Earth, about seven hundred forty three thousand square kilometers.",
@@ -6760,7 +7885,95 @@
      "lat": 1,
      "lon": 114,
      "span_deg": 14
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        7.0,
+        116.8
+       ],
+       [
+        5.9,
+        118.1
+       ],
+       [
+        4.2,
+        117.9
+       ],
+       [
+        1.0,
+        118.9
+       ],
+       [
+        -1.2,
+        116.8
+       ],
+       [
+        -3.5,
+        116.0
+       ],
+       [
+        -3.4,
+        114.6
+       ],
+       [
+        -3.0,
+        112.0
+       ],
+       [
+        -2.9,
+        110.3
+       ],
+       [
+        -1.5,
+        110.0
+       ],
+       [
+        0.0,
+        109.0
+       ],
+       [
+        1.7,
+        109.6
+       ],
+       [
+        1.6,
+        110.4
+       ],
+       [
+        2.3,
+        111.4
+       ],
+       [
+        3.2,
+        113.0
+       ],
+       [
+        4.4,
+        113.99
+       ],
+       [
+        4.9,
+        114.9
+       ],
+       [
+        6.0,
+        116.1
+       ],
+       [
+        7.0,
+        116.8
+       ]
+      ],
+      "color": "gold",
+      "label": "BORNEO",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 2.4
+     }
+    ]
    },
    {
     "say": "Indonesia holds about three quarters of it, the southern and central part called Kalimantan.",
@@ -6770,6 +7983,14 @@
       "name": "Kalimantan",
       "lat": -1,
       "lon": 114
+     },
+     {
+      "type": "zone",
+      "lat": -1,
+      "lon": 114,
+      "radius_km": 450,
+      "color": "gold",
+      "label": "~73%: INDONESIA"
      }
     ],
     "icons": [
@@ -6784,7 +8005,74 @@
      "lat": 0,
      "lon": 114,
      "span_deg": 14
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        2.03,
+        109.63
+       ],
+       [
+        1.34,
+        109.94
+       ],
+       [
+        1.02,
+        110.94
+       ],
+       [
+        1.11,
+        111.92
+       ],
+       [
+        1.55,
+        112.99
+       ],
+       [
+        1.26,
+        113.68
+       ],
+       [
+        1.47,
+        114.55
+       ],
+       [
+        2.02,
+        114.82
+       ],
+       [
+        2.52,
+        115.18
+       ],
+       [
+        2.97,
+        115.19
+       ],
+       [
+        3.36,
+        115.52
+       ],
+       [
+        4.33,
+        115.84
+       ],
+       [
+        4.37,
+        116.51
+       ],
+       [
+        4.17,
+        117.57
+       ]
+      ],
+      "color": "red",
+      "label": "BORDER",
+      "delay": 0.5,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "Malaysia owns the north, in Sarawak and Sabah, about one quarter of the island.",
@@ -6800,6 +8088,20 @@
       "name": "Sabah",
       "lat": 5.3,
       "lon": 117
+     },
+     {
+      "type": "zone",
+      "lat": 2.5,
+      "lon": 113,
+      "radius_km": 220,
+      "color": "gold"
+     },
+     {
+      "type": "zone",
+      "lat": 5.3,
+      "lon": 117,
+      "radius_km": 170,
+      "color": "gold"
      }
     ],
     "icons": [
@@ -6814,7 +8116,73 @@
      "lat": 4,
      "lon": 115,
      "span_deg": 14
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        2.03,
+        109.63
+       ],
+       [
+        1.34,
+        109.94
+       ],
+       [
+        1.02,
+        110.94
+       ],
+       [
+        1.11,
+        111.92
+       ],
+       [
+        1.55,
+        112.99
+       ],
+       [
+        1.26,
+        113.68
+       ],
+       [
+        1.47,
+        114.55
+       ],
+       [
+        2.02,
+        114.82
+       ],
+       [
+        2.52,
+        115.18
+       ],
+       [
+        2.97,
+        115.19
+       ],
+       [
+        3.36,
+        115.52
+       ],
+       [
+        4.33,
+        115.84
+       ],
+       [
+        4.37,
+        116.51
+       ],
+       [
+        4.17,
+        117.57
+       ]
+      ],
+      "color": "red",
+      "delay": 0.3,
+      "draw": 1.2
+     }
+    ]
    },
    {
     "say": "And between them sits Brunei, a rich little country on the northern coast.",
@@ -6837,7 +8205,31 @@
      "lat": 4.6,
      "lon": 114.7,
      "span_deg": 4
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        7.5,
+        113.0
+       ],
+       [
+        6.0,
+        114.1
+       ],
+       [
+        5.0,
+        114.8
+       ]
+      ],
+      "color": "cyan",
+      "label": "NORTH COAST",
+      "mover": "ship",
+      "delay": 0.6,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "Brunei is under one percent of the island, yet it is bigger than Luxembourg.",
@@ -6846,6 +8238,14 @@
       "type": "country",
       "admin": "Brunei",
       "flag": "bn"
+     },
+     {
+      "type": "compare",
+      "admin": "Luxembourg",
+      "to_lat": 4.5,
+      "to_lon": 114.6,
+      "label": "LUXEMBOURG",
+      "color": "red"
      }
     ],
     "icons": [
@@ -6870,6 +8270,13 @@
       "name": "Borneo",
       "lat": 0.5,
       "lon": 114
+     },
+     {
+      "type": "zone",
+      "lat": 1.6,
+      "lon": 113.8,
+      "radius_km": 120,
+      "color": "white"
      }
     ],
     "icons": [
@@ -6884,7 +8291,75 @@
      "lat": 1,
      "lon": 114,
      "span_deg": 14
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        2.03,
+        109.63
+       ],
+       [
+        1.34,
+        109.94
+       ],
+       [
+        1.02,
+        110.94
+       ],
+       [
+        1.11,
+        111.92
+       ],
+       [
+        1.55,
+        112.99
+       ],
+       [
+        1.26,
+        113.68
+       ],
+       [
+        1.47,
+        114.55
+       ],
+       [
+        2.02,
+        114.82
+       ],
+       [
+        2.52,
+        115.18
+       ],
+       [
+        2.97,
+        115.19
+       ],
+       [
+        3.36,
+        115.52
+       ],
+       [
+        4.33,
+        115.84
+       ],
+       [
+        4.37,
+        116.51
+       ],
+       [
+        4.17,
+        117.57
+       ]
+      ],
+      "color": "red",
+      "label": "COLONIAL BORDER",
+      "mover": "dot",
+      "delay": 0.5,
+      "draw": 2.2
+     }
+    ]
    },
    {
     "say": "Which share surprised you most: Indonesia, Malaysia or Brunei? Comment it!",
@@ -6900,7 +8375,73 @@
      "lat": 1,
      "lon": 114,
      "span_deg": 14
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        2.03,
+        109.63
+       ],
+       [
+        1.34,
+        109.94
+       ],
+       [
+        1.02,
+        110.94
+       ],
+       [
+        1.11,
+        111.92
+       ],
+       [
+        1.55,
+        112.99
+       ],
+       [
+        1.26,
+        113.68
+       ],
+       [
+        1.47,
+        114.55
+       ],
+       [
+        2.02,
+        114.82
+       ],
+       [
+        2.52,
+        115.18
+       ],
+       [
+        2.97,
+        115.19
+       ],
+       [
+        3.36,
+        115.52
+       ],
+       [
+        4.33,
+        115.84
+       ],
+       [
+        4.37,
+        116.51
+       ],
+       [
+        4.17,
+        117.57
+       ]
+      ],
+      "color": "red",
+      "delay": 0.3,
+      "draw": 1.2
+     }
+    ]
    }
   ]
  },
@@ -7148,6 +8689,14 @@
       "type": "country",
       "admin": "Venezuela",
       "flag": "ve"
+     },
+     {
+      "type": "zone",
+      "lat": 5.97,
+      "lon": -62.54,
+      "radius_km": 120,
+      "color": "gold",
+      "label": "ANGEL FALLS"
      }
     ],
     "icons": [
@@ -7172,6 +8721,14 @@
       "name": "Angel Falls",
       "lat": 5.97,
       "lon": -62.54
+     },
+     {
+      "type": "zone",
+      "lat": 5.6,
+      "lon": -62.2,
+      "radius_km": 100,
+      "color": "gold",
+      "label": "CANAIMA NATIONAL PARK"
      }
     ],
     "icons": [
@@ -7186,7 +8743,30 @@
      "lat": 6,
      "lon": -63,
      "span_deg": 10
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        10.5,
+        -66.9
+       ],
+       [
+        8.5,
+        -64.7
+       ],
+       [
+        6.05,
+        -62.6
+       ]
+      ],
+      "color": "white",
+      "mover": "plane",
+      "delay": 0.5,
+      "draw": 1.8
+     }
+    ]
    },
    {
     "say": "It pours off a flat-topped mountain called Auyán-tepui.",
@@ -7196,6 +8776,14 @@
       "name": "Auyan-tepui",
       "lat": 5.8,
       "lon": -62.55
+     },
+     {
+      "type": "zone",
+      "lat": 5.85,
+      "lon": -62.5,
+      "radius_km": 16,
+      "color": "orange",
+      "label": "FLAT-TOPPED MOUNTAIN"
      }
     ],
     "icons": [
@@ -7220,6 +8808,14 @@
       "name": "Angel Falls",
       "lat": 5.97,
       "lon": -62.54
+     },
+     {
+      "type": "zone",
+      "lat": 5.97,
+      "lon": -62.54,
+      "radius_km": 4,
+      "color": "cyan",
+      "label": "979 M"
      }
     ],
     "icons": [
@@ -7248,6 +8844,14 @@
       "name": "Angel Falls",
       "lat": 5.97,
       "lon": -62.54
+     },
+     {
+      "type": "zone",
+      "lat": 5.97,
+      "lon": -62.54,
+      "radius_km": 4,
+      "color": "cyan",
+      "label": "807 M FREE FALL"
      }
     ],
     "icons": [
@@ -7276,6 +8880,12 @@
       "name": "Angel Falls",
       "lat": 5.97,
       "lon": -62.54
+     },
+     {
+      "type": "point",
+      "name": "Niagara Falls",
+      "lat": 43.08,
+      "lon": -79.07
      }
     ],
     "icons": [
@@ -7287,10 +8897,38 @@
      }
     ],
     "view": {
-     "lat": 6,
-     "lon": -62.5,
-     "span_deg": 3
-    }
+     "lat": 25,
+     "lon": -70,
+     "span_deg": 50
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        43.08,
+        -79.07
+       ],
+       [
+        30,
+        -74
+       ],
+       [
+        15,
+        -66
+       ],
+       [
+        6.05,
+        -62.6
+       ]
+      ],
+      "color": "cyan",
+      "label": "NIAGARA: ~50 M",
+      "mover": "plane",
+      "delay": 0.5,
+      "draw": 2.0
+     }
+    ]
    },
    {
     "say": "Its name comes from Jimmie Angel, an American pilot who flew over it in nineteen thirty three.",
@@ -7314,7 +8952,43 @@
      "lat": 6,
      "lon": -62.5,
      "span_deg": 3
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        6.3,
+        -63.0
+       ],
+       [
+        6.15,
+        -62.45
+       ],
+       [
+        5.95,
+        -62.3
+       ],
+       [
+        5.8,
+        -62.6
+       ],
+       [
+        5.95,
+        -62.8
+       ],
+       [
+        6.1,
+        -62.6
+       ]
+      ],
+      "color": "gold",
+      "label": "1933 FLIGHT",
+      "mover": "plane",
+      "delay": 0.5,
+      "draw": 2.4
+     }
+    ]
    },
    {
     "say": "What is the tallest waterfall you have ever seen? Comment it!",
@@ -7323,6 +8997,13 @@
       "type": "country",
       "admin": "Venezuela",
       "flag": "ve"
+     },
+     {
+      "type": "zone",
+      "lat": 5.97,
+      "lon": -62.54,
+      "radius_km": 120,
+      "color": "gold"
      }
     ],
     "view": {
@@ -8046,7 +9727,53 @@
      "lat": 19,
      "lon": -71.5,
      "span_deg": 10
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        19.72,
+        -71.78
+       ],
+       [
+        19.42,
+        -71.71
+       ],
+       [
+        19.16,
+        -71.65
+       ],
+       [
+        18.92,
+        -71.79
+       ],
+       [
+        18.73,
+        -71.74
+       ],
+       [
+        18.6,
+        -72.0
+       ],
+       [
+        18.42,
+        -71.87
+       ],
+       [
+        18.27,
+        -71.74
+       ],
+       [
+        18.04,
+        -71.77
+       ]
+      ],
+      "color": "red",
+      "delay": 0.8,
+      "draw": 1.4
+     }
+    ]
    },
    {
     "say": "It is Hispaniola, the second largest island in the Caribbean after Cuba.",
@@ -8056,6 +9783,12 @@
       "name": "Hispaniola",
       "lat": 19,
       "lon": -71
+     },
+     {
+      "type": "point",
+      "name": "Cuba",
+      "lat": 21.8,
+      "lon": -79.0
      }
     ],
     "icons": [
@@ -8067,10 +9800,34 @@
      }
     ],
     "view": {
-     "lat": 19,
-     "lon": -71.5,
-     "span_deg": 10
-    }
+     "lat": 20,
+     "lon": -75,
+     "span_deg": 18
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        21.8,
+        -79.0
+       ],
+       [
+        20.8,
+        -75.5
+       ],
+       [
+        19.3,
+        -72.0
+       ]
+      ],
+      "color": "gold",
+      "label": "AFTER CUBA",
+      "mover": "dot",
+      "delay": 0.6,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "The island covers about seventy six thousand square kilometers.",
@@ -8098,7 +9855,111 @@
      "lat": 19,
      "lon": -71.5,
      "span_deg": 10
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        19.8,
+        -73.38
+       ],
+       [
+        19.95,
+        -72.83
+       ],
+       [
+        19.76,
+        -72.2
+       ],
+       [
+        19.85,
+        -71.65
+       ],
+       [
+        19.8,
+        -70.7
+       ],
+       [
+        19.65,
+        -69.9
+       ],
+       [
+        19.3,
+        -69.15
+       ],
+       [
+        18.98,
+        -69.04
+       ],
+       [
+        18.6,
+        -68.33
+       ],
+       [
+        18.42,
+        -68.97
+       ],
+       [
+        18.47,
+        -69.9
+       ],
+       [
+        18.2,
+        -71.1
+       ],
+       [
+        17.6,
+        -71.42
+       ],
+       [
+        18.03,
+        -71.74
+       ],
+       [
+        18.23,
+        -72.53
+       ],
+       [
+        18.19,
+        -73.75
+       ],
+       [
+        18.33,
+        -74.45
+       ],
+       [
+        18.65,
+        -74.12
+       ],
+       [
+        18.45,
+        -73.1
+       ],
+       [
+        18.55,
+        -72.35
+       ],
+       [
+        19.1,
+        -72.7
+       ],
+       [
+        19.45,
+        -72.7
+       ],
+       [
+        19.8,
+        -73.38
+       ]
+      ],
+      "color": "gold",
+      "label": "76,000 KM²",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 2.4
+     }
+    ]
    },
    {
     "say": "Haiti holds the western third.",
@@ -8107,6 +9968,14 @@
       "type": "country",
       "admin": "Haiti",
       "flag": "ht"
+     },
+     {
+      "type": "zone",
+      "lat": 18.9,
+      "lon": -72.6,
+      "radius_km": 60,
+      "color": "gold",
+      "label": "WESTERN THIRD"
      }
     ],
     "icons": [
@@ -8121,7 +9990,54 @@
      "lat": 19,
      "lon": -72,
      "span_deg": 10
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        19.72,
+        -71.78
+       ],
+       [
+        19.42,
+        -71.71
+       ],
+       [
+        19.16,
+        -71.65
+       ],
+       [
+        18.92,
+        -71.79
+       ],
+       [
+        18.73,
+        -71.74
+       ],
+       [
+        18.6,
+        -72.0
+       ],
+       [
+        18.42,
+        -71.87
+       ],
+       [
+        18.27,
+        -71.74
+       ],
+       [
+        18.04,
+        -71.77
+       ]
+      ],
+      "color": "red",
+      "label": "BORDER",
+      "delay": 0.4,
+      "draw": 1.2
+     }
+    ]
    },
    {
     "say": "The Dominican Republic holds the east, about two thirds of the island.",
@@ -8130,6 +10046,14 @@
       "type": "country",
       "admin": "Dominican Republic",
       "flag": "do"
+     },
+     {
+      "type": "zone",
+      "lat": 18.8,
+      "lon": -70.2,
+      "radius_km": 100,
+      "color": "gold",
+      "label": "TWO THIRDS"
      }
     ],
     "icons": [
@@ -8144,7 +10068,53 @@
      "lat": 19,
      "lon": -70.5,
      "span_deg": 10
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        19.72,
+        -71.78
+       ],
+       [
+        19.42,
+        -71.71
+       ],
+       [
+        19.16,
+        -71.65
+       ],
+       [
+        18.92,
+        -71.79
+       ],
+       [
+        18.73,
+        -71.74
+       ],
+       [
+        18.6,
+        -72.0
+       ],
+       [
+        18.42,
+        -71.87
+       ],
+       [
+        18.27,
+        -71.74
+       ],
+       [
+        18.04,
+        -71.77
+       ]
+      ],
+      "color": "red",
+      "delay": 0.3,
+      "draw": 1.0
+     }
+    ]
    },
    {
     "say": "Columbus landed here in fourteen ninety two, and Spain built its first New World settlements.",
@@ -8165,10 +10135,46 @@
      }
     ],
     "view": {
-     "lat": 19,
-     "lon": -71.5,
-     "span_deg": 10
-    }
+     "lat": 27,
+     "lon": -42,
+     "span_deg": 85
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        37.2,
+        -6.9
+       ],
+       [
+        28.1,
+        -15.4
+       ],
+       [
+        24.0,
+        -50.0
+       ],
+       [
+        24.1,
+        -74.5
+       ],
+       [
+        21.0,
+        -76.0
+       ],
+       [
+        19.9,
+        -72.6
+       ]
+      ],
+      "color": "gold",
+      "label": "COLUMBUS, 1492",
+      "mover": "ship",
+      "delay": 0.5,
+      "draw": 2.6
+     }
+    ]
    },
    {
     "say": "Later France took the western part, and that colonial split still shapes the border today.",
@@ -8196,7 +10202,55 @@
      "lat": 19,
      "lon": -71.5,
      "span_deg": 10
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        19.72,
+        -71.78
+       ],
+       [
+        19.42,
+        -71.71
+       ],
+       [
+        19.16,
+        -71.65
+       ],
+       [
+        18.92,
+        -71.79
+       ],
+       [
+        18.73,
+        -71.74
+       ],
+       [
+        18.6,
+        -72.0
+       ],
+       [
+        18.42,
+        -71.87
+       ],
+       [
+        18.27,
+        -71.74
+       ],
+       [
+        18.04,
+        -71.77
+       ]
+      ],
+      "color": "red",
+      "label": "COLONIAL SPLIT",
+      "mover": "dot",
+      "delay": 0.5,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "Name both capitals. Comment them, no cheating!",
@@ -8216,7 +10270,53 @@
      "lat": 19,
      "lon": -71.5,
      "span_deg": 10
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        19.72,
+        -71.78
+       ],
+       [
+        19.42,
+        -71.71
+       ],
+       [
+        19.16,
+        -71.65
+       ],
+       [
+        18.92,
+        -71.79
+       ],
+       [
+        18.73,
+        -71.74
+       ],
+       [
+        18.6,
+        -72.0
+       ],
+       [
+        18.42,
+        -71.87
+       ],
+       [
+        18.27,
+        -71.74
+       ],
+       [
+        18.04,
+        -71.77
+       ]
+      ],
+      "color": "red",
+      "delay": 0.3,
+      "draw": 1.0
+     }
+    ]
    }
   ]
  },
