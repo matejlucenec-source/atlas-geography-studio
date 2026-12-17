@@ -1434,7 +1434,38 @@
      "lat": 60,
      "lon": 95,
      "span_deg": 140
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        54.7,
+        20.5
+       ],
+       [
+        56.84,
+        60.6
+       ],
+       [
+        56.0,
+        92.9
+       ],
+       [
+        62.0,
+        129.7
+       ],
+       [
+        53.04,
+        158.65
+       ]
+      ],
+      "color": "red",
+      "label": "NOT RUSSIA",
+      "delay": 0.8,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "Russia stretches across eleven time zones, from Kaliningrad to Kamchatka.",
@@ -1468,7 +1499,55 @@
      "lat": 58,
      "lon": 95,
      "span_deg": 140
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        54.7,
+        20.5
+       ],
+       [
+        55.75,
+        37.6
+       ],
+       [
+        56.84,
+        60.6
+       ],
+       [
+        55.0,
+        82.9
+       ],
+       [
+        56.0,
+        92.9
+       ],
+       [
+        52.3,
+        104.3
+       ],
+       [
+        62.0,
+        129.7
+       ],
+       [
+        59.56,
+        150.8
+       ],
+       [
+        53.04,
+        158.65
+       ]
+      ],
+      "color": "gold",
+      "label": "11 TIME ZONES",
+      "mover": "plane",
+      "delay": 0.4,
+      "draw": 2.6
+     }
+    ]
    },
    {
     "say": "The winner is France. In Europe, it uses just one time zone.",
@@ -1477,6 +1556,14 @@
       "type": "country",
       "admin": "France",
       "flag": "fr"
+     },
+     {
+      "type": "zone",
+      "lat": 46.6,
+      "lon": 2.4,
+      "radius_km": 420,
+      "color": "gold",
+      "label": "ONE ZONE: UTC+1"
      }
     ],
     "icons": [
@@ -1498,7 +1585,7 @@
     "show": [
      {
       "type": "point",
-      "name": "Cayenne",
+      "name": "French Guiana",
       "lat": 4.94,
       "lon": -52.33
      },
@@ -1524,10 +1611,65 @@
      }
     ],
     "view": {
-     "lat": 25,
-     "lon": -50,
-     "span_deg": 70
-    }
+     "lat": 30,
+     "lon": -28,
+     "span_deg": 90
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        48.85,
+        2.35
+       ],
+       [
+        4.94,
+        -52.33
+       ]
+      ],
+      "color": "cyan",
+      "label": "UTC-3",
+      "mover": "plane",
+      "delay": 0.4,
+      "draw": 1.5
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        48.85,
+        2.35
+       ],
+       [
+        14.6,
+        -61.07
+       ]
+      ],
+      "color": "orange",
+      "label": "UTC-4",
+      "mover": "plane",
+      "delay": 1.3,
+      "draw": 1.5
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        48.85,
+        2.35
+       ],
+       [
+        46.78,
+        -56.18
+       ]
+      ],
+      "color": "white",
+      "mover": "plane",
+      "delay": 2.2,
+      "draw": 1.3
+     }
+    ]
    },
    {
     "say": "In the Indian Ocean, Réunion and Mayotte run ahead of Paris.",
@@ -1554,10 +1696,48 @@
      }
     ],
     "view": {
-     "lat": -15,
-     "lon": 55,
-     "span_deg": 50
-    }
+     "lat": 14,
+     "lon": 28,
+     "span_deg": 72
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        48.85,
+        2.35
+       ],
+       [
+        -21.1,
+        55.5
+       ]
+      ],
+      "color": "gold",
+      "label": "UTC+4",
+      "mover": "plane",
+      "delay": 0.4,
+      "draw": 1.6
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        48.85,
+        2.35
+       ],
+       [
+        -12.8,
+        45.17
+       ]
+      ],
+      "color": "cyan",
+      "label": "UTC+3",
+      "mover": "plane",
+      "delay": 1.4,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "And in the Pacific, Tahiti, New Caledonia and Wallis stretch the clock twenty two hours apart.",
@@ -1597,7 +1777,44 @@
      "lat": -18,
      "lon": -165,
      "span_deg": 90
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -17.65,
+        -149.45
+       ],
+       [
+        -13.28,
+        -176.2
+       ]
+      ],
+      "color": "red",
+      "label": "22 HOURS APART",
+      "mover": "dot",
+      "delay": 0.6,
+      "draw": 1.8
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -13.28,
+        -176.2
+       ],
+       [
+        -22.27,
+        166.45
+       ]
+      ],
+      "color": "cyan",
+      "mover": "plane",
+      "delay": 2.2,
+      "draw": 1.2
+     }
+    ]
    },
    {
     "say": "Counting overseas territories, France has twelve time zones, the most of any country.",
@@ -1611,6 +1828,22 @@
       "type": "country",
       "admin": "Russia",
       "flag": "ru"
+     },
+     {
+      "type": "zone",
+      "lat": 46.6,
+      "lon": 2.4,
+      "radius_km": 700,
+      "color": "gold",
+      "label": "12 ZONES"
+     },
+     {
+      "type": "zone",
+      "lat": 62,
+      "lon": 100,
+      "radius_km": 1800,
+      "color": "red",
+      "label": "11 ZONES"
      }
     ],
     "icons": [
@@ -1667,7 +1900,14 @@
      {
       "type": "country",
       "admin": "Indonesia",
-      "flag": "id"
+      "flag": "id",
+      "parts": "all"
+     },
+     {
+      "type": "point",
+      "name": "Japan",
+      "lat": 36.2,
+      "lon": 138.25
      }
     ],
     "icons": [
@@ -1679,10 +1919,34 @@
      }
     ],
     "view": {
-     "lat": -2,
-     "lon": 118,
-     "span_deg": 55
-    }
+     "lat": 14,
+     "lon": 120,
+     "span_deg": 60
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        36.2,
+        138.25
+       ],
+       [
+        20,
+        128
+       ],
+       [
+        2,
+        118
+       ]
+      ],
+      "color": "red",
+      "label": "NOT JAPAN",
+      "mover": "dot",
+      "delay": 0.9,
+      "draw": 1.5
+     }
+    ]
    },
    {
     "say": "It's Indonesia, and its official count for twenty twenty four is seventeen thousand three hundred eighty.",
@@ -1690,7 +1954,8 @@
      {
       "type": "country",
       "admin": "Indonesia",
-      "flag": "id"
+      "flag": "id",
+      "parts": "all"
      }
     ],
     "icons": [
@@ -1709,7 +1974,58 @@
      "lat": -2,
      "lon": 118,
      "span_deg": 55
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        5.55,
+        95.32
+       ],
+       [
+        -0.95,
+        100.35
+       ],
+       [
+        -6.2,
+        106.8
+       ],
+       [
+        -7.25,
+        112.75
+       ],
+       [
+        -8.65,
+        115.2
+       ],
+       [
+        -8.6,
+        121.0
+       ],
+       [
+        -10.2,
+        123.6
+       ],
+       [
+        -3.7,
+        128.2
+       ],
+       [
+        -0.9,
+        131.25
+       ],
+       [
+        -2.53,
+        140.7
+       ]
+      ],
+      "color": "gold",
+      "mover": "ship",
+      "delay": 0.4,
+      "draw": 2.6
+     }
+    ]
    },
    {
     "say": "That makes it the largest island country on Earth.",
@@ -1717,7 +2033,15 @@
      {
       "type": "country",
       "admin": "Indonesia",
-      "flag": "id"
+      "flag": "id",
+      "parts": "all"
+     },
+     {
+      "type": "compare",
+      "admin": "Japan",
+      "to_lat": -14,
+      "to_lon": 104,
+      "label": "JAPAN"
      }
     ],
     "icons": [
@@ -1728,9 +2052,9 @@
      }
     ],
     "view": {
-     "lat": -2,
+     "lat": -6,
      "lon": 118,
-     "span_deg": 55
+     "span_deg": 60
     }
    },
    {
@@ -1739,7 +2063,8 @@
      {
       "type": "country",
       "admin": "Indonesia",
-      "flag": "id"
+      "flag": "id",
+      "parts": "all"
      }
     ],
     "icons": [
@@ -1752,16 +2077,23 @@
     "fx": [
      {
       "type": "arrow",
-      "from": [
-       -3,
-       95
+      "points": [
+       [
+        5.89,
+        95.32
+       ],
+       [
+        -1.5,
+        118
+       ],
+       [
+        -8.49,
+        140.4
+       ]
       ],
-      "to": [
-       -3,
-       141
-      ],
-      "label": "5,000+ KM",
       "color": "gold",
+      "label": "5,120 KM",
+      "mover": "plane",
       "delay": 0.6,
       "draw": 2.2
      }
@@ -1818,7 +2150,38 @@
      "lat": -2,
      "lon": 118,
      "span_deg": 55
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -0.6,
+        101.5
+       ],
+       [
+        -7.5,
+        110
+       ],
+       [
+        0.5,
+        114
+       ],
+       [
+        -2,
+        121
+       ],
+       [
+        -4.3,
+        138.2
+       ]
+      ],
+      "color": "cyan",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 3.0
+     }
+    ]
    },
    {
     "say": "Yet most islands are tiny, and thousands of them have nobody living on them.",
@@ -1826,7 +2189,24 @@
      {
       "type": "country",
       "admin": "Indonesia",
-      "flag": "id"
+      "flag": "id",
+      "parts": "all"
+     },
+     {
+      "type": "zone",
+      "lat": -0.5,
+      "lon": 130.5,
+      "radius_km": 140,
+      "color": "cyan",
+      "label": "RAJA AMPAT"
+     },
+     {
+      "type": "zone",
+      "lat": -5.6,
+      "lon": 106.55,
+      "radius_km": 90,
+      "color": "gold",
+      "label": "THOUSAND ISLANDS"
      }
     ],
     "icons": [
@@ -1848,7 +2228,16 @@
      {
       "type": "country",
       "admin": "Indonesia",
-      "flag": "id"
+      "flag": "id",
+      "parts": "all"
+     },
+     {
+      "type": "zone",
+      "lat": -1.5,
+      "lon": 131.5,
+      "radius_km": 260,
+      "color": "orange",
+      "label": "MAPPED & NAMED"
      }
     ],
     "icons": [
@@ -1862,7 +2251,34 @@
      "lat": -2,
      "lon": 118,
      "span_deg": 55
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -0.9,
+        131.25
+       ],
+       [
+        -0.4,
+        130.6
+       ],
+       [
+        -1.9,
+        130.2
+       ],
+       [
+        -2.9,
+        132.3
+       ]
+      ],
+      "color": "white",
+      "mover": "dot",
+      "delay": 0.8,
+      "draw": 2.0
+     }
+    ]
    },
    {
     "say": "Name three Indonesian islands in the comments. Bali doesn't count!",
@@ -1870,7 +2286,8 @@
      {
       "type": "country",
       "admin": "Indonesia",
-      "flag": "id"
+      "flag": "id",
+      "parts": "all"
      }
     ],
     "view": {
@@ -2508,51 +2925,112 @@
       "type": "line",
       "points": [
        [
-        0.43,
+        0.42,
         33.2
        ],
        [
-        4.0,
+        1.5,
+        32.95
+       ],
+       [
+        1.7,
+        32.1
+       ],
+       [
+        2.25,
+        32.24
+       ],
+       [
+        2.28,
+        31.68
+       ],
+       [
+        2.46,
+        31.5
+       ],
+       [
+        3.6,
+        32.06
+       ],
+       [
+        4.85,
         31.6
        ],
        [
-        9.5,
-        31.7
+        6.21,
+        31.56
+       ],
+       [
+        9.53,
+        31.65
+       ],
+       [
+        13.17,
+        32.67
        ],
        [
         15.6,
-        32.55
+        32.53
        ],
        [
-        18.0,
-        33.9
+        16.69,
+        33.43
        ],
        [
-        22.0,
-        31.4
+        17.7,
+        33.98
+       ],
+       [
+        19.53,
+        33.32
+       ],
+       [
+        18.48,
+        31.82
+       ],
+       [
+        18.05,
+        30.95
+       ],
+       [
+        19.17,
+        30.48
+       ],
+       [
+        21.8,
+        31.35
        ],
        [
         24.09,
         32.9
        ],
        [
+        25.69,
+        32.64
+       ],
+       [
+        27.18,
+        31.18
+       ],
+       [
         30.04,
         31.24
        ],
        [
-        31.2,
-        31.0
+        31.46,
+        30.37
        ]
       ],
-      "label": "NILE",
       "color": "cyan",
-      "delay": 0.7,
+      "label": "NILE",
+      "mover": "dot",
+      "delay": 0.6,
       "draw": 2.4
      }
     ],
     "view": {
-     "lat": 18,
-     "lon": 31,
+     "lat": 15.5,
+     "lon": 32,
      "span_deg": 40
     }
    },
@@ -2578,46 +3056,107 @@
       "type": "line",
       "points": [
        [
-        0.43,
+        0.42,
         33.2
        ],
        [
-        4.0,
+        1.5,
+        32.95
+       ],
+       [
+        1.7,
+        32.1
+       ],
+       [
+        2.25,
+        32.24
+       ],
+       [
+        2.28,
+        31.68
+       ],
+       [
+        2.46,
+        31.5
+       ],
+       [
+        3.6,
+        32.06
+       ],
+       [
+        4.85,
         31.6
        ],
        [
-        9.5,
-        31.7
+        6.21,
+        31.56
+       ],
+       [
+        9.53,
+        31.65
+       ],
+       [
+        13.17,
+        32.67
        ],
        [
         15.6,
-        32.55
+        32.53
        ],
        [
-        18.0,
-        33.9
+        16.69,
+        33.43
        ],
        [
-        22.0,
-        31.4
+        17.7,
+        33.98
+       ],
+       [
+        19.53,
+        33.32
+       ],
+       [
+        18.48,
+        31.82
+       ],
+       [
+        18.05,
+        30.95
+       ],
+       [
+        19.17,
+        30.48
+       ],
+       [
+        21.8,
+        31.35
        ],
        [
         24.09,
         32.9
        ],
        [
+        25.69,
+        32.64
+       ],
+       [
+        27.18,
+        31.18
+       ],
+       [
         30.04,
         31.24
        ],
        [
-        31.2,
-        31.0
+        31.46,
+        30.37
        ]
       ],
-      "label": "NILE",
       "color": "cyan",
-      "delay": 0.5,
-      "draw": 2.0
+      "label": "6,000+ KM NORTH",
+      "mover": "ship",
+      "delay": 0.4,
+      "draw": 2.4
      }
     ],
     "view": {
@@ -2654,7 +3193,27 @@
      "lat": 15,
      "lon": 32,
      "span_deg": 45
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -1.0,
+        33.0
+       ],
+       [
+        31.2,
+        31.0
+       ]
+      ],
+      "color": "gold",
+      "label": "HIGH TO LOW",
+      "mover": "dot",
+      "delay": 0.7,
+      "draw": 2.0
+     }
+    ]
    },
    {
     "say": "The White Nile starts near Lake Victoria, about one thousand one hundred meters above the sea.",
@@ -2664,6 +3223,14 @@
       "name": "Lake Victoria",
       "lat": -1.0,
       "lon": 33.0
+     },
+     {
+      "type": "zone",
+      "lat": -1.0,
+      "lon": 33.0,
+      "radius_km": 170,
+      "color": "cyan",
+      "label": "WHITE NILE SOURCE"
      }
     ],
     "icons": [
@@ -2682,7 +3249,42 @@
      "lat": -1,
      "lon": 33,
      "span_deg": 14
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0.42,
+        33.2
+       ],
+       [
+        1.5,
+        32.95
+       ],
+       [
+        1.7,
+        32.1
+       ],
+       [
+        2.25,
+        32.24
+       ],
+       [
+        2.28,
+        31.68
+       ],
+       [
+        2.46,
+        31.5
+       ]
+      ],
+      "color": "cyan",
+      "mover": "dot",
+      "delay": 0.8,
+      "draw": 1.8
+     }
+    ]
    },
    {
     "say": "The Blue Nile rises in Ethiopia at Lake Tana, even higher, at about one thousand eight hundred meters.",
@@ -2692,6 +3294,13 @@
       "name": "Lake Tana",
       "lat": 11.6,
       "lon": 37.3
+     },
+     {
+      "type": "zone",
+      "lat": 12.0,
+      "lon": 37.3,
+      "radius_km": 45,
+      "color": "cyan"
      }
     ],
     "icons": [
@@ -2703,10 +3312,70 @@
      }
     ],
     "view": {
-     "lat": 11.6,
-     "lon": 37.3,
-     "span_deg": 10
-    }
+     "lat": 13.3,
+     "lon": 35,
+     "span_deg": 14
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        11.6,
+        37.39
+       ],
+       [
+        11.49,
+        37.59
+       ],
+       [
+        10.6,
+        38.0
+       ],
+       [
+        10.07,
+        38.18
+       ],
+       [
+        10.0,
+        37.3
+       ],
+       [
+        10.2,
+        36.0
+       ],
+       [
+        10.6,
+        35.4
+       ],
+       [
+        11.215,
+        35.09
+       ],
+       [
+        11.8,
+        34.39
+       ],
+       [
+        13.55,
+        33.63
+       ],
+       [
+        14.4,
+        33.52
+       ],
+       [
+        15.6,
+        32.53
+       ]
+      ],
+      "color": "cyan",
+      "label": "BLUE NILE",
+      "mover": "dot",
+      "delay": 0.6,
+      "draw": 2.6
+     }
+    ]
    },
    {
     "say": "The two meet in Khartoum, Sudan, then flow together through the desert.",
@@ -2728,9 +3397,76 @@
     ],
     "view": {
      "lat": 15.6,
-     "lon": 32.55,
-     "span_deg": 12
-    }
+     "lon": 32.9,
+     "span_deg": 6
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        13.17,
+        32.67
+       ],
+       [
+        14.4,
+        32.5
+       ],
+       [
+        15.6,
+        32.53
+       ]
+      ],
+      "color": "white",
+      "label": "WHITE NILE",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 1.4
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        13.55,
+        33.63
+       ],
+       [
+        14.4,
+        33.52
+       ],
+       [
+        15.6,
+        32.53
+       ]
+      ],
+      "color": "cyan",
+      "label": "BLUE NILE",
+      "mover": "dot",
+      "delay": 0.9,
+      "draw": 1.4
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        15.6,
+        32.53
+       ],
+       [
+        16.69,
+        33.43
+       ],
+       [
+        17.4,
+        33.9
+       ]
+      ],
+      "color": "gold",
+      "mover": "ship",
+      "delay": 2.0,
+      "draw": 1.2
+     }
+    ]
    },
    {
     "say": "The sea is at zero meters, so the whole river runs downhill to the Mediterranean.",
@@ -2740,6 +3476,14 @@
       "name": "Nile Delta",
       "lat": 31.0,
       "lon": 31.0
+     },
+     {
+      "type": "zone",
+      "lat": 31.3,
+      "lon": 30.9,
+      "radius_km": 60,
+      "color": "gold",
+      "label": "0 M"
      }
     ],
     "icons": [
@@ -2754,7 +3498,51 @@
      "lat": 30.5,
      "lon": 31,
      "span_deg": 7
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        30.04,
+        31.24
+       ],
+       [
+        30.6,
+        31.0
+       ],
+       [
+        31.46,
+        30.37
+       ]
+      ],
+      "color": "cyan",
+      "mover": "ship",
+      "delay": 0.4,
+      "draw": 1.4
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        30.6,
+        31.0
+       ],
+       [
+        31.1,
+        31.6
+       ],
+       [
+        31.52,
+        31.84
+       ]
+      ],
+      "color": "cyan",
+      "mover": "ship",
+      "delay": 0.9,
+      "draw": 1.4
+     }
+    ]
    },
    {
     "say": "Name another big river that flows north. Comment your answer!",
@@ -2770,46 +3558,107 @@
       "type": "line",
       "points": [
        [
-        0.43,
+        0.42,
         33.2
        ],
        [
-        4.0,
+        1.5,
+        32.95
+       ],
+       [
+        1.7,
+        32.1
+       ],
+       [
+        2.25,
+        32.24
+       ],
+       [
+        2.28,
+        31.68
+       ],
+       [
+        2.46,
+        31.5
+       ],
+       [
+        3.6,
+        32.06
+       ],
+       [
+        4.85,
         31.6
        ],
        [
-        9.5,
-        31.7
+        6.21,
+        31.56
+       ],
+       [
+        9.53,
+        31.65
+       ],
+       [
+        13.17,
+        32.67
        ],
        [
         15.6,
-        32.55
+        32.53
        ],
        [
-        18.0,
-        33.9
+        16.69,
+        33.43
        ],
        [
-        22.0,
-        31.4
+        17.7,
+        33.98
+       ],
+       [
+        19.53,
+        33.32
+       ],
+       [
+        18.48,
+        31.82
+       ],
+       [
+        18.05,
+        30.95
+       ],
+       [
+        19.17,
+        30.48
+       ],
+       [
+        21.8,
+        31.35
        ],
        [
         24.09,
         32.9
        ],
        [
+        25.69,
+        32.64
+       ],
+       [
+        27.18,
+        31.18
+       ],
+       [
         30.04,
         31.24
        ],
        [
-        31.2,
-        31.0
+        31.46,
+        30.37
        ]
       ],
       "label": "NILE",
       "color": "cyan",
       "delay": 0.3,
-      "draw": 1.5
+      "draw": 1.5,
+      "mover": "ship"
      }
     ],
     "view": {
@@ -2840,6 +3689,14 @@
       "name": "Lake Baikal",
       "lat": 53.5,
       "lon": 108.2
+     },
+     {
+      "type": "zone",
+      "lat": 53.5,
+      "lon": 108.2,
+      "radius_km": 300,
+      "color": "cyan",
+      "label": "20% OF FRESH WATER"
      }
     ],
     "icons": [
@@ -2875,10 +3732,58 @@
      }
     ],
     "view": {
-     "lat": 53.5,
-     "lon": 108.2,
-     "span_deg": 12
-    }
+     "lat": 53.6,
+     "lon": 106.8,
+     "span_deg": 10
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        51.72,
+        103.75
+       ],
+       [
+        51.75,
+        104.5
+       ],
+       [
+        51.95,
+        105.4
+       ],
+       [
+        52.45,
+        106.2
+       ],
+       [
+        53.0,
+        107.0
+       ],
+       [
+        53.5,
+        107.9
+       ],
+       [
+        54.2,
+        108.8
+       ],
+       [
+        55.0,
+        109.2
+       ],
+       [
+        55.7,
+        109.4
+       ]
+      ],
+      "color": "gold",
+      "label": "636 KM",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 2.2
+     }
+    ]
    },
    {
     "say": "And it is deep: one thousand six hundred forty two meters at its deepest point.",
@@ -2906,7 +3811,26 @@
      "lat": 53.5,
      "lon": 108.2,
      "span_deg": 12
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        54.3,
+        108.3
+       ],
+       [
+        53.3,
+        108.1
+       ]
+      ],
+      "color": "cyan",
+      "label": "1,642 M DOWN",
+      "delay": 0.6,
+      "draw": 1.4
+     }
+    ]
    },
    {
     "say": "That is more than a full mile straight down, the deepest lake on the planet.",
@@ -2916,6 +3840,14 @@
       "name": "Lake Baikal",
       "lat": 53.5,
       "lon": 108.2
+     },
+     {
+      "type": "zone",
+      "lat": 53.3,
+      "lon": 108.1,
+      "radius_km": 60,
+      "color": "cyan",
+      "label": "DEEPEST LAKE"
      }
     ],
     "icons": [
@@ -2930,7 +3862,26 @@
      "lat": 53.5,
      "lon": 108.2,
      "span_deg": 12
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        54.3,
+        108.3
+       ],
+       [
+        53.3,
+        108.1
+       ]
+      ],
+      "color": "white",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 1.2
+     }
+    ]
    },
    {
     "say": "It is also about twenty five million years old, the oldest lake on Earth.",
@@ -2940,6 +3891,14 @@
       "name": "Lake Baikal",
       "lat": 53.5,
       "lon": 108.2
+     },
+     {
+      "type": "zone",
+      "lat": 53.5,
+      "lon": 108.2,
+      "radius_km": 300,
+      "color": "orange",
+      "label": "25 MILLION YEARS"
      }
     ],
     "icons": [
@@ -2964,6 +3923,14 @@
       "name": "Lake Baikal",
       "lat": 53.5,
       "lon": 108.2
+     },
+     {
+      "type": "zone",
+      "lat": 53.5,
+      "lon": 108.2,
+      "radius_km": 300,
+      "color": "cyan",
+      "label": "= 5 GREAT LAKES"
      }
     ],
     "icons": [
@@ -2988,6 +3955,14 @@
       "name": "Lake Baikal",
       "lat": 53.5,
       "lon": 108.2
+     },
+     {
+      "type": "zone",
+      "lat": 53.5,
+      "lon": 108.2,
+      "radius_km": 300,
+      "color": "gold",
+      "label": "1/5 OF IT ALL"
      }
     ],
     "icons": [
@@ -3005,7 +3980,7 @@
     "view": {
      "lat": 53.5,
      "lon": 108.2,
-     "span_deg": 12
+     "span_deg": 18
     }
    },
    {
@@ -3021,13 +3996,42 @@
       "name": "Lake Baikal",
       "lat": 53.5,
       "lon": 108.2
+     },
+     {
+      "type": "point",
+      "name": "Mariana Trench",
+      "lat": 11.35,
+      "lon": 142.2
      }
     ],
     "view": {
-     "lat": 58,
-     "lon": 100,
-     "span_deg": 70
-    }
+     "lat": 34,
+     "lon": 124,
+     "span_deg": 60
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        53.5,
+        108.2
+       ],
+       [
+        35,
+        130
+       ],
+       [
+        11.35,
+        142.2
+       ]
+      ],
+      "color": "gold",
+      "mover": "plane",
+      "delay": 0.6,
+      "draw": 1.8
+     }
+    ]
    }
   ]
  },
@@ -3044,8 +4048,15 @@
      {
       "type": "point",
       "name": "Pheasant Island",
-      "lat": 43.3425,
-      "lon": -1.7885
+      "lat": 43.3418,
+      "lon": -1.7637
+     },
+     {
+      "type": "zone",
+      "lat": 43.3418,
+      "lon": -1.7637,
+      "radius_km": 8,
+      "color": "gold"
      }
     ],
     "icons": [
@@ -3057,10 +4068,46 @@
      }
     ],
     "view": {
-     "lat": 43.34,
-     "lon": -1.79,
-     "span_deg": 3
-    }
+     "lat": 43.25,
+     "lon": -1.6,
+     "span_deg": 7.5
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        44.25,
+        -0.55
+       ],
+       [
+        43.3418,
+        -1.7637
+       ]
+      ],
+      "color": "cyan",
+      "label": "FRANCE",
+      "delay": 0.6,
+      "draw": 1.2
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        42.55,
+        -2.75
+       ],
+       [
+        43.3418,
+        -1.7637
+       ]
+      ],
+      "color": "red",
+      "label": "SPAIN",
+      "delay": 1.8,
+      "draw": 1.2
+     }
+    ]
    },
    {
     "say": "It sits in the Bidasoa River, right on the border between France and Spain.",
@@ -3091,10 +4138,58 @@
      }
     ],
     "view": {
-     "lat": 43.5,
-     "lon": -1.8,
-     "span_deg": 8
-    }
+     "lat": 43.25,
+     "lon": -1.6,
+     "span_deg": 7.5
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        43.14,
+        -1.51
+       ],
+       [
+        43.13,
+        -1.67
+       ],
+       [
+        43.28,
+        -1.69
+       ],
+       [
+        43.283,
+        -1.718
+       ],
+       [
+        43.33,
+        -1.745
+       ],
+       [
+        43.343,
+        -1.758
+       ],
+       [
+        43.3418,
+        -1.7637
+       ],
+       [
+        43.355,
+        -1.78
+       ],
+       [
+        43.375,
+        -1.79
+       ]
+      ],
+      "color": "cyan",
+      "label": "BIDASOA RIVER",
+      "mover": "dot",
+      "delay": 0.5,
+      "draw": 2.2
+     }
+    ]
    },
    {
     "say": "The island is only about two hundred meters long and forty wide.",
@@ -3102,8 +4197,16 @@
      {
       "type": "point",
       "name": "Pheasant Island",
-      "lat": 43.3425,
-      "lon": -1.7885
+      "lat": 43.3418,
+      "lon": -1.7637
+     },
+     {
+      "type": "zone",
+      "lat": 43.3418,
+      "lon": -1.7637,
+      "radius_km": 8,
+      "color": "gold",
+      "label": "200 M x 40 M"
      }
     ],
     "icons": [
@@ -3119,9 +4222,9 @@
      "unit": "length of the island"
     },
     "view": {
-     "lat": 43.34,
-     "lon": -1.79,
-     "span_deg": 3
+     "lat": 43.25,
+     "lon": -1.6,
+     "span_deg": 7.5
     }
    },
    {
@@ -3130,8 +4233,20 @@
      {
       "type": "point",
       "name": "Pheasant Island",
-      "lat": 43.3425,
-      "lon": -1.7885
+      "lat": 43.3418,
+      "lon": -1.7637
+     },
+     {
+      "type": "point",
+      "name": "Madrid",
+      "lat": 40.42,
+      "lon": -3.7
+     },
+     {
+      "type": "point",
+      "name": "Paris",
+      "lat": 48.85,
+      "lon": 2.35
      }
     ],
     "icons": [
@@ -3143,10 +4258,46 @@
      }
     ],
     "view": {
-     "lat": 43.34,
-     "lon": -1.79,
-     "span_deg": 3
-    }
+     "lat": 44.6,
+     "lon": -0.7,
+     "span_deg": 16
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        40.42,
+        -3.7
+       ],
+       [
+        43.3418,
+        -1.7637
+       ]
+      ],
+      "color": "red",
+      "label": "SPAIN",
+      "delay": 0.5,
+      "draw": 1.4
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        48.85,
+        2.35
+       ],
+       [
+        43.3418,
+        -1.7637
+       ]
+      ],
+      "color": "cyan",
+      "label": "FRANCE",
+      "delay": 1.0,
+      "draw": 1.4
+     }
+    ]
    },
    {
     "say": "France and Spain agreed to share it, a rare arrangement called a condominium.",
@@ -3154,8 +4305,26 @@
      {
       "type": "point",
       "name": "Pheasant Island",
-      "lat": 43.3425,
-      "lon": -1.7885
+      "lat": 43.3418,
+      "lon": -1.7637
+     },
+     {
+      "type": "country",
+      "admin": "France",
+      "flag": "fr"
+     },
+     {
+      "type": "country",
+      "admin": "Spain",
+      "flag": "es"
+     },
+     {
+      "type": "zone",
+      "lat": 43.3418,
+      "lon": -1.7637,
+      "radius_km": 10,
+      "color": "gold",
+      "label": "SHARED"
      }
     ],
     "icons": [
@@ -3167,19 +4336,19 @@
      }
     ],
     "view": {
-     "lat": 43.34,
-     "lon": -1.79,
-     "span_deg": 3
+     "lat": 43.25,
+     "lon": -1.6,
+     "span_deg": 7.5
     }
    },
    {
-    "say": "France governs from February to July, and Spain from August to January.",
+    "say": "Spain governs it from February to July, and France from August to January.",
     "show": [
      {
       "type": "point",
       "name": "Pheasant Island",
-      "lat": 43.3425,
-      "lon": -1.7885
+      "lat": 43.3418,
+      "lon": -1.7637
      }
     ],
     "icons": [
@@ -3191,33 +4360,77 @@
      }
     ],
     "view": {
-     "lat": 43.34,
-     "lon": -1.79,
-     "span_deg": 3
-    }
+     "lat": 43.25,
+     "lon": -1.6,
+     "span_deg": 7.5
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        42.55,
+        -2.75
+       ],
+       [
+        43.3418,
+        -1.7637
+       ]
+      ],
+      "color": "red",
+      "label": "SPAIN: FEB-JUL",
+      "delay": 0.5,
+      "draw": 1.2
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        44.25,
+        -0.55
+       ],
+       [
+        43.3418,
+        -1.7637
+       ]
+      ],
+      "color": "cyan",
+      "label": "FRANCE: AUG-JAN",
+      "delay": 2.0,
+      "draw": 1.2
+     }
+    ]
    },
    {
-    "say": "Naval officers act as governors, and nobody lives on the island.",
+    "say": "Officials from both sides take turns as governors, and nobody lives on the island.",
     "show": [
      {
       "type": "point",
       "name": "Pheasant Island",
-      "lat": 43.3425,
-      "lon": -1.7885
+      "lat": 43.3418,
+      "lon": -1.7637
+     },
+     {
+      "type": "zone",
+      "lat": 43.3418,
+      "lon": -1.7637,
+      "radius_km": 8,
+      "color": "red",
+      "label": "NOBODY LIVES HERE"
      }
     ],
     "icons": [
      {
       "emoji": "⚓",
       "at": "pheasant island",
-      "word": "officers",
+      "word": "Officials",
       "dy": 110
      }
     ],
     "view": {
-     "lat": 43.34,
-     "lon": -1.79,
-     "span_deg": 3
+     "lat": 43.25,
+     "lon": -1.6,
+     "span_deg": 7.5
     }
    },
    {
@@ -3256,6 +4469,14 @@
       "type": "country",
       "admin": "Chile",
       "flag": "cl"
+     },
+     {
+      "type": "zone",
+      "lat": -24.0,
+      "lon": -69.6,
+      "radius_km": 260,
+      "color": "orange",
+      "label": "MARS ON EARTH"
      }
     ],
     "icons": [
@@ -3280,6 +4501,13 @@
       "name": "Atacama Desert",
       "lat": -24.5,
       "lon": -69.25
+     },
+     {
+      "type": "zone",
+      "lat": -23.5,
+      "lon": -69.8,
+      "radius_km": 220,
+      "color": "orange"
      }
     ],
     "icons": [
@@ -3294,7 +4522,51 @@
      "lat": -23,
      "lon": -70,
      "span_deg": 18
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -18.5,
+        -70.4
+       ],
+       [
+        -23.6,
+        -70.5
+       ],
+       [
+        -27.1,
+        -70.9
+       ]
+      ],
+      "color": "cyan",
+      "label": "PACIFIC COAST",
+      "delay": 0.5,
+      "draw": 1.4
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -18,
+        -69.1
+       ],
+       [
+        -22,
+        -67.9
+       ],
+       [
+        -26,
+        -68.4
+       ]
+      ],
+      "color": "white",
+      "label": "ANDES",
+      "delay": 1.4,
+      "draw": 1.4
+     }
+    ]
    },
    {
     "say": "First, the cold Humboldt Current flows north along the coast and chills the air above the sea.",
@@ -3316,19 +4588,38 @@
     ],
     "fx": [
      {
-      "type": "arrow",
-      "from": [
-       -38,
-       -79
+      "type": "line",
+      "points": [
+       [
+        -40,
+        -76
+       ],
+       [
+        -33,
+        -73.6
+       ],
+       [
+        -26,
+        -72.2
+       ],
+       [
+        -18,
+        -72.2
+       ],
+       [
+        -13,
+        -78
+       ],
+       [
+        -8,
+        -81.5
+       ]
       ],
-      "to": [
-       -14,
-       -77
-      ],
-      "label": "HUMBOLDT CURRENT",
       "color": "cyan",
-      "delay": 0.6,
-      "draw": 2.0
+      "label": "HUMBOLDT CURRENT",
+      "mover": "ship",
+      "delay": 0.5,
+      "draw": 2.2
      }
     ],
     "view": {
@@ -3345,6 +4636,14 @@
       "name": "Atacama Desert",
       "lat": -24.5,
       "lon": -69.25
+     },
+     {
+      "type": "zone",
+      "lat": -22.5,
+      "lon": -70.6,
+      "radius_km": 160,
+      "color": "cyan",
+      "label": "FOG, NO RAIN"
      }
     ],
     "icons": [
@@ -3369,6 +4668,14 @@
       "name": "Atacama Desert",
       "lat": -24.5,
       "lon": -69.25
+     },
+     {
+      "type": "zone",
+      "lat": -28,
+      "lon": -88,
+      "radius_km": 1100,
+      "color": "orange",
+      "label": "SINKING DRY AIR"
      }
     ],
     "icons": [
@@ -3380,10 +4687,44 @@
      }
     ],
     "view": {
-     "lat": -24,
-     "lon": -70,
-     "span_deg": 40
-    }
+     "lat": -25,
+     "lon": -80,
+     "span_deg": 45
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -24,
+        -80
+       ],
+       [
+        -14,
+        -87
+       ]
+      ],
+      "color": "white",
+      "delay": 1.2,
+      "draw": 1.0
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -24,
+        -80
+       ],
+       [
+        -34,
+        -73
+       ]
+      ],
+      "color": "white",
+      "delay": 1.2,
+      "draw": 1.0
+     }
+    ]
    },
    {
     "say": "Third, the Andes block rain clouds coming from the Amazon in the east.",
@@ -3406,18 +4747,54 @@
     "fx": [
      {
       "type": "arrow",
-      "from": [
-       -20,
-       -52
+      "points": [
+       [
+        -12,
+        -55
+       ],
+       [
+        -17,
+        -61
+       ],
+       [
+        -20,
+        -66.8
+       ]
       ],
-      "to": [
-       -21,
-       -66
-      ],
-      "label": "BLOCKED",
       "color": "orange",
+      "label": "BLOCKED",
+      "mover": "dot",
       "delay": 0.6,
-      "draw": 1.8
+      "draw": 1.6
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -15,
+        -70.5
+       ],
+       [
+        -18,
+        -69.1
+       ],
+       [
+        -22,
+        -67.9
+       ],
+       [
+        -26,
+        -68.4
+       ],
+       [
+        -30,
+        -69.9
+       ]
+      ],
+      "color": "white",
+      "label": "ANDES",
+      "delay": 0.2,
+      "draw": 1.0
      }
     ],
     "view": {
@@ -3434,6 +4811,14 @@
       "name": "Yungay",
       "lat": -24.1,
       "lon": -69.9
+     },
+     {
+      "type": "zone",
+      "lat": -24.1,
+      "lon": -70.0,
+      "radius_km": 60,
+      "color": "red",
+      "label": "ALMOST NO RAIN"
      }
     ],
     "icons": [
@@ -3457,12 +4842,28 @@
       "type": "country",
       "admin": "Chile",
       "flag": "cl"
+     },
+     {
+      "type": "zone",
+      "lat": -24.0,
+      "lon": -69.6,
+      "radius_km": 300,
+      "color": "orange",
+      "label": "ATACAMA"
+     },
+     {
+      "type": "zone",
+      "lat": -4,
+      "lon": -62,
+      "radius_km": 900,
+      "color": "cyan",
+      "label": "AMAZON"
      }
     ],
     "view": {
-     "lat": -23,
-     "lon": -69,
-     "span_deg": 22
+     "lat": -14,
+     "lon": -64,
+     "span_deg": 45
     }
    }
   ]
@@ -3482,6 +4883,13 @@
       "name": "Pacific Ocean",
       "lat": 0,
       "lon": -150
+     },
+     {
+      "type": "zone",
+      "lat": 0,
+      "lon": -150,
+      "radius_km": 4000,
+      "color": "cyan"
      }
     ],
     "icons": [
@@ -3520,7 +4928,58 @@
      "lat": 0,
      "lon": -150,
      "span_deg": 140
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        70,
+        180
+       ],
+       [
+        -65,
+        180
+       ]
+      ],
+      "color": "red",
+      "label": "MAP EDGE",
+      "delay": 0.5,
+      "draw": 1.2
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        0,
+        178
+       ],
+       [
+        0,
+        135
+       ]
+      ],
+      "color": "white",
+      "delay": 1.5,
+      "draw": 1.0
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        0,
+        182
+       ],
+       [
+        0,
+        225
+       ]
+      ],
+      "color": "white",
+      "delay": 1.5,
+      "draw": 1.0
+     }
+    ]
    },
    {
     "say": "In reality, the Pacific covers more than one hundred fifty five million square kilometers.",
@@ -3530,6 +4989,13 @@
       "name": "Pacific Ocean",
       "lat": 0,
       "lon": -150
+     },
+     {
+      "type": "zone",
+      "lat": 0,
+      "lon": -150,
+      "radius_km": 5500,
+      "color": "cyan"
      }
     ],
     "icons": [
@@ -3554,16 +5020,73 @@
     "say": "All the land on Earth adds up to about one hundred forty nine million.",
     "show": [
      {
-      "type": "point",
-      "name": "Eurasia",
-      "lat": 50,
-      "lon": 85
+      "type": "group",
+      "label": "ALL LAND",
+      "countries": [
+       "Russia",
+       "Canada",
+       "United States of America",
+       "China",
+       "Brazil",
+       "Australia",
+       "India",
+       "Argentina",
+       "Kazakhstan",
+       "Democratic Republic of the Congo",
+       "Greenland",
+       "Saudi Arabia",
+       "Mexico",
+       "Indonesia",
+       "Sudan",
+       "Libya",
+       "Iran",
+       "Mongolia",
+       "Peru",
+       "Chad",
+       "Niger",
+       "Angola",
+       "South Africa",
+       "Colombia",
+       "Ethiopia",
+       "Bolivia",
+       "Mauritania",
+       "Egypt",
+       "Tanzania",
+       "Nigeria",
+       "Venezuela",
+       "Pakistan",
+       "Namibia",
+       "Mozambique",
+       "Turkey",
+       "Chile",
+       "Zambia",
+       "Myanmar",
+       "Afghanistan",
+       "South Sudan",
+       "Somalia",
+       "Central African Republic",
+       "Ukraine",
+       "Madagascar",
+       "Botswana",
+       "Kenya",
+       "Yemen",
+       "Thailand",
+       "Turkmenistan",
+       "Cameroon",
+       "Papua New Guinea",
+       "Sweden",
+       "Uzbekistan",
+       "Morocco",
+       "Iraq",
+       "Paraguay"
+      ],
+      "labels": false
      }
     ],
     "icons": [
      {
       "emoji": "🌍",
-      "at": "eurasia",
+      "at": "all land",
       "word": "land",
       "dy": 110
      }
@@ -3586,6 +5109,31 @@
       "name": "Pacific Ocean",
       "lat": 0,
       "lon": -150
+     },
+     {
+      "type": "compare",
+      "admin": "Russia",
+      "to_lat": 20,
+      "to_lon": 195,
+      "label": "RUSSIA"
+     },
+     {
+      "type": "compare",
+      "admin": "United States of America",
+      "to_lat": 18,
+      "to_lon": 258
+     },
+     {
+      "type": "compare",
+      "admin": "Brazil",
+      "to_lat": -22,
+      "to_lon": 250
+     },
+     {
+      "type": "compare",
+      "admin": "Australia",
+      "to_lat": -20,
+      "to_lon": 172
      }
     ],
     "icons": [
@@ -3623,16 +5171,19 @@
     "fx": [
      {
       "type": "arrow",
-      "from": [
-       0,
-       125
+      "points": [
+       [
+        0,
+        125
+       ],
+       [
+        0,
+        280
+       ]
       ],
-      "to": [
-       0,
-       280
-      ],
-      "label": "ASIA TO AMERICAS",
       "color": "gold",
+      "label": "ASIA TO AMERICAS",
+      "mover": "ship",
       "delay": 0.6,
       "draw": 2.4
      }
@@ -3651,6 +5202,13 @@
       "name": "Mariana Trench",
       "lat": 11.37,
       "lon": 142.59
+     },
+     {
+      "type": "zone",
+      "lat": 11.35,
+      "lon": 142.2,
+      "radius_km": 400,
+      "color": "red"
      }
     ],
     "icons": [
@@ -3665,7 +5223,25 @@
      "lat": 11.4,
      "lon": 142.6,
      "span_deg": 30
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        18,
+        142.2
+       ],
+       [
+        11.6,
+        142.2
+       ]
+      ],
+      "color": "red",
+      "delay": 0.6,
+      "draw": 1.0
+     }
+    ]
    },
    {
     "say": "Which ocean is the second largest? Comment your guess!",
