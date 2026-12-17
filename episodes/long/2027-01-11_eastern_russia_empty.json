@@ -1,0 +1,1024 @@
+{
+ "date": "2027-01-11",
+ "topic": "Why Is Eastern Russia So Empty?",
+ "title": "ONE COUNTRY|TWO WORLDS",
+ "yt_title": "Why Is Eastern Russia So Empty?",
+ "hook_line": "Russia is the largest country on Earth, but its enormous eastern half has surprisingly few inhabitants.",
+ "description": "Russia stretches across eleven time zones and covers an enormous part of the planet. Yet its population is heavily concentrated in the west. Discover how climate, geography, distance and transport shaped the extraordinary population map of Russia.",
+ "hook_chapter": "The Empty Side of Russia",
+ "thumb": {
+  "words": "EMPTY EAST"
+ },
+ "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
+ "yt_hashtags": [
+  "#russia",
+  "#geography",
+  "#maps",
+  "#siberia",
+  "#worldfacts"
+ ],
+ "social": "Russia is enormous, but its eastern regions are surprisingly empty. What makes Siberia so difficult to inhabit?",
+ "social_tags": [
+  "#russia",
+  "#geography",
+  "#maps",
+  "#mapfacts",
+  "#siberia"
+ ],
+ "sources": [
+  {
+   "title": "CIA World Factbook archive – Russia. Confirms the unusual concentration of population in the westernmost part of the country and the importance of southern population corridors.",
+   "url": "https://archive.govglance.org/factbook/russia"
+  },
+  {
+   "title": "Rosstat – Russian Statistical Yearbook 2024. Provides official demographic data for Russian federal districts and constituent regions.",
+   "url": "https://eng.rosstat.gov.ru/storage/mediabank/Ejegodnik_2024%281%29.pdf"
+  },
+  {
+   "title": "Central Bank of Russia – Regional population statistics 2020–2024. Provides regional population figures, including the Central Federal District and total national population.",
+   "url": "https://cbr.ru/collection/collection/file/59544/stat_morgage_tables_12_e.pdf"
+  },
+  {
+   "title": "NOAA National Snow and Ice Data Center – Permafrost. Explains permanently frozen ground and its geographical distribution.",
+   "url": "https://nsidc.org/learn/parts-cryosphere/frozen-ground-permafrost"
+  },
+  {
+   "title": "NASA Earth Observatory – Siberia and its geographical landscapes. Provides satellite-based geographical context for the region.",
+   "url": "https://earthobservatory.nasa.gov/"
+  },
+  {
+   "title": "Encyclopaedia Britannica – Siberia. Describes the region's size, climate and physical geography.",
+   "url": "https://www.britannica.com/place/Siberia"
+  }
+ ],
+ "hook": [
+  {
+   "say": "Russia is the largest country on Earth, but its population is concentrated in a surprisingly small part of its territory.",
+   "show": [
+    {
+     "type": "country",
+     "admin": "Russia",
+     "flag": "ru"
+    }
+   ],
+   "view": {
+    "lat": 61,
+    "lon": 95,
+    "span_deg": 115
+   },
+   "fx": []
+  },
+  {
+   "say": "The western part contains huge population centres, while much of Siberia has very few people.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Moscow",
+     "lat": 55.75,
+     "lon": 37.62
+    },
+    {
+     "type": "point",
+     "name": "Yakutsk",
+     "lat": 62.03,
+     "lon": 129.73
+    }
+   ],
+   "view": {
+    "lat": 60,
+    "lon": 90,
+    "span_deg": 100
+   },
+   "fx": []
+  },
+  {
+   "say": "In the Russian Far East, an area almost as large as a continent has a population density of only about one person per square kilometre.",
+   "show": [
+    {
+     "type": "zone",
+     "lat": 60,
+     "lon": 135,
+     "radius_km": 800,
+     "label": "RUSSIAN FAR EAST",
+     "color": "gold"
+    }
+   ],
+   "view": {
+    "lat": 61,
+    "lon": 135,
+    "span_deg": 35
+   },
+   "fx": [],
+   "stat": {
+    "value": "1.13",
+    "unit": "people per km² in the Far"
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "title": "The World's Largest Country",
+   "scenes": [
+    {
+     "say": "Russia stretches from Eastern Europe all the way across northern Asia to the Pacific Ocean.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Russia",
+       "flag": "ru"
+      }
+     ],
+     "view": {
+      "lat": 61,
+      "lon": 95,
+      "span_deg": 115
+     },
+     "fx": []
+    },
+    {
+     "say": "Its territory covers approximately 17.1 million square kilometres.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Russia",
+       "flag": "ru"
+      }
+     ],
+     "view": {
+      "lat": 61,
+      "lon": 95,
+      "span_deg": 115
+     },
+     "fx": [],
+     "stat": {
+      "value": "17.1 million km²",
+      "unit": "approximate national area"
+     }
+    },
+    {
+     "say": "The country is so wide that it spans eleven time zones.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Russia",
+       "flag": "ru"
+      }
+     ],
+     "view": {
+      "lat": 62,
+      "lon": 95,
+      "span_deg": 115
+     },
+     "fx": [],
+     "stat": {
+      "value": "11",
+      "unit": "time zones across Russia"
+     }
+    },
+    {
+     "say": "The Ural Mountains form a traditional geographical boundary between European Russia and Asian Russia.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Ural Mountains",
+       "lat": 60,
+       "lon": 59
+      }
+     ],
+     "view": {
+      "lat": 59,
+      "lon": 60,
+      "span_deg": 15
+     },
+     "fx": []
+    },
+    {
+     "say": "West of the Urals lies the more densely populated European part of the country.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 56,
+       "lon": 42,
+       "radius_km": 600,
+       "label": "EUROPEAN RUSSIA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 56,
+      "lon": 42,
+      "span_deg": 25
+     },
+     "fx": []
+    },
+    {
+     "say": "East of the mountains begins Siberia, an enormous region stretching toward the Pacific.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 62,
+       "lon": 100,
+       "radius_km": 1000,
+       "label": "SIBERIA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 62,
+      "lon": 100,
+      "span_deg": 55
+     },
+     "fx": []
+    },
+    {
+     "say": "The two sides of Russia have very different population patterns.",
+     "show": [
+      {
+       "type": "compare",
+       "admin": "Russia",
+       "to_lat": 35,
+       "to_lon": -100,
+       "color": "red",
+       "label": "RUSSIA, TRUE SIZE"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 85,
+      "span_deg": 95
+     },
+     "fx": []
+    },
+    {
+     "say": "The further east you travel, the more isolated many settlements become.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Vladivostok",
+       "lat": 43.12,
+       "lon": 131.89
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 105,
+      "span_deg": 95
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "Where the Russians Actually Live",
+   "scenes": [
+    {
+     "say": "Moscow is the country's largest urban centre and the main focus of its western population concentration.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Moscow",
+       "lat": 55.75,
+       "lon": 37.62
+      }
+     ],
+     "view": {
+      "lat": 55.75,
+      "lon": 37.62,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "Saint Petersburg forms another major population centre near the Baltic Sea.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Saint Petersburg",
+       "lat": 59.93,
+       "lon": 30.3
+      }
+     ],
+     "view": {
+      "lat": 59.93,
+      "lon": 30.3,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "The Central Federal District alone had approximately 40.25 million inhabitants in 2024.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 55,
+       "lon": 38,
+       "radius_km": 250,
+       "label": "CENTRAL FEDERAL DISTRI",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 55,
+      "lon": 38,
+      "span_deg": 12
+     },
+     "fx": [],
+     "stat": {
+      "value": "40.25 million",
+      "unit": "population of the Central"
+     }
+    },
+    {
+     "say": "Other large population centres extend through the Volga region and southern Russia.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Kazan",
+       "lat": 55.8,
+       "lon": 49.1
+      },
+      {
+       "type": "point",
+       "name": "Rostov-on-Don",
+       "lat": 47.2,
+       "lon": 39.7
+      }
+     ],
+     "view": {
+      "lat": 52,
+      "lon": 45,
+      "span_deg": 17
+     },
+     "fx": []
+    },
+    {
+     "say": "These cities are connected through a much older and more developed network of transport and settlement.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Moscow",
+       "lat": 55.75,
+       "lon": 37.62
+      },
+      {
+       "type": "point",
+       "name": "Nizhny Novgorod",
+       "lat": 56.3,
+       "lon": 44
+      }
+     ],
+     "view": {
+      "lat": 55,
+      "lon": 42,
+      "span_deg": 12
+     },
+     "fx": []
+    },
+    {
+     "say": "The official statistics show a major contrast between the Central District and the vast eastern regions.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 56,
+       "lon": 45,
+       "radius_km": 500,
+       "label": "EUROPEAN RUSSIA",
+       "color": "gold"
+      },
+      {
+       "type": "zone",
+       "lat": 60,
+       "lon": 135,
+       "radius_km": 500,
+       "label": "RUSSIAN FAR EAST",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 90,
+      "span_deg": 100
+     },
+     "fx": []
+    },
+    {
+     "say": "Population density becomes much lower across Siberia and the Far East.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 62,
+       "lon": 100,
+       "radius_km": 800,
+       "label": "SIBERIA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 62,
+      "lon": 100,
+      "span_deg": 50
+     },
+     "fx": [],
+     "stat": {
+      "value": "3.78",
+      "unit": "approximate people per km² in"
+     }
+    },
+    {
+     "say": "The population map is therefore much brighter in the west than across the enormous eastern territory.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Russia",
+       "flag": "ru"
+      }
+     ],
+     "view": {
+      "lat": 61,
+      "lon": 95,
+      "span_deg": 115
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "The Climate Problem",
+   "scenes": [
+    {
+     "say": "One of the biggest geographical reasons for the low population density is the climate.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 63,
+       "lon": 100,
+       "radius_km": 900,
+       "label": "SIBERIAN CLIMATE REGIO",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 63,
+      "lon": 100,
+      "span_deg": 45
+     },
+     "fx": []
+    },
+    {
+     "say": "Large parts of Siberia experience extremely cold winters and long periods of snow and ice.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Yakutsk",
+       "lat": 62.03,
+       "lon": 129.73
+      }
+     ],
+     "view": {
+      "lat": 62,
+      "lon": 130,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "Yakutsk is one of the best-known examples of a major city located in an extremely cold continental climate.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Yakutsk",
+       "lat": 62.03,
+       "lon": 129.73
+      }
+     ],
+     "view": {
+      "lat": 62.03,
+      "lon": 129.73,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "Much of the ground in northern Siberia remains frozen for years or even centuries.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 68,
+       "lon": 105,
+       "radius_km": 800,
+       "label": "SIBERIAN PERMAFROST RE",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 67,
+      "lon": 105,
+      "span_deg": 40
+     },
+     "fx": []
+    },
+    {
+     "say": "This permanently frozen ground is known as permafrost.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 67,
+       "lon": 110,
+       "radius_km": 700,
+       "label": "PERMAFROST REGION",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 67,
+      "lon": 110,
+      "span_deg": 35
+     },
+     "fx": []
+    },
+    {
+     "say": "Building roads, houses and other infrastructure on permafrost requires special engineering.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Norilsk",
+       "lat": 69.35,
+       "lon": 88.2
+      }
+     ],
+     "view": {
+      "lat": 69.35,
+      "lon": 88.2,
+      "span_deg": 6
+     },
+     "fx": []
+    },
+    {
+     "say": "When frozen ground thaws, the soil can become unstable and damage infrastructure.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 68,
+       "lon": 100,
+       "radius_km": 700,
+       "label": "PERMAFROST REGION",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 68,
+      "lon": 100,
+      "span_deg": 35
+     },
+     "fx": []
+    },
+    {
+     "say": "These conditions make permanent settlement more difficult than in many western Russian regions.",
+     "show": [
+      {
+       "type": "compare",
+       "admin": "Russia",
+       "to_lat": 45,
+       "to_lon": -100,
+       "color": "red",
+       "label": "RUSSIA, TRUE SIZE"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 85,
+      "span_deg": 90
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "Distance, Rivers and Transport",
+   "scenes": [
+    {
+     "say": "Another problem is the enormous distance between many eastern settlements.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Krasnoyarsk",
+       "lat": 56,
+       "lon": 92.9
+      },
+      {
+       "type": "point",
+       "name": "Yakutsk",
+       "lat": 62.03,
+       "lon": 129.73
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 110,
+      "span_deg": 45
+     },
+     "fx": []
+    },
+    {
+     "say": "Some towns are separated by hundreds of kilometres of forests, mountains and remote terrain.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 62,
+       "lon": 100,
+       "radius_km": 700,
+       "label": "CENTRAL SIBERIA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 62,
+      "lon": 100,
+      "span_deg": 35
+     },
+     "fx": []
+    },
+    {
+     "say": "The Trans-Siberian Railway provides one of the most important transport connections across the country.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Moscow",
+       "lat": 55.75,
+       "lon": 37.62
+      },
+      {
+       "type": "point",
+       "name": "Vladivostok",
+       "lat": 43.12,
+       "lon": 131.89
+      }
+     ],
+     "view": {
+      "lat": 55,
+      "lon": 90,
+      "span_deg": 105
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         55.75,
+         37.62
+        ],
+        [
+         56.5,
+         60
+        ],
+        [
+         55,
+         82
+        ],
+        [
+         56,
+         92
+        ],
+        [
+         55,
+         104
+        ],
+        [
+         52,
+         119
+        ],
+        [
+         43.12,
+         131.89
+        ]
+       ],
+       "mover": "dot",
+       "label": "Trans-Siberian Railway"
+      }
+     ]
+    },
+    {
+     "say": "It connects Moscow with Vladivostok through a remarkable cross-country route.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Vladivostok",
+       "lat": 43.12,
+       "lon": 131.89
+      }
+     ],
+     "view": {
+      "lat": 55,
+      "lon": 90,
+      "span_deg": 105
+     },
+     "fx": []
+    },
+    {
+     "say": "Major Siberian rivers also create important transport corridors and geographical barriers.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Yenisei River",
+       "lat": 65,
+       "lon": 87
+      },
+      {
+       "type": "point",
+       "name": "Lena River",
+       "lat": 65,
+       "lon": 125
+      }
+     ],
+     "view": {
+      "lat": 64,
+      "lon": 105,
+      "span_deg": 40
+     },
+     "fx": []
+    },
+    {
+     "say": "The Lena River flows north through eastern Siberia toward the Arctic Ocean.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Lena River Delta",
+       "lat": 72,
+       "lon": 126
+      }
+     ],
+     "view": {
+      "lat": 66,
+      "lon": 125,
+      "span_deg": 35
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         53,
+         105
+        ],
+        [
+         60,
+         110
+        ],
+        [
+         63,
+         120
+        ],
+        [
+         67,
+         123
+        ],
+        [
+         72,
+         126
+        ]
+       ],
+       "mover": "dot",
+       "label": "Lena River"
+      }
+     ]
+    },
+    {
+     "say": "The Yenisei forms another enormous river system flowing north through central Siberia.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Yenisei River",
+       "lat": 68,
+       "lon": 86
+      }
+     ],
+     "view": {
+      "lat": 64,
+      "lon": 88,
+      "span_deg": 35
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         52,
+         92
+        ],
+        [
+         57,
+         91
+        ],
+        [
+         62,
+         89
+        ],
+        [
+         68,
+         86
+        ]
+       ],
+       "mover": "dot",
+       "label": "Yenisei River"
+      }
+     ]
+    },
+    {
+     "say": "Despite these natural corridors, maintaining transport networks across such distances remains challenging.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Russia",
+       "flag": "ru"
+      }
+     ],
+     "view": {
+      "lat": 61,
+      "lon": 95,
+      "span_deg": 115
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "The Far East: An Enormous Empty Region",
+   "scenes": [
+    {
+     "say": "The Russian Far East is one of the largest and least densely populated administrative regions in the country.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 60,
+       "lon": 135,
+       "radius_km": 900,
+       "label": "RUSSIAN FAR EASTERN FE",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 135,
+      "span_deg": 38
+     },
+     "fx": [],
+     "stat": {
+      "value": "6.95 million km²",
+      "unit": "approximate area of the Far"
+     }
+    },
+    {
+     "say": "Despite its enormous size, the district has fewer than eight million inhabitants.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 60,
+       "lon": 135,
+       "radius_km": 900,
+       "label": "RUSSIAN FAR EAST",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 135,
+      "span_deg": 38
+     },
+     "fx": [],
+     "stat": {
+      "value": "7.86 million",
+      "unit": "approximate population in 2025"
+     }
+    },
+    {
+     "say": "Its average population density is approximately 1.13 people per square kilometre.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 60,
+       "lon": 135,
+       "radius_km": 900,
+       "label": "RUSSIAN FAR EAST",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 135,
+      "span_deg": 38
+     },
+     "fx": [],
+     "stat": {
+      "value": "1.13",
+      "unit": "people per km²"
+     }
+    },
+    {
+     "say": "Vladivostok is one of the region's most important cities, located near the Pacific coast.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Vladivostok",
+       "lat": 43.12,
+       "lon": 131.89
+      }
+     ],
+     "view": {
+      "lat": 43.12,
+      "lon": 131.89,
+      "span_deg": 6
+     },
+     "fx": []
+    },
+    {
+     "say": "Further north, the Kamchatka Peninsula is famous for its volcanoes and dramatic landscapes.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Kamchatka Peninsula",
+       "lat": 56,
+       "lon": 160
+      }
+     ],
+     "view": {
+      "lat": 56,
+      "lon": 160,
+      "span_deg": 12
+     },
+     "fx": []
+    },
+    {
+     "say": "Large areas of this region consist of mountains, forests and remote wilderness.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 56,
+       "lon": 160,
+       "radius_km": 250,
+       "label": "KAMCHATKA WILDERNESS",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 56,
+      "lon": 160,
+      "span_deg": 15
+     },
+     "fx": []
+    },
+    {
+     "say": "The northern coast reaches the Arctic Ocean, where the environment becomes even more challenging.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Arctic Ocean north of Russia",
+       "lat": 75,
+       "lon": 140
+      }
+     ],
+     "view": {
+      "lat": 72,
+      "lon": 140,
+      "span_deg": 35
+     },
+     "fx": []
+    },
+    {
+     "say": "The result is a region where enormous distances and difficult natural conditions keep population density very low.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 60,
+       "lon": 135,
+       "radius_km": 900,
+       "label": "RUSSIAN FAR EAST",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 135,
+      "span_deg": 40
+     },
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "question": {
+  "say": "Would you rather live in crowded western Russia or in the enormous, remote landscapes of Siberia? Tell me in the comments.",
+  "show": [
+   {
+    "type": "country",
+    "admin": "Russia",
+    "flag": "ru"
+   }
+  ],
+  "view": {
+   "lat": 61,
+   "lon": 95,
+   "span_deg": 115
+  },
+  "card": "Western Russia or Siberia?"
+ }
+}

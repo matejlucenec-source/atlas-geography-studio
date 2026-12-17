@@ -1,0 +1,1030 @@
+{
+ "date": "2027-01-04",
+ "topic": "Why Is Egypt Almost Empty?",
+ "title": "95% EMPTY|ONE RIVER",
+ "yt_title": "Why 95% of Egypt Is Almost Empty",
+ "hook_line": "Egypt is home to more than 118 million people, but almost everyone lives in a surprisingly tiny part of the country.",
+ "description": "Egypt is one of the largest countries in Africa, yet most of its territory is almost uninhabited. Discover how one river shaped an entire nation, why the desert keeps people away, and how the Nile created one of the world's most unusual population patterns.",
+ "hook_chapter": "A Country Built Around One River",
+ "thumb": {
+  "words": "95% EMPTY"
+ },
+ "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
+ "yt_hashtags": [
+  "#egypt",
+  "#geography",
+  "#maps",
+  "#nile",
+  "#worldfacts"
+ ],
+ "social": "Egypt has over 118 million people, but most live beside one river. Would you live in the desert?",
+ "social_tags": [
+  "#egypt",
+  "#geography",
+  "#maps",
+  "#mapfacts",
+  "#nile"
+ ],
+ "sources": [
+  {
+   "title": "OECD – Policies for the Future of Farming and Food in Egypt. Confirms the country's area, population and the concentration of around 95% of inhabitants in the Nile Valley and Delta.",
+   "url": "https://www.oecd.org/en/publications/policies-for-the-future-of-farming-and-food-in-egypt_cab0cefd-en/full-report/the-agricultural-policy-context-in-egypt_d3486256.html"
+  },
+  {
+   "title": "United Nations Data – Egypt. Confirms the 2025 population estimate of 118.366 million and national surface area.",
+   "url": "https://data.un.org/legacy/en/iso/eg.html"
+  },
+  {
+   "title": "Egypt State Information Service – Basic Information. Confirms the geographical characteristics of the Nile Valley and Delta and the Egyptian section of the Nile.",
+   "url": "https://sis.gov.eg/en/egypt/basic-information"
+  },
+  {
+   "title": "FAO – Land and Water Resources Information System in Egypt. Explains the importance of the Nile as Egypt's main freshwater supply.",
+   "url": "https://www.fao.org/4/Y4357E/y4357e07.htm"
+  },
+  {
+   "title": "UNICEF Egypt – Country Background. Confirms the concentration of inhabitants around the Nile and the country's arid geography.",
+   "url": "https://www.unicef.org/egypt/country-background"
+  },
+  {
+   "title": "Egypt's National Action Plan 2024–2030. Provides information about desert conditions, agricultural land and population distribution.",
+   "url": "https://drc.gov.eg/wp-content/uploads/2024/07/NAP.pdf"
+  }
+ ],
+ "hook": [
+  {
+   "say": "Egypt has more than 118 million people, yet almost the entire country appears empty on a population map.",
+   "show": [
+    {
+     "type": "country",
+     "admin": "Egypt",
+     "flag": "eg"
+    }
+   ],
+   "view": {
+    "lat": 26.8,
+    "lon": 30.8,
+    "span_deg": 19
+   },
+   "fx": []
+  },
+  {
+   "say": "Around 95 percent of Egyptians live in an area covering only about four percent of their country.",
+   "show": [
+    {
+     "type": "zone",
+     "lat": 27.5,
+     "lon": 30.5,
+     "radius_km": 350,
+     "label": "NILE VALLEY AND DELTA",
+     "color": "gold"
+    }
+   ],
+   "view": {
+    "lat": 27.5,
+    "lon": 30.5,
+    "span_deg": 13
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       24.1,
+       32.9
+      ],
+      [
+       26,
+       32.7
+      ],
+      [
+       28,
+       31.8
+      ],
+      [
+       29.5,
+       31.1
+      ],
+      [
+       30.9,
+       30.8
+      ]
+     ],
+     "mover": "dot",
+     "label": "The Nile"
+    }
+   ],
+   "stat": {
+    "value": "95%",
+    "unit": "population living in the Nile"
+   }
+  },
+  {
+   "say": "The secret is a single river surrounded by one of the largest desert regions on Earth.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Nile River",
+     "lat": 27,
+     "lon": 30.8
+    },
+    {
+     "type": "point",
+     "name": "Western Desert",
+     "lat": 26.5,
+     "lon": 28
+    }
+   ],
+   "view": {
+    "lat": 26,
+    "lon": 29.5,
+    "span_deg": 18
+   },
+   "fx": [],
+   "stat": {
+    "value": "4%",
+    "unit": "approximate share of national"
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "title": "The Geography of an Almost Empty Country",
+   "scenes": [
+    {
+     "say": "Egypt lies in northeastern Africa, with the Mediterranean Sea to the north and the Red Sea to the east.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Egypt",
+       "flag": "eg"
+      }
+     ],
+     "view": {
+      "lat": 26.8,
+      "lon": 30.8,
+      "span_deg": 19
+     },
+     "fx": []
+    },
+    {
+     "say": "Its territory stretches far beyond the green areas visible around the river.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Egypt",
+       "flag": "eg"
+      }
+     ],
+     "view": {
+      "lat": 26.8,
+      "lon": 30.8,
+      "span_deg": 16
+     },
+     "fx": [],
+     "stat": {
+      "value": "1,001,450 km²",
+      "unit": "total national surface area"
+     }
+    },
+    {
+     "say": "Most of this territory consists of dry desert landscapes with very little rainfall.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 27,
+       "lon": 27.5,
+       "radius_km": 350,
+       "label": "WESTERN DESERT",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 27,
+      "lon": 27.5,
+      "span_deg": 12
+     },
+     "fx": []
+    },
+    {
+     "say": "To the east of the Nile lies the Eastern Desert, extending toward the Red Sea mountains.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 26.5,
+       "lon": 33.2,
+       "radius_km": 250,
+       "label": "EASTERN DESERT",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 26.5,
+      "lon": 33,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "The Sinai Peninsula adds another very different landscape, with mountains and desert between two seas.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Mount Catherine",
+       "lat": 28.5,
+       "lon": 33.95
+      },
+      {
+       "type": "point",
+       "name": "Gulf of Aqaba",
+       "lat": 28,
+       "lon": 34.7
+      }
+     ],
+     "view": {
+      "lat": 28.4,
+      "lon": 34,
+      "span_deg": 7
+     },
+     "fx": [],
+     "stat": {
+      "value": "2,629 m",
+      "unit": "elevation of Mount Catherine"
+     }
+    },
+    {
+     "say": "The northwest contains the Qattara Depression, a large low-lying desert landscape.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Qattara Depression",
+       "lat": 29.5,
+       "lon": 27.1
+      }
+     ],
+     "view": {
+      "lat": 29.5,
+      "lon": 27.1,
+      "span_deg": 5
+     },
+     "fx": [],
+     "stat": {
+      "value": "-133 m",
+      "unit": "elevation of the Qattara"
+     }
+    },
+    {
+     "say": "Without reliable water, building large permanent settlements in these regions becomes difficult.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 26.5,
+       "lon": 27.5,
+       "radius_km": 300,
+       "label": "WESTERN DESERT",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 26.5,
+      "lon": 27.5,
+      "span_deg": 10
+     },
+     "fx": []
+    },
+    {
+     "say": "This creates an extraordinary contrast between enormous desert spaces and narrow populated corridors.",
+     "show": [
+      {
+       "type": "compare",
+       "admin": "Egypt",
+       "to_lat": 35,
+       "to_lon": -100,
+       "color": "red",
+       "label": "EGYPT, TRUE SIZE"
+      }
+     ],
+     "view": {
+      "lat": 27,
+      "lon": 30,
+      "span_deg": 17
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "The Nile: Egypt's Lifeline",
+   "scenes": [
+    {
+     "say": "The Nile enters Egypt from the south and travels north toward the Mediterranean Sea.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Lake Nasser",
+       "lat": 22.5,
+       "lon": 31.8
+      },
+      {
+       "type": "point",
+       "name": "Mediterranean Sea",
+       "lat": 31,
+       "lon": 30
+      }
+     ],
+     "view": {
+      "lat": 26,
+      "lon": 31,
+      "span_deg": 13
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         22.5,
+         31.8
+        ],
+        [
+         24,
+         32.9
+        ],
+        [
+         26,
+         32.7
+        ],
+        [
+         28,
+         32
+        ],
+        [
+         30,
+         31.2
+        ],
+        [
+         31,
+         30
+        ]
+       ],
+       "mover": "dot",
+       "label": "Nile River"
+      }
+     ]
+    },
+    {
+     "say": "Within Egypt, the river runs for approximately 1,532 kilometres.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Aswan",
+       "lat": 24.1,
+       "lon": 32.9
+      }
+     ],
+     "view": {
+      "lat": 27,
+      "lon": 31.5,
+      "span_deg": 14
+     },
+     "fx": [],
+     "stat": {
+      "value": "1,532 km",
+      "unit": "approximate Nile length"
+     }
+    },
+    {
+     "say": "For thousands of years, the river provided water for people, crops and animals.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Nile River near Luxor",
+       "lat": 25.7,
+       "lon": 32.6
+      }
+     ],
+     "view": {
+      "lat": 25.7,
+      "lon": 32.6,
+      "span_deg": 4
+     },
+     "fx": []
+    },
+    {
+     "say": "Its banks became natural places for farming because water was available in an otherwise dry environment.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 26,
+       "lon": 32.7,
+       "radius_km": 90,
+       "label": "NILE AGRICULTURAL CORR",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 26,
+      "lon": 32.7,
+      "span_deg": 4
+     },
+     "fx": []
+    },
+    {
+     "say": "The contrast becomes especially clear when satellite imagery reveals green land beside the desert.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Nile Valley near Qena",
+       "lat": 26.2,
+       "lon": 32.7
+      }
+     ],
+     "view": {
+      "lat": 26.2,
+      "lon": 32.7,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "The Nile is not simply a river on a map; it is the geographical centre of Egyptian settlement.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 27,
+       "lon": 32.5,
+       "radius_km": 150,
+       "label": "NILE VALLEY",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 27,
+      "lon": 32.5,
+      "span_deg": 7
+     },
+     "fx": []
+    },
+    {
+     "say": "The FAO identifies the Nile as the country's main freshwater supply.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Nile River",
+       "lat": 27,
+       "lon": 31.8
+      }
+     ],
+     "view": {
+      "lat": 27,
+      "lon": 31.8,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "Remove this river from the picture, and the geography of Egyptian settlement would look completely different.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Egypt",
+       "flag": "eg"
+      }
+     ],
+     "view": {
+      "lat": 26.8,
+      "lon": 30.8,
+      "span_deg": 17
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "The Delta: Where the River Opens Up",
+   "scenes": [
+    {
+     "say": "Near Cairo, the Nile changes direction and begins spreading into several branches.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Cairo",
+       "lat": 30.04,
+       "lon": 31.24
+      }
+     ],
+     "view": {
+      "lat": 30,
+      "lon": 31.2,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "These branches create the triangular Nile Delta in northern Egypt.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 30.9,
+       "lon": 31.1,
+       "radius_km": 120,
+       "label": "NILE DELTA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 30.8,
+      "lon": 31.1,
+      "span_deg": 5
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         30.1,
+         31.2
+        ],
+        [
+         30.5,
+         31.3
+        ],
+        [
+         30.8,
+         31.4
+        ],
+        [
+         31.1,
+         31.5
+        ]
+       ],
+       "mover": "dot",
+       "label": "Delta branches"
+      }
+     ]
+    },
+    {
+     "say": "The delta contains extensive agricultural land and many densely populated settlements.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 31,
+       "lon": 31.2,
+       "radius_km": 100,
+       "label": "NILE DELTA AGRICULTURA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 31,
+      "lon": 31.2,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "Its location close to the Mediterranean also connects settlements with coastal transport routes.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Alexandria",
+       "lat": 31.2,
+       "lon": 29.9
+      },
+      {
+       "type": "point",
+       "name": "Port Said",
+       "lat": 31.3,
+       "lon": 32.3
+      }
+     ],
+     "view": {
+      "lat": 31.1,
+      "lon": 31,
+      "span_deg": 6
+     },
+     "fx": []
+    },
+    {
+     "say": "Alexandria grew into one of Egypt's major coastal cities at the western edge of the delta.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Alexandria",
+       "lat": 31.2,
+       "lon": 29.9
+      }
+     ],
+     "view": {
+      "lat": 31.2,
+      "lon": 29.9,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "Cairo sits near the transition between the narrow river valley and the wider delta.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Cairo",
+       "lat": 30.04,
+       "lon": 31.24
+      }
+     ],
+     "view": {
+      "lat": 30.04,
+      "lon": 31.24,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "The delta is one of the most important agricultural and settlement regions in the country.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 30.9,
+       "lon": 31.1,
+       "radius_km": 120,
+       "label": "NILE DELTA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 30.9,
+      "lon": 31.1,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "From above, the delta looks like a green fan spreading toward the sea.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Nile Delta",
+       "lat": 30.8,
+       "lon": 31.1
+      }
+     ],
+     "view": {
+      "lat": 30.8,
+      "lon": 31.1,
+      "span_deg": 4
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "Cities, Population and the Desert",
+   "scenes": [
+    {
+     "say": "Cairo is the largest urban centre in Egypt and dominates the country's population map.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Cairo",
+       "lat": 30.04,
+       "lon": 31.24
+      }
+     ],
+     "view": {
+      "lat": 30.04,
+      "lon": 31.24,
+      "span_deg": 4
+     },
+     "fx": []
+    },
+    {
+     "say": "The United Nations estimates the population of the wider Cairo urban area at approximately 20.5 million in 2025.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Greater Cairo",
+       "lat": 30.05,
+       "lon": 31.3
+      }
+     ],
+     "view": {
+      "lat": 30.05,
+      "lon": 31.3,
+      "span_deg": 5
+     },
+     "fx": [],
+     "stat": {
+      "value": "20.485 million",
+      "unit": "UN 2025 estimate for Cairo"
+     }
+    },
+    {
+     "say": "Alexandria forms another major population centre along the Mediterranean coast.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Alexandria",
+       "lat": 31.2,
+       "lon": 29.9
+      }
+     ],
+     "view": {
+      "lat": 31.2,
+      "lon": 29.9,
+      "span_deg": 4
+     },
+     "fx": []
+    },
+    {
+     "say": "Further south, cities such as Luxor and Aswan follow the river like a chain.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Luxor",
+       "lat": 25.7,
+       "lon": 32.6
+      },
+      {
+       "type": "point",
+       "name": "Aswan",
+       "lat": 24.1,
+       "lon": 32.9
+      }
+     ],
+     "view": {
+      "lat": 25,
+      "lon": 32.7,
+      "span_deg": 6
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         24.1,
+         32.9
+        ],
+        [
+         25.7,
+         32.6
+        ]
+       ],
+       "mover": "dot",
+       "label": "River settlements"
+      }
+     ]
+    },
+    {
+     "say": "Away from the river, settlements become much more scattered.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Kharga Oasis",
+       "lat": 25.4,
+       "lon": 30.5
+      }
+     ],
+     "view": {
+      "lat": 25.4,
+      "lon": 30.5,
+      "span_deg": 7
+     },
+     "fx": []
+    },
+    {
+     "say": "Oases such as Siwa provide local water resources in otherwise dry surroundings.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Siwa Oasis",
+       "lat": 29.2,
+       "lon": 25.5
+      }
+     ],
+     "view": {
+      "lat": 29.2,
+      "lon": 25.5,
+      "span_deg": 4
+     },
+     "fx": []
+    },
+    {
+     "say": "These isolated settlements show that desert life is possible, but water remains the essential factor.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Bahariya Oasis",
+       "lat": 28.3,
+       "lon": 28.9
+      }
+     ],
+     "view": {
+      "lat": 28.3,
+      "lon": 28.9,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "The population map therefore follows water availability far more closely than national borders.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Egypt",
+       "flag": "eg"
+      }
+     ],
+     "view": {
+      "lat": 26.8,
+      "lon": 30.8,
+      "span_deg": 18
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "Can Egypt Become Less Empty?",
+   "scenes": [
+    {
+     "say": "Modern Egypt is also developing new settlements beyond the traditional Nile corridor.",
+     "show": [
+      {
+       "type": "point",
+       "name": "New Administrative Capital",
+       "lat": 30.02,
+       "lon": 31.75
+      }
+     ],
+     "view": {
+      "lat": 30,
+      "lon": 31.7,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "The New Administrative Capital is being built east of Cairo in the desert.",
+     "show": [
+      {
+       "type": "point",
+       "name": "New Administrative Capital",
+       "lat": 30.02,
+       "lon": 31.75
+      },
+      {
+       "type": "point",
+       "name": "Cairo",
+       "lat": 30.04,
+       "lon": 31.24
+      }
+     ],
+     "view": {
+      "lat": 30.03,
+      "lon": 31.5,
+      "span_deg": 5
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         30.04,
+         31.24
+        ],
+        [
+         30.02,
+         31.75
+        ]
+       ],
+       "mover": "dot",
+       "label": "New urban development"
+      }
+     ]
+    },
+    {
+     "say": "New development projects aim to create additional places for people to live and work.",
+     "show": [
+      {
+       "type": "point",
+       "name": "New Administrative Capital",
+       "lat": 30.02,
+       "lon": 31.75
+      }
+     ],
+     "view": {
+      "lat": 30.02,
+      "lon": 31.75,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "However, creating a city in the desert requires reliable water, energy, transport and infrastructure.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 29.8,
+       "lon": 32,
+       "radius_km": 100,
+       "label": "EASTERN DESERT DEVELOP",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 29.8,
+      "lon": 32,
+      "span_deg": 6
+     },
+     "fx": []
+    },
+    {
+     "say": "The Nile Delta also faces pressure because so many people depend on the same relatively small region.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 30.9,
+       "lon": 31.1,
+       "radius_km": 120,
+       "label": "NILE DELTA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 30.9,
+      "lon": 31.1,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "Egypt's geography makes water management especially important for its future.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Aswan High Dam",
+       "lat": 23.97,
+       "lon": 32.88
+      }
+     ],
+     "view": {
+      "lat": 24,
+      "lon": 32.9,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "Even with new projects, the Nile remains the geographical foundation of the country's settlement pattern.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Egypt",
+       "flag": "eg"
+      }
+     ],
+     "view": {
+      "lat": 26.8,
+      "lon": 30.8,
+      "span_deg": 19
+     },
+     "fx": []
+    },
+    {
+     "say": "One river has shaped where millions of people live for thousands of years.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 27.5,
+       "lon": 30.5,
+       "radius_km": 350,
+       "label": "NILE VALLEY AND DELTA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 27.5,
+      "lon": 30.5,
+      "span_deg": 15
+     },
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "question": {
+  "say": "If you had to choose, would you rather live in crowded green Nile Valley or in a quiet house surrounded by the Egyptian desert? Tell me in the comments.",
+  "show": [
+   {
+    "type": "country",
+    "admin": "Egypt",
+    "flag": "eg"
+   }
+  ],
+  "view": {
+   "lat": 26.8,
+   "lon": 30.8,
+   "span_deg": 19
+  },
+  "card": "Nile Valley or quiet desert?"
+ }
+}

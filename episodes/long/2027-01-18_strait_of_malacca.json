@@ -1,0 +1,1149 @@
+{
+ "date": "2027-01-18",
+ "topic": "Why Is the Strait of Malacca So Important?",
+ "title": "THE WORLD'S|TRADE GATE",
+ "yt_title": "Why the Strait of Malacca Is So Important to the World",
+ "hook_line": "Almost one quarter of global seaborne trade passes through a narrow stretch of water between Malaysia and Indonesia.",
+ "description": "Between the Indian Ocean and the Pacific lies one of the world's most important maritime routes. The Strait of Malacca connects major trading regions, carries enormous quantities of energy and goods, and creates a geographical bottleneck that affects global shipping.",
+ "hook_chapter": "The Narrowest Gateway",
+ "thumb": {
+  "words": "TRADE GATE"
+ },
+ "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
+ "yt_hashtags": [
+  "#malacca",
+  "#geography",
+  "#shipping",
+  "#maps",
+  "#worldtrade"
+ ],
+ "social": "One narrow sea route carries nearly a quarter of global seaborne trade. Did you know this place existed?",
+ "social_tags": [
+  "#malacca",
+  "#geography",
+  "#maps",
+  "#mapfacts",
+  "#shipping"
+ ],
+ "sources": [
+  {
+   "title": "UNCTAD – Review of Maritime Transport 2024. Confirms that the Strait of Malacca carried 23.7% of global seaborne trade volume in 2023.",
+   "url": "https://unctad.org/system/files/official-document/rmt2024ch1_en.pdf"
+  },
+  {
+   "title": "US Energy Information Administration – 2024 World Oil Transit Chokepoints. Confirms the geographical importance of Malacca and its oil transit volume.",
+   "url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/wotc.pdf"
+  },
+  {
+   "title": "US Energy Information Administration – The Strait of Malacca, a key oil trade chokepoint. Explains the connection between the Indian and Pacific Oceans and the narrowest navigable sections.",
+   "url": "https://www.eia.gov/TodayinEnergy/detail.php?id=32452"
+  },
+  {
+   "title": "International Energy Agency – Energy Technology Perspectives 2024. Provides comparative data on the share of global maritime trade passing through major shipping chokepoints.",
+   "url": "https://iea.blob.core.windows.net/assets/25e2dab4-fe00-4e97-81e8-8f900ad5a0b6/EnergyTechnologyPerspectives2024.pdf"
+  },
+  {
+   "title": "UNCTAD – Review of Maritime Transport. Provides global context on maritime transport and international trade.",
+   "url": "https://unctad.org/publication/review-maritime-transport-2024"
+  },
+  {
+   "title": "Encyclopaedia Britannica – Strait of Malacca. Describes its location, geography and importance as a maritime passage.",
+   "url": "https://www.britannica.com/place/Strait-of-Malacca"
+  }
+ ],
+ "hook": [
+  {
+   "say": "A narrow stretch of water between Malaysia and Indonesia carries almost one quarter of global seaborne trade.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Strait of Malacca",
+     "lat": 3.5,
+     "lon": 101.5
+    }
+   ],
+   "view": {
+    "lat": 4,
+    "lon": 102,
+    "span_deg": 15
+   },
+   "fx": []
+  },
+  {
+   "say": "Every day, ships use this route to connect major markets across Asia, Europe and the Middle East.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Strait of Malacca",
+     "lat": 3.5,
+     "lon": 101.5
+    }
+   ],
+   "view": {
+    "lat": 10,
+    "lon": 90,
+    "span_deg": 60
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       25,
+       55
+      ],
+      [
+       15,
+       70
+      ],
+      [
+       8,
+       82
+      ],
+      [
+       4,
+       95
+      ],
+      [
+       2,
+       104
+      ]
+     ],
+     "mover": "ship",
+     "label": "Indian Ocean to Southeast Asia"
+    }
+   ]
+  },
+  {
+   "say": "At its narrowest point, the passage is only about 2.7 kilometres wide.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Phillips Channel",
+     "lat": 1.2,
+     "lon": 103.8
+    }
+   ],
+   "view": {
+    "lat": 1.2,
+    "lon": 103.8,
+    "span_deg": 2
+   },
+   "fx": [],
+   "stat": {
+    "value": "2.7 km",
+    "unit": "approximate width at the"
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Where Two Oceans Meet",
+   "scenes": [
+    {
+     "say": "The Strait of Malacca lies between the Malay Peninsula and the Indonesian island of Sumatra.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 3.5,
+      "lon": 101.5,
+      "span_deg": 13
+     },
+     "fx": []
+    },
+    {
+     "say": "Malaysia lies to the east of the strait, while the Indonesian island of Sumatra forms its western boundary.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Sumatra",
+       "lat": 0,
+       "lon": 101
+      },
+      {
+       "type": "point",
+       "name": "Kuala Lumpur",
+       "lat": 3.14,
+       "lon": 101.69
+      }
+     ],
+     "view": {
+      "lat": 3,
+      "lon": 101,
+      "span_deg": 15
+     },
+     "fx": []
+    },
+    {
+     "say": "To the south lies Singapore, one of the world's most important maritime hubs.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Singapore",
+       "lat": 1.29,
+       "lon": 103.85
+      }
+     ],
+     "view": {
+      "lat": 1.3,
+      "lon": 103.8,
+      "span_deg": 5
+     },
+     "fx": []
+    },
+    {
+     "say": "To the north, the strait opens toward the Andaman Sea and the Indian Ocean.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Andaman Sea",
+       "lat": 10,
+       "lon": 96
+      }
+     ],
+     "view": {
+      "lat": 7,
+      "lon": 98,
+      "span_deg": 20
+     },
+     "fx": []
+    },
+    {
+     "say": "Its southern end connects with the Singapore Strait and the South China Sea.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Singapore Strait",
+       "lat": 1.2,
+       "lon": 104
+      }
+     ],
+     "view": {
+      "lat": 1.5,
+      "lon": 104,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "This position makes the strait a natural gateway between two major maritime regions.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 5,
+      "lon": 102,
+      "span_deg": 22
+     },
+     "fx": []
+    },
+    {
+     "say": "Ships travelling between the Indian Ocean and East Asia can use this relatively direct passage.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 8,
+      "lon": 95,
+      "span_deg": 45
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         10,
+         75
+        ],
+        [
+         7,
+         85
+        ],
+        [
+         4,
+         95
+        ],
+        [
+         2,
+         104
+        ],
+        [
+         8,
+         115
+        ]
+       ],
+       "mover": "ship",
+       "label": "Main maritime route"
+      }
+     ]
+    },
+    {
+     "say": "The geographical position of the strait explains why it became so important to international shipping.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 8,
+      "lon": 95,
+      "span_deg": 50
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "The World's Shipping Highway",
+   "scenes": [
+    {
+     "say": "The Strait of Malacca is one of the busiest maritime passages on the planet.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 3.5,
+      "lon": 101.5,
+      "span_deg": 12
+     },
+     "fx": []
+    },
+    {
+     "say": "UNCTAD estimates that 23.7 percent of global seaborne trade volume passed through the strait in 2023.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 3.5,
+      "lon": 101.5,
+      "span_deg": 12
+     },
+     "fx": [],
+     "stat": {
+      "value": "23.7%",
+      "unit": "share of global seaborne"
+     }
+    },
+    {
+     "say": "That means almost one out of every four units of seaborne trade passed through this region.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 3.5,
+      "lon": 101.5,
+      "span_deg": 12
+     },
+     "fx": [],
+     "stat": {
+      "value": "Almost 1 in 4",
+      "unit": "illustration of the 2023"
+     }
+    },
+    {
+     "say": "The route is especially important for ships carrying energy supplies to Asian markets.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 8,
+      "lon": 100,
+      "span_deg": 40
+     },
+     "fx": []
+    },
+    {
+     "say": "China, Japan and South Korea are among the major Asian destinations connected to these shipping routes.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Shanghai",
+       "lat": 31.23,
+       "lon": 121.47
+      },
+      {
+       "type": "point",
+       "name": "Tokyo",
+       "lat": 35.68,
+       "lon": 139.69
+      }
+     ],
+     "view": {
+      "lat": 23,
+      "lon": 117,
+      "span_deg": 55
+     },
+     "fx": []
+    },
+    {
+     "say": "The route also connects Asian markets with energy suppliers in the Middle East.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Persian Gulf",
+       "lat": 26,
+       "lon": 52
+      },
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 15,
+      "lon": 77,
+      "span_deg": 65
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         26,
+         52
+        ],
+        [
+         15,
+         65
+        ],
+        [
+         8,
+         82
+        ],
+        [
+         4,
+         95
+        ],
+        [
+         2,
+         104
+        ]
+       ],
+       "mover": "ship",
+       "label": "Energy shipping corridor"
+      }
+     ]
+    },
+    {
+     "say": "Without this passage, many ships would need to consider alternative routes through the Indonesian archipelago.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Sunda Strait",
+       "lat": -6,
+       "lon": 105.5
+      },
+      {
+       "type": "point",
+       "name": "Lombok Strait",
+       "lat": -8.5,
+       "lon": 115.7
+      }
+     ],
+     "view": {
+      "lat": -2,
+      "lon": 108,
+      "span_deg": 28
+     },
+     "fx": []
+    },
+    {
+     "say": "The importance of Malacca comes from its ability to connect distant economies through one relatively short sea route.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 10,
+      "lon": 90,
+      "span_deg": 65
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "Why Oil Ships Use This Route",
+   "scenes": [
+    {
+     "say": "Oil is one of the most important commodities transported through the Strait of Malacca.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 3.5,
+      "lon": 101.5,
+      "span_deg": 12
+     },
+     "fx": []
+    },
+    {
+     "say": "The US Energy Information Administration estimates that around 23.7 million barrels of oil passed through the strait each day in 2023.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 3.5,
+      "lon": 101.5,
+      "span_deg": 12
+     },
+     "fx": [],
+     "stat": {
+      "value": "23.7 million",
+      "unit": "barrels of oil per day in 2023"
+     }
+    },
+    {
+     "say": "This makes Malacca the largest oil transit chokepoint in the world by volume in the cited 2023 data.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 5,
+      "lon": 102,
+      "span_deg": 14
+     },
+     "fx": []
+    },
+    {
+     "say": "Tankers arrive from the Persian Gulf and continue east toward the major Asian economies.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Persian Gulf",
+       "lat": 26,
+       "lon": 52
+      },
+      {
+       "type": "point",
+       "name": "South China Sea",
+       "lat": 12,
+       "lon": 114
+      }
+     ],
+     "view": {
+      "lat": 14,
+      "lon": 82,
+      "span_deg": 75
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         26,
+         52
+        ],
+        [
+         20,
+         65
+        ],
+        [
+         12,
+         80
+        ],
+        [
+         6,
+         95
+        ],
+        [
+         2,
+         104
+        ],
+        [
+         10,
+         114
+        ]
+       ],
+       "mover": "ship",
+       "label": "Oil tanker route"
+      }
+     ]
+    },
+    {
+     "say": "The route is also important for liquefied natural gas shipments from suppliers such as Qatar.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Qatar",
+       "lat": 25.3,
+       "lon": 51.2
+      },
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 15,
+      "lon": 78,
+      "span_deg": 65
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         25.3,
+         51.2
+        ],
+        [
+         18,
+         65
+        ],
+        [
+         10,
+         80
+        ],
+        [
+         4,
+         96
+        ],
+        [
+         2,
+         104
+        ]
+       ],
+       "mover": "ship",
+       "label": "LNG shipping route"
+      }
+     ]
+    },
+    {
+     "say": "Japan and South Korea are important destinations for energy shipments travelling through the region.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Japan",
+       "lat": 36,
+       "lon": 138
+      },
+      {
+       "type": "point",
+       "name": "South Korea",
+       "lat": 36,
+       "lon": 128
+      }
+     ],
+     "view": {
+      "lat": 25,
+      "lon": 120,
+      "span_deg": 45
+     },
+     "fx": []
+    },
+    {
+     "say": "The geography of the strait therefore connects energy production regions with major industrial economies.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Persian Gulf",
+       "lat": 26,
+       "lon": 52
+      },
+      {
+       "type": "point",
+       "name": "East Asia",
+       "lat": 35,
+       "lon": 125
+      }
+     ],
+     "view": {
+      "lat": 22,
+      "lon": 88,
+      "span_deg": 85
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         26,
+         52
+        ],
+        [
+         15,
+         75
+        ],
+        [
+         4,
+         95
+        ],
+        [
+         2,
+         104
+        ],
+        [
+         20,
+         115
+        ],
+        [
+         35,
+         125
+        ]
+       ],
+       "mover": "ship",
+       "label": "Energy connection"
+      }
+     ]
+    },
+    {
+     "say": "This is why the strait is so important even to countries located thousands of kilometres away.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 20,
+      "lon": 95,
+      "span_deg": 95
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "The Narrowest Part of the Route",
+   "scenes": [
+    {
+     "say": "Although the strait is enormous on a regional map, some sections become surprisingly narrow.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Singapore Strait",
+       "lat": 1.2,
+       "lon": 103.8
+      }
+     ],
+     "view": {
+      "lat": 2,
+      "lon": 103,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "The narrowest point in the Phillips Channel is approximately 2.7 kilometres wide.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Phillips Channel",
+       "lat": 1.2,
+       "lon": 103.8
+      }
+     ],
+     "view": {
+      "lat": 1.2,
+      "lon": 103.8,
+      "span_deg": 2
+     },
+     "fx": [],
+     "stat": {
+      "value": "2.7 km",
+      "unit": "approximate narrowest width"
+     }
+    },
+    {
+     "say": "This section lies near Singapore, where major shipping routes converge.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Singapore",
+       "lat": 1.29,
+       "lon": 103.85
+      }
+     ],
+     "view": {
+      "lat": 1.3,
+      "lon": 103.85,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "Large commercial vessels must navigate carefully through these busy maritime waters.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Singapore Strait",
+       "lat": 1.2,
+       "lon": 103.8
+      }
+     ],
+     "view": {
+      "lat": 1.2,
+      "lon": 103.8,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "The passage also contains relatively shallow sections that can limit some of the largest vessels.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 3,
+      "lon": 101.5,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "The geographical shape of the route creates a natural bottleneck in global maritime transport.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Phillips Channel",
+       "lat": 1.2,
+       "lon": 103.8
+      }
+     ],
+     "view": {
+      "lat": 1.2,
+      "lon": 103.8,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "A narrow channel can influence the movement of an enormous number of ships travelling between distant continents.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 4,
+      "lon": 102,
+      "span_deg": 15
+     },
+     "fx": []
+    },
+    {
+     "say": "This combination of geography, depth and traffic makes the strait one of the world's major maritime chokepoints.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Singapore Strait",
+       "lat": 1.2,
+       "lon": 103.8
+      }
+     ],
+     "view": {
+      "lat": 3,
+      "lon": 102,
+      "span_deg": 15
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "What Happens Beyond Malacca?",
+   "scenes": [
+    {
+     "say": "Malacca is not the only way ships can travel between the Indian and Pacific Oceans.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      },
+      {
+       "type": "point",
+       "name": "Lombok Strait",
+       "lat": -8.5,
+       "lon": 115.7
+      }
+     ],
+     "view": {
+      "lat": -1,
+      "lon": 105,
+      "span_deg": 35
+     },
+     "fx": []
+    },
+    {
+     "say": "The Sunda Strait provides another passage between the Indonesian islands of Sumatra and Java.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Sunda Strait",
+       "lat": -6,
+       "lon": 105.5
+      }
+     ],
+     "view": {
+      "lat": -6,
+      "lon": 105.5,
+      "span_deg": 7
+     },
+     "fx": []
+    },
+    {
+     "say": "Further east, the Lombok Strait offers another important route through the Indonesian archipelago.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Lombok Strait",
+       "lat": -8.5,
+       "lon": 115.7
+      }
+     ],
+     "view": {
+      "lat": -8.5,
+      "lon": 115.7,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "These alternative routes have different geographical characteristics and travel distances.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Sunda Strait",
+       "lat": -6,
+       "lon": 105.5
+      },
+      {
+       "type": "point",
+       "name": "Lombok Strait",
+       "lat": -8.5,
+       "lon": 115.7
+      }
+     ],
+     "view": {
+      "lat": -7,
+      "lon": 110,
+      "span_deg": 22
+     },
+     "fx": []
+    },
+    {
+     "say": "For many journeys, the Malacca route remains attractive because it offers a relatively direct connection.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 8,
+      "lon": 95,
+      "span_deg": 55
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         15,
+         75
+        ],
+        [
+         8,
+         85
+        ],
+        [
+         4,
+         95
+        ],
+        [
+         2,
+         104
+        ]
+       ],
+       "mover": "ship",
+       "label": "Malacca route"
+      }
+     ]
+    },
+    {
+     "say": "Farther west, the Suez Canal connects the Mediterranean Sea with the Red Sea.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Suez Canal",
+       "lat": 30.5,
+       "lon": 32.3
+      }
+     ],
+     "view": {
+      "lat": 25,
+      "lon": 45,
+      "span_deg": 50
+     },
+     "fx": []
+    },
+    {
+     "say": "Together, the Suez Canal and the Strait of Malacca form important parts of maritime connections between Europe and East Asia.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Suez Canal",
+       "lat": 30.5,
+       "lon": 32.3
+      },
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 18,
+      "lon": 68,
+      "span_deg": 100
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         31,
+         32
+        ],
+        [
+         25,
+         42
+        ],
+        [
+         15,
+         55
+        ],
+        [
+         10,
+         70
+        ],
+        [
+         5,
+         85
+        ],
+        [
+         2,
+         104
+        ]
+       ],
+       "mover": "ship",
+       "label": "Europe–Asia maritime connection"
+      }
+     ]
+    },
+    {
+     "say": "The world's trade routes depend on a surprisingly small number of strategically positioned geographical passages.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Malacca",
+       "lat": 3.5,
+       "lon": 101.5
+      }
+     ],
+     "view": {
+      "lat": 18,
+      "lon": 75,
+      "span_deg": 120
+     },
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "question": {
+  "say": "Which would you choose to control world shipping: the Strait of Malacca, the Suez Canal or the Panama Canal? Tell me in the comments.",
+  "show": [
+   {
+    "type": "point",
+    "name": "Strait of Malacca",
+    "lat": 3.5,
+    "lon": 101.5
+   }
+  ],
+  "view": {
+   "lat": 4,
+   "lon": 102,
+   "span_deg": 15
+  },
+  "card": "Malacca, Suez or Panama?"
+ }
+}
