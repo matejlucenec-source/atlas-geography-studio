@@ -100,11 +100,13 @@ def plan(title, lang, context=''):
     return {'prompt': title, 'l1': ' '.join(w[:2]), 'l2': ' '.join(w[2:4])}
 
 
-def auto(thumb, title, lang='en', context='', accent='#ffd400', cache=None, style=''):
+def auto(thumb, title, lang='en', context='', accent='#ffd400', cache=None, style='', words=''):
     """Replace an existing thumbnail/cover with an AI one of the same size. Keeps the old one on any failure."""
     try:
         old = Image.open(thumb); tall = old.height > old.width
         p = plan(title, lang, context)
+        if words.strip():                     # hand-written thumbnail words win over the AI ones
+            w = words.split(); p['l1'], p['l2'] = (' '.join(w[:-1]), w[-1]) if len(w) > 1 else (w[0], '')
         if cache and os.path.exists(cache): bgp = json.load(open(cache))
         else: bgp = {'prompt': p['prompt'] + style}
         if cache: json.dump(bgp, open(cache, 'w'))
@@ -123,7 +125,9 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'dir':
         tf = next((x for x in (os.path.join(d, f'{slug}_{lang}_title.txt'), os.path.join(d, 'title.txt')) if os.path.exists(x)), None)
         if not tf: continue
         ctx = os.path.join(d, f'{slug}_{lang}_description.txt')
+        wf = os.path.join(d, f'{slug}_{lang}_thumbtext.txt')
         auto(f, open(tf, encoding='utf-8').read().strip(), lang, open(ctx, encoding='utf-8').read() if os.path.exists(ctx) else '',
+             words=open(wf, encoding='utf-8').read() if os.path.exists(wf) else '',
              cache=f'/tmp/thumbai_{slug}_{"v" if Image.open(f).height > Image.open(f).width else "h"}.json')
     sys.exit(0)
 
