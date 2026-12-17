@@ -1486,7 +1486,7 @@ def main():
         if sum(1 for e in elems[s] if "pill" in e) <= 1:
             for e, pop, al in cur_draws: group_tags(frame, d, e, cam, pop, al * lab)
         for e, pop, al in cur_draws: callout_el(frame, d, e, cam, pop, al * lab, avoid)
-        for f, x, al in fx_now[:len(fxs[s])]: fx_label(frame, f, cam, x, al * lab, avoid)
+        for f, x, al in fx_now[:len(fxs[s])]: fx_label(frame, f, cam, x, al * lab * (s > 0), avoid)   # hook frame: title only
         for ic in icons[s]: draw_icon(frame, ic, cam, t, lab, avoid)
         if s > 0 and out_a > .02:
             for ic in icons[s - 1]: draw_icon(frame, ic, cam, t, out_a, avoid)
