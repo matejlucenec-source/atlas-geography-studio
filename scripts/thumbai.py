@@ -84,7 +84,8 @@ def plan(title, lang, context=''):
            f"Return JSON only: {{\"prompt\": \"English description of ONE dramatic picture with one clear main subject that shows the video's key moment, no text in it\", "
            f"\"l1\": \"1-2 words\", \"l2\": \"1-2 words, the most curious part, a number if there is one\"}}. "
            f"l1 and l2 in {'Slovak (simple everyday words, with diacritics)' if lang == 'sk' else 'English'}, together max 4 words, must not repeat the title, no emoji.")
-    for m in ('gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'):
+    import time
+    for m in ('gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-pro-latest'):
         if not key: break
         try:
             req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent',
@@ -93,8 +94,9 @@ def plan(title, lang, context=''):
             r = json.load(urllib.request.urlopen(req, timeout=60))
             j = json.loads(r['candidates'][0]['content']['parts'][0]['text'])
             if j.get('prompt') and j.get('l1'): return j
-        except Exception as e: print('plan', m, str(e)[:120])
-    w = title.split()
+        except Exception as e: print('plan', m, str(e)[:120]); time.sleep(4)
+    skip = set('why what how is are does do did the a an if you your when who čo prečo ako keď je sa si by ak'.split())
+    w = [x.strip('?!.,') for x in title.split() if x.lower().strip('?!.,') not in skip]
     return {'prompt': title, 'l1': ' '.join(w[:2]), 'l2': ' '.join(w[2:4])}
 
 
