@@ -17,7 +17,7 @@ Long video (16:9 1920x1080, 5-8 min, weekly):
         Output: output/video.mp4, thumb.jpg (1280x720), post_title.txt, post_desc.txt (chapters from the real timing),
         post_social.txt (Instagram/TikTok).
 """
-import base64, concurrent.futures as cf, zlib, difflib, hashlib, json, math, os, re, subprocess, sys, time
+import base64, concurrent.futures as cf, threading, zlib, difflib, hashlib, json, math, os, re, subprocess, sys, time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import urllib.request, urllib.error, wave
@@ -418,7 +418,7 @@ def tts_edge(text):
     last = None; rate = os.environ.get("EDGE_RATE", "-3%")
     for voice in EDGE_VOICES:
         for i in range(3):
-            mp3 = CACHE / "edge_tmp.mp3"; words = []
+            mp3 = CACHE / f"edge_tmp_{os.getpid()}_{threading.get_ident()}.mp3"; words = []   # own file per thread (long videos voice in parallel)
             async def go():
                 try: com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
                 except TypeError: com = edge_tts.Communicate(text, voice, rate=rate)
@@ -1368,6 +1368,13 @@ def main():
         return (np.zeros(int(len(l.split()) / 2.6 * 24000), np.float32), []) if DEMO else tts_pcm(l)
     if LONG:
         with cf.ThreadPoolExecutor(4) as ex: res = list(ex.map(voice, lines))
+        for i, l in enumerate(lines):          # a silent / broken voice clip: drop it from the cache and voice it again
+            if l.strip() and not DEMO and (len(res[i][0]) < 2400 or np.abs(res[i][0]).max() < 300):
+                print("voice clip looks broken, re-voicing:", l[:60])
+                h = hashlib.sha1(("edge" + ",".join(EDGE_VOICES) + l).encode()).hexdigest()[:16]
+                for ext in (".pcm", ".json"): (CACHE / f"v_{h}{ext}").unlink(missing_ok=True)
+                res[i] = voice(l)
+                if len(res[i][0]) < 2400 or np.abs(res[i][0]).max() < 300: raise SystemExit(f"No usable voice for: {l}")
     else: res = [voice(l) for l in lines]
     tr = [trim(r[0]) for r in res]; pcms = [x[0] for x in tr]; offs = [x[1] for x in tr]; bws = [r[1] for r in res]
     starts, ends, vst, durs = timeline_long(pcms, kinds) if LONG else timeline(pcms); total = ends[-1]
