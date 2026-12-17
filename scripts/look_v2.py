@@ -212,23 +212,24 @@ def flag_of(code):
     return Image.open(get(f"https://flagcdn.com/w1280/{code}.png", f"{code}.png")).convert("RGB")
 
 
-def commons_photo(query):
+def commons_photo(*queries):
     """first good photo for `query` on Wikimedia Commons + credit line (CC / public domain only)"""
     if os.environ.get("LOCAL"): return Image.new("RGB", (1200, 800), (120, 140, 160)), "photo: test"
-    api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
-        action="query", format="json", generator="search", gsrsearch=f"{query} filetype:bitmap", gsrnamespace=6, gsrlimit=12,
-        prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=1400))
-    data = json.load(urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": "atlas-video/2.0 (github bot)"}), timeout=60))
-    pages = sorted(data["query"]["pages"].values(), key=lambda p: p.get("index", 99))
-    for p in pages:
-        ii = p["imageinfo"][0]; md = ii.get("extmetadata", {})
-        lic = md.get("LicenseShortName", {}).get("value", "")
-        if ii["width"] < 1200 or ii["width"] < ii["height"] or not any(k in lic for k in ("CC", "Public domain", "PD")): continue
-        import re as _re
-        who = _re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip()[:60]
-        im = Image.open(get(ii["thumburl"], "photo_" + str(p["pageid"]) + ".jpg")).convert("RGB")
-        return im, f"Photo: {who}, {lic}, via Wikimedia Commons ({p['title']})"
-    raise SystemExit("no free photo found for " + query)
+    for query in queries:
+        api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
+            action="query", format="json", generator="search", gsrsearch=query, gsrnamespace=6, gsrlimit=20,
+            prop="imageinfo", iiprop="url|extmetadata|size|mime", iiurlwidth=1400))
+        data = json.load(urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": "atlas-video/2.0 (github bot)"}), timeout=60))
+        pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        for p in pages:
+            ii = p["imageinfo"][0]; md = ii.get("extmetadata", {})
+            lic = md.get("LicenseShortName", {}).get("value", "")
+            if ii.get("mime") != "image/jpeg" or ii["width"] < 1200 or ii["width"] < ii["height"] or not any(k in lic for k in ("CC", "Public domain", "PD")): continue
+            import re as _re
+            who = _re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip()[:60]
+            im = Image.open(get(ii["thumburl"], "photo_" + str(p["pageid"]) + ".jpg")).convert("RGB")
+            return im, f"Photo: {who}, {lic}, via Wikimedia Commons ({p['title']})"
+    raise SystemExit("no free photo found for " + str(queries))
 
 
 def photo_card(img, photo, x, y, w, angle=-4, label=None):
@@ -290,7 +291,7 @@ piece(img, cam, SK, FL["sk"], 26, (25, 60, 140))
 d = ImageDraw.Draw(img)
 stroke_text(d, (W * S / 2, 290 * S), "2 655 m", F(ANTON, 160), sw=9)
 d.text((W * S / 2, 395 * S), "Gerlachovský štít", font=F(MONT, 44, "ExtraBold"), fill=(255, 205, 40), anchor="mm", stroke_width=4 * S, stroke_fill=(0, 0, 0))
-photo, credit = commons_photo("Gerlachovský štít"); credits.append(credit)
+photo, credit = commons_photo("Gerlachovský štít", "Gerlachovsky stit", "Gerlach peak Tatra"); credits.append(credit)
 gx, gy = cam(20.134, 49.164)
 ax, ay = photo_card(img, photo, 540, 640, 500, -3, "NAJVYŠŠÍ VRCH KARPÁT")
 d = ImageDraw.Draw(img)
