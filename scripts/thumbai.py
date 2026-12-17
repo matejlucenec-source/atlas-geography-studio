@@ -17,7 +17,7 @@ def flux(prompt, seed=0, tall=False):
     import urllib.error
     acc, tok = os.environ['CLOUDFLARE_ACCOUNT_ID'], os.environ['CLOUDFLARE_API_TOKEN']; err = []
     # flux-1-schnell costs ~150 of the 10,000 free daily neurons per picture (lucid-origin ~2,500: it emptied the quota on 2026-12-17)
-    for m, extra in (('@cf/black-forest-labs/flux-1-schnell', {'steps': 8, 'seed': seed}),):
+    for m, extra in (('@cf/black-forest-labs/flux-1-schnell', {'steps': 8}),):
         try:
             req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{m}',
                                          json.dumps(dict(prompt=prompt + STYLE, **extra)).encode(),
