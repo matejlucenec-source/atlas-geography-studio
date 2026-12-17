@@ -1,0 +1,14 @@
+name: look-test (ATLAS look v2 stills -> branch preview-atlas)
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow numpy
+      - run: python3 scripts/look_v2.py look
+      - run: |
+          cd look && git init -q && git checkout -q -b preview-atlas && git add *.jpg
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm look
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-atlas
