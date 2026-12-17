@@ -1,0 +1,17 @@
+name: AI thumbnail key test (nothing published)
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip -q install pillow
+          echo "cf token set: $([ -n "$CLOUDFLARE_API_TOKEN" ] && echo yes || echo NO), account set: $([ -n "$CLOUDFLARE_ACCOUNT_ID" ] && echo yes || echo NO), gemini: $([ -n "$GEMINI_API_KEY" ] && echo yes || echo NO)"
+          F=$(find . -name thumbai.py | head -1); D=$(dirname $F)
+          python3 -c "from PIL import Image;Image.new('RGB',(1280,720)).save('/tmp/t.jpg')"; echo "Why Is Greenland So Big?" > /tmp/t.txt
+          python3 $F one /tmp/t.jpg /tmp/t.txt en
