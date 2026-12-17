@@ -1,4 +1,4 @@
-# Facts: Why Is Egypt Almost Empty? (long, 2027-01-04)
+# Facts: Why Is Egypt Almost Empty? (long, 2026-12-21)
 
 Written by ChatGPT for the owner 2026-12-17, imported by Claude.
 

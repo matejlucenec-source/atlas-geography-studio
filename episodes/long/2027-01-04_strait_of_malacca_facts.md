@@ -1,4 +1,4 @@
-# Facts: Why Is the Strait of Malacca So Important? (long, 2027-01-18)
+# Facts: Why Is the Strait of Malacca So Important? (long, 2027-01-04)
 
 Written by ChatGPT for the owner 2026-12-17, imported by Claude.
 
@@ -14,4 +14,4 @@ Written by ChatGPT for the owner 2026-12-17, imported by Claude.
 | The Sunda Strait and Lombok Strait are alternative maritime passages through the Indonesian archipelago. | US Energy Information Administration, 2024 World Oil Transit Chokepoints. https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/wotc.pdf |
 
 
-NOT YET VERIFIED by Claude: the 23.7 % UNCTAD share and the 45 % crude-oil share must be checked against the UNCTAD RMT 2024 PDF before 2027-01-18 (fix or cut the lines if they do not match).
+NOT YET VERIFIED by Claude: the 23.7 % UNCTAD share and the 45 % crude-oil share must be checked against the UNCTAD RMT 2024 PDF before 2027-01-04 (fix or cut the lines if they do not match).

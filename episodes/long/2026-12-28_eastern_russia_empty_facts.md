@@ -1,4 +1,4 @@
-# Facts: Why Is Eastern Russia So Empty? (long, 2027-01-11)
+# Facts: Why Is Eastern Russia So Empty? (long, 2026-12-28)
 
 Written by ChatGPT for the owner 2026-12-17, imported by Claude.
 
