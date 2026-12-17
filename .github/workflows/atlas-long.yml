@@ -118,7 +118,8 @@ jobs:
           tg sendVideo -F chat_id="$TG_CHAT" -F video=@output/video_tg.mp4 -F width="$TG_W" -F height="$TG_H" -F supports_streaming=true \
             --form-string caption="Weekly LONG video. Next 3 messages: YouTube title, YouTube description (chapters inside), Instagram/TikTok text."
           # 3-5) each text its own message, copy-ready, no labels inside
-          for f in post_title.txt post_desc.txt post_social.txt; do
+          python3 -c "import sys;sys.path.insert(0,'scripts');from yt_tags import yt_tags;print(yt_tags(open('output/post_title.txt').read(),open('output/post_desc.txt').read()))" > output/post_tags.txt
+          for f in post_title.txt post_desc.txt post_social.txt post_tags.txt; do
             curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" --data-urlencode "text@output/$f" > /dev/null
           done
       - name: Mark the episode as done

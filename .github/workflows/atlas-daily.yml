@@ -87,6 +87,9 @@ jobs:
           # 4) description + hashtags (own message, easy to copy)
           curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendMessage" \
             -d chat_id="$TG_CHAT" --data-urlencode "text@output/post_desc.txt" > /dev/null
+          # 5) YouTube tags only
+          python3 -c "import sys;sys.path.insert(0,'scripts');from yt_tags import yt_tags;print(yt_tags(open('output/post_title.txt').read(),open('output/post_desc.txt').read()))" > output/post_tags.txt
+          curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" --data-urlencode "text@output/post_tags.txt" > /dev/null
       - name: Report failure to Telegram
         if: failure()
         run: |
