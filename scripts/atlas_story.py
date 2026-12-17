@@ -826,7 +826,9 @@ def fx_label(frame, f, cam, x, alpha, avoid=None):
     if not (60 < sx < W - 60 and LY["vis_lo"] < sy < LY["vis_hi"]): return
     hw = f["pill"].width / 2 - 40
     px_, py_ = min(W - hw - 30, max(hw + 30, sx)), sy - 55
-    if avoid is not None: py_ = _place(px_, py_, hw, f["pill"].height / 2 - 40, avoid, step=70 if LONG else -70)
+    if avoid is not None:
+        py_ = _place(px_, py_, hw, f["pill"].height / 2 - 40, avoid, step=70 if LONG else -70)
+        if py_ is None: return
     paste_rgba(frame, f["pill"], (px_, py_), alpha * ease((p - .55) / .3), .95)
 
 @lru_cache(None)
@@ -851,8 +853,9 @@ def build_elements(scene, world):
         k = sh["type"]
         if k == "country":
             rings = country_rings(world, sh, sh.get("parts", "main")); img = get_flag(sh)
-            small = np.asarray(img.resize((16, 10), Image.BILINEAR), dtype=np.float32).reshape(-1, 3).mean(0)
-            e = {"kind": "country", "rings": [r.tolist() for r in rings], "img": img, "side": tuple(int(v) for v in small), "_pts": np.concatenate(rings)}
+            acc = FXCOL.get(sh.get("color", "gold"), GOLD)   # owner 2026-12-17: too many colours -> one accent, flag only in the label
+            fill = Image.new("RGB", (64, 40), acc)
+            e = {"kind": "country", "rings": [r.tolist() for r in rings], "img": fill, "side": tuple(int(v * .55) for v in acc), "_pts": np.concatenate(rings)}
             e["pill"] = label_pill((sh.get("label") or sh.get("name") or sh["admin"]).upper(), chip=img)
             e["names"] = {str(x).lower() for x in (sh.get("label"), sh.get("name"), sh["admin"]) if x}
         elif k == "group":
@@ -861,7 +864,7 @@ def build_elements(scene, world):
                 try: polys.append(country_rings(world, {"admin": name}, "main"))
                 except SystemExit: print("group: skipped", name)
             if not polys: continue
-            e = {"kind": "group", "polys": polys, "cols": [PALETTE[i % len(PALETTE)] for i in range(len(polys))],
+            e = {"kind": "group", "polys": polys, "cols": [FXCOL.get(sh.get("color") or ("orange" if sh.get("style") == "heat" else "gold"), GOLD)] * len(polys),
                  "_pts": np.concatenate([r for p in polys for r in p])}
             if sh.get("label"): e["pill"] = label_pill(sh["label"].upper())
             if len(sh["countries"]) <= 8 and sh.get("labels", True) and sh.get("style") != "heat":
@@ -942,7 +945,9 @@ def _place(cx, cy, hw, hh, avoid, step=70, tries=8, lo=None, hi=None):
         r = (cx - hw, cy - hh, cx + hw, cy + hh)
         if not _hit(r, avoid): break
         cy += step
-    cy = min(hi, max(lo, cy)); avoid.append((cx - hw, cy - hh, cx + hw, cy + hh)); return cy
+    cy = min(hi, max(lo, cy)); r = (cx - hw - 12, cy - hh - 12, cx + hw + 12, cy + hh + 12)
+    if _hit(r, avoid): return None
+    avoid.append(r + ('lab',)); return cy
 
 def callout_el(frame, d, e, cam, pop, alpha, avoid=None):
     if "pill" not in e or alpha < .02: return
@@ -952,7 +957,10 @@ def callout_el(frame, d, e, cam, pop, alpha, avoid=None):
     if not (40 < x < W - 40 and LY["vis_lo"] < y < LY["vis_hi"]): return
     hw = e["pill"].width / 2 - 40
     px = min(W - hw - 30, max(hw + 30, x)); py = y - ((80 if e["kind"] == "point" else 105) if LONG else (95 if e["kind"] == "point" else 130))
-    if avoid is not None: py = _place(px, py, hw, e["pill"].height / 2 - 40, avoid)
+    if avoid is not None:
+        if sum(1 for b in avoid if len(b) == 5) >= 2: return   # max 2 labels on screen
+        py = _place(px, py, hw, e["pill"].height / 2 - 40, avoid)
+        if py is None: return
     d.line([(x, y), (px, py + 40)], fill=(255, 255, 255, int(190 * alpha)), width=3)
     for ph in (0.0, .5):
         u = (time_now * .9 + ph) % 1; r = 12 + 62 * u
@@ -1432,7 +1440,7 @@ def main():
 
     def cam_at(t, full=False):
         s = next((i for i, e in enumerate(ends) if t < e), ns - 1); local = t - starts[s]
-        prev, cur = views[max(0, s - 1)], views[s]; m = ease(local / (1.6 if LONG else 1.2))
+        prev, cur = views[max(0, s - 1)], views[s]; u_ = min(1, max(0, local / (2.0 if LONG else 1.6))); m = u_ ** 3 * (u_ * (6 * u_ - 15) + 10)   # smootherstep, slower: no jerky cuts
         zoom = math.exp(math.log(prev[2]) + (math.log(cur[2]) - math.log(prev[2])) * m) * (1 - 0.035 * local / max(.1, ends[s] - starts[s]))
         if s == 0: zoom *= 1 + .45 * (1 - ease(local / max(.1, ends[0] - starts[0])))
         cam = (prev[0] + (cur[0] - prev[0]) * m + zoom * .006 * math.sin(t * .55), prev[1] + (cur[1] - prev[1]) * m + zoom * .004 * math.cos(t * .45), zoom)
@@ -1444,11 +1452,11 @@ def main():
         clean = thumb == "clean"           # long-video thumbnail: map + highlight only
         s, local, m, cam = cam_at(t, True)
         bs = get_base(s); flat = bs.view(*cam); draws = []
-        if s > 0 and local < .35 and (s - 1) in BASES and BASES[s - 1] is not bs:
-            flat = Image.blend(BASES[s - 1].view(*cam), flat, ease(local / .35))
+        if s > 0 and local < .6 and (s - 1) in BASES and BASES[s - 1] is not bs:
+            flat = Image.blend(BASES[s - 1].view(*cam), flat, ease(local / .6))
         dt = get_detail(s)
-        if dt is not None and m > .7:
-            flat = Image.blend(flat, dt.view(*cam), ease((m - .7) / .3))
+        if dt is not None and m > .45:
+            flat = Image.blend(flat, dt.view(*cam), ease((m - .45) / .55))
         for j, e in enumerate(elems[s]):
             x = t - starts[s] - POP - .25 * j; draws.append((e, ease(x / .5), ease(x / .45)))
         out_a = 1 - ease((t - starts[s]) / .4) if s > 0 else 0
@@ -1474,9 +1482,11 @@ def main():
         lab = 0.0 if clean else 1.0
         if s == ns - 1 and not thumb and not LONG: lab = 1 - ease((t - starts[s] - POP - .35) / .4)
         if LONG and kinds[s] == "question" and not thumb: lab = 1 - ease((t - starts[s] - POP - .2) / .4)
-        for e, pop, al in draws: group_tags(frame, d, e, cam, pop, al * lab)
-        for e, pop, al in draws: callout_el(frame, d, e, cam, pop, al * lab, avoid)
-        for f, x, al in fx_now: fx_label(frame, f, cam, x, al * lab, avoid)
+        cur_draws = draws[:len(elems[s])]          # labels only for the current scene (no stacking during cuts)
+        if sum(1 for e in elems[s] if "pill" in e) <= 1:
+            for e, pop, al in cur_draws: group_tags(frame, d, e, cam, pop, al * lab)
+        for e, pop, al in cur_draws: callout_el(frame, d, e, cam, pop, al * lab, avoid)
+        for f, x, al in fx_now[:len(fxs[s])]: fx_label(frame, f, cam, x, al * lab, avoid)
         for ic in icons[s]: draw_icon(frame, ic, cam, t, lab, avoid)
         if s > 0 and out_a > .02:
             for ic in icons[s - 1]: draw_icon(frame, ic, cam, t, out_a, avoid)
