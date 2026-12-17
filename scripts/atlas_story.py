@@ -20,7 +20,7 @@ Long video (16:9 1920x1080, 5-8 min, weekly):
 import base64, concurrent.futures as cf, threading, zlib, difflib, hashlib, json, math, os, re, subprocess, sys, time
 from datetime import datetime
 from zoneinfo import ZoneInfo
-import urllib.request, urllib.error, wave
+import urllib.request, urllib.error, urllib.parse, wave
 from bisect import bisect_right
 from functools import lru_cache
 from pathlib import Path
@@ -35,7 +35,7 @@ else:
     W, H, FPS = 1080, 1920, 30
     FW, FH, INSET = 1500, 1920, 210      # flat map canvas and tilt amount
 # screen layout (the Short values are the original hard-coded ones)
-LY = dict(cap_y=1420, cap_size=96, cap_min=50, cap_gap=34, cap_box=(0, 1330, W, 1520), title_y=330, title_size=104, title_gap=130,
+LY = dict(cap_y=1300, cap_size=84, cap_min=50, cap_gap=26, cap_box=(0, 1215, W, 1385), title_y=330, title_size=104, title_gap=130,
           title_box=(0, 280, W, 680), stat_xy=(W / 2, 400), stat_scale=1.0, stat_box=(60, 200, W - 60, 610), lab_lo=330, lab_hi=1300,
           vis_lo=330, vis_hi=1560, tag_lo=380, tag_hi=1500, icon_lo=420, icon_hi=1300, pill=52, logo=(44, 92))
 if LONG:
@@ -58,11 +58,11 @@ FLAG_URLS = [
     "https://flagcdn.com/w640/{c}.png",
 ]
 # name, url template, max zoom, credit (goes to caption.txt only, never on the video)
-TILE_SOURCES = [
-    ("nasa", "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg", 8,
-     "Imagery: NASA Blue Marble (public domain)"),
+TILE_SOURCES = [   # look v2 (owner 2026-12-17): sharp Sentinel-2 satellite first
     ("eox", "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", 12,
      "Imagery: Sentinel-2 cloudless by EOX (modified Copernicus Sentinel data 2016), CC BY 4.0"),
+    ("nasa", "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg", 8,
+     "Imagery: NASA Blue Marble (public domain)"),
 ]
 
 def fetch(urls, name, tries=3, timeout=45):
@@ -111,6 +111,19 @@ def font(size, weight="ExtraBold"):
             except Exception: pass
             return f
     return ImageFont.load_default(size)
+
+@lru_cache(None)
+def anton(size):
+    """condensed poster font for titles and big numbers (look v2); falls back to Montserrat"""
+    try:
+        p = fetch(["https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf"], "Anton.ttf")
+        return ImageFont.truetype(str(p), size)
+    except Exception:
+        return font(size)
+
+def fit_anton(s, size, max_w):
+    while size > 20 and anton(size).getlength(s) > max_w: size -= 4
+    return anton(size)
 
 def fit_font(s, size, max_w):
     while size > 14 and font(size).getlength(s) > max_w: size -= 2
@@ -233,7 +246,7 @@ def draw_country(canvas, it, cam, pop):
     x0, y0 = np.floor(pts.min(0)).astype(int) - 50; x1, y1 = np.ceil(pts.max(0)).astype(int) + 50
     x0, y0, x1, y1 = max(x0, -200), max(y0, -200), min(x1, FW+200), min(y1, FH+200)
     if x1 <= x0 or y1 <= y0: return
-    size = (int(x1-x0), int(y1-y0)); lift = int(26 * pop)
+    size = (int(x1-x0), int(y1-y0)); lift = int(34 * pop)
     ss = 2 if size[0] * size[1] < 700000 else 1
     mask = Image.new("L", (size[0]*ss, size[1]*ss)); d = ImageDraw.Draw(mask)
     for r in polys: d.polygon([((x-x0)*ss, (y-y0)*ss) for x, y in r], fill=255)
@@ -249,7 +262,10 @@ def draw_country(canvas, it, cam, pop):
         canvas.paste(tuple(int(v*f) for v in sc), (x0, y0-off), a)
     bx0, by0, bx1, by1 = mask.getbbox() or (0, 0, *size)
     bw, bh = max(1, bx1-bx0), max(1, by1-by0)
-    arr = np.asarray(it["img"].resize((bw, bh), Image.LANCZOS), dtype=np.float32)
+    src = it["img"]; kf = max(bw / src.width, bh / src.height)          # cover-fit: the flag keeps its proportions
+    src = src.resize((max(bw, int(src.width * kf + .5)), max(bh, int(src.height * kf + .5))), Image.LANCZOS)
+    ox, oy = (src.width - bw) // 2, (src.height - bh) // 2
+    arr = np.asarray(src.crop((ox, oy, ox + bw, oy + bh)), dtype=np.float32)
     yy, xx = np.mgrid[0:bh, 0:bw].astype(np.float32)
     g = 1.14 - 0.30 * (xx / bw * 0.6 + yy / bh * 0.4)          # soft light from top-left
     arr = np.clip(arr * g[..., None], 0, 255).astype("uint8")
@@ -315,8 +331,8 @@ def draw_title(frame, title, t, t_end, shine=True):
     if a <= 0.01: return
     G = LY["title_gap"]; lines = title.split("|"); tmp = Image.new("RGBA", (W, G*len(lines)+40), (0, 0, 0, 0)); d = ImageDraw.Draw(tmp)
     for j, l in enumerate(lines):
-        f = fit_font(l, LY["title_size"], W-120)
-        d.text((W/2, 70+j*G), l, font=f, fill=GOLD if j else WHITE, anchor="mm", stroke_width=7, stroke_fill=(8, 12, 20))
+        f = fit_anton(l, int(LY["title_size"] * 1.12), W-110)
+        d.text((W/2, 70+j*G), l, font=f, fill=WHITE, anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
     if shine and 0.5 < t < 2.2:
         p = ease((t - .5) / 1.5) * (W + 500) - 250
         yy, xx = np.mgrid[0:tmp.height, 0:tmp.width].astype(np.float32)
@@ -332,7 +348,7 @@ def make_chunks(word_times):
     if LONG: return make_phrases(word_times)
     chunks, cur = [], []
     for at, w, em in word_times:
-        cur.append((at, w.strip(".,!?;:").upper(), em))
+        cur.append((at, w.strip(".,!?;:\""), em))
         if len(cur) >= 3 or w[-1:] in ".!?,;:" or sum(len(x[1]) for x in cur) > 16:
             chunks.append(cur); cur = []
     if cur: chunks.append(cur)
@@ -354,19 +370,16 @@ def draw_caption(d, chunk, t, y=None):
     while size > LY["cap_min"] and sum(font(size).getlength(w) for _, w, _e in chunk) + gap*(len(chunk)-1) > W-110 - (300 if LONG else 0): size -= 4
     f = font(size); widths = [f.getlength(w) for _, w, _e in chunk]
     x = W/2 - (sum(widths) + gap*(len(chunk)-1)) / 2
-    if LONG:
-        tw = sum(widths) + gap*(len(chunk)-1)
-        d.rounded_rectangle([x - 34, y - size*.78, x + tw + 34, y + size*.78], int(size*.5), fill=(6, 10, 18, 150))
+    tw = sum(widths) + gap*(len(chunk)-1)
+    d.rounded_rectangle([x - 34, y - size*.8, x + tw + 34, y + size*.8], int(size*.34), fill=(14, 14, 18, 215 if not LONG else 170))
     act = max([i for i, (at, _, _e) in enumerate(chunk) if at <= t] or [0])
     for i, ((at, w, em), wd) in enumerate(zip(chunk, widths)):
         cx = x + wd/2
         if i == act:
             sc = 1 + .10 * (1 - ease((t - at) / .18))
             ff = font(int(size*sc)); col = GOLD
-        else: ff = f; col = EMPH if em else WHITE
-        sw = 5 if LONG else 8
-        d.text((cx, y+7), w, font=ff, fill=(0, 0, 0, 120), anchor="mm", stroke_width=sw+2, stroke_fill=(0, 0, 0, 120))
-        d.text((cx, y), w, font=ff, fill=col, anchor="mm", stroke_width=sw, stroke_fill=(8, 12, 20))
+        else: ff = f; col = WHITE
+        d.text((cx, y), w, font=ff, fill=col, anchor="mm")
         x += wd + gap
 
 # ---------- Gemini ----------
@@ -613,11 +626,52 @@ def label_pill(text, chip=None, dot=False, size=None):
     d.text((x, M + ph // 2 + 2), text, font=f, fill=WHITE, anchor="lm")
     return lay
 
+# ---------- real photos (look v2, owner 2026-12-17) ----------
+def commons_photo(*queries):
+    """first landscape JPEG with a free licence on Wikimedia Commons -> (image, credit) or (None, None)"""
+    import html as _html
+    for q in queries:
+        if not q: continue
+        api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
+            action="query", format="json", generator="search", gsrsearch=q, gsrnamespace=6, gsrlimit=20,
+            prop="imageinfo", iiprop="url|extmetadata|size|mime", iiurlwidth=1400))
+        try:
+            req = urllib.request.Request(api, headers={"User-Agent": "atlas-video/2.0 (github bot)"})
+            data = json.load(urllib.request.urlopen(req, timeout=45))
+        except Exception as e:
+            print("photo search failed:", q, e); continue
+        for pg in sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
+            ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {}); lic = md.get("LicenseShortName", {}).get("value", "")
+            if ii.get("mime") != "image/jpeg" or ii["width"] < 1000 or ii["width"] < ii["height"] * 1.1: continue
+            if not any(k in lic for k in ("CC", "Public domain", "PD")) or "NC" in lic or "ND" in lic: continue
+            who = _html.unescape(re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", ""))).strip()[:60] or "unknown"
+            try:
+                im = Image.open(fetch([ii["thumburl"]], f"photo_{pg['pageid']}.jpg")).convert("RGB")
+            except Exception: continue
+            return im, f"Photo: {who}, {lic}, Wikimedia Commons ({pg['title'][5:]})"
+    return None, None
+
+def photo_card(photo, label, w=None):
+    """white-framed, slightly tilted photo card with a dark label strip"""
+    w = w or (560 if LONG else 600); h = int(w * .64); b = 12
+    card = Image.new("RGBA", (w + 2 * b, h + 2 * b + (60 if label else 0)), (255, 255, 255, 255))
+    ph = photo; k = max(w / ph.width, h / ph.height); ph = ph.resize((int(ph.width * k) + 1, int(ph.height * k) + 1), Image.LANCZOS)
+    ox, oy = (ph.width - w) // 2, (ph.height - h) // 2; card.paste(ph.crop((ox, oy, ox + w, oy + h)), (b, b))
+    if label:
+        d = ImageDraw.Draw(card); f = fit_font(label.upper(), 36, w - 30)
+        d.rectangle((0, h + 2 * b, card.width, card.height), fill=(18, 18, 22, 255))
+        d.text((card.width / 2, h + 2 * b + 30), label.upper(), font=f, fill=WHITE, anchor="mm")
+    card = card.rotate(-3, Image.BICUBIC, expand=True)
+    sh = Image.new("RGBA", (card.width + 80, card.height + 80), (0, 0, 0, 0))
+    sh.paste((0, 0, 0, 150), (52, 62), card.getchannel("A")); sh = sh.filter(ImageFilter.GaussianBlur(16))
+    sh.alpha_composite(card, (40, 40))
+    return sh
+
 def stat_card(value, unit):
     PW, PH, M = 860, 300, 40
     lay = panel((PW + 2*M, PH + 2*M), (M, M, M + PW, M + PH), 44); d = ImageDraw.Draw(lay)
     d.rounded_rectangle([M + PW/2 - 60, M + 34, M + PW/2 + 60, M + 42], 4, fill=GOLD + (255,))
-    d.text((M + PW/2, M + PH/2 - 6), value, font=fit_font(value, 130, PW - 90), fill=GOLD, anchor="mm")
+    d.text((M + PW/2, M + PH/2 - 6), value, font=fit_anton(value, 150, PW - 90), fill=GOLD, anchor="mm")
     d.text((M + PW/2, M + PH - 58), unit, font=fit_font(unit, 40, PW - 90), fill=WHITE, anchor="mm")
     return lay
 
@@ -1033,6 +1087,7 @@ Rules:
   {"type": "compare", "admin": "Greenland", "to_lat": 2, "to_lon": 20, "label": "GREENLAND"} to lay a country's TRUE size over another place (size comparisons);
   {"type": "group", ..., "style": "heat"} to colour hot/cold regions.
   Never leave the map with only a dot and a label.
+- photo: optional REAL photo card, in 1 or 2 middle scenes where the sentence names a specific real place or landmark (a mountain, a city, a canal, a building): "photo": {"query": "English name of the place for a Wikimedia Commons search", "label": "SHORT LABEL max 22 chars", "lat": .., "lon": ..}. Never in scene 1, never in the same scene as a stat.
 - stat: optional big-number card, at most 3 in the whole video, never in scene 1. value short ("93,000 km", "-418 m", "5,895 m"), unit max 30 characters.
 - view: optional camera {lat, lon, span_deg}; span_deg = how many degrees of longitude are visible (e.g. 6 for a city area, 12 for a small country, 40 for a continent). Give it when the automatic fit to the show items would be wrong (points only, huge or long countries).
 - title: 2 lines separated by "|", ALL CAPS, max 22 characters per line, a bold question or promise that matches the topic.
@@ -1406,6 +1461,13 @@ def main():
     chunks = make_chunks(word_times); cstarts = [c[0][0] for c in chunks]
     cends = [min(c[-1][0] + .9, cstarts[k + 1] if k + 1 < len(chunks) else 1e9) for k, c in enumerate(chunks)]
     BASES = {}; CREDITS = []
+    for sc_ in scenes:                    # real photo cards (look v2): {"photo": {"query": "...", "label": "...", "lat": .., "lon": ..}}
+        ph_ = sc_.get("photo")
+        if not ph_: continue
+        im_, cr_ = commons_photo(ph_.get("query"), ph_.get("query_2"), ph_.get("label"))
+        if im_ is None: print("no free photo for", ph_.get("query")); continue
+        sc_["_photo"] = photo_card(im_, ph_.get("label", ""))
+        if cr_ not in CREDITS: CREDITS.append(cr_)
     def get_base(i):
         if i in BASES: return BASES[i]
         vs = [views[max(0, i - 1)], views[i]]
@@ -1494,6 +1556,20 @@ def main():
         if sd is not None:
             x0 = starts[s] + POP + .9; a = ease((t - x0) / .4)
             if a > 0 and not clean: paste_rgba(frame, stat_cached(count_value(sd[0], (t - x0 - .1) / 1.0), sd[1]), LY["stat_xy"], a, (.85 + .15 * out_back((t - x0) / .5)) * LY["stat_scale"])
+        pc = scenes[s].get("_photo")
+        if pc is not None and not clean and not thumb:
+            x0 = starts[s] + POP + .5; a = ease((t - x0) / .35) * (1 - ease((t - (ends[s] - .3)) / .3))
+            if a > 0:
+                has_stat = scenes[s].get("_statdef") is not None
+                cxy = (W * .74, 360) if LONG else (W / 2, 900 if has_stat else 640)
+                ph_ = scenes[s]["photo"]
+                if "lat" in ph_ and "lon" in ph_:
+                    fx_, fy_ = merc(ph_["lon"], ph_["lat"]); cx_, cy_, sp_ = cam; k_ = FW / sp_
+                    px_, py_ = project(TO_SCREEN, (fx_ - cx_) * k_ + FW / 2, (fy_ - cy_) * k_ + FH / 2)
+                    if 0 < px_ < W and 0 < py_ < H:
+                        d.line([(cxy[0], cxy[1] + pc.height / 2 - 60), (px_, py_)], fill=(255, 255, 255, int(230 * a)), width=5)
+                        d.ellipse([px_ - 14, py_ - 14, px_ + 14, py_ + 14], fill=GOLD + (int(255 * a),), outline=(0, 0, 0, int(255 * a)), width=4)
+                paste_rgba(frame, pc, cxy, a, .82 + .18 * out_back((t - x0) / .45))
         if clean: return frame
         if LONG and not thumb:
             if s == 0: draw_title(frame, ep["title"], t, ends[0])

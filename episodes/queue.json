@@ -74,6 +74,12 @@
      "lat": 46.6,
      "lon": 8.2,
      "span_deg": 8
+    },
+    "photo": {
+     "query": "Matterhorn",
+     "label": "MATTERHORN 4 478 m",
+     "lat": 45.976,
+     "lon": 7.658
     }
    },
    {
