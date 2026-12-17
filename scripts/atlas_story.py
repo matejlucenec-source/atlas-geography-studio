@@ -826,7 +826,7 @@ def fx_label(frame, f, cam, x, alpha, avoid=None):
     if not (60 < sx < W - 60 and LY["vis_lo"] < sy < LY["vis_hi"]): return
     hw = f["pill"].width / 2 - 40
     px_, py_ = min(W - hw - 30, max(hw + 30, sx)), sy - 55
-    if avoid is not None: py_ = _place(px_, py_, hw, f["pill"].height / 2 - 40, avoid, step=-70)
+    if avoid is not None: py_ = _place(px_, py_, hw, f["pill"].height / 2 - 40, avoid, step=70 if LONG else -70)
     paste_rgba(frame, f["pill"], (px_, py_), alpha * ease((p - .55) / .3), .95)
 
 @lru_cache(None)
@@ -1461,7 +1461,7 @@ def main():
         draw_particles(d, t)
         avoid = [LY["cap_box"]]
         if s == 0: avoid.append(LY["title_box"])
-        if scenes[s].get("_statdef") is not None and t > starts[s] + POP + .9: avoid.append(LY["stat_box"])
+        if scenes[s].get("_statdef") is not None and (LONG or t > starts[s] + POP + .9): avoid.append(LY["stat_box"])
         if LONG and s > 0: avoid.append((0, 0, W, 110))
         if LONG and kinds[s] == "subscribe": avoid.append((W / 2 - 700, 40, W / 2 + 700, 560))
         lab = 0.0 if clean else 1.0
