@@ -63,8 +63,12 @@ jobs:
           git add episodes
           if ! git diff --cached --quiet; then
             git commit -m "Add daily episode"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do   # two runs at once: re-apply the mark on top of the newest done.json
+              git pull --rebase -X theirs && git push && break
+              git rebase --abort 2>/dev/null; git reset -q --hard origin/main; git pull -q
+              python scripts/atlas_story.py long-done "$(cat output/long_file.txt)"; git add episodes/long/done.json
+              git commit -qm "Long video sent: $(cat output/long_file.txt)" || break
+            done
           fi
       - name: Send to Telegram
         if: steps.gate.outputs.run == 'yes'
