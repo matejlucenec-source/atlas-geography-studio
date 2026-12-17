@@ -1,0 +1,3 @@
+Map imagery: Sentinel-2 cloudless by EOX (Copernicus Sentinel data), CC BY 4.0
+Borders: Natural Earth (public domain)
+Photo: Jakub Krajňák, CC BY-SA 4.0, via Wikimedia Commons (File:Gerlachovský štít z Granátovej lávky.jpg)
