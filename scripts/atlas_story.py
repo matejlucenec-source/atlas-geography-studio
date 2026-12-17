@@ -907,9 +907,13 @@ def build_elements(scene, world):
         k = sh["type"]
         if k == "country":
             rings = country_rings(world, sh, sh.get("parts", "main")); img = get_flag(sh)
-            acc = FXCOL.get(sh.get("color", "gold"), GOLD)   # owner 2026-12-17: too many colours -> one accent, flag only in the label
-            fill = Image.new("RGB", (64, 40), acc)
-            e = {"kind": "country", "rings": [r.tolist() for r in rings], "img": fill, "side": tuple(int(v * .55) for v in acc), "_pts": np.concatenate(rings)}
+            # look v2 (owner 2026-12-17, approved samples): the piece wears its flag (Der Erklarer); "color" still forces one colour
+            if sh.get("color") or img is None:
+                acc = FXCOL.get(sh.get("color", "gold"), GOLD); fill = Image.new("RGB", (64, 40), acc); side = tuple(int(v * .55) for v in acc)
+            else:
+                fill = img.convert("RGB"); avg = np.asarray(fill.resize((8, 8)), dtype=np.float32).reshape(-1, 3).mean(0)
+                side = tuple(int(v * .5) for v in avg)
+            e = {"kind": "country", "rings": [r.tolist() for r in rings], "img": fill, "side": side, "_pts": np.concatenate(rings)}
             e["pill"] = label_pill((sh.get("label") or sh.get("name") or sh["admin"]).upper(), chip=img)
             e["names"] = {str(x).lower() for x in (sh.get("label"), sh.get("name"), sh["admin"]) if x}
         elif k == "group":
@@ -1541,6 +1545,9 @@ def main():
         if scenes[s].get("_statdef") is not None and (LONG or t > starts[s] + POP + .9): avoid.append(LY["stat_box"])
         if LONG and s > 0: avoid.append((0, 0, W, 110))
         if LONG and kinds[s] == "subscribe": avoid.append((W / 2 - 700, 40, W / 2 + 700, 560))
+        if scenes[s].get("_photo") is not None and t > starts[s] + POP + .3:
+            pc_ = scenes[s]["_photo"]; cy_ = 900 if (scenes[s].get("_statdef") is not None and not LONG) else (360 if LONG else 640); cx_ = W * .74 if LONG else W / 2
+            avoid.append((cx_ - pc_.width / 2, cy_ - pc_.height / 2, cx_ + pc_.width / 2, cy_ + pc_.height / 2))
         lab = 0.0 if clean else 1.0
         if s == ns - 1 and not thumb and not LONG: lab = 1 - ease((t - starts[s] - POP - .35) / .4)
         if LONG and kinds[s] == "question" and not thumb: lab = 1 - ease((t - starts[s] - POP - .2) / .4)
