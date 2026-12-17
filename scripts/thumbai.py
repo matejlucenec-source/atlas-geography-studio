@@ -15,7 +15,16 @@ STYLE = (', cinematic, dramatic lighting, high contrast, vivid saturated colours
 def flux(prompt, seed=0, tall=False):
     """lucid-origin (sharper, real 16:9 / 9:16), fallback flux-1-schnell (square, cropped)."""
     import urllib.error
-    acc, tok = os.environ['CLOUDFLARE_ACCOUNT_ID'], os.environ['CLOUDFLARE_API_TOKEN']; err = []
+    err = []
+    accounts = [(os.environ.get('CLOUDFLARE_ACCOUNT_ID' + k, ''), os.environ.get('CLOUDFLARE_API_TOKEN' + k, '')) for k in ('', '_2', '_3')]
+    for acc, tok in [a for a in accounts if a[0] and a[1]]:   # 2nd/3rd account when the first one's free daily limit is used up
+      img = _flux1(prompt, acc, tok, err)
+      if img is not None: return img
+    raise RuntimeError(' | '.join(err))
+
+
+def _flux1(prompt, acc, tok, err):
+    import urllib.error
     # flux-1-schnell costs ~150 of the 10,000 free daily neurons per picture (lucid-origin ~2,500: it emptied the quota on 2026-12-17)
     for m, extra in (('@cf/black-forest-labs/flux-1-schnell', {'steps': 8}),):
         try:
@@ -25,7 +34,7 @@ def flux(prompt, seed=0, tall=False):
             r = json.load(urllib.request.urlopen(req, timeout=180))
             return Image.open(io.BytesIO(base64.b64decode(r['result']['image']))).convert('RGB')
         except urllib.error.HTTPError as e: err.append(f'{m} {e.code} {e.read().decode()[:200]}')
-    raise RuntimeError(' | '.join(err))
+    return None
 
 
 def cover(img, w, h, focus=0.62):
