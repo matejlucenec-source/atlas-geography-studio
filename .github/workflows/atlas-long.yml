@@ -27,7 +27,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: atlas-long
+  group: atlas-long-${{ github.event.inputs.file || github.run_id }}
   cancel-in-progress: false
 jobs:
   long:
