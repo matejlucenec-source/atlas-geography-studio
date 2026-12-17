@@ -132,6 +132,7 @@ jobs:
           git add episodes/long/done.json
           if ! git diff --cached --quiet; then
             git commit -m "Long video sent: $(cat output/long_file.txt)"
+            set +e   # a failed rebase must not fail the step: the loop retries on top of the newest done.json
             for i in 1 2 3; do   # two runs at once: re-apply the mark on top of the newest done.json
               git pull --rebase -X theirs && git push && break
               git rebase --abort 2>/dev/null; git reset -q --hard origin/main; git pull -q
