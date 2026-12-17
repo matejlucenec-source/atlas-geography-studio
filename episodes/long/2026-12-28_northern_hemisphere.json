@@ -1,0 +1,2480 @@
+{
+ "date": "2026-12-28",
+ "topic": "Why Do Almost 9 in 10 People Live North of the Equator?",
+ "title": "9 IN 10 PEOPLE|LIVE UP HERE. WHY?",
+ "yt_title": "Why Almost 9 in 10 People Live North of the Equator",
+ "hook_line": "Almost nine out of ten people live in the Northern Hemisphere. Land, deserts, an ocean that circles the planet and 200 million years of drifting continents explain why.",
+ "description": "And why the balance is slowly shifting: the UN now ranks a city south of the equator as the biggest on Earth.",
+ "hook_chapter": "Two different halves",
+ "thumb": {
+  "words": "WHY UP|HERE?"
+ },
+ "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
+ "yt_hashtags": [
+  "#geography",
+  "#maps",
+  "#population",
+  "#northernhemisphere"
+ ],
+ "social": "Almost 9 in 10 people live north of the equator. It isn't luck: it's land, deserts and a whole ocean that circles the planet. Which half do you live in?",
+ "social_tags": [
+  "#geography",
+  "#maps",
+  "#population",
+  "#mapfacts",
+  "#equator"
+ ],
+ "sources": [
+  {
+   "title": "Bill Rankin, Radical Cartography: population by latitude (via Big Think)",
+   "url": "https://bigthink.com/strange-maps/563-pop-by-lat-and-pop-by-long"
+  },
+  {
+   "title": "Physical Oceanography (open textbook): 61% of the Northern and 81% of the Southern Hemisphere is ocean",
+   "url": "https://rwu.pressbooks.pub/webboceanography/chapter/1-1-overview-of-the-oceans/"
+  },
+  {
+   "title": "NOAA AOML: the Antarctic Circumpolar Current",
+   "url": "https://www.aoml.noaa.gov/phod/altimetry/cvar/acc/index.php"
+  },
+  {
+   "title": "USGS, This Dynamic Earth: the Himalayas, two continents collide",
+   "url": "https://pubs.usgs.gov/gip/dynamic/himalaya.html"
+  },
+  {
+   "title": "UN DESA, World Urbanization Prospects 2025: the world's most populous cities",
+   "url": "https://desapublications.un.org/un-desa-voice/feature/december-2025/latest-urbanization-data-reveal-worlds-most-populous-cities"
+  },
+  {
+   "title": "UN, World Population Prospects 2022: eight countries and half of growth to 2050",
+   "url": "https://www.un.org/en/node/182907"
+  }
+ ],
+ "hook": [
+  {
+   "say": "Cut the Earth in half at the equator, and you get two very different worlds.",
+   "show": [],
+   "view": {
+    "lat": 12,
+    "lon": 10,
+    "span_deg": 330
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       0,
+       -179
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       179
+      ]
+     ],
+     "color": "red",
+     "draw": 2.0,
+     "delay": 0.5,
+     "label": "EQUATOR"
+    }
+   ]
+  },
+  {
+   "say": "Up here live almost nine out of every ten people on the planet.",
+   "show": [
+    {
+     "type": "group",
+     "countries": [
+      "Russia",
+      "China",
+      "India",
+      "United States of America",
+      "Canada",
+      "Mexico",
+      "Egypt",
+      "Nigeria",
+      "Japan",
+      "Pakistan",
+      "Iran",
+      "Turkey",
+      "Germany",
+      "France",
+      "Spain",
+      "Mongolia",
+      "Kazakhstan",
+      "Saudi Arabia",
+      "Algeria",
+      "Libya",
+      "Sudan",
+      "Chad",
+      "Niger",
+      "Mali"
+     ],
+     "label": "NORTH",
+     "labels": false
+    }
+   ],
+   "view": {
+    "lat": 30,
+    "lon": 10,
+    "span_deg": 330
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       0,
+       -179
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       179
+      ]
+     ],
+     "color": "red",
+     "draw": 0.8,
+     "delay": 0.1,
+     "label": "EQUATOR"
+    }
+   ],
+   "stat": {
+    "value": "≈87%",
+    "unit": "of people live north of the equator"
+   }
+  },
+  {
+   "say": "Down here, a little over one billion people share a half of the world that is mostly ocean.",
+   "show": [
+    {
+     "type": "group",
+     "countries": [
+      "Australia",
+      "Brazil",
+      "Argentina",
+      "South Africa",
+      "Angola",
+      "Namibia",
+      "Botswana",
+      "Mozambique",
+      "Madagascar",
+      "Peru",
+      "Bolivia",
+      "Chile",
+      "Zambia",
+      "Zimbabwe",
+      "United Republic of Tanzania",
+      "New Zealand",
+      "Paraguay",
+      "Uruguay",
+      "Papua New Guinea"
+     ],
+     "label": "SOUTH",
+     "labels": false
+    }
+   ],
+   "view": {
+    "lat": -25,
+    "lon": 10,
+    "span_deg": 330
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       0,
+       -179
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       179
+      ]
+     ],
+     "color": "red",
+     "draw": 0.8,
+     "delay": 0.1,
+     "label": "EQUATOR"
+    }
+   ]
+  },
+  {
+   "say": "So if you live in Europe, Asia or North America, you're on the crowded side.",
+   "show": [
+    {
+     "type": "group",
+     "countries": [
+      "Russia",
+      "China",
+      "India",
+      "United States of America",
+      "Canada",
+      "Mexico",
+      "Egypt",
+      "Nigeria",
+      "Japan",
+      "Pakistan",
+      "Iran",
+      "Turkey",
+      "Germany",
+      "France",
+      "Spain",
+      "Mongolia",
+      "Kazakhstan",
+      "Saudi Arabia",
+      "Algeria",
+      "Libya",
+      "Sudan",
+      "Chad",
+      "Niger",
+      "Mali"
+     ],
+     "label": "NORTH",
+     "labels": false
+    }
+   ],
+   "view": {
+    "lat": 35,
+    "lon": 20,
+    "span_deg": 330
+   }
+  },
+  {
+   "say": "Why is humanity so lopsided? The answer starts with something you can see in a second.",
+   "show": [],
+   "view": {
+    "lat": 12,
+    "lon": 10,
+    "span_deg": 330
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       0,
+       -179
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       179
+      ]
+     ],
+     "color": "red",
+     "draw": 2.0,
+     "delay": 0.5,
+     "label": "EQUATOR"
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Where the land is",
+   "scenes": [
+    {
+     "say": "Look at where the land is.",
+     "show": [],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         -179
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         179
+        ]
+       ],
+       "color": "red",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "EQUATOR"
+      }
+     ]
+    },
+    {
+     "say": "Europe, almost all of Asia and all of North America lie north of the equator.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Russia",
+        "China",
+        "India",
+        "United States of America",
+        "Canada",
+        "Mexico",
+        "Egypt",
+        "Nigeria",
+        "Japan",
+        "Pakistan",
+        "Iran",
+        "Turkey",
+        "Germany",
+        "France",
+        "Spain",
+        "Mongolia",
+        "Kazakhstan",
+        "Saudi Arabia",
+        "Algeria",
+        "Libya",
+        "Sudan",
+        "Chad",
+        "Niger",
+        "Mali"
+       ],
+       "label": "NORTH",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 35,
+      "lon": 20,
+      "span_deg": 330
+     }
+    },
+    {
+     "say": "In total, about two thirds of the world's land is in the Northern Hemisphere.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Russia",
+        "China",
+        "India",
+        "United States of America",
+        "Canada",
+        "Mexico",
+        "Egypt",
+        "Nigeria",
+        "Japan",
+        "Pakistan",
+        "Iran",
+        "Turkey",
+        "Germany",
+        "France",
+        "Spain",
+        "Mongolia",
+        "Kazakhstan",
+        "Saudi Arabia",
+        "Algeria",
+        "Libya",
+        "Sudan",
+        "Chad",
+        "Niger",
+        "Mali"
+       ],
+       "label": "NORTH",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "stat": {
+      "value": "≈67%",
+      "unit": "of Earth's land is in the north"
+     }
+    },
+    {
+     "say": "The Southern Hemisphere, meanwhile, is about eighty one percent water.",
+     "show": [],
+     "view": {
+      "lat": -30,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         -179
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         179
+        ]
+       ],
+       "color": "red",
+       "draw": 0.8,
+       "delay": 0.1,
+       "label": "EQUATOR"
+      }
+     ],
+     "stat": {
+      "value": "81%",
+      "unit": "of the Southern Hemisphere is ocean"
+     }
+    },
+    {
+     "say": "Sail due south from the tip of Africa, and the next land you reach is Antarctica.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Cape Agulhas",
+       "lat": -34.83,
+       "lon": 20.0
+      }
+     ],
+     "view": {
+      "lat": -50,
+      "lon": 20,
+      "span_deg": 90
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         -34.9,
+         20.0
+        ],
+        [
+         -50,
+         20.0
+        ],
+        [
+         -69.5,
+         20.0
+        ]
+       ],
+       "color": "cyan",
+       "draw": 3.0,
+       "delay": 0.5,
+       "label": "NEXT STOP: ANTARCTICA",
+       "mover": "ship"
+      }
+     ]
+    },
+    {
+     "say": "Now take London's latitude, about fifty one degrees north.",
+     "show": [
+      {
+       "type": "point",
+       "name": "London",
+       "lat": 51.51,
+       "lon": -0.13
+      }
+     ],
+     "view": {
+      "lat": 51.5,
+      "lon": 0,
+      "span_deg": 40
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         51.5,
+         -30
+        ],
+        [
+         51.5,
+         0
+        ],
+        [
+         51.5,
+         40
+        ]
+       ],
+       "color": "gold",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "51° NORTH"
+      }
+     ]
+    },
+    {
+     "say": "That line crosses Britain, Germany, Poland, Ukraine, Russia, Kazakhstan, China and Canada.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "United Kingdom",
+        "Germany",
+        "Poland",
+        "Ukraine",
+        "Russia",
+        "Kazakhstan",
+        "China",
+        "Canada"
+       ],
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 45,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         51.5,
+         -179
+        ],
+        [
+         51.5,
+         0
+        ],
+        [
+         51.5,
+         179
+        ]
+       ],
+       "color": "gold",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "51° NORTH"
+      }
+     ]
+    },
+    {
+     "say": "At fifty one degrees south, there's only the tip of South America and a few small islands.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Falkland Islands",
+       "flag": "fk",
+       "label": "FALKLANDS"
+      },
+      {
+       "type": "point",
+       "name": "Patagonia",
+       "lat": -51.0,
+       "lon": -70.5
+      }
+     ],
+     "view": {
+      "lat": -48,
+      "lon": -60,
+      "span_deg": 60
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         -51.5,
+         -100
+        ],
+        [
+         -51.5,
+         0
+        ],
+        [
+         -51.5,
+         0
+        ]
+       ],
+       "color": "cyan",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "51° SOUTH"
+      }
+     ]
+    },
+    {
+     "say": "Everywhere else at that latitude: open ocean.",
+     "show": [],
+     "view": {
+      "lat": -35,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         -51.5,
+         -179
+        ],
+        [
+         -51.5,
+         0
+        ],
+        [
+         -51.5,
+         179
+        ]
+       ],
+       "color": "cyan",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "51° SOUTH"
+      }
+     ]
+    },
+    {
+     "say": "So the first reason is simple: there's far more land up north to live on.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Russia",
+        "China",
+        "India",
+        "United States of America",
+        "Canada",
+        "Mexico",
+        "Egypt",
+        "Nigeria",
+        "Japan",
+        "Pakistan",
+        "Iran",
+        "Turkey",
+        "Germany",
+        "France",
+        "Spain",
+        "Mongolia",
+        "Kazakhstan",
+        "Saudi Arabia",
+        "Algeria",
+        "Libya",
+        "Sudan",
+        "Chad",
+        "Niger",
+        "Mali"
+       ],
+       "label": "NORTH",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     }
+    },
+    {
+     "say": "But land alone doesn't explain it. Canada and Russia are huge, and mostly empty.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Canada",
+       "flag": "ca"
+      },
+      {
+       "type": "country",
+       "admin": "Russia",
+       "flag": "ru"
+      }
+     ],
+     "view": {
+      "lat": 58,
+      "lon": 10,
+      "span_deg": 330
+     }
+    }
+   ]
+  },
+  {
+   "title": "The sweet spot",
+   "scenes": [
+    {
+     "say": "Where people really crowd together is a band roughly between twenty and forty degrees north.",
+     "show": [],
+     "view": {
+      "lat": 28,
+      "lon": 40,
+      "span_deg": 300
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         20,
+         -179
+        ],
+        [
+         20,
+         0
+        ],
+        [
+         20,
+         179
+        ]
+       ],
+       "color": "gold",
+       "draw": 1.4,
+       "delay": 0.5,
+       "label": "20° NORTH"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         40,
+         -179
+        ],
+        [
+         40,
+         0
+        ],
+        [
+         40,
+         179
+        ]
+       ],
+       "color": "gold",
+       "draw": 1.4,
+       "delay": 0.9,
+       "label": "40° NORTH"
+      }
+     ]
+    },
+    {
+     "say": "Cairo, Delhi, Shanghai, Tokyo and Los Angeles all sit inside it.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Cairo",
+       "lat": 30.04,
+       "lon": 31.24
+      },
+      {
+       "type": "point",
+       "name": "Delhi",
+       "lat": 28.61,
+       "lon": 77.21
+      },
+      {
+       "type": "point",
+       "name": "Shanghai",
+       "lat": 31.23,
+       "lon": 121.47
+      },
+      {
+       "type": "point",
+       "name": "Tokyo",
+       "lat": 35.68,
+       "lon": 139.69
+      },
+      {
+       "type": "point",
+       "name": "Los Angeles",
+       "lat": 34.05,
+       "lon": -118.24
+      }
+     ],
+     "view": {
+      "lat": 30,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         20,
+         -179
+        ],
+        [
+         20,
+         0
+        ],
+        [
+         20,
+         179
+        ]
+       ],
+       "color": "gold",
+       "draw": 0.6,
+       "delay": 0.1
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         40,
+         -179
+        ],
+        [
+         40,
+         0
+        ],
+        [
+         40,
+         179
+        ]
+       ],
+       "color": "gold",
+       "draw": 0.6,
+       "delay": 0.1
+      }
+     ]
+    },
+    {
+     "say": "This band also holds some of the oldest farming civilisations on Earth.",
+     "show": [],
+     "view": {
+      "lat": 30,
+      "lon": 75,
+      "span_deg": 110
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         20,
+         -179
+        ],
+        [
+         20,
+         0
+        ],
+        [
+         20,
+         179
+        ]
+       ],
+       "color": "gold",
+       "draw": 0.6,
+       "delay": 0.1
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         40,
+         -179
+        ],
+        [
+         40,
+         0
+        ],
+        [
+         40,
+         179
+        ]
+       ],
+       "color": "gold",
+       "draw": 0.6,
+       "delay": 0.1
+      }
+     ]
+    },
+    {
+     "say": "The Nile, Mesopotamia, the Indus valley and China's Yellow River.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Nile",
+       "lat": 26.0,
+       "lon": 32.7
+      },
+      {
+       "type": "point",
+       "name": "Mesopotamia",
+       "lat": 32.5,
+       "lon": 44.4
+      },
+      {
+       "type": "point",
+       "name": "Indus",
+       "lat": 27.3,
+       "lon": 68.1
+      },
+      {
+       "type": "point",
+       "name": "Yellow River",
+       "lat": 34.8,
+       "lon": 113.6
+      }
+     ],
+     "view": {
+      "lat": 30,
+      "lon": 72,
+      "span_deg": 110
+     }
+    },
+    {
+     "say": "Farming fed villages, villages grew into cities, and those regions never stopped growing.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 30,
+       "lon": 31.2,
+       "radius_km": 300,
+       "color": "gold",
+       "label": "NILE VALLEY"
+      }
+     ],
+     "view": {
+      "lat": 28,
+      "lon": 31,
+      "span_deg": 22
+     }
+    },
+    {
+     "say": "Today, more than half of all people live in Asia.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "China",
+        "India",
+        "Indonesia",
+        "Pakistan",
+        "Bangladesh",
+        "Japan",
+        "Philippines",
+        "Vietnam",
+        "Iran",
+        "Turkey",
+        "Thailand",
+        "Myanmar"
+       ],
+       "label": "ASIA",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 25,
+      "lon": 95,
+      "span_deg": 120
+     }
+    },
+    {
+     "say": "India and China alone are home to almost three billion people.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "India",
+       "flag": "in"
+      },
+      {
+       "type": "country",
+       "admin": "China",
+       "flag": "cn"
+      }
+     ],
+     "view": {
+      "lat": 28,
+      "lon": 95,
+      "span_deg": 75
+     },
+     "thumb": true,
+     "stat": {
+      "value": "≈2.9 billion",
+      "unit": "people in India and China"
+     }
+    },
+    {
+     "say": "And both lie entirely north of the equator.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "India",
+       "flag": "in"
+      },
+      {
+       "type": "country",
+       "admin": "China",
+       "flag": "cn"
+      }
+     ],
+     "view": {
+      "lat": 18,
+      "lon": 95,
+      "span_deg": 90
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         60
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         140
+        ]
+       ],
+       "color": "red",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "EQUATOR"
+      }
+     ]
+    },
+    {
+     "say": "Every summer, monsoon winds carry rain from the Indian Ocean onto South Asia's farmland.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Bangladesh",
+       "flag": "bd"
+      }
+     ],
+     "view": {
+      "lat": 18,
+      "lon": 82,
+      "span_deg": 50
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         2,
+         65
+        ],
+        [
+         10,
+         72
+        ],
+        [
+         18,
+         80
+        ],
+        [
+         24,
+         88
+        ]
+       ],
+       "color": "cyan",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "MONSOON"
+      }
+     ]
+    },
+    {
+     "say": "That rain feeds some of the most crowded farmland on the planet, like the Ganges plain and Bangladesh.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 25.5,
+       "lon": 84,
+       "radius_km": 450,
+       "color": "gold",
+       "label": "GANGES PLAIN"
+      },
+      {
+       "type": "country",
+       "admin": "Bangladesh",
+       "flag": "bd"
+      }
+     ],
+     "view": {
+      "lat": 24.5,
+      "lon": 85,
+      "span_deg": 26
+     }
+    }
+   ]
+  },
+  {
+   "title": "The empty south",
+   "scenes": [
+    {
+     "say": "Now cross the equator and look at the same band in the south.",
+     "show": [],
+     "view": {
+      "lat": -15,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         -20,
+         -179
+        ],
+        [
+         -20,
+         0
+        ],
+        [
+         -20,
+         179
+        ]
+       ],
+       "color": "orange",
+       "draw": 1.4,
+       "delay": 0.5,
+       "label": "20° SOUTH"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         -40,
+         -179
+        ],
+        [
+         -40,
+         0
+        ],
+        [
+         -40,
+         179
+        ]
+       ],
+       "color": "orange",
+       "draw": 1.4,
+       "delay": 0.9,
+       "label": "40° SOUTH"
+      }
+     ]
+    },
+    {
+     "say": "Between twenty and forty degrees south lie some of the driest deserts on Earth.",
+     "show": [],
+     "view": {
+      "lat": -28,
+      "lon": 30,
+      "span_deg": 300
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         -20,
+         -179
+        ],
+        [
+         -20,
+         0
+        ],
+        [
+         -20,
+         179
+        ]
+       ],
+       "color": "orange",
+       "draw": 0.6,
+       "delay": 0.1
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         -40,
+         -179
+        ],
+        [
+         -40,
+         0
+        ],
+        [
+         -40,
+         179
+        ]
+       ],
+       "color": "orange",
+       "draw": 0.6,
+       "delay": 0.1
+      }
+     ]
+    },
+    {
+     "say": "The Atacama, the Namib, the Kalahari and the dry heart of Australia.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Atacama",
+       "lat": -24.5,
+       "lon": -69.25
+      },
+      {
+       "type": "point",
+       "name": "Namib",
+       "lat": -24.5,
+       "lon": 15.2
+      },
+      {
+       "type": "point",
+       "name": "Kalahari",
+       "lat": -23.0,
+       "lon": 22.0
+      },
+      {
+       "type": "point",
+       "name": "Outback",
+       "lat": -25.0,
+       "lon": 134.0
+      }
+     ],
+     "view": {
+      "lat": -25,
+      "lon": 30,
+      "span_deg": 300
+     }
+    },
+    {
+     "say": "Warm air rises near the equator, then sinks around thirty degrees north and south.",
+     "show": [],
+     "view": {
+      "lat": 5,
+      "lon": 20,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         0,
+         -20
+        ],
+        [
+         15,
+         -20
+        ],
+        [
+         30,
+         -20
+        ]
+       ],
+       "color": "red",
+       "draw": 1.6,
+       "delay": 0.5,
+       "label": "RISING"
+      },
+      {
+       "type": "arrow",
+       "points": [
+        [
+         0,
+         -20
+        ],
+        [
+         -15,
+         -20
+        ],
+        [
+         -30,
+         -20
+        ]
+       ],
+       "color": "red",
+       "draw": 1.6,
+       "delay": 0.5
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         30,
+         -179
+        ],
+        [
+         30,
+         0
+        ],
+        [
+         30,
+         179
+        ]
+       ],
+       "color": "orange",
+       "draw": 1.4,
+       "delay": 1.2,
+       "label": "30° NORTH"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         -30,
+         -179
+        ],
+        [
+         -30,
+         0
+        ],
+        [
+         -30,
+         179
+        ]
+       ],
+       "color": "orange",
+       "draw": 1.4,
+       "delay": 1.2,
+       "label": "30° SOUTH"
+      }
+     ]
+    },
+    {
+     "say": "Sinking air brings high pressure, and high pressure usually means dry weather.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": -30,
+       "lon": 20,
+       "radius_km": 900,
+       "color": "orange",
+       "label": "DRY HIGH PRESSURE"
+      }
+     ],
+     "view": {
+      "lat": -25,
+      "lon": 20,
+      "span_deg": 120
+     }
+    },
+    {
+     "say": "The north has deserts at thirty degrees too, like the Sahara.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Sahara",
+       "lat": 23.4,
+       "lon": 12.0
+      }
+     ],
+     "view": {
+      "lat": 24,
+      "lon": 10,
+      "span_deg": 90
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         30,
+         -20
+        ],
+        [
+         30,
+         0
+        ],
+        [
+         30,
+         60
+        ]
+       ],
+       "color": "orange",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "30° NORTH"
+      }
+     ]
+    },
+    {
+     "say": "But the north has so much land that plenty of good land is left over.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Russia",
+        "China",
+        "India",
+        "United States of America",
+        "Canada",
+        "Mexico",
+        "Egypt",
+        "Nigeria",
+        "Japan",
+        "Pakistan",
+        "Iran",
+        "Turkey",
+        "Germany",
+        "France",
+        "Spain",
+        "Mongolia",
+        "Kazakhstan",
+        "Saudi Arabia",
+        "Algeria",
+        "Libya",
+        "Sudan",
+        "Chad",
+        "Niger",
+        "Mali"
+       ],
+       "label": "NORTH",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     }
+    },
+    {
+     "say": "The south has far less land to spare.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Australia",
+        "Brazil",
+        "Argentina",
+        "South Africa",
+        "Angola",
+        "Namibia",
+        "Botswana",
+        "Mozambique",
+        "Madagascar",
+        "Peru",
+        "Bolivia",
+        "Chile",
+        "Zambia",
+        "Zimbabwe",
+        "United Republic of Tanzania",
+        "New Zealand",
+        "Paraguay",
+        "Uruguay",
+        "Papua New Guinea"
+       ],
+       "label": "SOUTH",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": -25,
+      "lon": 10,
+      "span_deg": 330
+     }
+    },
+    {
+     "say": "Yes, there are big southern cities too, like São Paulo, Buenos Aires and Johannesburg. They're just fewer and farther apart.",
+     "show": [
+      {
+       "type": "point",
+       "name": "São Paulo",
+       "lat": -23.55,
+       "lon": -46.63
+      },
+      {
+       "type": "point",
+       "name": "Buenos Aires",
+       "lat": -34.6,
+       "lon": -58.38
+      },
+      {
+       "type": "point",
+       "name": "Johannesburg",
+       "lat": -26.2,
+       "lon": 28.05
+      }
+     ],
+     "view": {
+      "lat": -28,
+      "lon": -10,
+      "span_deg": 130
+     }
+    },
+    {
+     "say": "Australia is a whole continent, yet it has only about twenty seven and a half million people.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Australia",
+       "flag": "au"
+      }
+     ],
+     "view": {
+      "lat": -27,
+      "lon": 134,
+      "span_deg": 60
+     },
+     "stat": {
+      "value": "27.6 million",
+      "unit": "Australians, June 2025"
+     }
+    },
+    {
+     "say": "About two thirds of them live in the capital cities, almost all of them on the coast.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Sydney",
+       "lat": -33.87,
+       "lon": 151.21
+      },
+      {
+       "type": "point",
+       "name": "Melbourne",
+       "lat": -37.81,
+       "lon": 144.96
+      },
+      {
+       "type": "point",
+       "name": "Brisbane",
+       "lat": -27.47,
+       "lon": 153.03
+      },
+      {
+       "type": "point",
+       "name": "Perth",
+       "lat": -31.95,
+       "lon": 115.86
+      },
+      {
+       "type": "point",
+       "name": "Adelaide",
+       "lat": -34.93,
+       "lon": 138.6
+      }
+     ],
+     "view": {
+      "lat": -30,
+      "lon": 134,
+      "span_deg": 60
+     }
+    }
+   ]
+  },
+  {
+   "title": "A ring of ocean",
+   "scenes": [
+    {
+     "say": "Go farther south, and the land runs out completely.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Cape Horn",
+       "lat": -55.98,
+       "lon": -67.27
+      }
+     ],
+     "view": {
+      "lat": -50,
+      "lon": -68,
+      "span_deg": 40
+     }
+    },
+    {
+     "say": "South of Cape Horn, the ocean wraps all the way around the planet.",
+     "show": [],
+     "view": {
+      "lat": -48,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         -58,
+         -179
+        ],
+        [
+         -58,
+         -90
+        ],
+        [
+         -58,
+         0
+        ],
+        [
+         -58,
+         90
+        ],
+        [
+         -58,
+         179
+        ]
+       ],
+       "color": "cyan",
+       "draw": 3.2,
+       "delay": 0.5,
+       "label": "OPEN OCEAN",
+       "mover": "ship"
+      }
+     ]
+    },
+    {
+     "say": "Here flows the Antarctic Circumpolar Current, the only current that goes all the way around the globe.",
+     "show": [],
+     "view": {
+      "lat": -48,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         -56,
+         -179
+        ],
+        [
+         -57,
+         -90
+        ],
+        [
+         -55,
+         0
+        ],
+        [
+         -52,
+         90
+        ],
+        [
+         -56,
+         179
+        ]
+       ],
+       "color": "cyan",
+       "draw": 2.6,
+       "delay": 0.5,
+       "label": "CIRCUMPOLAR CURRENT",
+       "mover": "dot"
+      }
+     ]
+    },
+    {
+     "say": "Sailors named these windy latitudes the Roaring Forties and the Furious Fifties.",
+     "show": [],
+     "view": {
+      "lat": -48,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         -45,
+         -179
+        ],
+        [
+         -45,
+         0
+        ],
+        [
+         -45,
+         179
+        ]
+       ],
+       "color": "white",
+       "draw": 1.4,
+       "delay": 0.5,
+       "label": "ROARING FORTIES"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         -55,
+         -179
+        ],
+        [
+         -55,
+         0
+        ],
+        [
+         -55,
+         179
+        ]
+       ],
+       "color": "cyan",
+       "draw": 1.4,
+       "delay": 1.0,
+       "label": "FURIOUS FIFTIES"
+      }
+     ]
+    },
+    {
+     "say": "And beyond it lies Antarctica: about fourteen million square kilometres with no permanent residents.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Antarctica",
+       "flag": "aq"
+      }
+     ],
+     "view": {
+      "lat": -65,
+      "lon": 10,
+      "span_deg": 300
+     },
+     "stat": {
+      "value": "14 million km²",
+      "unit": "Antarctica, no permanent residents"
+     }
+    },
+    {
+     "say": "A whole continent, and not one city.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Antarctica",
+       "flag": "aq"
+      }
+     ],
+     "view": {
+      "lat": -62,
+      "lon": 60,
+      "span_deg": 200
+     }
+    },
+    {
+     "say": "So the south has less land, more desert, and a frozen continent at the bottom.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Australia",
+        "Brazil",
+        "Argentina",
+        "South Africa",
+        "Angola",
+        "Namibia",
+        "Botswana",
+        "Mozambique",
+        "Madagascar",
+        "Peru",
+        "Bolivia",
+        "Chile",
+        "Zambia",
+        "Zimbabwe",
+        "United Republic of Tanzania",
+        "New Zealand",
+        "Paraguay",
+        "Uruguay",
+        "Papua New Guinea"
+       ],
+       "label": "SOUTH",
+       "labels": false
+      },
+      {
+       "type": "country",
+       "admin": "Antarctica",
+       "flag": "aq"
+      }
+     ],
+     "view": {
+      "lat": -35,
+      "lon": 10,
+      "span_deg": 330
+     }
+    }
+   ]
+  },
+  {
+   "title": "Drifting continents",
+   "scenes": [
+    {
+     "say": "But why did most of the land end up in the north in the first place?",
+     "show": [],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         -179
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         179
+        ]
+       ],
+       "color": "red",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "EQUATOR"
+      }
+     ]
+    },
+    {
+     "say": "There's no rule behind it. The continents move, a few centimetres every year.",
+     "show": [],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         -10,
+         -30
+        ],
+        [
+         5,
+         -30
+        ]
+       ],
+       "color": "white",
+       "draw": 1.2,
+       "delay": 0.5
+      },
+      {
+       "type": "arrow",
+       "points": [
+        [
+         -20,
+         60
+        ],
+        [
+         -5,
+         60
+        ]
+       ],
+       "color": "white",
+       "draw": 1.2,
+       "delay": 0.8
+      }
+     ]
+    },
+    {
+     "say": "About two hundred million years ago, the supercontinent Pangaea began to break apart.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 0,
+       "lon": 10,
+       "radius_km": 3500,
+       "color": "orange",
+       "label": "PANGAEA BREAKS UP"
+      }
+     ],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     }
+    },
+    {
+     "say": "About two hundred twenty five million years ago, India was a large island off the coast of Australia.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Australia",
+       "flag": "au"
+      }
+     ],
+     "view": {
+      "lat": -25,
+      "lon": 100,
+      "span_deg": 110
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         -30,
+         100
+        ],
+        [
+         -35,
+         80
+        ]
+       ],
+       "color": "gold",
+       "draw": 1.4,
+       "delay": 0.5,
+       "label": "INDIA WAS HERE"
+      }
+     ]
+    },
+    {
+     "say": "Then it drifted north, at one point about nine centimetres a year.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "India",
+       "flag": "in"
+      }
+     ],
+     "view": {
+      "lat": 0,
+      "lon": 75,
+      "span_deg": 90
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         -35,
+         70
+        ],
+        [
+         -15,
+         72
+        ],
+        [
+         5,
+         76
+        ],
+        [
+         20,
+         78
+        ]
+       ],
+       "color": "gold",
+       "draw": 2.6,
+       "delay": 0.5,
+       "label": "INDIA'S JOURNEY"
+      }
+     ]
+    },
+    {
+     "say": "Between forty and fifty million years ago, it crashed into Asia and pushed up the Himalayas.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Himalayas",
+       "lat": 28.0,
+       "lon": 84.0
+      }
+     ],
+     "view": {
+      "lat": 28,
+      "lon": 84,
+      "span_deg": 30
+     }
+    },
+    {
+     "say": "Today the land happens to sit mostly in the north. Over the next few hundred million years, the map will keep changing.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Russia",
+        "China",
+        "India",
+        "United States of America",
+        "Canada",
+        "Mexico",
+        "Egypt",
+        "Nigeria",
+        "Japan",
+        "Pakistan",
+        "Iran",
+        "Turkey",
+        "Germany",
+        "France",
+        "Spain",
+        "Mongolia",
+        "Kazakhstan",
+        "Saudi Arabia",
+        "Algeria",
+        "Libya",
+        "Sudan",
+        "Chad",
+        "Niger",
+        "Mali"
+       ],
+       "label": "NORTH",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     }
+    }
+   ]
+  },
+  {
+   "title": "The south is rising",
+   "scenes": [
+    {
+     "say": "And here's the twist: the people map is already changing.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Australia",
+        "Brazil",
+        "Argentina",
+        "South Africa",
+        "Angola",
+        "Namibia",
+        "Botswana",
+        "Mozambique",
+        "Madagascar",
+        "Peru",
+        "Bolivia",
+        "Chile",
+        "Zambia",
+        "Zimbabwe",
+        "United Republic of Tanzania",
+        "New Zealand",
+        "Paraguay",
+        "Uruguay",
+        "Papua New Guinea"
+       ],
+       "label": "SOUTH",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": -15,
+      "lon": 10,
+      "span_deg": 330
+     }
+    },
+    {
+     "say": "In twenty twenty five, the United Nations named a new largest city on Earth.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Tokyo",
+       "lat": 35.68,
+       "lon": 139.69
+      },
+      {
+       "type": "point",
+       "name": "Dhaka",
+       "lat": 23.81,
+       "lon": 90.41
+      }
+     ],
+     "view": {
+      "lat": 20,
+      "lon": 115,
+      "span_deg": 75
+     }
+    },
+    {
+     "say": "Not Tokyo. Jakarta, in Indonesia, with almost forty two million people.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Jakarta",
+       "lat": -6.2,
+       "lon": 106.85
+      },
+      {
+       "type": "point",
+       "name": "Tokyo",
+       "lat": 35.68,
+       "lon": 139.69
+      }
+     ],
+     "view": {
+      "lat": 15,
+      "lon": 122,
+      "span_deg": 70
+     },
+     "stat": {
+      "value": "≈42 million",
+      "unit": "Jakarta, UN 2025"
+     }
+    },
+    {
+     "say": "And Jakarta lies south of the equator.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Jakarta",
+       "lat": -6.2,
+       "lon": 106.85
+      }
+     ],
+     "view": {
+      "lat": -3,
+      "lon": 106.8,
+      "span_deg": 20
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         90
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         125
+        ]
+       ],
+       "color": "red",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "EQUATOR"
+      }
+     ]
+    },
+    {
+     "say": "Indonesia has more than two hundred eighty million people, and most of them live south of the equator too.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Indonesia",
+       "flag": "id"
+      }
+     ],
+     "view": {
+      "lat": -2,
+      "lon": 118,
+      "span_deg": 50
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         90
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         145
+        ]
+       ],
+       "color": "red",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "EQUATOR"
+      }
+     ]
+    },
+    {
+     "say": "UN projections also say more than half of the world's population growth to twenty fifty to come from just eight countries.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Democratic Republic of the Congo",
+        "Egypt",
+        "Ethiopia",
+        "India",
+        "Nigeria",
+        "Pakistan",
+        "Philippines",
+        "United Republic of Tanzania"
+       ],
+       "label": "8 COUNTRIES",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 10,
+      "lon": 50,
+      "span_deg": 180
+     }
+    },
+    {
+     "say": "Two of them, the Democratic Republic of the Congo and Tanzania, lie mostly south of the equator.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Democratic Republic of the Congo",
+       "flag": "cd",
+       "label": "DR CONGO"
+      },
+      {
+       "type": "country",
+       "admin": "United Republic of Tanzania",
+       "flag": "tz",
+       "label": "TANZANIA"
+      }
+     ],
+     "view": {
+      "lat": -5,
+      "lon": 28,
+      "span_deg": 40
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         5
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         50
+        ]
+       ],
+       "color": "red",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "EQUATOR"
+      }
+     ]
+    },
+    {
+     "say": "So, why do almost nine in ten people live in the north?",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Russia",
+        "China",
+        "India",
+        "United States of America",
+        "Canada",
+        "Mexico",
+        "Egypt",
+        "Nigeria",
+        "Japan",
+        "Pakistan",
+        "Iran",
+        "Turkey",
+        "Germany",
+        "France",
+        "Spain",
+        "Mongolia",
+        "Kazakhstan",
+        "Saudi Arabia",
+        "Algeria",
+        "Libya",
+        "Sudan",
+        "Chad",
+        "Niger",
+        "Mali"
+       ],
+       "label": "NORTH",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         0,
+         -179
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         179
+        ]
+       ],
+       "color": "red",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "EQUATOR"
+      }
+     ]
+    },
+    {
+     "say": "Because the north got most of the land, and the best farming latitudes.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Russia",
+        "China",
+        "India",
+        "United States of America",
+        "Canada",
+        "Mexico",
+        "Egypt",
+        "Nigeria",
+        "Japan",
+        "Pakistan",
+        "Iran",
+        "Turkey",
+        "Germany",
+        "France",
+        "Spain",
+        "Mongolia",
+        "Kazakhstan",
+        "Saudi Arabia",
+        "Algeria",
+        "Libya",
+        "Sudan",
+        "Chad",
+        "Niger",
+        "Mali"
+       ],
+       "label": "NORTH",
+       "labels": false
+      }
+     ],
+     "view": {
+      "lat": 30,
+      "lon": 10,
+      "span_deg": 330
+     }
+    },
+    {
+     "say": "The south got more ocean, more desert, and Antarctica.",
+     "show": [
+      {
+       "type": "group",
+       "countries": [
+        "Australia",
+        "Brazil",
+        "Argentina",
+        "South Africa",
+        "Angola",
+        "Namibia",
+        "Botswana",
+        "Mozambique",
+        "Madagascar",
+        "Peru",
+        "Bolivia",
+        "Chile",
+        "Zambia",
+        "Zimbabwe",
+        "United Republic of Tanzania",
+        "New Zealand",
+        "Paraguay",
+        "Uruguay",
+        "Papua New Guinea"
+       ],
+       "label": "SOUTH",
+       "labels": false
+      },
+      {
+       "type": "country",
+       "admin": "Antarctica",
+       "flag": "aq"
+      }
+     ],
+     "view": {
+      "lat": -35,
+      "lon": 10,
+      "span_deg": 330
+     }
+    },
+    {
+     "say": "But the balance is slowly shifting, one giant city at a time.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Jakarta",
+       "lat": -6.2,
+       "lon": 106.85
+      },
+      {
+       "type": "point",
+       "name": "São Paulo",
+       "lat": -23.55,
+       "lon": -46.63
+      },
+      {
+       "type": "point",
+       "name": "Kinshasa",
+       "lat": -4.32,
+       "lon": 15.31
+      }
+     ],
+     "view": {
+      "lat": 12,
+      "lon": 10,
+      "span_deg": 330
+     }
+    }
+   ]
+  }
+ ],
+ "question": {
+  "say": "Now I'm curious: which hemisphere do you live in, and would you ever move to the other one? Tell me in the comments.",
+  "show": [],
+  "view": {
+   "lat": 12,
+   "lon": 10,
+   "span_deg": 330
+  },
+  "fx": [
+   {
+    "type": "line",
+    "points": [
+     [
+      0,
+      -179
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      179
+     ]
+    ],
+    "color": "red",
+    "draw": 2.0,
+    "delay": 0.5,
+    "label": "EQUATOR"
+   }
+  ],
+  "card": "North or south: where do you live?"
+ }
+}

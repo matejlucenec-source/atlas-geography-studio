@@ -1,0 +1,2072 @@
+{
+ "date": "2026-12-21",
+ "topic": "Why Do Most Canadians Live Near the US Border?",
+ "title": "CANADA IS HUGE.|SO WHY THIS STRIP?",
+ "yt_title": "Why 2 in 3 Canadians Live Near the US Border",
+ "hook_line": "Canada is the second-largest country on Earth, yet two out of three Canadians live within 100 km of the United States. Here is the geography behind it.",
+ "description": "Frozen ground, a billion-year-old slab of rock, a river that let ships in, a railway and a giant neighbour: five reasons, one map.",
+ "hook_chapter": "The strange strip",
+ "thumb": {
+  "words": "WHY|HERE?"
+ },
+ "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
+ "yt_hashtags": [
+  "#canada",
+  "#geography",
+  "#maps",
+  "#canadageography"
+ ],
+ "social": "Canada is the 2nd biggest country on Earth, yet 2 in 3 Canadians live within 100 km of the US border. Cold, rock, rivers, a railway and a neighbour explain it. Would you live in the far north?",
+ "social_tags": [
+  "#canada",
+  "#geography",
+  "#maps",
+  "#mapfacts",
+  "#canadageography"
+ ],
+ "sources": [
+  {
+   "title": "Statistics Canada, Canada and the United States by the numbers (66% within 100 km of the border, 2021; trade 2022)",
+   "url": "https://www.statcan.gc.ca/o1/en/plus/3250-canada-and-united-states-numbers-unique-relationship"
+  },
+  {
+   "title": "Statistics Canada, land and freshwater area by province and territory",
+   "url": "https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/tbl/tbl06-eng.htm"
+  },
+  {
+   "title": "The Canadian Encyclopedia: Permafrost; Canadian Shield; Quebec City-Windsor Corridor",
+   "url": "https://thecanadianencyclopedia.ca/en/article/shield"
+  },
+  {
+   "title": "Statistics Canada, Census of Agriculture 2021 (6.2% of land is farm area)",
+   "url": "https://www150.statcan.gc.ca/n1/pub/96-325-x/2021001/article/00012-eng.htm"
+  },
+  {
+   "title": "Government of Canada, Canada's Changing Climate Report 2026: headline statements",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/science-technology/changing-climate-report-2026/headline-statements.html"
+  }
+ ],
+ "hook": [
+  {
+   "say": "Canada is the second largest country on Earth, yet two out of three Canadians live within one hundred kilometres of the United States.",
+   "show": [
+    {
+     "type": "country",
+     "admin": "Canada",
+     "flag": "ca"
+    }
+   ],
+   "view": {
+    "lat": 60,
+    "lon": -96,
+    "span_deg": 112
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       48.99,
+       -123.0
+      ],
+      [
+       49.0,
+       -110.0
+      ],
+      [
+       49.0,
+       -95.15
+      ],
+      [
+       48.1,
+       -89.6
+      ],
+      [
+       46.5,
+       -84.4
+      ],
+      [
+       45.3,
+       -82.5
+      ],
+      [
+       42.3,
+       -83.1
+      ],
+      [
+       42.5,
+       -80.0
+      ],
+      [
+       43.2,
+       -79.0
+      ],
+      [
+       43.6,
+       -77.0
+      ],
+      [
+       45.0,
+       -74.7
+      ],
+      [
+       45.0,
+       -71.5
+      ],
+      [
+       47.4,
+       -69.2
+      ],
+      [
+       45.1,
+       -67.0
+      ]
+     ],
+     "color": "gold",
+     "draw": 2.2,
+     "delay": 1.2,
+     "label": "US BORDER"
+    }
+   ]
+  },
+  {
+   "say": "Draw that line, and look how thin the strip is.",
+   "show": [],
+   "view": {
+    "lat": 47,
+    "lon": -88,
+    "span_deg": 50
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       48.99,
+       -123.0
+      ],
+      [
+       49.0,
+       -110.0
+      ],
+      [
+       49.0,
+       -95.15
+      ],
+      [
+       48.1,
+       -89.6
+      ],
+      [
+       46.5,
+       -84.4
+      ],
+      [
+       45.3,
+       -82.5
+      ],
+      [
+       42.3,
+       -83.1
+      ],
+      [
+       42.5,
+       -80.0
+      ],
+      [
+       43.2,
+       -79.0
+      ],
+      [
+       43.6,
+       -77.0
+      ],
+      [
+       45.0,
+       -74.7
+      ],
+      [
+       45.0,
+       -71.5
+      ],
+      [
+       47.4,
+       -69.2
+      ],
+      [
+       45.1,
+       -67.0
+      ]
+     ],
+     "color": "gold",
+     "draw": 1.2,
+     "delay": 0.2
+    },
+    {
+     "type": "line",
+     "points": [
+      [
+       49.9,
+       -123.0
+      ],
+      [
+       49.9,
+       -110.0
+      ],
+      [
+       49.9,
+       -95.15
+      ],
+      [
+       49.0,
+       -89.6
+      ],
+      [
+       47.4,
+       -84.4
+      ],
+      [
+       46.2,
+       -82.5
+      ],
+      [
+       43.2,
+       -83.1
+      ],
+      [
+       43.4,
+       -80.0
+      ],
+      [
+       44.1,
+       -79.0
+      ],
+      [
+       44.5,
+       -77.0
+      ],
+      [
+       45.9,
+       -74.7
+      ],
+      [
+       45.9,
+       -71.5
+      ],
+      [
+       48.3,
+       -69.2
+      ],
+      [
+       46.0,
+       -67.0
+      ]
+     ],
+     "color": "cyan",
+     "draw": 1.8,
+     "delay": 0.8,
+     "label": "100 KM NORTH"
+    }
+   ]
+  },
+  {
+   "say": "Above it lies most of Canada's land, but only one Canadian in three.",
+   "show": [
+    {
+     "type": "country",
+     "admin": "Canada",
+     "flag": "ca"
+    }
+   ],
+   "view": {
+    "lat": 60,
+    "lon": -96,
+    "span_deg": 112
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       49.9,
+       -123.0
+      ],
+      [
+       49.9,
+       -110.0
+      ],
+      [
+       49.9,
+       -95.15
+      ],
+      [
+       49.0,
+       -89.6
+      ],
+      [
+       47.4,
+       -84.4
+      ],
+      [
+       46.2,
+       -82.5
+      ],
+      [
+       43.2,
+       -83.1
+      ],
+      [
+       43.4,
+       -80.0
+      ],
+      [
+       44.1,
+       -79.0
+      ],
+      [
+       44.5,
+       -77.0
+      ],
+      [
+       45.9,
+       -74.7
+      ],
+      [
+       45.9,
+       -71.5
+      ],
+      [
+       48.3,
+       -69.2
+      ],
+      [
+       46.0,
+       -67.0
+      ]
+     ],
+     "color": "cyan",
+     "draw": 1.2,
+     "delay": 0.4,
+     "label": "100 KM LINE"
+    }
+   ]
+  },
+  {
+   "say": "Toronto, Montreal and Ottawa, three of Canada's biggest cities, all lie farther south than Seattle.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Toronto",
+     "lat": 43.65,
+     "lon": -79.38
+    },
+    {
+     "type": "point",
+     "name": "Montreal",
+     "lat": 45.5,
+     "lon": -73.57
+    },
+    {
+     "type": "point",
+     "name": "Seattle",
+     "lat": 47.61,
+     "lon": -122.33
+    }
+   ],
+   "view": {
+    "lat": 45.5,
+    "lon": -100,
+    "span_deg": 60
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       47.61,
+       -125
+      ],
+      [
+       47.61,
+       -66
+      ]
+     ],
+     "color": "red",
+     "draw": 1.8,
+     "delay": 1.0,
+     "label": "SEATTLE'S LATITUDE"
+    }
+   ]
+  },
+  {
+   "say": "So why does a country this big push its people against one edge? The map tells the whole story.",
+   "show": [
+    {
+     "type": "country",
+     "admin": "Canada",
+     "flag": "ca"
+    }
+   ],
+   "view": {
+    "lat": 58,
+    "lon": -96,
+    "span_deg": 125
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "title": "The empty north",
+   "scenes": [
+    {
+     "say": "First, let's measure the emptiness. Canada covers almost ten million square kilometres.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Canada",
+       "flag": "ca"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": -96,
+      "span_deg": 112
+     },
+     "stat": {
+      "value": "9,984,670 km²",
+      "unit": "Canada's total area"
+     }
+    },
+    {
+     "say": "Only Russia is bigger.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Russia",
+       "flag": "ru"
+      }
+     ],
+     "view": {
+      "lat": 62,
+      "lon": 20,
+      "span_deg": 300
+     }
+    },
+    {
+     "say": "And in October twenty twenty five, Canada had about forty one and a half million people.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Canada",
+       "flag": "ca"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": -96,
+      "span_deg": 112
+     },
+     "stat": {
+      "value": "41.6 million",
+      "unit": "Canadians, October 2025"
+     }
+    },
+    {
+     "say": "Its three northern territories, Yukon, the Northwest Territories and Nunavut, cover almost forty percent of it.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Whitehorse",
+       "lat": 60.72,
+       "lon": -135.06
+      },
+      {
+       "type": "point",
+       "name": "Yellowknife",
+       "lat": 62.45,
+       "lon": -114.37
+      },
+      {
+       "type": "point",
+       "name": "Iqaluit",
+       "lat": 63.75,
+       "lon": -68.52
+      }
+     ],
+     "view": {
+      "lat": 66,
+      "lon": -100,
+      "span_deg": 105
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         60,
+         -141
+        ],
+        [
+         60,
+         -102
+        ],
+        [
+         60,
+         -94.8
+        ]
+       ],
+       "color": "cyan",
+       "draw": 1.6,
+       "delay": 1.0,
+       "label": "60° NORTH"
+      }
+     ]
+    },
+    {
+     "say": "In the twenty twenty one census, all three together had about one hundred eighteen thousand people.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 66,
+       "lon": -110,
+       "radius_km": 900,
+       "color": "cyan",
+       "label": "3 TERRITORIES"
+      }
+     ],
+     "view": {
+      "lat": 66,
+      "lon": -105,
+      "span_deg": 100
+     },
+     "stat": {
+      "value": "118,160",
+      "unit": "people in the territories, 2021"
+     }
+    },
+    {
+     "say": "That's roughly one Canadian in every three hundred.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 66,
+       "lon": -110,
+       "radius_km": 900,
+       "color": "cyan"
+      }
+     ],
+     "view": {
+      "lat": 64,
+      "lon": -100,
+      "span_deg": 110
+     }
+    },
+    {
+     "say": "Nunavut alone is bigger than Mexico.",
+     "show": [
+      {
+       "type": "compare",
+       "admin": "Mexico",
+       "to_lat": 66,
+       "to_lon": -88,
+       "label": "MEXICO, TRUE SIZE",
+       "color": "red"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": -95,
+      "span_deg": 110
+     }
+    },
+    {
+     "say": "Mexico has about one hundred thirty million people. Nunavut had fewer than thirty seven thousand.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Mexico",
+       "flag": "mx"
+      },
+      {
+       "type": "point",
+       "name": "Nunavut",
+       "lat": 66,
+       "lon": -88
+      }
+     ],
+     "view": {
+      "lat": 45,
+      "lon": -96,
+      "span_deg": 90
+     }
+    },
+    {
+     "say": "Its capital, Iqaluit, on Baffin Island, had about seven and a half thousand people in twenty twenty one.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Iqaluit",
+       "lat": 63.75,
+       "lon": -68.52
+      }
+     ],
+     "view": {
+      "lat": 64,
+      "lon": -70,
+      "span_deg": 24
+     }
+    },
+    {
+     "say": "Not a single road or railway links Nunavut to southern Canada.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Iqaluit",
+       "lat": 63.75,
+       "lon": -68.52
+      },
+      {
+       "type": "point",
+       "name": "Rankin Inlet",
+       "lat": 62.81,
+       "lon": -92.09
+      }
+     ],
+     "view": {
+      "lat": 64,
+      "lon": -82,
+      "span_deg": 50
+     }
+    },
+    {
+     "say": "Fuel and bulk goods arrive by ship in the short summer season, everything else by plane.",
+     "show": [],
+     "view": {
+      "lat": 58,
+      "lon": -70,
+      "span_deg": 45
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         45.5,
+         -73.57
+        ],
+        [
+         49.3,
+         -66.5
+        ],
+        [
+         52.5,
+         -56.5
+        ],
+        [
+         58.5,
+         -61.5
+        ],
+        [
+         62.3,
+         -64.8
+        ],
+        [
+         63.75,
+         -68.52
+        ]
+       ],
+       "color": "cyan",
+       "draw": 2.6,
+       "delay": 0.5,
+       "label": "SUMMER SEALIFT",
+       "mover": "ship"
+      }
+     ]
+    },
+    {
+     "say": "So most of Canada's map is almost empty. Why?",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Canada",
+       "flag": "ca"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": -96,
+      "span_deg": 112
+     }
+    }
+   ]
+  },
+  {
+   "title": "The cold",
+   "scenes": [
+    {
+     "say": "The first answer is the obvious one: cold.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 68,
+       "lon": -105,
+       "radius_km": 1700,
+       "color": "cyan",
+       "label": "PERMAFROST"
+      }
+     ],
+     "view": {
+      "lat": 64,
+      "lon": -100,
+      "span_deg": 110
+     }
+    },
+    {
+     "say": "Between forty and fifty percent of Canada sits on permafrost, ground that stays frozen for years on end.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 68,
+       "lon": -105,
+       "radius_km": 1700,
+       "color": "cyan",
+       "label": "PERMAFROST"
+      }
+     ],
+     "view": {
+      "lat": 64,
+      "lon": -100,
+      "span_deg": 110
+     },
+     "stat": {
+      "value": "40-50%",
+      "unit": "of Canada sits on permafrost"
+     }
+    },
+    {
+     "say": "Build a heated house on it, and the ground below can thaw and sink.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Yellowknife",
+       "lat": 62.45,
+       "lon": -114.37
+      }
+     ],
+     "view": {
+      "lat": 62.5,
+      "lon": -114.4,
+      "span_deg": 14
+     }
+    },
+    {
+     "say": "So roads, pipes and runways up there need special, expensive engineering.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Inuvik",
+       "lat": 68.36,
+       "lon": -133.72
+      }
+     ],
+     "view": {
+      "lat": 68,
+      "lon": -133,
+      "span_deg": 16
+     }
+    },
+    {
+     "say": "The winters are brutal too. In nineteen forty seven, the village of Snag in Yukon hit minus sixty three degrees.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Snag",
+       "lat": 62.37,
+       "lon": -140.4
+      }
+     ],
+     "view": {
+      "lat": 62.4,
+      "lon": -139,
+      "span_deg": 20
+     },
+     "stat": {
+      "value": "-63 °C",
+      "unit": "Snag, Yukon, 3 Feb 1947"
+     }
+    },
+    {
+     "say": "That's still the coldest temperature officially recorded in North America.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Snag",
+       "lat": 62.37,
+       "lon": -140.4
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": -115,
+      "span_deg": 70
+     }
+    },
+    {
+     "say": "Farther north, the forest stops. Beyond the tree line there is only tundra.",
+     "show": [],
+     "view": {
+      "lat": 63,
+      "lon": -100,
+      "span_deg": 100
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         68.8,
+         -136
+        ],
+        [
+         67.5,
+         -125
+        ],
+        [
+         64,
+         -110
+        ],
+        [
+         60.5,
+         -98
+        ],
+        [
+         58.5,
+         -94
+        ],
+        [
+         55.5,
+         -77
+        ],
+        [
+         58.5,
+         -68
+        ],
+        [
+         56,
+         -61
+        ]
+       ],
+       "color": "orange",
+       "draw": 2.2,
+       "delay": 0.6,
+       "label": "TREE LINE"
+      }
+     ]
+    },
+    {
+     "say": "Now look south. The mildest parts of Canada, like the Pacific coast and southern Ontario, are the ones closest to the United States.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Vancouver",
+       "lat": 49.28,
+       "lon": -123.12
+      },
+      {
+       "type": "point",
+       "name": "Toronto",
+       "lat": 43.65,
+       "lon": -79.38
+      }
+     ],
+     "view": {
+      "lat": 47,
+      "lon": -100,
+      "span_deg": 70
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         48.99,
+         -123.0
+        ],
+        [
+         49.0,
+         -110.0
+        ],
+        [
+         49.0,
+         -95.15
+        ],
+        [
+         48.1,
+         -89.6
+        ],
+        [
+         46.5,
+         -84.4
+        ],
+        [
+         45.3,
+         -82.5
+        ],
+        [
+         42.3,
+         -83.1
+        ],
+        [
+         42.5,
+         -80.0
+        ],
+        [
+         43.2,
+         -79.0
+        ],
+        [
+         43.6,
+         -77.0
+        ],
+        [
+         45.0,
+         -74.7
+        ],
+        [
+         45.0,
+         -71.5
+        ],
+        [
+         47.4,
+         -69.2
+        ],
+        [
+         45.1,
+         -67.0
+        ]
+       ],
+       "color": "gold",
+       "draw": 1.6,
+       "delay": 0.5,
+       "label": "US BORDER"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The rock",
+   "scenes": [
+    {
+     "say": "Cold explains the far north. But even the middle of Canada, far below the Arctic, is surprisingly empty.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 56,
+       "lon": -84,
+       "radius_km": 1500,
+       "color": "orange",
+       "label": "CANADIAN SHIELD"
+      }
+     ],
+     "view": {
+      "lat": 56,
+      "lon": -86,
+      "span_deg": 85
+     }
+    },
+    {
+     "say": "The reason is a giant slab of ancient rock called the Canadian Shield.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 56,
+       "lon": -84,
+       "radius_km": 1500,
+       "color": "orange",
+       "label": "CANADIAN SHIELD"
+      }
+     ],
+     "view": {
+      "lat": 56,
+      "lon": -86,
+      "span_deg": 85
+     }
+    },
+    {
+     "say": "It covers roughly half of Canada, about five million square kilometres.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 56,
+       "lon": -84,
+       "radius_km": 1500,
+       "color": "orange",
+       "label": "CANADIAN SHIELD"
+      }
+     ],
+     "view": {
+      "lat": 57,
+      "lon": -88,
+      "span_deg": 95
+     },
+     "stat": {
+      "value": "5 million km²",
+      "unit": "the Canadian Shield, about half of Canada"
+     }
+    },
+    {
+     "say": "Its rocks are at least a billion years old.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Canadian Shield",
+       "lat": 54,
+       "lon": -80
+      }
+     ],
+     "view": {
+      "lat": 54,
+      "lon": -82,
+      "span_deg": 40
+     }
+    },
+    {
+     "say": "In the ice ages, glaciers scraped it bare, leaving thin soil and thousands of lakes.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Lake country",
+       "lat": 50.5,
+       "lon": -92
+      }
+     ],
+     "view": {
+      "lat": 50.5,
+      "lon": -91,
+      "span_deg": 12
+     }
+    },
+    {
+     "say": "That's great for mining: gold, nickel, copper, even diamonds.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Sudbury",
+       "lat": 46.49,
+       "lon": -80.99
+      }
+     ],
+     "view": {
+      "lat": 46.8,
+      "lon": -81,
+      "span_deg": 14
+     }
+    },
+    {
+     "say": "But thin soil on hard rock is terrible for farming.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 56,
+       "lon": -84,
+       "radius_km": 1500,
+       "color": "orange",
+       "label": "CANADIAN SHIELD"
+      }
+     ],
+     "view": {
+      "lat": 54,
+      "lon": -82,
+      "span_deg": 60
+     }
+    },
+    {
+     "say": "In fact, only about six percent of Canada's land is farmland.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Canada",
+       "flag": "ca"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": -96,
+      "span_deg": 112
+     },
+     "stat": {
+      "value": "6.2%",
+      "unit": "of Canada's land is farm area, 2021"
+     }
+    },
+    {
+     "say": "And most of it lies on the prairies and in the far south, right next to the border.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Regina",
+       "lat": 50.45,
+       "lon": -104.61
+      },
+      {
+       "type": "point",
+       "name": "Saskatoon",
+       "lat": 52.13,
+       "lon": -106.67
+      },
+      {
+       "type": "zone",
+       "lat": 43.5,
+       "lon": -80.8,
+       "radius_km": 160,
+       "color": "gold",
+       "label": "SOUTHERN ONTARIO"
+      }
+     ],
+     "view": {
+      "lat": 48,
+      "lon": -95,
+      "span_deg": 55
+     }
+    },
+    {
+     "say": "Good soil, longer summers and most of the people, all squeezed into one narrow band.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Canada",
+       "flag": "ca"
+      }
+     ],
+     "view": {
+      "lat": 50,
+      "lon": -95,
+      "span_deg": 70
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         49.9,
+         -123.0
+        ],
+        [
+         49.9,
+         -110.0
+        ],
+        [
+         49.9,
+         -95.15
+        ],
+        [
+         49.0,
+         -89.6
+        ],
+        [
+         47.4,
+         -84.4
+        ],
+        [
+         46.2,
+         -82.5
+        ],
+        [
+         43.2,
+         -83.1
+        ],
+        [
+         43.4,
+         -80.0
+        ],
+        [
+         44.1,
+         -79.0
+        ],
+        [
+         44.5,
+         -77.0
+        ],
+        [
+         45.9,
+         -74.7
+        ],
+        [
+         45.9,
+         -71.5
+        ],
+        [
+         48.3,
+         -69.2
+        ],
+        [
+         46.0,
+         -67.0
+        ]
+       ],
+       "color": "gold",
+       "draw": 1.8,
+       "delay": 0.5,
+       "label": "THE STRIP"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The water roads",
+   "scenes": [
+    {
+     "say": "Geography also decided where Canada's first towns were built.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Quebec City",
+       "lat": 46.81,
+       "lon": -71.21
+      }
+     ],
+     "view": {
+      "lat": 47.5,
+      "lon": -68,
+      "span_deg": 30
+     }
+    },
+    {
+     "say": "Europeans came by sea, and the easiest way inland was the Saint Lawrence River.",
+     "show": [],
+     "view": {
+      "lat": 47.5,
+      "lon": -68,
+      "span_deg": 28
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         49.6,
+         -63.5
+        ],
+        [
+         49.0,
+         -67.5
+        ],
+        [
+         48.2,
+         -69.3
+        ],
+        [
+         46.81,
+         -71.21
+        ],
+        [
+         46.3,
+         -72.6
+        ],
+        [
+         45.5,
+         -73.57
+        ]
+       ],
+       "color": "cyan",
+       "draw": 2.6,
+       "delay": 0.5,
+       "label": "SAINT LAWRENCE",
+       "mover": "ship"
+      }
+     ]
+    },
+    {
+     "say": "Samuel de Champlain founded Quebec City on its banks in sixteen oh eight.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Quebec City",
+       "lat": 46.81,
+       "lon": -71.21
+      }
+     ],
+     "view": {
+      "lat": 46.8,
+      "lon": -71.2,
+      "span_deg": 9
+     }
+    },
+    {
+     "say": "Upstream, Montreal grew beside rapids that blocked ships from sailing any farther.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Montreal",
+       "lat": 45.5,
+       "lon": -73.57
+      }
+     ],
+     "view": {
+      "lat": 45.5,
+      "lon": -73.6,
+      "span_deg": 8
+     }
+    },
+    {
+     "say": "Beyond Montreal, the river leads to the Great Lakes, which hold about a fifth of the world's surface fresh water.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 45.5,
+       "lon": -84,
+       "radius_km": 450,
+       "color": "cyan",
+       "label": "GREAT LAKES"
+      }
+     ],
+     "view": {
+      "lat": 45,
+      "lon": -81,
+      "span_deg": 26
+     },
+     "stat": {
+      "value": "21%",
+      "unit": "of the world's surface fresh water"
+     }
+    },
+    {
+     "say": "For centuries, these waters were the main highway into the continent.",
+     "show": [],
+     "view": {
+      "lat": 45,
+      "lon": -78,
+      "span_deg": 32
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         45.5,
+         -73.57
+        ],
+        [
+         44.2,
+         -76.5
+        ],
+        [
+         43.65,
+         -79.38
+        ],
+        [
+         43.2,
+         -79.05
+        ],
+        [
+         42.6,
+         -80.5
+        ],
+        [
+         42.31,
+         -83.04
+        ],
+        [
+         43.6,
+         -82.4
+        ],
+        [
+         45.8,
+         -83.5
+        ],
+        [
+         46.5,
+         -84.4
+        ],
+        [
+         47.5,
+         -87.5
+        ],
+        [
+         48.4,
+         -89.2
+        ]
+       ],
+       "color": "cyan",
+       "draw": 2.8,
+       "delay": 0.5,
+       "label": "LAKE ROUTE",
+       "mover": "ship"
+      }
+     ]
+    },
+    {
+     "say": "Today the same route carries the Quebec City to Windsor corridor.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Quebec City",
+       "lat": 46.81,
+       "lon": -71.21
+      },
+      {
+       "type": "point",
+       "name": "Windsor",
+       "lat": 42.31,
+       "lon": -83.04
+      }
+     ],
+     "view": {
+      "lat": 44.5,
+      "lon": -77,
+      "span_deg": 22
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         46.81,
+         -71.21
+        ],
+        [
+         45.5,
+         -73.57
+        ],
+        [
+         45.42,
+         -75.7
+        ],
+        [
+         44.23,
+         -76.48
+        ],
+        [
+         43.65,
+         -79.38
+        ],
+        [
+         42.98,
+         -81.25
+        ],
+        [
+         42.31,
+         -83.04
+        ]
+       ],
+       "color": "gold",
+       "draw": 2.0,
+       "delay": 0.5,
+       "label": "THE CORRIDOR"
+      }
+     ]
+    },
+    {
+     "say": "Roughly half of all Canadians live along it.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Toronto",
+       "lat": 43.65,
+       "lon": -79.38
+      },
+      {
+       "type": "point",
+       "name": "Montreal",
+       "lat": 45.5,
+       "lon": -73.57
+      },
+      {
+       "type": "point",
+       "name": "Ottawa",
+       "lat": 45.42,
+       "lon": -75.7
+      }
+     ],
+     "view": {
+      "lat": 44.5,
+      "lon": -77,
+      "span_deg": 22
+     },
+     "thumb": true,
+     "stat": {
+      "value": "1 in 2",
+      "unit": "Canadians live in this corridor"
+     }
+    },
+    {
+     "say": "Toronto, Canada's biggest city, sits right on Lake Ontario, about as far south as the French Riviera.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Toronto",
+       "lat": 43.65,
+       "lon": -79.38
+      }
+     ],
+     "view": {
+      "lat": 43.65,
+      "lon": -79.38,
+      "span_deg": 6
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rails and a neighbour",
+   "scenes": [
+    {
+     "say": "Then came the railway. In eighteen eighty five, the last spike of the Canadian Pacific Railway was driven in British Columbia.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Craigellachie",
+       "lat": 50.98,
+       "lon": -118.63
+      }
+     ],
+     "view": {
+      "lat": 50.5,
+      "lon": -119,
+      "span_deg": 14
+     }
+    },
+    {
+     "say": "It was the first railway to cross Canada from coast to coast.",
+     "show": [],
+     "view": {
+      "lat": 49.5,
+      "lon": -97,
+      "span_deg": 70
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         45.5,
+         -73.57
+        ],
+        [
+         45.42,
+         -75.7
+        ],
+        [
+         46.49,
+         -80.99
+        ],
+        [
+         48.4,
+         -89.25
+        ],
+        [
+         49.9,
+         -97.14
+        ],
+        [
+         50.45,
+         -104.61
+        ],
+        [
+         51.05,
+         -114.07
+        ],
+        [
+         50.98,
+         -118.63
+        ],
+        [
+         49.28,
+         -122.86
+        ]
+       ],
+       "color": "gold",
+       "draw": 3.0,
+       "delay": 0.5,
+       "label": "CANADIAN PACIFIC",
+       "mover": "dot"
+      }
+     ]
+    },
+    {
+     "say": "Towns grew up along the tracks, like Regina, Calgary and Winnipeg.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Winnipeg",
+       "lat": 49.9,
+       "lon": -97.14
+      },
+      {
+       "type": "point",
+       "name": "Regina",
+       "lat": 50.45,
+       "lon": -104.61
+      },
+      {
+       "type": "point",
+       "name": "Calgary",
+       "lat": 51.05,
+       "lon": -114.07
+      }
+     ],
+     "view": {
+      "lat": 50.5,
+      "lon": -106,
+      "span_deg": 30
+     }
+    },
+    {
+     "say": "And look how close the line runs to the border for most of its length.",
+     "show": [],
+     "view": {
+      "lat": 48.5,
+      "lon": -97,
+      "span_deg": 60
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         48.99,
+         -123.0
+        ],
+        [
+         49.0,
+         -110.0
+        ],
+        [
+         49.0,
+         -95.15
+        ],
+        [
+         48.1,
+         -89.6
+        ],
+        [
+         46.5,
+         -84.4
+        ],
+        [
+         45.3,
+         -82.5
+        ],
+        [
+         42.3,
+         -83.1
+        ],
+        [
+         42.5,
+         -80.0
+        ],
+        [
+         43.2,
+         -79.0
+        ],
+        [
+         43.6,
+         -77.0
+        ],
+        [
+         45.0,
+         -74.7
+        ],
+        [
+         45.0,
+         -71.5
+        ],
+        [
+         47.4,
+         -69.2
+        ],
+        [
+         45.1,
+         -67.0
+        ]
+       ],
+       "color": "red",
+       "draw": 1.2,
+       "delay": 0.2,
+       "label": "US BORDER"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         45.5,
+         -73.57
+        ],
+        [
+         45.42,
+         -75.7
+        ],
+        [
+         46.49,
+         -80.99
+        ],
+        [
+         48.4,
+         -89.25
+        ],
+        [
+         49.9,
+         -97.14
+        ],
+        [
+         50.45,
+         -104.61
+        ],
+        [
+         51.05,
+         -114.07
+        ],
+        [
+         50.98,
+         -118.63
+        ],
+        [
+         49.28,
+         -122.86
+        ]
+       ],
+       "color": "gold",
+       "draw": 1.6,
+       "delay": 0.8,
+       "label": "RAILWAY"
+      }
+     ]
+    },
+    {
+     "say": "Then there's the neighbour: the United States, with roughly eight times as many people as Canada.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "United States of America",
+       "flag": "us",
+       "label": "USA"
+      }
+     ],
+     "view": {
+      "lat": 42,
+      "lon": -98,
+      "span_deg": 75
+     }
+    },
+    {
+     "say": "In twenty twenty two, the United States accounted for almost two thirds of Canada's trade.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "United States of America",
+       "flag": "us",
+       "label": "USA"
+      },
+      {
+       "type": "country",
+       "admin": "Canada",
+       "flag": "ca"
+      }
+     ],
+     "view": {
+      "lat": 48,
+      "lon": -98,
+      "span_deg": 100
+     },
+     "stat": {
+      "value": "63.4%",
+      "unit": "of Canada's trade was with the US, 2022"
+     }
+    },
+    {
+     "say": "Living close to the world's largest economy is a big advantage for any city.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Detroit",
+       "lat": 42.33,
+       "lon": -83.05
+      },
+      {
+       "type": "point",
+       "name": "Buffalo",
+       "lat": 42.89,
+       "lon": -78.88
+      }
+     ],
+     "view": {
+      "lat": 43,
+      "lon": -80,
+      "span_deg": 14
+     }
+    },
+    {
+     "say": "Some Canadian cities hug it so tightly that Windsor, Ontario, actually lies south of Detroit.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Windsor",
+       "lat": 42.31,
+       "lon": -83.04
+      },
+      {
+       "type": "point",
+       "name": "Detroit",
+       "lat": 42.33,
+       "lon": -83.05
+      }
+     ],
+     "view": {
+      "lat": 42.3,
+      "lon": -83.0,
+      "span_deg": 2.5
+     }
+    }
+   ]
+  },
+  {
+   "title": "The answer",
+   "scenes": [
+    {
+     "say": "So why do two out of three Canadians live within one hundred kilometres of the border?",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Canada",
+       "flag": "ca"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": -96,
+      "span_deg": 112
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         49.9,
+         -123.0
+        ],
+        [
+         49.9,
+         -110.0
+        ],
+        [
+         49.9,
+         -95.15
+        ],
+        [
+         49.0,
+         -89.6
+        ],
+        [
+         47.4,
+         -84.4
+        ],
+        [
+         46.2,
+         -82.5
+        ],
+        [
+         43.2,
+         -83.1
+        ],
+        [
+         43.4,
+         -80.0
+        ],
+        [
+         44.1,
+         -79.0
+        ],
+        [
+         44.5,
+         -77.0
+        ],
+        [
+         45.9,
+         -74.7
+        ],
+        [
+         45.9,
+         -71.5
+        ],
+        [
+         48.3,
+         -69.2
+        ],
+        [
+         46.0,
+         -67.0
+        ]
+       ],
+       "color": "gold",
+       "draw": 1.4,
+       "delay": 0.5,
+       "label": "100 KM"
+      }
+     ]
+    },
+    {
+     "say": "Because the far north is frozen,",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 68,
+       "lon": -105,
+       "radius_km": 1700,
+       "color": "cyan",
+       "label": "PERMAFROST"
+      }
+     ],
+     "view": {
+      "lat": 64,
+      "lon": -100,
+      "span_deg": 110
+     }
+    },
+    {
+     "say": "the middle is ancient rock with thin soil,",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 56,
+       "lon": -84,
+       "radius_km": 1500,
+       "color": "orange",
+       "label": "CANADIAN SHIELD"
+      }
+     ],
+     "view": {
+      "lat": 56,
+      "lon": -86,
+      "span_deg": 85
+     }
+    },
+    {
+     "say": "and the south has the farmland, the water roads, the railway and the neighbour.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 44,
+       "lon": -78,
+       "radius_km": 300,
+       "color": "gold",
+       "label": "THE SOUTH"
+      }
+     ],
+     "view": {
+      "lat": 47,
+      "lon": -90,
+      "span_deg": 60
+     }
+    },
+    {
+     "say": "Canada isn't really empty. Its people simply live where the land lets them.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Canada",
+       "flag": "ca"
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": -96,
+      "span_deg": 112
+     }
+    },
+    {
+     "say": "But the north is changing fast. The Canadian Arctic has warmed about three times as fast as the global average.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 68,
+       "lon": -105,
+       "radius_km": 1700,
+       "color": "cyan",
+       "label": "PERMAFROST"
+      }
+     ],
+     "view": {
+      "lat": 68,
+      "lon": -100,
+      "span_deg": 100
+     },
+     "stat": {
+      "value": "3×",
+      "unit": "Arctic Canada vs global warming rate"
+     }
+    },
+    {
+     "say": "Thawing permafrost cracks roads and buildings, so warmer doesn't mean easier.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Inuvik",
+       "lat": 68.36,
+       "lon": -133.72
+      }
+     ],
+     "view": {
+      "lat": 68,
+      "lon": -133,
+      "span_deg": 16
+     }
+    },
+    {
+     "say": "And the north was never truly empty. In Nunavut, more than eight in ten people are Inuit.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Nunavut",
+       "lat": 66,
+       "lon": -88
+      }
+     ],
+     "view": {
+      "lat": 66,
+      "lon": -90,
+      "span_deg": 70
+     },
+     "stat": {
+      "value": "84.4%",
+      "unit": "of Nunavut's people are Inuit, 2021"
+     }
+    },
+    {
+     "say": "Their ancestors learned to thrive in a land most Canadians have never seen.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Iqaluit",
+       "lat": 63.75,
+       "lon": -68.52
+      }
+     ],
+     "view": {
+      "lat": 64,
+      "lon": -70,
+      "span_deg": 30
+     }
+    }
+   ]
+  }
+ ],
+ "question": {
+  "say": "So here's my question: would you live in Canada's far north, or do you already live close to a border? Tell me in the comments.",
+  "show": [
+   {
+    "type": "point",
+    "name": "Iqaluit",
+    "lat": 63.75,
+    "lon": -68.52
+   }
+  ],
+  "view": {
+   "lat": 60,
+   "lon": -96,
+   "span_deg": 120
+  },
+  "card": "Would you live in Canada's far north?"
+ }
+}

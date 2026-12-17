@@ -29,3 +29,17 @@ Set repository secret `GEMINI_API_KEY`. The workflow checks only whether it is p
 
 ## Attribution and licenses
 Mapcast is MIT-licensed. Mapcast's own output prints required imagery attribution; retain it in published video descriptions. Mapcast uses third-party basemaps and Natural Earth boundaries; their separate terms and attributions apply. We do not copy any other channel's finished video or script.
+
+## Weekly long video (16:9, 5-8 min)
+- Episodes live in `episodes/long/<date>_<slug>.json` (reviewed, fact-checked; notes with sources in `<date>_<slug>_facts.md`).
+  Format = Short scenes (`say`, `show`, `view`, `fx`, `stat`...) plus `hook` (scenes before chapter 1), `chapters`
+  (`[{"title", "scenes"}]`), `subscribe` (one line, placed automatically at the chapter break nearest the middle),
+  `question` (last scene + `card`), `yt_title`, `hook_line`, `sources`, `yt_hashtags` (3-5), `social` + `social_tags` (max 5),
+  `thumb.words` ("LINE1|LINE2"; mark the thumbnail scene with `"thumb": true`).
+- `.github/workflows/atlas-long.yml` runs every **Monday ~08:30 Zurich time**: picks the oldest episode whose `date` is due and
+  not in `episodes/long/done.json`, renders it, shrinks it under 48 MB (two-pass, 1280x720) and sends thumbnail, video,
+  title, description (with chapters) and the Instagram/TikTok text to Telegram as separate messages. Only after a successful
+  send is the episode recorded in `done.json`.
+- Manual run: Actions -> ATLAS weekly long video -> `file` (optional), `send: no` for a silent test, `preview_seconds` (e.g. 40),
+  `stills` (e.g. `2,s5,c1,sub,end`, pushed as JPGs to the `preview-long` branch).
+- Local layout test without internet: `DEMO=1 DEBUG_T=2,c1,sub,end python3 scripts/atlas_story.py long episodes/long/<file>.json`.

@@ -1,0 +1,141 @@
+name: ATLAS weekly long video
+# Every Monday around 08:30 Zurich time (after the daily Short): renders the next due long episode from
+# episodes/long/ (16:9, 5-8 min) and sends thumbnail + video + texts to Telegram. Nothing is published.
+on:
+  schedule:
+    - cron: "30 6 * * 1"   # 08:30 Zurich in summer (CEST)
+    - cron: "30 7 * * 1"   # 08:30 Zurich in winter (CET); the gate below keeps only the right one
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Episode file, e.g. episodes/long/2026-12-21_canada_border.json (empty = next due episode)"
+        required: false
+        default: ""
+      send:
+        description: "Send the result to Telegram?"
+        type: choice
+        options: ["yes", "no"]
+        default: "yes"
+      preview_seconds:
+        description: "Render only the first N seconds (0 = full video)"
+        required: false
+        default: "0"
+      stills:
+        description: "Only stills, no video (e.g. 2,s5,c1,sub,c4,end); pushed to the 'preview-long' branch"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: atlas-long
+  cancel-in-progress: false
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      EDGE_VOICE: ${{ vars.EDGE_VOICE }}
+      FILE: ${{ inputs.file }}
+      SEND: ${{ github.event_name == 'schedule' && 'yes' || inputs.send }}
+      PREVIEW_S: ${{ inputs.preview_seconds }}
+      DEBUG_T: ${{ inputs.stills }}
+    steps:
+      - name: Gate (scheduled runs only Monday about 08:30 Zurich time)
+        id: gate
+        run: |
+          H=$(TZ=Europe/Zurich date +%H); M=$(TZ=Europe/Zurich date +%M); D=$(TZ=Europe/Zurich date +%u)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$D" != "1" ] || { [ "$H" != "08" ] && ! { [ "$H" = "09" ] && [ "$M" -lt 30 ]; }; }; }; then
+            echo "run=no" >> "$GITHUB_OUTPUT"; echo "Not Monday ~08:30 in Zurich ($D $H:$M), skipping."
+          else
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          fi
+          # a full render that is sent marks the episode as done; previews and stills never do
+          if [ "$SEND" = "yes" ] && [ "${PREVIEW_S:-0}" = "0" ] && [ -z "$DEBUG_T" ]; then echo "LONG_MARK=1" >> "$GITHUB_ENV"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'yes'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'yes'
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-montserrat fonts-dejavu-core fonts-noto-color-emoji
+          pip install pillow numpy edge-tts
+      - name: Check secrets
+        if: steps.gate.outputs.run == 'yes' && env.SEND == 'yes'
+        run: |
+          for v in TG_TOKEN TG_CHAT; do
+            [ -n "${!v}" ] || { echo "::error::Missing secret for $v"; exit 1; }
+          done
+      - name: Render long video
+        if: steps.gate.outputs.run == 'yes'
+        run: |
+          [ "$PREVIEW_S" = "0" ] && unset PREVIEW_S
+          [ -z "$DEBUG_T" ] && unset DEBUG_T
+          if [ -n "$FILE" ]; then python scripts/atlas_story.py long "$FILE"; else python scripts/atlas_story.py long-auto; fi
+          ls -la output | head -40
+      - name: Stills to the 'preview-long' branch (small JPGs, replaced every time)
+        if: steps.gate.outputs.run == 'yes' && env.DEBUG_T != ''
+        run: |
+          mkdir -p /tmp/pv && for f in output/dbg_*.png output/thumb.jpg; do [ -f "$f" ] && python3 -c "import sys;from PIL import Image;Image.open(sys.argv[1]).convert('RGB').resize((960,540)).save(sys.argv[2],quality=82)" "$f" "/tmp/pv/$(basename ${f%.*}).jpg"; done
+          cp output/post_*.txt /tmp/pv/ 2>/dev/null || true
+          cd /tmp/pv && git init -q && git checkout -q -b preview-long && git add . && git -c user.name=atlas-bot -c user.email=atlas-bot@users.noreply.github.com commit -qm "long preview stills"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-long
+      - name: Shrink for Telegram (bots can upload at most 50 MB)
+        if: steps.gate.outputs.run == 'yes' && env.DEBUG_T == ''
+        run: |
+          [ -f output/video.mp4 ] || { echo "No video (nothing due)."; exit 0; }
+          SRC=output/video.mp4; size=$(stat -c%s "$SRC")
+          echo "rendered: $size bytes"
+          if [ "$size" -le 48000000 ]; then cp "$SRC" output/video_tg.mp4; echo "TG_W=1920" >> "$GITHUB_ENV"; echo "TG_H=1080" >> "$GITHUB_ENV"; exit 0; fi
+          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$SRC")
+          target=46000000
+          for try in 1 2 3; do
+            vb=$(python3 -c "print(max(200, int(($target*8/$dur - 112000)/1000)))")
+            echo "two-pass 1280x720 at ${vb}k (try $try)"
+            ffmpeg -y -v error -i "$SRC" -vf scale=1280:720 -c:v libx264 -preset medium -b:v ${vb}k -pass 1 -passlogfile /tmp/tg2p -an -f null -
+            ffmpeg -y -v error -i "$SRC" -vf scale=1280:720 -c:v libx264 -preset medium -b:v ${vb}k -pass 2 -passlogfile /tmp/tg2p \
+              -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart output/video_tg.mp4
+            s2=$(stat -c%s output/video_tg.mp4); echo "shrunk: $s2 bytes"
+            [ "$s2" -le 48000000 ] && break
+            target=$((target * 90 / 100))
+          done
+          [ "$(stat -c%s output/video_tg.mp4)" -le 48000000 ] || { echo "::error::could not get the video under 48 MB"; exit 1; }
+          echo "TG_W=1280" >> "$GITHUB_ENV"; echo "TG_H=720" >> "$GITHUB_ENV"
+      - name: Send to Telegram
+        if: steps.gate.outputs.run == 'yes' && env.SEND == 'yes' && env.DEBUG_T == ''
+        run: |
+          [ -f output/video_tg.mp4 ] || { echo "No video (nothing due)."; exit 0; }
+          tg() { curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/$1" "${@:2}" > /dev/null; }
+          # 1) thumbnail (1280x720, upload it as the custom thumbnail)
+          tg sendPhoto -F chat_id="$TG_CHAT" -F photo=@output/thumb.jpg --form-string caption="Weekly LONG video: thumbnail (1280x720)"
+          # 2) video
+          tg sendVideo -F chat_id="$TG_CHAT" -F video=@output/video_tg.mp4 -F width="$TG_W" -F height="$TG_H" -F supports_streaming=true \
+            --form-string caption="Weekly LONG video. Next 3 messages: YouTube title, YouTube description (chapters inside), Instagram/TikTok text."
+          # 3-5) each text its own message, copy-ready, no labels inside
+          for f in post_title.txt post_desc.txt post_social.txt; do
+            curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" --data-urlencode "text@output/$f" > /dev/null
+          done
+      - name: Mark the episode as done
+        if: steps.gate.outputs.run == 'yes' && env.LONG_MARK == '1'
+        run: |
+          [ -f output/long_file.txt ] && [ -f output/video_tg.mp4 ] || { echo "Nothing rendered."; exit 0; }
+          python scripts/atlas_story.py long-done "$(cat output/long_file.txt)"
+          git config user.name "atlas-bot"
+          git config user.email "atlas-bot@users.noreply.github.com"
+          git add episodes/long/done.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Long video sent: $(cat output/long_file.txt)"
+            git pull --rebase
+            git push
+          fi
+      - name: Report failure to Telegram
+        if: failure() && env.SEND == 'yes'
+        run: |
+          curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" \
+            --data-urlencode "text=Weekly long video failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null || true

@@ -7,6 +7,15 @@ extruded flag-filled countries with glow, glass info cards, karaoke-style captio
 Usage:  python3 atlas_video.py episode.json          (needs GEMINI_API_KEY for the voice)
         DEMO=1 python3 atlas_video.py episode.json   (offline layout test, silent, fake map)
 Env:    MAP_SOURCE=nasa|eox   force a basemap source      GEMINI_TTS_VOICE / GEMINI_TTS_MODEL
+
+Long video (16:9 1920x1080, 5-8 min, weekly):
+        python3 scripts/atlas_story.py long episodes/long/<file>.json   render one long episode
+        python3 scripts/atlas_story.py long-auto        next undone episode in episodes/long/ with date <= today (Bratislava)
+        python3 scripts/atlas_story.py long-done <file> record an episode as sent (episodes/long/done.json)
+        Env: PREVIEW_S=40 (only the first 40 s), DEBUG_T=2,s5,c1,sub,end (stills only: seconds, scene N, chapter card N,
+        subscribe moment, end), LONG_WORKERS (render processes, default = CPUs), LONG_FPS (default 30).
+        Output: output/video.mp4, thumb.jpg (1280x720), post_title.txt, post_desc.txt (chapters from the real timing),
+        post_social.txt (Instagram/TikTok).
 """
 import base64, concurrent.futures as cf, zlib, difflib, hashlib, json, math, os, re, subprocess, sys, time
 from datetime import datetime
@@ -18,8 +27,21 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops
 
-W, H, FPS = 1080, 1920, 30
-FW, FH, INSET = 1500, 1920, 210          # flat map canvas and tilt amount
+LONG = len(sys.argv) > 1 and sys.argv[1] in ("long", "long-auto")   # 16:9 long video mode (weekly)
+if LONG:
+    W, H, FPS = 1920, 1080, int(os.environ.get("LONG_FPS", "30"))
+    FW, FH, INSET = 2400, 1080, 200
+else:
+    W, H, FPS = 1080, 1920, 30
+    FW, FH, INSET = 1500, 1920, 210      # flat map canvas and tilt amount
+# screen layout (the Short values are the original hard-coded ones)
+LY = dict(cap_y=1420, cap_size=96, cap_min=50, cap_gap=34, cap_box=(0, 1330, W, 1520), title_y=330, title_size=104, title_gap=130,
+          title_box=(0, 280, W, 680), stat_xy=(W / 2, 400), stat_scale=1.0, stat_box=(60, 200, W - 60, 610), lab_lo=330, lab_hi=1300,
+          vis_lo=330, vis_hi=1560, tag_lo=380, tag_hi=1500, icon_lo=420, icon_hi=1300, pill=52, logo=(44, 92))
+if LONG:
+    LY.update(cap_y=972, cap_size=56, cap_min=38, cap_gap=18, cap_box=(0, 915, W, 1032), title_y=92, title_size=92, title_gap=112,
+              title_box=(0, 40, W, 360), stat_xy=(W / 2, 205), stat_scale=.78, stat_box=(W / 2 - 400, 60, W / 2 + 400, 360), lab_lo=120,
+              lab_hi=850, vis_lo=95, vis_hi=900, tag_lo=110, tag_hi=890, icon_lo=150, icon_hi=850, pill=44, logo=(W - 118, 34))
 DEMO = os.environ.get("DEMO") == "1"
 OUT = Path("output"); CACHE = OUT / "cache"; CACHE.mkdir(parents=True, exist_ok=True)
 
@@ -52,7 +74,7 @@ def fetch(urls, name, tries=3, timeout=45):
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (atlas-video/2.0)"})
                 data = urllib.request.urlopen(req, timeout=timeout).read()
-                tmp = p.with_name(p.name + ".part"); tmp.write_bytes(data); tmp.replace(p); return p
+                tmp = p.with_name(f"{p.name}.{os.getpid()}.part"); tmp.write_bytes(data); tmp.replace(p); return p
             except urllib.error.HTTPError as e:
                 err = e
                 if e.code in (400, 403, 404): break
@@ -276,6 +298,12 @@ def draw_particles(d, t):
 
 def build_vignette():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    if LONG:
+        r = np.sqrt(((xx-W/2)/(W*.62))**2 + ((yy-H/2)/(H*.75))**2)
+        v = np.clip((r - .6) * .8, 0, .55)
+        top = np.clip(1 - yy/230, 0, 1)**1.6 * .45
+        bot = np.clip((yy-800)/200, 0, 1) * .55
+        return Image.fromarray((np.clip(v + top + bot, 0, .85) * 255).astype("uint8"))
     r = np.sqrt(((xx-W/2)/(W*.75))**2 + ((yy-H/2)/(H*.62))**2)
     v = np.clip((r - .55) * .85, 0, .6)
     top = np.clip(1 - yy/520, 0, 1)**1.6 * .55
@@ -285,10 +313,10 @@ def build_vignette():
 def draw_title(frame, title, t, t_end, shine=True):
     a = (.55 + .45 * ease(t / 0.25)) * (1 - ease((t - (t_end - 0.3)) / 0.3))
     if a <= 0.01: return
-    lines = title.split("|"); tmp = Image.new("RGBA", (W, 130*len(lines)+40), (0, 0, 0, 0)); d = ImageDraw.Draw(tmp)
+    G = LY["title_gap"]; lines = title.split("|"); tmp = Image.new("RGBA", (W, G*len(lines)+40), (0, 0, 0, 0)); d = ImageDraw.Draw(tmp)
     for j, l in enumerate(lines):
-        f = fit_font(l, 104, W-120)
-        d.text((W/2, 70+j*130), l, font=f, fill=GOLD if j else WHITE, anchor="mm", stroke_width=7, stroke_fill=(8, 12, 20))
+        f = fit_font(l, LY["title_size"], W-120)
+        d.text((W/2, 70+j*G), l, font=f, fill=GOLD if j else WHITE, anchor="mm", stroke_width=7, stroke_fill=(8, 12, 20))
     if shine and 0.5 < t < 2.2:
         p = ease((t - .5) / 1.5) * (W + 500) - 250
         yy, xx = np.mgrid[0:tmp.height, 0:tmp.width].astype(np.float32)
@@ -296,11 +324,12 @@ def draw_title(frame, title, t, t_end, shine=True):
         al_ = np.asarray(tmp.getchannel("A"), dtype=np.float32) / 255 * band
         sh_ = Image.new("RGBA", tmp.size, (255, 255, 255, 0)); sh_.putalpha(Image.fromarray((al_ * 255).astype("uint8")))
         tmp = Image.alpha_composite(tmp, sh_)
-    paste_rgba(frame, tmp, (W/2, 330 + tmp.height/2 - 40), a, 1.1 - .1 * ease(t / 0.35))
+    paste_rgba(frame, tmp, (W/2, LY["title_y"] + tmp.height/2 - 40), a, 1.1 - .1 * ease(t / 0.35))
 
 EMPH = (120, 225, 255)
 
 def make_chunks(word_times):
+    if LONG: return make_phrases(word_times)
     chunks, cur = [], []
     for at, w, em in word_times:
         cur.append((at, w.strip(".,!?;:").upper(), em))
@@ -309,11 +338,25 @@ def make_chunks(word_times):
     if cur: chunks.append(cur)
     return [c for c in chunks if any(x[1] for x in c)]
 
-def draw_caption(d, chunk, t, y=1420):
-    size = 96
-    while size > 50 and sum(font(size).getlength(w) for _, w, _e in chunk) + 34*(len(chunk)-1) > W-110: size -= 4
+def make_phrases(word_times):
+    """long video: short phrases (up to 7 words) instead of 1-3 huge words"""
+    chunks, cur = [], []
+    for at, w, em in word_times:
+        cur.append((at, w.strip(".,!?;:\"").upper(), em))
+        n = sum(len(x[1]) + 1 for x in cur)
+        if len(cur) >= 7 or n > 40 or w[-1:] in ".!?;:" or (w[-1:] == "," and len(cur) >= 3):
+            chunks.append(cur); cur = []
+    if cur: chunks.append(cur)
+    return [c for c in chunks if any(x[1] for x in c)]
+
+def draw_caption(d, chunk, t, y=None):
+    y = LY["cap_y"] if y is None else y; size = LY["cap_size"]; gap = LY["cap_gap"]
+    while size > LY["cap_min"] and sum(font(size).getlength(w) for _, w, _e in chunk) + gap*(len(chunk)-1) > W-110 - (300 if LONG else 0): size -= 4
     f = font(size); widths = [f.getlength(w) for _, w, _e in chunk]
-    x = W/2 - (sum(widths) + 34*(len(chunk)-1)) / 2
+    x = W/2 - (sum(widths) + gap*(len(chunk)-1)) / 2
+    if LONG:
+        tw = sum(widths) + gap*(len(chunk)-1)
+        d.rounded_rectangle([x - 34, y - size*.78, x + tw + 34, y + size*.78], int(size*.5), fill=(6, 10, 18, 150))
     act = max([i for i, (at, _, _e) in enumerate(chunk) if at <= t] or [0])
     for i, ((at, w, em), wd) in enumerate(zip(chunk, widths)):
         cx = x + wd/2
@@ -321,9 +364,10 @@ def draw_caption(d, chunk, t, y=1420):
             sc = 1 + .10 * (1 - ease((t - at) / .18))
             ff = font(int(size*sc)); col = GOLD
         else: ff = f; col = EMPH if em else WHITE
-        d.text((cx, y+7), w, font=ff, fill=(0, 0, 0, 120), anchor="mm", stroke_width=10, stroke_fill=(0, 0, 0, 120))
-        d.text((cx, y), w, font=ff, fill=col, anchor="mm", stroke_width=8, stroke_fill=(8, 12, 20))
-        x += wd + 34
+        sw = 5 if LONG else 8
+        d.text((cx, y+7), w, font=ff, fill=(0, 0, 0, 120), anchor="mm", stroke_width=sw+2, stroke_fill=(0, 0, 0, 120))
+        d.text((cx, y), w, font=ff, fill=col, anchor="mm", stroke_width=sw, stroke_fill=(8, 12, 20))
+        x += wd + gap
 
 # ---------- Gemini ----------
 VOICE = os.environ.get("GEMINI_TTS_VOICE", "Kore")
@@ -483,7 +527,7 @@ def _music(sr, total):
     fade = np.clip(np.minimum(t, total - t) / 1.2, 0, 1)
     return (bed * fade).astype(np.float32)
 
-def mix_audio(path, pcms, vst, starts, total, impacts, dings, pops=()):
+def mix_audio(path, pcms, vst, starts, total, impacts, dings, pops=(), whooshes=None, bed_gain=1.0):
     sr = 48000; n = int(total * sr) + sr // 2
     vo = np.zeros(n, np.float32); sfx = np.zeros(n, np.float32)
     def put(buf, at, x):
@@ -494,14 +538,15 @@ def mix_audio(path, pcms, vst, starts, total, impacts, dings, pops=()):
         if len(a): put(vo, st, np.interp(np.arange(len(a) * 2) / 2, np.arange(len(a)), a).astype(np.float32) / 32768.0)
     wh, im, di = _whoosh(sr), _impact(sr), _ding(sr)
     put(sfx, .0, im)
-    for s in range(1, len(starts)): put(sfx, starts[s] - .08, wh)
+    if whooshes is None: whooshes = [(starts[s] - .08, 1.0) for s in range(1, len(starts))]
+    for at, g in whooshes: put(sfx, at, wh * g)
     for at in impacts: put(sfx, at, im)
     for at in dings: put(sfx, at, di)
     pp = _pop(sr)
     for at in pops: put(sfx, at, pp)
     bed = np.zeros(n, np.float32)
     if os.environ.get("MUSIC", "1") != "0":
-        bed[: int(total * sr)] = _music(sr, total)
+        bed[: int(total * sr)] = _music(sr, total) * bed_gain
         k = int(.2 * sr); e = np.cumsum(np.pad(np.abs(vo), (k, 0))); e = (e[k:] - e[:-k]) / k
         bed *= 1 - .6 * np.clip(e / .05, 0, 1)
     mix = vo + sfx + bed
@@ -556,8 +601,8 @@ def get_flag(spec):
     except Exception:
         return Image.new("RGB", (640, 427), (60, 90, 140))
 
-def label_pill(text, chip=None, dot=False, size=52):
-    f = fit_font(text, size, 700); tw = f.getlength(text)
+def label_pill(text, chip=None, dot=False, size=None):
+    size = size or LY["pill"]; f = fit_font(text, size, 700); tw = f.getlength(text)
     extra = 88 if chip is not None else (38 if dot else 0)
     pw, ph = int(tw + extra + 64), int(size * 1.9); M = 40
     lay = panel((pw + 2*M, ph + 2*M), (M, M, M + pw, M + ph), ph // 2); d = ImageDraw.Draw(lay); x = M + 30
@@ -674,8 +719,8 @@ def draw_icon(frame, ic, cam, t, alpha, avoid=None):
     if x < 0 or alpha < .02: return
     cx, cy, span = cam; k = FW / span
     sx, sy = project(TO_SCREEN, (ic["xy"][0] - cx) * k + FW / 2, (ic["xy"][1] - cy) * k + FH / 2)
-    sx, sy = min(W - 120, max(120, sx + ic["dx"])), min(1300, max(420, sy + ic["dy"]))
-    if avoid is not None: sy = _place(sx, sy, 80, 80, avoid, step=90, hi=1300, lo=420)
+    sx, sy = min(W - 120, max(120, sx + ic["dx"])), min(LY["icon_hi"], max(LY["icon_lo"], sy + ic["dy"]))
+    if avoid is not None: sy = _place(sx, sy, 80, 80, avoid, step=90, hi=LY["icon_hi"], lo=LY["icon_lo"])
     sy -= 5 * math.sin(t * 3)
     paste_rgba(frame, ic["img"], (sx, sy), alpha, max(.01, out_back(x / .45)) * (1 + .04 * math.sin(t * 5)))
 
@@ -778,7 +823,7 @@ def fx_label(frame, f, cam, x, alpha, avoid=None):
     if path is None or "pill" not in f or p < .55 or alpha < .02: return
     cx, cy, span = cam; k = FW / span; mid = f["pts"][len(f["pts"]) // 2] if len(f["pts"]) > 2 else (f["pts"][0] + f["pts"][-1]) / 2
     sx, sy = project(TO_SCREEN, (mid[0] - cx) * k + FW / 2, (mid[1] - cy) * k + FH / 2)
-    if not (60 < sx < W - 60 and 330 < sy < 1560): return
+    if not (60 < sx < W - 60 and LY["vis_lo"] < sy < LY["vis_hi"]): return
     hw = f["pill"].width / 2 - 40
     px_, py_ = min(W - hw - 30, max(hw + 30, sx)), sy - 55
     if avoid is not None: py_ = _place(px_, py_, hw, f["pill"].height / 2 - 40, avoid, step=-70)
@@ -866,7 +911,7 @@ def scene_view(scene, elems, prev):
     if v: return (*merc(v["lon"], v["lat"]), max(v["span_deg"] / 360, .02))
     if not elems: return prev
     pts = np.concatenate([e["_pts"] for e in elems]); lo, hi = pts.min(0), pts.max(0); c = (lo + hi) / 2; w, h = hi - lo
-    return (c[0], c[1], max(w * 1.8, h * 1.45, .02))
+    return (c[0], c[1], max(w * 1.8, h * 1.45 * 1.28 * FW / FH if LONG else h * 1.45, .02))
 
 def draw_group(canvas, e, cam, pop):
     cx, cy, span = cam; k = FW / span; d = ImageDraw.Draw(canvas, "RGBA"); al = min(1, pop * 1.5)
@@ -884,14 +929,15 @@ def group_tags(frame, d, e, cam, pop, alpha):
     cx, cy, span = cam; k = FW / span; f = font(40)
     for nm, c in e["tags"]:
         x, y = project(TO_SCREEN, (c[0] - cx) * k + FW / 2, (c[1] - cy) * k + FH / 2)
-        if not (60 < x < W - 60 and 380 < y < 1500): continue
+        if not (60 < x < W - 60 and LY["tag_lo"] < y < LY["tag_hi"]): continue
         d.text((x, y), nm, font=fit_font(nm, 40, 300), fill=(255, 255, 255, int(255 * min(1, pop * 1.6))), anchor="mm", stroke_width=6, stroke_fill=(8, 12, 20, int(230 * min(1, pop * 1.6))))
 
 def _hit(r, avoid):
     return any(r[0] < b[2] and r[2] > b[0] and r[1] < b[3] and r[3] > b[1] for b in avoid)
 
-def _place(cx, cy, hw, hh, avoid, step=70, tries=8, lo=330, hi=1300):
+def _place(cx, cy, hw, hh, avoid, step=70, tries=8, lo=None, hi=None):
     """Move a box down until it clears everything already drawn; returns the final centre."""
+    lo = LY["lab_lo"] if lo is None else lo; hi = LY["lab_hi"] if hi is None else hi
     for _ in range(tries):
         r = (cx - hw, cy - hh, cx + hw, cy + hh)
         if not _hit(r, avoid): break
@@ -903,10 +949,10 @@ def callout_el(frame, d, e, cam, pop, alpha, avoid=None):
     cx, cy, span = cam; k = FW / span
     x, y = project(TO_SCREEN, (e["xy"][0] - cx) * k + FW / 2, (e["xy"][1] - cy) * k + FH / 2)
     if e["kind"] == "country": y -= 24 * pop
-    if not (40 < x < W - 40 and 330 < y < 1560): return
+    if not (40 < x < W - 40 and LY["vis_lo"] < y < LY["vis_hi"]): return
     hw = e["pill"].width / 2 - 40
-    px = min(W - hw - 30, max(hw + 30, x)); py = y - (95 if e["kind"] == "point" else 130)
-    if avoid is not None: py = _place(px, py, hw, e["pill"].height / 2 - 40, avoid, lo=330)
+    px = min(W - hw - 30, max(hw + 30, x)); py = y - ((80 if e["kind"] == "point" else 105) if LONG else (95 if e["kind"] == "point" else 130))
+    if avoid is not None: py = _place(px, py, hw, e["pill"].height / 2 - 40, avoid)
     d.line([(x, y), (px, py + 40)], fill=(255, 255, 255, int(190 * alpha)), width=3)
     for ph in (0.0, .5):
         u = (time_now * .9 + ph) % 1; r = 12 + 62 * u
@@ -985,28 +1031,33 @@ Rules:
 - caption: max 220 characters, engaging, then 5 relevant hashtags.
 - Never invent facts or numbers, use the research."""
 
+def check_scene(s, i, need_show=True):
+    """checks and normalises one scene (shared by Shorts and long videos); returns 1 if it has a stat card"""
+    assert str(s["say"]).strip(), "empty say"; assert len(s["say"].split()) <= 30, f"say too long (scene {i+1})"
+    s.setdefault("show", [])
+    if need_show: assert s["show"], f"scene {i+1} has nothing to show"
+    for sh in s["show"]:
+        assert sh["type"] in ("country", "group", "point", "zone", "compare"), "show type"
+        if sh["type"] == "zone": sh["lat"], sh["lon"] = float(sh["lat"]), float(sh["lon"])
+        if sh["type"] == "compare": assert sh.get("admin"), "compare admin"; sh["to_lat"], sh["to_lon"] = float(sh["to_lat"]), float(sh["to_lon"])
+        if sh["type"] == "country": assert sh.get("admin"), "country admin"; sh["flag"] = str(sh.get("flag", "")).strip().lower()
+        if sh["type"] == "group": assert len(sh["countries"]) >= 2, "group too small"; sh["countries"] = sh["countries"][:60]
+        if sh["type"] == "point":
+            sh["lat"], sh["lon"] = float(sh["lat"]), float(sh["lon"]); assert -80 < sh["lat"] < 80 and -180 <= sh["lon"] <= 180, "coords"; assert sh.get("name"), "point name"
+    st = 0
+    if s.get("stat"):
+        assert i > 0 and s["stat"].get("value") and s["stat"].get("unit"), "stat"; st = 1
+    else: s.pop("stat", None)
+    for ic in s.get("icons", []): assert str(ic.get("emoji", "")).strip(), "icon emoji"
+    for fx in s.get("fx", []): assert "points" in fx or ("from" in fx and "to" in fx), "fx points"
+    if s.get("view"):
+        v = s["view"]; v["lat"], v["lon"], v["span_deg"] = float(v["lat"]), float(v["lon"]), float(v["span_deg"]); assert 1 <= v["span_deg"] <= (345 if LONG else 140), "span"
+    else: s.pop("view", None)
+    return st
+
 def validate_story(ep):
     sc = ep["scenes"]; assert 6 <= len(sc) <= 10, "scene count"
-    stats = 0
-    for i, s in enumerate(sc):
-        assert str(s["say"]).strip(), "empty say"; assert len(s["say"].split()) <= 30, "say too long"
-        s.setdefault("show", []); assert s["show"], f"scene {i+1} has nothing to show"
-        for sh in s["show"]:
-            assert sh["type"] in ("country", "group", "point", "zone", "compare"), "show type"
-            if sh["type"] == "zone": sh["lat"], sh["lon"] = float(sh["lat"]), float(sh["lon"])
-            if sh["type"] == "compare": assert sh.get("admin"), "compare admin"; sh["to_lat"], sh["to_lon"] = float(sh["to_lat"]), float(sh["to_lon"])
-            if sh["type"] == "country": assert sh.get("admin"), "country admin"; sh["flag"] = str(sh.get("flag", "")).strip().lower()
-            if sh["type"] == "group": assert len(sh["countries"]) >= 2, "group too small"; sh["countries"] = sh["countries"][:60]
-            if sh["type"] == "point":
-                sh["lat"], sh["lon"] = float(sh["lat"]), float(sh["lon"]); assert -80 < sh["lat"] < 80 and -180 <= sh["lon"] <= 180, "coords"; assert sh.get("name"), "point name"
-        if s.get("stat"):
-            assert i > 0 and s["stat"].get("value") and s["stat"].get("unit"), "stat"; stats += 1
-        else: s.pop("stat", None)
-        for ic in s.get("icons", []): assert str(ic.get("emoji", "")).strip(), "icon emoji"
-        for fx in s.get("fx", []): assert "points" in fx or ("from" in fx and "to" in fx), "fx points"
-        if s.get("view"):
-            v = s["view"]; v["lat"], v["lon"], v["span_deg"] = float(v["lat"]), float(v["lon"]), float(v["span_deg"]); assert 1 <= v["span_deg"] <= 140, "span"
-        else: s.pop("view", None)
+    stats = sum(check_scene(s, i) for i, s in enumerate(sc))
     assert stats <= 3, "too many stats"
     for k in ("title", "caption"): assert str(ep[k]).strip(), f"empty {k}"
     if ep.get("ask"): ep["ask"] = str(ep["ask"]).strip()[:34]
@@ -1061,6 +1112,182 @@ def generate_with_gemini(hist, today):
     if ep is None: raise SystemExit(f"Could not generate a valid episode: {err}")
     ep["topic"] = topic or ep.get("topic", ""); return ep
 
+# ---------- long video (16:9, weekly) ----------
+LONG_DIR = Path("episodes/long")
+BAD_TAGS = {"#fyp", "#foryou", "#foryoupage", "#viral", "#trending", "#explore", "#xyzbca", "#fy"}
+
+def validate_long(ep):
+    for k in ("topic", "title", "yt_title", "hook_line", "hook", "chapters", "subscribe", "question", "sources", "yt_hashtags", "social", "social_tags", "thumb"):
+        assert ep.get(k), f"long episode: missing '{k}'"
+    assert len(ep["yt_title"]) <= 100, "yt_title over 100 characters"
+    assert 3 <= len(ep["yt_hashtags"]) <= 5, "YouTube: 3-5 hashtags"
+    assert 1 <= len(ep["social_tags"]) <= 5, "Instagram/TikTok: max 5 hashtags"
+    for t in ep["yt_hashtags"] + ep["social_tags"]: assert t.startswith("#") and t.lower() not in BAD_TAGS, f"bad hashtag {t}"
+    assert len(ep["sources"]) >= 2, "at least 2 sources"
+    assert len(ep["chapters"]) >= 3, "at least 3 chapters"
+    assert ep["question"].get("card"), "question.card (short on-screen question)"
+    n = 0
+    for s in ep["hook"]: check_scene(s, n, need_show=not s.get("fx")); n += 1
+    for ch in ep["chapters"]:
+        assert ch.get("title") and ch.get("scenes"), "chapter needs title + scenes"
+        for s in ch["scenes"]: check_scene(s, n, need_show=not s.get("fx")); n += 1
+    check_scene(ep["question"], n, need_show=False)
+    if ep.get("center_lon") is not None: ep["center_lon"] = float(ep["center_lon"])
+    return ep
+
+def flatten_long(ep):
+    """hook scenes, then per chapter a title card + its scenes; the subscribe line goes before the chapter
+    card nearest to the middle (by narration words); the comment question is the last scene"""
+    words = lambda s: len(s["say"].split())
+    total = sum(words(s) for s in ep["hook"]) + sum(words(s) for c in ep["chapters"] for s in c["scenes"]) + len(ep["subscribe"].split()) + words(ep["question"])
+    acc = sum(words(s) for s in ep["hook"]); best, bd = 1, 9
+    for k, ch in enumerate(ep["chapters"]):
+        if k > 0 and abs(acc / total - .5) < bd: best, bd = k, abs(acc / total - .5)
+        acc += sum(words(s) for s in ch["scenes"])
+    scenes, chapters = [dict(s, _kind="content", _ch=0) for s in ep["hook"]], []
+    for k, ch in enumerate(ep["chapters"]):
+        if k == best:
+            frac = sum(words(s) for s in scenes) / total
+            print(f"subscribe line at {frac:.0%} of the narration")
+            if not .38 <= frac <= .62: print("WARNING: subscribe line outside 40-60 %")
+            scenes.append({"say": ep["subscribe"], "show": [], "_kind": "subscribe", "_ch": k})
+        chapters.append((ch["title"], len(scenes)))
+        scenes.append({"say": "", "show": [], "_kind": "card", "_ch": k + 1, "_title": ch["title"]})
+        scenes += [dict(s, _kind="content", _ch=k + 1) for s in ch["scenes"]]
+    scenes.append(dict(ep["question"], _kind="question", _ch=len(ep["chapters"])))
+    print(f"long episode: {len(scenes)} scenes, {total} words, {len(chapters)} chapters")
+    return scenes, chapters
+
+def long_done():
+    p = LONG_DIR / "done.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+
+def pick_long():
+    today = datetime.now(ZoneInfo("Europe/Bratislava")).date()
+    done = {d["file"] for d in long_done()}; items = []
+    for f in sorted(LONG_DIR.glob("*.json")):
+        if f.name == "done.json": continue
+        try: d = json.loads(f.read_text(encoding="utf-8")).get("date", "9999-12-31")
+        except Exception as e: print("skipping broken file", f, e); continue
+        if f.name not in done and d <= str(today): items.append((d, str(f)))
+    if not items: return None
+    items.sort(); print("long episode picked:", items[0][1]); return items[0][1]
+
+def mark_long_done(path):
+    d = long_done(); name = Path(path).name
+    if name not in {x["file"] for x in d}:
+        d.append({"file": name, "rendered": str(datetime.now(ZoneInfo("Europe/Bratislava")).date())})
+        (LONG_DIR / "done.json").write_text(json.dumps(d, indent=1), encoding="utf-8")
+
+def timeline_long(pcms, kinds):
+    starts, ends, vst, durs, t = [], [], [], [], 0.0
+    for i, (a, k) in enumerate(zip(pcms, kinds)):
+        d = len(a) / 24000
+        if k == "card": seg, lead = 2.6, 0.0
+        else:
+            lead = .15 if i == 0 else .35
+            mn = {"question": 8.0, "subscribe": 5.0}.get(k, 3.4)
+            seg = max(lead + d + (1.2 if k == "question" else .4), mn)
+        starts.append(t); vst.append(t + lead); durs.append(d); t += seg; ends.append(t)
+    return starts, ends, vst, durs
+
+@lru_cache(None)
+def chapter_card(n, title):
+    title = title.upper(); f = fit_font(title, 96, 1500); PW = int(min(1640, max(860, f.getlength(title) + 200))); PH, M = 300, 40
+    lay = panel((PW + 2*M, PH + 2*M), (M, M, M + PW, M + PH), 40); d = ImageDraw.Draw(lay)
+    d.text((M + PW/2, M + 70), f"CHAPTER {n}", font=font(40), fill=GOLD, anchor="mm")
+    d.rounded_rectangle([M + PW/2 - 70, M + 108, M + PW/2 + 70, M + 115], 4, fill=GOLD + (255,))
+    d.text((M + PW/2, M + 196), title, font=f, fill=WHITE, anchor="mm")
+    return lay
+
+@lru_cache(None)
+def chapter_pill(n, title): return label_pill(f"{n}  ·  {title.upper()}", size=28)
+
+@lru_cache(None)
+def subscribe_card(pressed):
+    PW, PH, M = 900, 250, 40
+    lay = panel((PW + 2*M, PH + 2*M), (M, M, M + PW, M + PH), 50); d = ImageDraw.Draw(lay)
+    bx0, by0, bx1, by1 = M + 190, M + 34, M + PW - 190, M + 134
+    d.rounded_rectangle([bx0, by0, bx1, by1], 50, fill=(120, 120, 128, 255) if pressed else (230, 33, 33, 255))
+    txt = "SUBSCRIBED" if pressed else "SUBSCRIBE"; tx = (bx0 + bx1) / 2 + 22
+    d.polygon([(bx0 + 52, by0 + 30), (bx0 + 52, by1 - 30), (bx0 + 88, (by0 + by1) / 2)], fill=WHITE)
+    d.text((tx, (by0 + by1) / 2 + 2), txt, font=fit_font(txt, 52, bx1 - bx0 - 150), fill=WHITE, anchor="mm")
+    s = "A NEW MAP STORY EVERY WEEK"
+    d.text((M + PW/2, M + 196), s, font=fit_font(s, 40, PW - 80), fill=GOLD, anchor="mm")
+    return lay
+
+@lru_cache(None)
+def question_card(text):
+    text = text.upper(); PW, M = 1300, 40; f = font(66); words, lines, cur = text.split(), [], ""
+    for w in words:
+        if f.getlength((cur + " " + w).strip()) > PW - 120 and cur: lines.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    lines.append(cur); PH = 150 + 84 * len(lines) + 80
+    lay = panel((PW + 2*M, PH + 2*M), (M, M, M + PW, M + PH), 44); d = ImageDraw.Draw(lay)
+    d.text((M + PW/2, M + 62), "YOUR TURN", font=font(40), fill=GOLD, anchor="mm")
+    for j, l in enumerate(lines): d.text((M + PW/2, M + 150 + 84 * j), l, font=fit_font(l, 66, PW - 100), fill=WHITE, anchor="mm")
+    d.text((M + PW/2, M + PH - 52), "TELL ME IN THE COMMENTS", font=font(32), fill=(170, 215, 255), anchor="mm")
+    return lay
+
+def fmt_ts(t): t = int(t); return f"{t // 3600}:{t % 3600 // 60:02}:{t % 60:02}" if t >= 3600 else f"{t // 60}:{t % 60:02}"
+
+def long_chapters(ep, chapters, starts, total):
+    ch = [(0.0, ep.get("hook_chapter", "The big question"))] + [(starts[i], t) for t, i in chapters]
+    out = []
+    for k, (t, name) in enumerate(ch):
+        nxt = ch[k + 1][0] if k + 1 < len(ch) else total
+        if nxt - t < 10 and out: print("chapter shorter than 10 s merged:", name); continue
+        out.append((t, name))
+    assert len(out) >= 3 and out[0][0] == 0, "YouTube needs >= 3 chapters starting at 0:00"
+    return out
+
+def write_post_long(ep, chaps, credit):
+    chap_txt = "\n".join(f"{fmt_ts(t)} {name}" for t, name in chaps)
+    src = "\n".join(f"- {s['title']}: {s['url']}" for s in ep["sources"])
+    desc = f"{ep['hook_line']}\n\n{ep.get('description', '')}".strip() + f"\n\nChapters\n{chap_txt}\n\nSources\n{src}"
+    desc += f"\n\nMap data: Natural Earth (public domain). {credit}".rstrip() + "\n\n" + " ".join(ep["yt_hashtags"])
+    assert len(desc) < 4000, "description too long for one Telegram message"
+    (OUT / "post_title.txt").write_text(ep["yt_title"].strip(), encoding="utf-8")
+    (OUT / "post_desc.txt").write_text(desc, encoding="utf-8")
+    (OUT / "post_social.txt").write_text(ep["social"].strip() + "\n\n" + " ".join(ep["social_tags"]), encoding="utf-8")
+    (OUT / "caption.txt").write_text(ep["yt_title"] + "\n\n" + desc, encoding="utf-8")
+    print("chapters:\n" + chap_txt)
+
+def make_long_thumb(frame, focal, words, path):
+    """1280x720 thumbnail: the map picture, a glow on the focal place, 2-4 huge words, a red arrow"""
+    TW, TH = 1280, 720; k = TW / W
+    im = frame.resize((TW, TH), Image.LANCZOS)
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.3)).enhance(1.12)
+    fx, fy = focal[0] * k, focal[1] * k
+    if not (60 < fx < TW - 60 and 60 < fy < TH - 60): fx, fy = TW * .72, TH * .5     # focal place off-screen: aim at the map centre-right
+    fx, fy = min(TW - 110, max(110, fx)), min(TH - 110, max(110, fy))
+    yy, xx = np.mgrid[0:TH, 0:TW].astype(np.float32)
+    glow = np.exp(-((xx - fx) ** 2 + (yy - fy) ** 2) / (2 * 150 ** 2))[..., None] * np.array([255, 210, 90], np.float32) * .45
+    left = fx > TW / 2                       # text goes on the side away from the focal place
+    side = np.clip(((TW * .62 - xx) if left else (xx - TW * .38)) / (TW * .45), 0, 1)[..., None] * .62
+    arr = np.asarray(im, np.float32); arr = np.clip(arr * (1 - side) + glow, 0, 255)
+    im = Image.fromarray(arr.astype("uint8")).convert("RGBA"); d = ImageDraw.Draw(im)
+    lines = words.upper().split("|"); x0 = 50 if left else TW - 50; anchor = "lm" if left else "rm"
+    size = 170
+    while size > 70 and max(font(size).getlength(l) for l in lines) > TW * .52: size -= 6
+    gap = size * 1.02; y0 = TH / 2 - gap * (len(lines) - 1) / 2; boxes = []
+    for j, l in enumerate(lines):
+        y = y0 + j * gap
+        d.text((x0 + 6, y + 8), l, font=font(size), fill=(0, 0, 0, 160), anchor=anchor, stroke_width=14, stroke_fill=(0, 0, 0, 160))
+        d.text((x0, y), l, font=font(size), fill=GOLD if j % 2 else WHITE, anchor=anchor, stroke_width=12, stroke_fill=(8, 12, 20))
+        boxes.append(d.textbbox((x0, y), l, font=font(size), anchor=anchor))
+    tx = max(b[2] for b in boxes) + 30 if left else min(b[0] for b in boxes) - 30
+    sx, sy = tx, TH / 2 + gap * .2
+    ang = math.atan2(fy - sy, fx - sx); c_, s_ = math.cos(ang), math.sin(ang)
+    dist = math.hypot(fx - sx, fy - sy); L = max(190, dist - 75)
+    sx, sy = fx - 75 * c_ - L * c_, fy - 75 * s_ - L * s_          # arrow ends just outside the ring around the focal place
+    if True:
+        def P(u, v): return (sx + c_ * u - s_ * v, sy + s_ * u + c_ * v)
+        shaft = [P(0, -20), P(L - 72, -20), P(L - 72, -50), P(L, 0), P(L - 72, 50), P(L - 72, 20), P(0, 20)]
+        d.polygon(shaft, fill=(235, 30, 40, 255), outline=WHITE + (255,), width=5)
+    d.ellipse([fx - 60, fy - 60, fx + 60, fy + 60], outline=GOLD + (255,), width=8)
+    im.convert("RGB").save(path, quality=92)
+
 BRAND = os.environ.get("BRAND", "")   # no channel name on screen (owner 2026-12-16): small logo instead
 
 def fit_size(path, limit=44 * 1024 * 1024):
@@ -1098,7 +1325,16 @@ def main():
     time_now = 0.0
     arg = sys.argv[1]
     if arg == "auto": arg = generate_episode()
-    ep = json.loads(Path(arg).read_text(encoding="utf-8")); scenes = ep["scenes"]; ns = len(scenes)
+    if arg == "long-done": mark_long_done(sys.argv[2]); return
+    if arg == "long-auto":
+        arg = pick_long()
+        if arg is None: print("No long episode is due (all done or dated in the future)."); return
+    elif arg == "long": arg = sys.argv[2]
+    ep = json.loads(Path(arg).read_text(encoding="utf-8"))
+    if LONG:
+        ep = validate_long(ep); scenes, chapters = flatten_long(ep); (OUT / "long_file.txt").write_text(arg)
+    else: scenes = ep["scenes"]
+    ns = len(scenes); kinds = [s.get("_kind", "content") for s in scenes]
     globals()["CENTER_LON"] = float(ep.get("center_lon") or 0)
     world, borders = load_world()
     elems = [build_elements(s, world) for s in scenes]
@@ -1121,11 +1357,21 @@ def main():
         if s.get("stat"): s["_statdef"] = (s["stat"]["value"], s["stat"]["unit"])
     views, v = [], (*merc(10, 30), .3)
     for s, e in zip(scenes, elems): v = scene_view(s, e, v); views.append(v)
+    if LONG:
+        for i in range(ns):
+            if kinds[i] == "subscribe" and not scenes[i].get("view"): views[i] = (views[i][0], views[i][1], min(1.0, views[i][2] * 1.3))
+        for i in range(ns - 2, -1, -1):
+            if kinds[i] == "card": views[i] = views[i + 1]     # the camera flies to the next chapter behind the card
     lines = [s["say"] for s in scenes]
-    res = [(np.zeros(int(len(l.split()) / 2.6 * 24000), np.float32), []) if DEMO else tts_pcm(l) for l in lines]
+    def voice(l):
+        if not l.strip(): return np.zeros(0, np.float32), []
+        return (np.zeros(int(len(l.split()) / 2.6 * 24000), np.float32), []) if DEMO else tts_pcm(l)
+    if LONG:
+        with cf.ThreadPoolExecutor(4) as ex: res = list(ex.map(voice, lines))
+    else: res = [voice(l) for l in lines]
     tr = [trim(r[0]) for r in res]; pcms = [x[0] for x in tr]; offs = [x[1] for x in tr]; bws = [r[1] for r in res]
-    starts, ends, vst, durs = timeline(pcms); total = ends[-1]
-    swt = [scene_words(lines[i], bws[i], offs[i], durs[i], vst[i], emph_set(scenes[i], elems[i])) for i in range(ns)]
+    starts, ends, vst, durs = timeline_long(pcms, kinds) if LONG else timeline(pcms); total = ends[-1]
+    swt = [scene_words(lines[i], bws[i], offs[i], durs[i], vst[i], emph_set(scenes[i], elems[i])) if lines[i].strip() else [] for i in range(ns)]
     word_times = [w for sw in swt for w in sw]
     for i in range(ns):
         for ic in icons[i]:
@@ -1134,16 +1380,23 @@ def main():
                 for tt, tok, _ in swt[i]:
                     if norm(tok).startswith(norm(ic["word"])): ic["t_abs"] = tt; break
     pops = [ic["t_abs"] for i in range(ns) for ic in icons[i]]
-    impacts = [starts[i] + POP + .25 * j for i in range(ns) for j in range(len(elems[i]))][:40]
     dings = [starts[i] + POP + .9 for i in range(ns) if scenes[i].get("stat")]
-    mix_audio(OUT / "mix.wav", pcms, vst, starts, total, impacts, dings, pops)
+    if LONG:
+        impacts = [starts[i] + POP for i in range(ns) if elems[i]]
+        whs = [(starts[i] - .08, 1.0 if kinds[i] == "card" else .45) for i in range(1, ns)]
+        mix_audio(OUT / "mix.wav", pcms, vst, starts, total, impacts, dings, pops, whooshes=whs, bed_gain=.8)
+    else:
+        impacts = [starts[i] + POP + .25 * j for i in range(ns) for j in range(len(elems[i]))][:40]
+        mix_audio(OUT / "mix.wav", pcms, vst, starts, total, impacts, dings, pops)
     chunks = make_chunks(word_times); cstarts = [c[0][0] for c in chunks]
+    cends = [min(c[-1][0] + .9, cstarts[k + 1] if k + 1 < len(chunks) else 1e9) for k, c in enumerate(chunks)]
     BASES = {}; CREDITS = []
     def get_base(i):
         if i in BASES: return BASES[i]
         vs = [views[max(0, i - 1)], views[i]]
         if i + 1 < ns: vs.append(tuple(views[i][j] + (views[i + 1][j] - views[i][j]) * .3 for j in range(3)))
-        xs = [c for vv in vs for c in (vv[0] - vv[2] / 2, vv[0] + vv[2] / 2)]; ys = [c for vv in vs for c in (vv[1] - vv[2] * .7, vv[1] + vv[2] * .7)]
+        hf = FH / FW * .62 if LONG else .7
+        xs = [c for vv in vs for c in (vv[0] - vv[2] / 2, vv[0] + vv[2] / 2)]; ys = [c for vv in vs for c in (vv[1] - vv[2] * hf, vv[1] + vv[2] * hf)]
         pad = max(vv[2] for vv in vs) * .35; ms = min(vv[2] for vv in vs)
         want = "eox" if (ms * 360 < 9 and os.environ.get("DETAIL_SOURCE") == "eox") else "nasa"
         for k in [k for k in BASES if k not in (0, i, i - 1)]: del BASES[k]
@@ -1158,25 +1411,31 @@ def main():
         if i not in DETAIL:
             for k in [k for k in DETAIL if k not in (i, i - 1)]: del DETAIL[k]
             try:
-                DETAIL[i] = Base(cx - sp * .9, cy - sp * 1.25, cx + sp * .9, cy + sp * 1.25, sp, borders,
+                hf = FH / FW * 1.0 if LONG else 1.25
+                DETAIL[i] = Base(cx - sp * .9, cy - sp * hf, cx + sp * .9, cy + sp * hf, sp, borders,
                                  want="eox" if sp * 360 < 25 else "nasa", cap=900)
                 if DETAIL[i].credit and DETAIL[i].credit not in CREDITS: CREDITS.append(DETAIL[i].credit)
             except SystemExit as e:
                 print("detail map skipped:", e); DETAIL[i] = None
         return DETAIL[i]
     LOGO = None
-    try: LOGO = Image.open(Path(__file__).resolve().parent.parent / "assets" / "logo.png").convert("RGBA").resize((104, 104), Image.LANCZOS)
+    try: LOGO = Image.open(Path(__file__).resolve().parent.parent / "assets" / "logo.png").convert("RGBA").resize((84, 84) if LONG else (104, 104), Image.LANCZOS)
     except Exception: pass
     vig = build_vignette()
+
+    def cam_at(t, full=False):
+        s = next((i for i, e in enumerate(ends) if t < e), ns - 1); local = t - starts[s]
+        prev, cur = views[max(0, s - 1)], views[s]; m = ease(local / (1.6 if LONG else 1.2))
+        zoom = math.exp(math.log(prev[2]) + (math.log(cur[2]) - math.log(prev[2])) * m) * (1 - 0.035 * local / max(.1, ends[s] - starts[s]))
+        if s == 0: zoom *= 1 + .45 * (1 - ease(local / max(.1, ends[0] - starts[0])))
+        cam = (prev[0] + (cur[0] - prev[0]) * m + zoom * .006 * math.sin(t * .55), prev[1] + (cur[1] - prev[1]) * m + zoom * .004 * math.cos(t * .45), zoom)
+        return (s, local, m, cam) if full else cam
 
     def render(t, thumb=False):
         global time_now
         time_now = t
-        s = next((i for i, e in enumerate(ends) if t < e), ns - 1); local = t - starts[s]
-        prev, cur = views[max(0, s - 1)], views[s]; m = ease(local / 1.2)
-        zoom = math.exp(math.log(prev[2]) + (math.log(cur[2]) - math.log(prev[2])) * m) * (1 - 0.035 * local / max(.1, ends[s] - starts[s]))
-        if s == 0: zoom *= 1 + .45 * (1 - ease(local / max(.1, ends[0] - starts[0])))
-        cam = (prev[0] + (cur[0] - prev[0]) * m + zoom * .006 * math.sin(t * .55), prev[1] + (cur[1] - prev[1]) * m + zoom * .004 * math.cos(t * .45), zoom)
+        clean = thumb == "clean"           # long-video thumbnail: map + highlight only
+        s, local, m, cam = cam_at(t, True)
         bs = get_base(s); flat = bs.view(*cam); draws = []
         if s > 0 and local < .35 and (s - 1) in BASES and BASES[s - 1] is not bs:
             flat = Image.blend(BASES[s - 1].view(*cam), flat, ease(local / .35))
@@ -1195,15 +1454,19 @@ def main():
         for e, pop, al in draws:
             if pop > 0 and e["kind"] == "compare": draw_compare(flat, e, cam, pop)
         fx_now = [(f, t - starts[s], 1.0) for f in fxs[s]] + ([(f, t - starts[s - 1], out_a) for f in fxs[s - 1]] if s > 0 and out_a > .02 else [])
-        for f, x, al in fx_now: draw_fx(flat, f, cam, x, al)
+        if not clean:
+            for f, x, al in fx_now: draw_fx(flat, f, cam, x, al)
         frame = flat.transform((W, H), Image.PERSPECTIVE, TO_FLAT, Image.BILINEAR)
         frame.paste((5, 9, 16), mask=vig); d = ImageDraw.Draw(frame, "RGBA")
         draw_particles(d, t)
-        avoid = [(0, 1330, W, 1520)]
-        if s == 0: avoid.append((0, 280, W, 680))
-        if scenes[s].get("_statdef") is not None and t > starts[s] + POP + .9: avoid.append((60, 200, W - 60, 610))
-        lab = 1.0
-        if s == ns - 1 and not thumb: lab = 1 - ease((t - starts[s] - POP - .35) / .4)
+        avoid = [LY["cap_box"]]
+        if s == 0: avoid.append(LY["title_box"])
+        if scenes[s].get("_statdef") is not None and t > starts[s] + POP + .9: avoid.append(LY["stat_box"])
+        if LONG and s > 0: avoid.append((0, 0, W, 110))
+        if LONG and kinds[s] == "subscribe": avoid.append((W / 2 - 700, 40, W / 2 + 700, 560))
+        lab = 0.0 if clean else 1.0
+        if s == ns - 1 and not thumb and not LONG: lab = 1 - ease((t - starts[s] - POP - .35) / .4)
+        if LONG and kinds[s] == "question" and not thumb: lab = 1 - ease((t - starts[s] - POP - .2) / .4)
         for e, pop, al in draws: group_tags(frame, d, e, cam, pop, al * lab)
         for e, pop, al in draws: callout_el(frame, d, e, cam, pop, al * lab, avoid)
         for f, x, al in fx_now: fx_label(frame, f, cam, x, al * lab, avoid)
@@ -1213,7 +1476,33 @@ def main():
         sd = scenes[s].get("_statdef")
         if sd is not None:
             x0 = starts[s] + POP + .9; a = ease((t - x0) / .4)
-            if a > 0: paste_rgba(frame, stat_cached(count_value(sd[0], (t - x0 - .1) / 1.0), sd[1]), (W / 2, 400), a, .85 + .15 * out_back((t - x0) / .5))
+            if a > 0 and not clean: paste_rgba(frame, stat_cached(count_value(sd[0], (t - x0 - .1) / 1.0), sd[1]), LY["stat_xy"], a, (.85 + .15 * out_back((t - x0) / .5)) * LY["stat_scale"])
+        if clean: return frame
+        if LONG and not thumb:
+            if s == 0: draw_title(frame, ep["title"], t, ends[0])
+            k_ = kinds[s]; dur = ends[s] - starts[s]
+            if k_ == "card":
+                a = ease(local / .3) * (1 - ease((local - (dur - .35)) / .35))
+                frame = Image.blend(frame, Image.new("RGB", (W, H), (4, 7, 14)), .5 * a)
+                paste_rgba(frame, chapter_card(scenes[s]["_ch"], scenes[s]["_title"]), (W / 2, H / 2 - 40), a, .9 + .1 * out_back(local / .5))
+            elif k_ == "subscribe":
+                x = local - .3; a = ease(x / .35) * (1 - ease((local - (dur - .35)) / .35))
+                paste_rgba(frame, subscribe_card(local > min(dur - 1.2, 3.2)), (W / 2, 250), a, (.85 + .15 * out_back(x / .5)) * (1 + .02 * math.sin(t * 6)))
+            elif k_ == "question":
+                x = local - POP - .5; a = ease(x / .4)
+                if a > 0: frame = Image.blend(frame, Image.new("RGB", (W, H), (4, 7, 14)), .35 * a)
+                paste_rgba(frame, question_card(ep["question"]["card"]), (W / 2, 400), a, .88 + .12 * out_back(x / .5))
+            elif s > 0 and scenes[s]["_ch"] > 0:
+                pl = chapter_pill(scenes[s]["_ch"], ep["chapters"][scenes[s]["_ch"] - 1]["title"]); frame.paste(pl.convert("RGB"), (4, 0), pl.getchannel("A"))
+            if LOGO is not None and s > 0: frame.paste(LOGO, LY["logo"], LOGO)
+            ci = bisect_right(cstarts, t) - 1
+            if ci >= 0 and t < cends[ci] and k_ != "card": draw_caption(d, chunks[ci], t)
+            if t < .3: frame = Image.blend(frame, Image.new("RGB", (W, H), (255, 255, 255)), .5 * (1 - t / .3))
+            if t < .6:
+                k = 1 + .10 * (1 - ease(t / .6)); w_, h_ = int(W / k), int(H / k); x_, y_ = (W - w_) // 2, (H - h_) // 2
+                frame = frame.crop((x_, y_, x_ + w_, y_ + h_)).resize((W, H), Image.BILINEAR)
+            if t > total - .9: frame = Image.blend(frame, Image.new("RGB", (W, H), (0, 0, 0)), ease((t - (total - .9)) / .9))
+            return frame
         if thumb: draw_title(frame, ep["title"], 1.0, 1e9, shine=False)
         else:
             if s == 0:
@@ -1234,11 +1523,30 @@ def main():
                 frame = frame.crop((x_, y_, x_ + w_, y_ + h_)).resize((W, H), Image.BILINEAR)
         return frame
 
-    t_thumb = min(ends[0] - .05, starts[0] + 3.0)
-    render(t_thumb, True).save(OUT / "thumb.jpg", quality=93)
+    if LONG:
+        ts = next((i for i in range(ns) if scenes[i].get("thumb")), 0); tt = starts[ts] + min(2.6, ends[ts] - starts[ts] - .1)
+        fr = render(tt, "clean"); cam = cam_at(tt)
+        xy = elems[ts][0]["xy"] if elems[ts] else (cam[0], cam[1]); k_ = FW / cam[2]
+        focal = project(TO_SCREEN, (xy[0] - cam[0]) * k_ + FW / 2, (xy[1] - cam[1]) * k_ + FH / 2)
+        if scenes[ts].get("thumb_focal"): focal = tuple(scenes[ts]["thumb_focal"])
+        make_long_thumb(fr, focal, ep["thumb"]["words"], OUT / "thumb.jpg")
+        write_post_long(ep, long_chapters(ep, chapters, starts, total), " · ".join(CREDITS))
+    else:
+        t_thumb = min(ends[0] - .05, starts[0] + 3.0)
+        render(t_thumb, True).save(OUT / "thumb.jpg", quality=93)
     if os.environ.get("DEBUG_T"):
-        for i, tt in enumerate(os.environ["DEBUG_T"].split(",")): render(float(tt)).save(OUT / f"dbg_{i:02}.png")
+        def when(tok):
+            tok = tok.strip()
+            if tok.startswith("c") and tok[1:].isdigit():      # middle of chapter card N
+                i = [j for j in range(ns) if kinds[j] == "card"][int(tok[1:]) - 1]; return starts[i] + 1.3
+            if tok == "sub": i = kinds.index("subscribe"); return starts[i] + 2.0
+            if tok == "end": return total - 1.5
+            if tok.startswith("s") and tok[1:].isdigit(): i = int(tok[1:]); return starts[i] + min(2.4, ends[i] - starts[i] - .1)
+            return float(tok)
+        for i, tt in enumerate(os.environ["DEBUG_T"].split(",")): render(when(tt)).save(OUT / f"dbg_{i:02}.png")
         print("total", total, "scenes", [round(x, 1) for x in starts]); return
+    if LONG:
+        render_long(render, total); return
 
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(OUT / "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
@@ -1253,5 +1561,31 @@ def main():
     if ff.wait(): raise SystemExit("ffmpeg failed")
     fit_size(OUT / "video.mp4")
     write_post(ep, " · ".join(CREDITS))
+
+def render_long(render, total):
+    """long video: frames rendered by several processes in parallel (fork), each to its own segment, then joined"""
+    import multiprocessing as mp
+    lim = float(os.environ.get("PREVIEW_S") or 0); dur = min(total, lim) if lim > 0 else total
+    nf = math.ceil(dur * FPS); nw = max(1, int(os.environ.get("LONG_WORKERS") or os.cpu_count() or 2))
+    cuts = [round(nf * k / nw) for k in range(nw + 1)]; segs = [OUT / f"seg_{k:02}.mp4" for k in range(nw)]
+    def work(k):
+        ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p",
+            "-threads", "1", str(segs[k])], stdin=subprocess.PIPE)
+        t0 = time.time()
+        for f in range(cuts[k], cuts[k + 1]):
+            ff.stdin.write(render(f / FPS).tobytes())
+            if (f - cuts[k]) % 300 == 299: print(f"worker {k}: {f - cuts[k] + 1}/{cuts[k + 1] - cuts[k]} frames, {time.time() - t0:.0f} s", flush=True)
+        ff.stdin.close(); os._exit(1 if ff.wait() else 0)
+    ctx = mp.get_context("fork"); ps = [ctx.Process(target=work, args=(k,)) for k in range(nw)]
+    for p_ in ps: p_.start()
+    for p_ in ps: p_.join()
+    if any(p_.exitcode for p_ in ps): raise SystemExit("a render worker failed")
+    (OUT / "segs.txt").write_text("".join(f"file '{p_.name}'\n" for p_ in segs))
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(OUT / "segs.txt"), "-i", str(OUT / "mix.wav"),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+                    "-t", f"{dur:.3f}", "-movflags", "+faststart", str(OUT / "video.mp4")], check=True)
+    for p_ in segs: p_.unlink(missing_ok=True)
+    print(f"long video: {dur:.1f} s, {nf} frames, {nw} workers")
 
 main()
