@@ -411,7 +411,12 @@
     "lat": 58,
     "lon": -96,
     "span_deg": 125
-   }
+   },
+   "thumb": true,
+   "thumb_at": [
+    47.5,
+    -80
+   ]
   }
  ],
  "chapters": [
@@ -1485,7 +1490,6 @@
       "lon": -77,
       "span_deg": 22
      },
-     "thumb": true,
      "stat": {
       "value": "1 in 2",
       "unit": "Canadians live in this corridor"

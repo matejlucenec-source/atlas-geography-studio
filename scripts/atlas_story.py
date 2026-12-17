@@ -1527,8 +1527,8 @@ def main():
         ts = next((i for i in range(ns) if scenes[i].get("thumb")), 0); tt = starts[ts] + min(2.6, ends[ts] - starts[ts] - .1)
         fr = render(tt, "clean"); cam = cam_at(tt)
         xy = elems[ts][0]["xy"] if elems[ts] else (cam[0], cam[1]); k_ = FW / cam[2]
+        if scenes[ts].get("thumb_at"): xy = merc(scenes[ts]["thumb_at"][1], scenes[ts]["thumb_at"][0])   # [lat, lon] the arrow points at
         focal = project(TO_SCREEN, (xy[0] - cam[0]) * k_ + FW / 2, (xy[1] - cam[1]) * k_ + FH / 2)
-        if scenes[ts].get("thumb_focal"): focal = tuple(scenes[ts]["thumb_focal"])
         make_long_thumb(fr, focal, ep["thumb"]["words"], OUT / "thumb.jpg")
         write_post_long(ep, long_chapters(ep, chapters, starts, total), " · ".join(CREDITS))
     else:
