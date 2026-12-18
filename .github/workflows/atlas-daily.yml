@@ -3,6 +3,7 @@ on:
   schedule:
     - cron: "45 4 * * *"
     - cron: "45 5 * * *"
+    - cron: "15 9 * * *"     # backup if GitHub dropped the morning runs
   workflow_dispatch:
     inputs:
       topic:
@@ -28,17 +29,18 @@ jobs:
       TOPIC: ${{ inputs.topic }}
       FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
     steps:
-      - name: Gate (scheduled runs only at about 06:45 Zurich time)
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 50}
+      - name: Gate (scheduled runs from 06:00 Zurich, once a day; GitHub often starts cron runs hours late)
         id: gate
         run: |
-          H=$(TZ=Europe/Zurich date +%H); M=$(TZ=Europe/Zurich date +%M)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$H" != "06" ] && ! { [ "$H" = "07" ] && [ "$M" -lt 30 ]; }; then
-            echo "run=no" >> "$GITHUB_OUTPUT"; echo "Not the right hour in Zurich ($H:$M), skipping."
+          H=$(TZ=Europe/Zurich date +%H); TODAY=$(TZ=Europe/Zurich date +%F)
+          MADE=$(git log --since="$TODAY 00:00 +0100" --grep="Add daily episode" --format=%h | head -1)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 6 ] || [ -n "$MADE" ]; }; then
+            echo "run=no" >> "$GITHUB_OUTPUT"; echo "Skipping: hour $H, already made today: ${MADE:-no}"
           else
             echo "run=yes" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
-        if: steps.gate.outputs.run == 'yes'
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.run == 'yes'
         with:
