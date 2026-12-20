@@ -1313,7 +1313,8 @@ def write_post_long(ep, chaps, credit):
     src = "\n".join(f"- {s['title']}: {s['url']}" for s in ep["sources"])
     desc = f"{ep['hook_line']}\n\n{ep.get('description', '')}".strip() + f"\n\nChapters\n{chap_txt}\n\nSources\n{src}"
     desc += f"\n\nMap data: Natural Earth (public domain). {credit}".rstrip() + "\n\n" + " ".join(ep["yt_hashtags"])
-    assert len(desc) < 4000, "description too long for one Telegram message"
+    if len(desc) > 3500:   # owner 2026-12-20: one copy box, never split
+        keep = desc.rsplit("\n\n", 1); desc = keep[0][:3500 - len(keep[-1]) - 4].rsplit("\n", 1)[0] + "\n\n" + keep[-1]
     (OUT / "post_title.txt").write_text(ep["yt_title"].strip(), encoding="utf-8")
     (OUT / "post_desc.txt").write_text(desc, encoding="utf-8")
     (OUT / "post_social.txt").write_text(ep["social"].strip() + "\n\n" + " ".join(ep["social_tags"]), encoding="utf-8")
