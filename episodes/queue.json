@@ -5263,7 +5263,27 @@
      "lat": 0,
      "lon": -150,
      "span_deg": 140
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        0,
+        200
+       ],
+       [
+        0,
+        330
+       ]
+      ],
+      "color": "orange",
+      "delay": 0.5,
+      "draw": 1.6,
+      "label": "2ND LARGEST?",
+      "mover": "dot"
+     }
+    ]
    }
   ],
   "center_lon": 180
@@ -6376,7 +6396,62 @@
      "lat": 62,
      "lon": 8,
      "span_deg": 16
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        58.0,
+        7.0
+       ],
+       [
+        59.0,
+        5.5
+       ],
+       [
+        60.4,
+        5.0
+       ],
+       [
+        61.2,
+        4.9
+       ],
+       [
+        62.5,
+        6.0
+       ],
+       [
+        63.4,
+        8.5
+       ],
+       [
+        65.0,
+        11.5
+       ],
+       [
+        67.3,
+        13.5
+       ],
+       [
+        68.5,
+        15.0
+       ],
+       [
+        69.7,
+        18.9
+       ],
+       [
+        70.6,
+        23.6
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 2.0,
+      "label": "CUT BY A CLAW?"
+     }
+    ]
    },
    {
     "say": "Counting fjords and islands, the coastline is about one hundred thousand kilometers long.",
@@ -6403,7 +6478,63 @@
      "lat": 65,
      "lon": 14,
      "span_deg": 24
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        58.0,
+        7.0
+       ],
+       [
+        59.0,
+        5.5
+       ],
+       [
+        60.4,
+        5.0
+       ],
+       [
+        61.2,
+        4.9
+       ],
+       [
+        62.5,
+        6.0
+       ],
+       [
+        63.4,
+        8.5
+       ],
+       [
+        65.0,
+        11.5
+       ],
+       [
+        67.3,
+        13.5
+       ],
+       [
+        68.5,
+        15.0
+       ],
+       [
+        69.7,
+        18.9
+       ],
+       [
+        70.6,
+        23.6
+       ]
+      ],
+      "color": "cyan",
+      "delay": 0.5,
+      "draw": 2.4,
+      "label": "100,000 KM COAST",
+      "mover": "dot"
+     }
+    ]
    },
    {
     "say": "That is two and a half times around Earth's equator.",
@@ -6423,10 +6554,46 @@
      }
     ],
     "view": {
-     "lat": 65,
-     "lon": 14,
-     "span_deg": 24
-    }
+     "lat": 20,
+     "lon": 10,
+     "span_deg": 140
+    },
+    "stat": {
+     "value": "2.5×",
+     "unit": "around the equator"
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0,
+        -170
+       ],
+       [
+        0,
+        -60
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        100
+       ],
+       [
+        0,
+        170
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 2.4,
+      "label": "EQUATOR",
+      "mover": "plane"
+     }
+    ]
    },
    {
     "say": "Ice ages covered Norway with thick glaciers, and ice flowed slowly down river valleys.",
@@ -6436,6 +6603,14 @@
       "name": "Jostedalsbreen",
       "lat": 61.7,
       "lon": 6.9
+     },
+     {
+      "type": "zone",
+      "lat": 61.7,
+      "lon": 7.0,
+      "radius_km": 120,
+      "color": "cyan",
+      "label": "ICE AGE GLACIERS"
      }
     ],
     "icons": [
@@ -6450,7 +6625,31 @@
      "lat": 62,
      "lon": 7.5,
      "span_deg": 9
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        61.9,
+        7.4
+       ],
+       [
+        61.5,
+        6.9
+       ],
+       [
+        61.15,
+        5.6
+       ]
+      ],
+      "color": "cyan",
+      "delay": 0.5,
+      "draw": 2.0,
+      "label": "ICE FLOWS",
+      "mover": "dot"
+     }
+    ]
    },
    {
     "say": "The moving ice carved those valleys deeper and wider, far below today's sea level.",
@@ -6474,7 +6673,35 @@
      "lat": 61.4,
      "lon": 6.8,
      "span_deg": 7
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        61.45,
+        7.6
+       ],
+       [
+        61.2,
+        6.5
+       ],
+       [
+        61.15,
+        5.6
+       ],
+       [
+        61.05,
+        4.9
+       ]
+      ],
+      "color": "white",
+      "delay": 0.5,
+      "draw": 2.0,
+      "label": "CARVED DEEPER",
+      "mover": "dot"
+     }
+    ]
    },
    {
     "say": "When the ice melted, the sea rushed in and flooded the valleys. Those are fjords.",
@@ -6570,7 +6797,39 @@
      "lat": 61.2,
      "lon": 6.5,
      "span_deg": 7
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        61.05,
+        4.9
+       ],
+       [
+        61.15,
+        5.6
+       ],
+       [
+        61.2,
+        6.5
+       ],
+       [
+        61.45,
+        7.4
+       ],
+       [
+        61.47,
+        7.7
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 2.2,
+      "label": "205 KM",
+      "mover": "ship"
+     }
+    ]
    },
    {
     "say": "Sogne or Geiranger: which fjord would you sail first? Comment your pick!",
@@ -6592,7 +6851,53 @@
      "lat": 61.6,
      "lon": 6.9,
      "span_deg": 6
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        61.0,
+        4.3
+       ],
+       [
+        61.15,
+        5.6
+       ],
+       [
+        61.2,
+        6.5
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 1.6,
+      "label": "SOGNE",
+      "mover": "ship"
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        62.4,
+        5.2
+       ],
+       [
+        62.2,
+        6.5
+       ],
+       [
+        62.1,
+        7.1
+       ]
+      ],
+      "color": "cyan",
+      "delay": 1.2,
+      "draw": 1.6,
+      "label": "GEIRANGER",
+      "mover": "ship"
+     }
+    ]
    }
   ]
  },
@@ -7428,7 +7733,41 @@
      "lat": 0,
      "lon": 180,
      "span_deg": 120
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        0,
+        150
+       ],
+       [
+        0,
+        215
+       ]
+      ],
+      "color": "red",
+      "delay": 0.5,
+      "draw": 1.6
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        15,
+        180
+       ],
+       [
+        -15,
+        180
+       ]
+      ],
+      "color": "cyan",
+      "delay": 1.1,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "Kiribati is a Pacific nation of thirty three islands, scattered across a huge area of ocean.",
@@ -7470,7 +7809,35 @@
      "lat": 0,
      "lon": 180,
      "span_deg": 120
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -0.85,
+        169.5
+       ],
+       [
+        1.45,
+        173.0
+       ],
+       [
+        -2.81,
+        188.33
+       ],
+       [
+        1.87,
+        202.6
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 2.4,
+      "label": "33 ISLANDS",
+      "mover": "plane"
+     }
+    ]
    },
    {
     "say": "Its ocean territory covers more than three million square kilometers, about the size of India.",
@@ -7498,6 +7865,14 @@
       "name": "Banaba",
       "lat": -0.85,
       "lon": 169.5
+     },
+     {
+      "type": "zone",
+      "lat": 0,
+      "lon": 186,
+      "radius_km": 1700,
+      "color": "cyan",
+      "label": "> 3 MILLION KM²"
      }
     ],
     "icons": [
@@ -7680,7 +8055,77 @@
      "lat": 0,
      "lon": 180,
      "span_deg": 120
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        0,
+        180
+       ],
+       [
+        9,
+        180
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 0.8,
+      "label": "NORTH"
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        0,
+        180
+       ],
+       [
+        -9,
+        180
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.9,
+      "draw": 0.8,
+      "label": "SOUTH"
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        0,
+        180
+       ],
+       [
+        0,
+        166
+       ]
+      ],
+      "color": "cyan",
+      "delay": 1.3,
+      "draw": 0.8,
+      "label": "EAST"
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        0,
+        180
+       ],
+       [
+        0,
+        194
+       ]
+      ],
+      "color": "cyan",
+      "delay": 1.7,
+      "draw": 0.8,
+      "label": "WEST"
+     }
+    ]
    },
    {
     "say": "In nineteen ninety five, it even moved the date line, so the whole country shares one day.",
@@ -7722,7 +8167,42 @@
      "lat": 0,
      "lon": 180,
      "span_deg": 120
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        18,
+        180
+       ],
+       [
+        5,
+        180
+       ],
+       [
+        5,
+        211
+       ],
+       [
+        -12,
+        211
+       ],
+       [
+        -12,
+        180
+       ],
+       [
+        -30,
+        180
+       ]
+      ],
+      "color": "orange",
+      "delay": 0.5,
+      "draw": 2.2,
+      "label": "NEW DATE LINE"
+     }
+    ]
    },
    {
     "say": "Could you find Kiribati on a blank map? Comment where you would look!",
@@ -7756,7 +8236,26 @@
      "lat": 0,
      "lon": 180,
      "span_deg": 120
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        12,
+        150
+       ],
+       [
+        1.45,
+        173.0
+       ]
+      ],
+      "color": "white",
+      "delay": 0.5,
+      "draw": 1.6,
+      "mover": "plane"
+     }
+    ]
    }
   ],
   "center_lon": 180
@@ -8466,6 +8965,14 @@
       "name": "Caspian Sea",
       "lat": 41.5,
       "lon": 50.5
+     },
+     {
+      "type": "zone",
+      "lat": 41.5,
+      "lon": 50.5,
+      "radius_km": 300,
+      "color": "orange",
+      "label": "SEA OR LAKE?"
      }
     ],
     "icons": [
@@ -8480,7 +8987,26 @@
      "lat": 41,
      "lon": 51,
      "span_deg": 24
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        43.0,
+        47.0
+       ],
+       [
+        43.5,
+        40.5
+       ]
+      ],
+      "color": "red",
+      "delay": 1.0,
+      "draw": 1.6,
+      "label": "NO OCEAN"
+     }
+    ]
    },
    {
     "say": "The Caspian touches five countries: Russia, Kazakhstan, Turkmenistan, Iran and Azerbaijan.",
@@ -8519,6 +9045,13 @@
       "name": "Caspian Sea",
       "lat": 41.5,
       "lon": 50.5
+     },
+     {
+      "type": "compare",
+      "admin": "Germany",
+      "to_lat": 41.5,
+      "to_lon": 50.8,
+      "label": "GERMANY"
      }
     ],
     "icons": [
@@ -8594,6 +9127,14 @@
       "name": "Caspian Sea",
       "lat": 41.5,
       "lon": 50.5
+     },
+     {
+      "type": "zone",
+      "lat": 41.0,
+      "lon": 51.5,
+      "radius_km": 250,
+      "color": "orange",
+      "label": "EVAPORATES"
      }
     ],
     "icons": [
@@ -8608,7 +9149,27 @@
      "lat": 41,
      "lon": 51,
      "span_deg": 24
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        48.7,
+        44.5
+       ],
+       [
+        46.3,
+        48.0
+       ]
+      ],
+      "color": "cyan",
+      "delay": 0.5,
+      "draw": 1.6,
+      "label": "IN",
+      "mover": "dot"
+     }
+    ]
    },
    {
     "say": "The water is brackish, about three times less salty than the ocean.",
@@ -8618,6 +9179,14 @@
       "name": "Caspian Sea",
       "lat": 41.5,
       "lon": 50.5
+     },
+     {
+      "type": "zone",
+      "lat": 41.5,
+      "lon": 50.5,
+      "radius_km": 250,
+      "color": "cyan",
+      "label": "BRACKISH"
      }
     ],
     "icons": [
@@ -8632,6 +9201,10 @@
      "lat": 41,
      "lon": 51,
      "span_deg": 24
+    },
+    "stat": {
+     "value": "~1.2 %",
+     "unit": "salt (ocean: ~3.5 %)"
     }
    },
    {
@@ -8647,6 +9220,14 @@
        "Iran",
        "Azerbaijan"
       ]
+     },
+     {
+      "type": "zone",
+      "lat": 43.65,
+      "lon": 51.17,
+      "radius_km": 80,
+      "color": "gold",
+      "label": "AKTAU 2018"
      }
     ],
     "icons": [
@@ -9035,6 +9616,14 @@
       "name": "Lake Titicaca",
       "lat": -15.84,
       "lon": -69.33
+     },
+     {
+      "type": "zone",
+      "lat": -15.84,
+      "lon": -69.33,
+      "radius_km": 70,
+      "color": "cyan",
+      "label": "LAKE IN THE SKY"
      }
     ],
     "icons": [
@@ -9049,7 +9638,27 @@
      "lat": -16,
      "lon": -69.3,
      "span_deg": 8
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -18.48,
+        -70.32
+       ],
+       [
+        -16.2,
+        -69.6
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.8,
+      "draw": 1.6,
+      "label": "3.8 KM UP",
+      "mover": "dot"
+     }
+    ]
    },
    {
     "say": "Lake Titicaca lies on the border of Peru and Bolivia, high in the Andes.",
@@ -9105,7 +9714,27 @@
      "lat": -16,
      "lon": -69.3,
      "span_deg": 8
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -18.48,
+        -70.32
+       ],
+       [
+        -15.9,
+        -69.4
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 1.6,
+      "label": "FROM THE SEA",
+      "mover": "dot"
+     }
+    ]
    },
    {
     "say": "That is higher than Europe's highest railway station, Jungfraujoch.",
@@ -9115,6 +9744,12 @@
       "name": "Lake Titicaca",
       "lat": -15.84,
       "lon": -69.33
+     },
+     {
+      "type": "point",
+      "name": "Jungfraujoch",
+      "lat": 46.55,
+      "lon": 7.98
      }
     ],
     "icons": [
@@ -9126,10 +9761,30 @@
      }
     ],
     "view": {
-     "lat": -16,
-     "lon": -69.3,
-     "span_deg": 8
-    }
+     "lat": 15,
+     "lon": -30,
+     "span_deg": 110
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        46.55,
+        7.98
+       ],
+       [
+        -15.84,
+        -69.33
+       ]
+      ],
+      "color": "white",
+      "delay": 0.5,
+      "draw": 2.2,
+      "label": "3,454 M < 3,812 M",
+      "mover": "plane"
+     }
+    ]
    },
    {
     "say": "It lies on the Altiplano, a high plateau between two ranges of the Andes.",
@@ -9139,6 +9794,14 @@
       "name": "Altiplano",
       "lat": -17,
       "lon": -68.5
+     },
+     {
+      "type": "zone",
+      "lat": -17.5,
+      "lon": -68.0,
+      "radius_km": 300,
+      "color": "orange",
+      "label": "ALTIPLANO"
      }
     ],
     "icons": [
@@ -9153,7 +9816,55 @@
      "lat": -17,
      "lon": -68.5,
      "span_deg": 16
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -14,
+        -73
+       ],
+       [
+        -18,
+        -69.8
+       ],
+       [
+        -21,
+        -68.5
+       ]
+      ],
+      "color": "white",
+      "delay": 0.5,
+      "draw": 1.6,
+      "label": "WEST ANDES"
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -14,
+        -69.5
+       ],
+       [
+        -16.2,
+        -68
+       ],
+       [
+        -19,
+        -66
+       ],
+       [
+        -21,
+        -65.5
+       ]
+      ],
+      "color": "white",
+      "delay": 1.0,
+      "draw": 1.6,
+      "label": "EAST ANDES"
+     }
+    ]
    },
    {
     "say": "The Andes rose as the Nazca plate pushed under South America, lifting the whole plateau.",
@@ -9218,7 +9929,27 @@
      "lat": -16,
      "lon": -69.3,
      "span_deg": 8
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        -15.84,
+        -70.0
+       ],
+       [
+        -16.17,
+        -69.09
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 1.6,
+      "label": "LARGE SHIPS",
+      "mover": "ship"
+     }
+    ]
    },
    {
     "say": "Mountain lake or beach holiday? Comment which one you would pick!",
@@ -9228,6 +9959,14 @@
       "name": "Lake Titicaca",
       "lat": -15.84,
       "lon": -69.33
+     },
+     {
+      "type": "zone",
+      "lat": -15.84,
+      "lon": -69.33,
+      "radius_km": 70,
+      "color": "cyan",
+      "label": "TITICACA"
      }
     ],
     "view": {
@@ -9253,6 +9992,14 @@
       "name": "Dead Sea",
       "lat": 31.5,
       "lon": 35.5
+     },
+     {
+      "type": "zone",
+      "lat": 31.5,
+      "lon": 35.5,
+      "radius_km": 40,
+      "color": "red",
+      "label": "NOTHING FLOWS OUT"
      }
     ],
     "icons": [
@@ -9267,7 +10014,26 @@
      "lat": 31.5,
      "lon": 35.5,
      "span_deg": 6
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        32.0,
+        35.55
+       ],
+       [
+        31.77,
+        35.55
+       ]
+      ],
+      "color": "cyan",
+      "delay": 0.5,
+      "draw": 1.6,
+      "mover": "dot"
+     }
+    ]
    },
    {
     "say": "The Jordan River feeds it from the north, carrying water from Galilee and the hills.",
@@ -9324,6 +10090,14 @@
       "name": "Dead Sea",
       "lat": 31.5,
       "lon": 35.5
+     },
+     {
+      "type": "zone",
+      "lat": 31.5,
+      "lon": 35.5,
+      "radius_km": 60,
+      "color": "orange",
+      "label": "CLOSED BASIN"
      }
     ],
     "icons": [
@@ -9366,7 +10140,42 @@
      "lat": 31.5,
      "lon": 35.5,
      "span_deg": 6
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        31.55,
+        35.35
+       ],
+       [
+        31.7,
+        34.5
+       ]
+      ],
+      "color": "red",
+      "delay": 0.5,
+      "draw": 1.6,
+      "label": "NO WAY OUT"
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        31.2,
+        35.4
+       ],
+       [
+        30.2,
+        35.1
+       ]
+      ],
+      "color": "red",
+      "delay": 0.9,
+      "draw": 1.6
+     }
+    ]
    },
    {
     "say": "The desert sun evaporates it fast, and the salts and minerals stay behind.",
@@ -9376,6 +10185,14 @@
       "name": "Dead Sea",
       "lat": 31.5,
       "lon": 35.5
+     },
+     {
+      "type": "zone",
+      "lat": 31.5,
+      "lon": 35.5,
+      "radius_km": 70,
+      "color": "orange",
+      "label": "DESERT SUN"
      }
     ],
     "icons": [
@@ -9400,6 +10217,14 @@
       "name": "Dead Sea",
       "lat": 31.5,
       "lon": 35.5
+     },
+     {
+      "type": "zone",
+      "lat": 31.5,
+      "lon": 35.5,
+      "radius_km": 40,
+      "color": "gold",
+      "label": "SALT STAYS"
      }
     ],
     "icons": [
@@ -9428,6 +10253,14 @@
       "name": "Dead Sea",
       "lat": 31.5,
       "lon": 35.5
+     },
+     {
+      "type": "zone",
+      "lat": 31.5,
+      "lon": 35.5,
+      "radius_km": 40,
+      "color": "cyan",
+      "label": "YOU FLOAT"
      }
     ],
     "icons": [
@@ -9490,7 +10323,46 @@
      "lat": 13.5,
      "lon": -15.2,
      "span_deg": 7
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        13.45,
+        -16.58
+       ],
+       [
+        13.5,
+        -15.9
+       ],
+       [
+        13.55,
+        -15.3
+       ],
+       [
+        13.67,
+        -14.88
+       ],
+       [
+        13.55,
+        -14.4
+       ],
+       [
+        13.31,
+        -14.21
+       ],
+       [
+        13.4,
+        -13.8
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 2.0,
+      "label": "A RIVER?"
+     }
+    ]
    },
    {
     "say": "Senegal wraps around it on three sides, leaving only a short Atlantic coast.",
@@ -9517,10 +10389,61 @@
      "lat": 13.8,
      "lon": -14.8,
      "span_deg": 9
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        15.0,
+        -15.0
+       ],
+       [
+        13.95,
+        -15.0
+       ]
+      ],
+      "color": "orange",
+      "delay": 0.5,
+      "draw": 1.6,
+      "label": "SENEGAL"
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        12.0,
+        -15.0
+       ],
+       [
+        13.1,
+        -15.0
+       ]
+      ],
+      "color": "orange",
+      "delay": 0.8,
+      "draw": 1.6
+     },
+     {
+      "type": "arrow",
+      "points": [
+       [
+        13.4,
+        -12.3
+       ],
+       [
+        13.4,
+        -13.6
+       ]
+      ],
+      "color": "orange",
+      "delay": 1.1,
+      "draw": 1.6
+     }
+    ]
    },
    {
-    "say": "The Gambia River flows through it for its last four hundred seventy kilometers to the ocean.",
+    "say": "The Gambia River runs through the whole country, out to the Atlantic Ocean.",
     "show": [
      {
       "type": "point",
@@ -9585,7 +10508,7 @@
     }
    },
    {
-    "say": "The country is only about three hundred thirty eight kilometers long.",
+    "say": "The country stretches more than three hundred kilometers inland.",
     "show": [
      {
       "type": "country",
@@ -9608,7 +10531,27 @@
      "lat": 13.5,
      "lon": -15.2,
      "span_deg": 7
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        13.45,
+        -16.7
+       ],
+       [
+        13.6,
+        -13.8
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 2.0,
+      "label": "> 300 KM",
+      "mover": "dot"
+     }
+    ]
    },
    {
     "say": "At its widest, it is only forty seven kilometers across.",
@@ -9634,7 +10577,26 @@
      "lat": 13.5,
      "lon": -15.2,
      "span_deg": 7
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        13.83,
+        -16.3
+       ],
+       [
+        13.15,
+        -16.3
+       ]
+      ],
+      "color": "red",
+      "delay": 0.5,
+      "draw": 1.0,
+      "label": "< 48 KM"
+     }
+    ]
    },
    {
     "say": "Why this odd shape? In eighteen eighty nine, Britain and France drew the border along the river.",
@@ -9662,7 +10624,46 @@
      "lat": 13.7,
      "lon": -15,
      "span_deg": 9
-    }
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        13.45,
+        -16.58
+       ],
+       [
+        13.5,
+        -15.9
+       ],
+       [
+        13.55,
+        -15.3
+       ],
+       [
+        13.67,
+        -14.88
+       ],
+       [
+        13.55,
+        -14.4
+       ],
+       [
+        13.31,
+        -14.21
+       ],
+       [
+        13.4,
+        -13.8
+       ]
+      ],
+      "color": "cyan",
+      "delay": 0.5,
+      "draw": 2.0,
+      "label": "1889 BORDER"
+     }
+    ]
    },
    {
     "say": "Britain held the river, France the land around it, and independence in nineteen sixty five froze that map.",
@@ -9685,7 +10686,47 @@
      "lat": 13.5,
      "lon": -15.2,
      "span_deg": 7
-    }
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        13.45,
+        -16.58
+       ],
+       [
+        13.5,
+        -15.9
+       ],
+       [
+        13.55,
+        -15.3
+       ],
+       [
+        13.67,
+        -14.88
+       ],
+       [
+        13.55,
+        -14.4
+       ],
+       [
+        13.31,
+        -14.21
+       ],
+       [
+        13.4,
+        -13.8
+       ]
+      ],
+      "color": "gold",
+      "delay": 0.5,
+      "draw": 2.4,
+      "label": "BRITAIN: THE RIVER",
+      "mover": "ship"
+     }
+    ]
    },
    {
     "say": "Would you live by the river or on the ocean coast? Comment river or ocean!",
