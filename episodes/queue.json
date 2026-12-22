@@ -1,5 +1,263 @@
 [
  {
+  "topic": "What If Switzerland Joined the EU Tomorrow?",
+  "title": "SWITZERLAND|JOINS THE EU",
+  "teaser": "Tomorrow morning",
+  "caption": "What would really change if Switzerland joined the EU tomorrow? Border shopping, VAT and votes. #switzerland #europeanunion #geography #whatif",
+  "ask": "WOULD THE SWISS SAY YES?",
+  "sources": [
+   "BAZG (Swiss customs): duty-free allowances, CHF 150 limit since 2025",
+   "ESTV: Swiss VAT rates (8.1%)",
+   "EU VAT Directive 2006/112/EC: minimum standard rate 15%",
+   "FDFA: federal votes on Europe (1992 EEA 50.3% no, 2001 76.8% no)"
+  ],
+  "scenes": [
+   {
+    "say": "Imagine Switzerland joins the European Union tomorrow morning. What changes for people like Nina in Basel?",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     },
+     {
+      "type": "point",
+      "name": "Basel",
+      "lat": 47.5596,
+      "lon": 7.5886
+     }
+    ],
+    "view": {
+     "lat": 46.8,
+     "lon": 8.2,
+     "span_deg": 6.5
+    }
+   },
+   {
+    "say": "Nina often drives five minutes across the border to shop in Germany.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Basel",
+      "lat": 47.5596,
+      "lon": 7.5886
+     },
+     {
+      "type": "point",
+      "name": "Weil am Rhein",
+      "lat": 47.5947,
+      "lon": 7.6106
+     }
+    ],
+    "view": {
+     "lat": 47.58,
+     "lon": 7.6,
+     "span_deg": 0.35
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "points": [
+       [
+        47.5596,
+        7.5886
+       ],
+       [
+        47.5947,
+        7.6106
+       ]
+      ],
+      "color": "gold",
+      "label": "SHOPPING",
+      "mover": "dot",
+      "delay": 0.4,
+      "draw": 1.4
+     }
+    ],
+    "photo": {
+     "query": "Basel Germany border crossing",
+     "label": "BASEL BORDER"
+    }
+   },
+   {
+    "say": "Today she may bring back only one kilo of meat a day without paying customs duty.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Basel",
+      "lat": 47.5596,
+      "lon": 7.5886
+     }
+    ],
+    "stat": {
+     "value": "1 kg",
+     "unit": "meat per person per day, duty-free"
+    },
+    "view": {
+     "lat": 47.56,
+     "lon": 7.59,
+     "span_deg": 0.2
+    }
+   },
+   {
+    "say": "And everything above one hundred fifty francs a day is taxed at the border.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Basel",
+      "lat": 47.5596,
+      "lon": 7.5886
+     }
+    ],
+    "stat": {
+     "value": "CHF 150",
+     "unit": "tax-free shopping limit per day"
+    },
+    "view": {
+     "lat": 47.56,
+     "lon": 7.59,
+     "span_deg": 0.6
+    }
+   },
+   {
+    "say": "As an EU member, Switzerland would join the customs union. The border checks for goods would be gone.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     },
+     {
+      "type": "country",
+      "admin": "Germany",
+      "flag": "de"
+     },
+     {
+      "type": "country",
+      "admin": "France",
+      "flag": "fr"
+     },
+     {
+      "type": "country",
+      "admin": "Italy",
+      "flag": "it"
+     },
+     {
+      "type": "country",
+      "admin": "Austria",
+      "flag": "at"
+     }
+    ],
+    "view": {
+     "lat": 47.0,
+     "lon": 9.0,
+     "span_deg": 11
+    }
+   },
+   {
+    "say": "But there is a catch. Swiss VAT is only eight point one percent, and EU rules demand at least fifteen.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     }
+    ],
+    "stat": {
+     "value": "8.1% → 15%",
+     "unit": "minimum VAT in the EU"
+    },
+    "view": {
+     "lat": 46.8,
+     "lon": 8.2,
+     "span_deg": 5
+    }
+   },
+   {
+    "say": "So many things in Swiss shops could get more expensive overnight.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Zurich",
+      "lat": 47.3769,
+      "lon": 8.5417
+     },
+     {
+      "type": "point",
+      "name": "Geneva",
+      "lat": 46.2044,
+      "lon": 6.1432
+     },
+     {
+      "type": "point",
+      "name": "Bern",
+      "lat": 46.948,
+      "lon": 7.4474
+     }
+    ],
+    "view": {
+     "lat": 46.8,
+     "lon": 7.6,
+     "span_deg": 3.5
+    }
+   },
+   {
+    "say": "And Swiss farmers like Urs would suddenly compete with cheaper food from the whole EU.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     }
+    ],
+    "view": {
+     "lat": 46.9,
+     "lon": 8.3,
+     "span_deg": 3
+    },
+    "photo": {
+     "query": "Swiss dairy farm cows Emmental",
+     "label": "SWISS FARM"
+    }
+   },
+   {
+    "say": "Would the Swiss even agree? In two thousand one, seventy six point eight percent voted no to EU talks.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Bern",
+      "lat": 46.948,
+      "lon": 7.4474
+     }
+    ],
+    "stat": {
+     "value": "76.8%",
+     "unit": "voted NO in 2001"
+    },
+    "view": {
+     "lat": 46.95,
+     "lon": 7.45,
+     "span_deg": 1.2
+    }
+   },
+   {
+    "say": "So, would you vote yes or no? Tell me in the comments.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Switzerland",
+      "flag": "ch"
+     }
+    ],
+    "view": {
+     "lat": 46.8,
+     "lon": 8.2,
+     "span_deg": 7
+    }
+   }
+  ]
+ },
+ {
   "topic": "Why Is Switzerland So Small but So Important?",
   "title": "WHY IS SWITZERLAND|SO IMPORTANT?",
   "teaser": "The last fact surprised me",
