@@ -17,6 +17,7 @@ Long video (16:9 1920x1080, 5-8 min, weekly):
         Output: output/video.mp4, thumb.jpg (1280x720), post_title.txt, post_desc.txt (chapters from the real timing),
         post_social.txt (Instagram/TikTok).
 """
+import unicodedata
 import base64, concurrent.futures as cf, threading, zlib, difflib, hashlib, json, math, os, re, subprocess, sys, time
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -641,6 +642,24 @@ def label_pill(text, chip=None, dot=False, size=None):
 def commons_photo(*queries):
     """first landscape JPEG with a free licence on Wikimedia Commons -> (image, credit) or (None, None)"""
     import html as _html
+    for q in queries:                     # FIRST: the main picture of the place's Wikipedia article (free, on Commons; 2026-12-22: most reliable)
+        if not q: continue
+        try:
+            u = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", titles=q, redirects=1, prop="pageimages", piprop="name"))
+            pgs = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "atlas-video/2.0 (github bot)"}), timeout=30))["query"]["pages"]
+            fn = next((p_.get("pageimage") for p_ in pgs.values() if p_.get("pageimage")), None)
+            if not fn: continue
+            u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", titles="File:" + fn, prop="imageinfo", iiprop="url|extmetadata|size|mime", iiurlwidth=1400))
+            pg = next(iter(json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "atlas-video/2.0 (github bot)"}), timeout=30))["query"]["pages"].values()))
+            ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {}); lic = md.get("LicenseShortName", {}).get("value", "")
+            if "NC" in lic or "ND" in lic or not any(k in lic for k in ("CC", "Public domain", "PD")) or ii.get("width", 0) < 700: continue
+            if ii.get("mime") != "image/jpeg" or ii.get("width", 0) < ii.get("height", 1): continue   # no maps/flags (SVG/PNG), landscape only
+            who = _html.unescape(re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", ""))).strip()[:60] or "unknown"
+            im = Image.open(fetch([ii["thumburl"]], f"photo_wp_{pg.get('pageid', 0)}.jpg")).convert("RGB")
+            print("photo from Wikipedia article:", q, fn)
+            return im, f"Photo: {who}, {lic}, Wikimedia Commons ({fn})"
+        except Exception as e:
+            print("wikipedia photo failed:", q, e)
     for q in queries:
         if not q: continue
         api = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
@@ -654,29 +673,17 @@ def commons_photo(*queries):
         for pg in sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
             ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {}); lic = md.get("LicenseShortName", {}).get("value", "")
             if ii.get("mime") != "image/jpeg" or ii["width"] < 1000 or ii["width"] < ii["height"] * 1.1: continue
+            # 2026-12-22: the search also matches words in descriptions ("Pheasant Island" gave a German palace): the FILE NAME
+            # must contain every main word of the query
+            fold = lambda x: unicodedata.normalize("NFKD", x.lower()).encode("ascii", "ignore").decode()
+            need = [w for w in re.findall(r"[a-z0-9]+", fold(q)) if len(w) > 2 and w not in ("the", "aerial", "view", "photo", "and")]
+            if not all(w in fold(pg["title"]) for w in need): continue
             if not any(k in lic for k in ("CC", "Public domain", "PD")) or "NC" in lic or "ND" in lic: continue
             who = _html.unescape(re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", ""))).strip()[:60] or "unknown"
             try:
                 im = Image.open(fetch([ii["thumburl"]], f"photo_{pg['pageid']}.jpg")).convert("RGB")
             except Exception: continue
             return im, f"Photo: {who}, {lic}, Wikimedia Commons ({pg['title'][5:]})"
-    for q in queries:                     # fallback: the main picture of the place's Wikipedia article (free, on Commons)
-        if not q: continue
-        try:
-            u = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", titles=q, redirects=1, prop="pageimages", piprop="name"))
-            pgs = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "atlas-video/2.0 (github bot)"}), timeout=30))["query"]["pages"]
-            fn = next((p_.get("pageimage") for p_ in pgs.values() if p_.get("pageimage")), None)
-            if not fn: continue
-            u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", titles="File:" + fn, prop="imageinfo", iiprop="url|extmetadata|size|mime", iiurlwidth=1400))
-            pg = next(iter(json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "atlas-video/2.0 (github bot)"}), timeout=30))["query"]["pages"].values()))
-            ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {}); lic = md.get("LicenseShortName", {}).get("value", "")
-            if "NC" in lic or "ND" in lic or not any(k in lic for k in ("CC", "Public domain", "PD")) or ii.get("width", 0) < 700: continue
-            who = _html.unescape(re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", ""))).strip()[:60] or "unknown"
-            im = Image.open(fetch([ii["thumburl"]], f"photo_wp_{pg.get('pageid', 0)}.jpg")).convert("RGB")
-            print("photo from Wikipedia article:", q, fn)
-            return im, f"Photo: {who}, {lic}, Wikimedia Commons ({fn})"
-        except Exception as e:
-            print("wikipedia photo failed:", q, e)
     return None, None
 
 def photo_card(photo, label, w=None):
