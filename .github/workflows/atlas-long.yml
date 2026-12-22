@@ -1,10 +1,13 @@
-name: ATLAS weekly long video
-# Every Monday around 08:30 Zurich time (after the daily Short): renders the next due long episode from
+name: ATLAS long video (every second day)
+# Every second day (even day number, Zurich): renders the next due long episode from
 # episodes/long/ (16:9, 5-8 min) and sends thumbnail + video + texts to Telegram. Nothing is published.
 on:
   schedule:
-    - cron: "30 6 * * 1"   # 08:30 Zurich in summer (CEST)
-    - cron: "30 7 * * 1"   # 08:30 Zurich in winter (CET); the gate below keeps only the right one
+    # owner 2026-12-22: a long video EVERY SECOND DAY (even day number). GitHub starts crons hours late (the Monday-08:30-only gate
+    # skipped 21 Dec), so three tries a day; the gate makes at most one long video a day (git log "Long video sent").
+    - cron: "30 7 * * *"
+    - cron: "30 10 * * *"
+    - cron: "30 13 * * *"
   workflow_dispatch:
     inputs:
       file:
@@ -45,19 +48,21 @@ jobs:
       PREVIEW_S: ${{ inputs.preview_seconds }}
       DEBUG_T: ${{ inputs.stills }}
     steps:
-      - name: Gate (scheduled runs only Monday about 08:30 Zurich time)
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 80}
+      - name: Gate (scheduled runs only on even day numbers, once a day)
         id: gate
         run: |
-          H=$(TZ=Europe/Zurich date +%H); M=$(TZ=Europe/Zurich date +%M); D=$(TZ=Europe/Zurich date +%u)
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$D" != "1" ] || { [ "$H" != "08" ] && ! { [ "$H" = "09" ] && [ "$M" -lt 30 ]; }; }; }; then
-            echo "run=no" >> "$GITHUB_OUTPUT"; echo "Not Monday ~08:30 in Zurich ($D $H:$M), skipping."
+          TODAY=$(TZ=Europe/Zurich date +%F)
+          EVEN=$(python3 -c "import datetime as d;print(d.date.fromisoformat('$TODAY').toordinal()%2==0)")
+          MADE=$(git log --since="$TODAY 00:00 +0100" --grep="Long video sent" --format=%h | head -1)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$EVEN" != "True" ] || [ -n "$MADE" ]; }; then
+            echo "run=no" >> "$GITHUB_OUTPUT"; echo "skip: even=$EVEN, already sent today: ${MADE:-no}"
           else
             echo "run=yes" >> "$GITHUB_OUTPUT"
           fi
           # a full render that is sent marks the episode as done; previews and stills never do
           if [ "$SEND" = "yes" ] && [ "${PREVIEW_S:-0}" = "0" ] && [ -z "$DEBUG_T" ]; then echo "LONG_MARK=1" >> "$GITHUB_ENV"; fi
-      - uses: actions/checkout@v4
-        if: steps.gate.outputs.run == 'yes'
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.run == 'yes'
         with:
@@ -147,4 +152,4 @@ jobs:
         if: failure() && env.SEND == 'yes'
         run: |
           curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" \
-            --data-urlencode "text=Weekly long video failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null || true
+            --data-urlencode "text=Atlas long video failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null || true
