@@ -848,7 +848,8 @@ def draw_zone(flat, e, cam, pop):
     x, y = (e["xy"][0] - cx) * k + FW / 2, (e["xy"][1] - cy) * k + FH / 2; r = e["r"] * k * ease(pop / .8)
     if r < 2: return
     d = ImageDraw.Draw(flat, "RGBA"); col = e["col"]; pulse = .5 + .5 * math.sin(time_now * 3)
-    d.ellipse([x - r, y - r, x + r, y + r], fill=col + (int((55 + 35 * pulse) * min(1, pop)),), outline=col + (int(230 * min(1, pop)),), width=6)
+    big = max(0.0, min(1.0, (r - FW * .45) / (FW * .5)))    # 2026-12-22: zoomed in, the zone covered the whole picture in yellow
+    d.ellipse([x - r, y - r, x + r, y + r], fill=col + (int((55 + 35 * pulse) * min(1, pop) * (1 - big)),), outline=col + (int(230 * min(1, pop)),), width=6)
     u = (time_now * .6) % 1; rr = r * (1 + .35 * u)
     d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=col + (int(160 * (1 - u) * min(1, pop)),), width=4)
 
@@ -1543,10 +1544,11 @@ def main():
         cx, cy, sp = views[i]; px, py, psp = views[max(0, i - 1)]
         bs = get_base(i); out = []; k = 0
         hf = FH / FW * 1.0 if LONG else 1.25
+        lo, hi = min(sp, psp), max(sp, psp)       # zooming in AND pulling out (both directions need sharp steps)
         while True:
-            sk = sp * 2.5 ** k
-            if sk * 360 > 40 or (k > 0 and sk >= psp) or (k > 0 and FW / sk <= bs.s * 1.05): break
-            mk = 1.0 if psp <= sp else max(0.0, min(1.0, math.log(sk / psp) / math.log(sp / psp)))
+            sk = lo * 2.5 ** k
+            if sk * 360 > 40 or (k > 0 and sk >= hi) or (k > 0 and FW / sk <= bs.s * 1.05): break
+            mk = 1.0 if abs(math.log(psp / sp)) < 1e-6 else max(0.0, min(1.0, math.log(sk / psp) / math.log(sp / psp)))
             lx, ly = px + (cx - px) * mk, py + (cy - py) * mk
             try:
                 L = Base(lx - sk * .9, ly - sk * hf, lx + sk * .9, ly + sk * hf, sk, borders, want="eox" if sk * 360 < 25 else "nasa", cap=900)
