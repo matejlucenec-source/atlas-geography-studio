@@ -615,6 +615,81 @@ def country_rings(world, spec, parts="main"):
         keep.append(m)
     return keep
 
+# ---- seas, oceans, lakes, rivers (owner 2026-12-22: "when the voice says Mediterranean Sea or Indian Ocean, why does the map
+# not show it? Show things like on a projection board"). Natural Earth (public domain). Every named water body the narrator says
+# is highlighted automatically; writers may also add {"type": "water", "name": "Mediterranean Sea"} to a scene's "show".
+NE = "nvkelso/natural-earth-vector@master/geojson/"
+WATER_URLS = {k: [f"https://cdn.jsdelivr.net/gh/{NE}{f}", f"https://raw.githubusercontent.com/{NE.replace('@master', '/master')}{f}"]
+              for k, f in (("marine", "ne_50m_geography_marine_polys.geojson"), ("lakes", "ne_50m_lakes.geojson"),
+                           ("rivers", "ne_50m_rivers_lake_centerlines.geojson"))}
+RIVER_STOP = {"red", "snake", "white", "black", "green", "orange", "grand", "big", "little", "salt", "blue", "yellow", "north", "south",
+              "east", "west", "main", "fox", "bear", "deer", "wind", "rock", "gila", "powder", "platte", "pearl", "milk", "tagus", "ob", "po"}
+_WATER = []
+def load_water():
+    if _WATER or DEMO: return _WATER
+    for kind, urls in WATER_URLS.items():
+        try: gj = json.loads(fetch(urls, f"water_{kind}.geojson").read_text(encoding="utf-8"))
+        except Exception as e: print("water data skipped:", kind, e); continue
+        for f in gj.get("features", []):
+            pr = f.get("properties") or {}; nm = str(pr.get("name") or pr.get("NAME") or pr.get("name_en") or "").strip()
+            if nm and f.get("geometry"): _WATER.append((kind, nm, f["geometry"]))
+    _WATER.append(("none", "", None)); return _WATER
+
+def water_keys(kind, nm):
+    """spoken forms that should light this water body up"""
+    n = nm.lower(); keys = {n}
+    m = re.match(r"(north|south)\s+(atlantic|pacific)\s+ocean", n)
+    if m: keys |= {f"{m.group(2)} ocean", m.group(2)}
+    for suf in (" sea", " ocean"):
+        if n.endswith(suf) and len(n) > len(suf) + 4 and kind == "marine": keys.add(n[:-len(suf)])
+    if kind == "lakes" and n.startswith("lake "): keys.add(n[5:])
+    if kind == "rivers":
+        base = n.replace(" river", "").strip(); keys = {f"{base} river", f"river {base}"}
+        if len(base) >= 4 and base not in RIVER_STOP: keys.add(base)
+    return {k for k in keys if len(k) >= 3}
+
+def water_element(kind, nm, geom, auto=False):
+    if geom is None: return None
+    gt, co = geom["type"], geom["coordinates"]
+    if kind == "rivers":
+        lines = co if gt == "MultiLineString" else [co]
+        rings = [np.array([merc(*p[:2]) for p in ln]) for ln in lines if len(ln) > 1]
+        if not rings: return None
+        e = {"kind": "river", "lines": rings}
+    else:
+        polys = co if gt == "MultiPolygon" else [co]
+        rings = [np.array([merc(*p[:2]) for p in pg[0]]) for pg in polys if len(pg[0]) > 3]
+        if not rings: return None
+        big = max(np.ptp(r[:, 0]) * np.ptp(r[:, 1]) for r in rings)
+        rings = [r for r in rings if np.ptp(r[:, 0]) * np.ptp(r[:, 1]) > big * .01]
+        e = {"kind": "sea", "rings": rings}
+    allp = np.concatenate(e.get("rings") or e["lines"])
+    main = max(e.get("rings") or e["lines"], key=lambda r: np.ptp(r[:, 0]) * np.ptp(r[:, 1]) + len(r) * 1e-9)
+    e.update({"_pts": allp, "pill": label_pill(nm.upper(), dot=True), "names": {nm.lower()}, "auto": auto, "_label_xy": main.mean(0)})
+    return e
+
+def auto_water(scene, have):
+    said = " " + re.sub(r"[^a-z ]", " ", unicodedata.normalize("NFKD", str(scene.get("say", "")).lower()).encode("ascii", "ignore").decode()) + " "
+    said = re.sub(r"\s+", " ", said)
+    shown = {n for e in have for n in e.get("names", ())}
+    out, used = [], set()
+    for kind, nm, geom in load_water():
+        if not nm or nm.lower() in shown: continue
+        ks = water_keys(kind, nm)
+        if any(f" {k} " in said for k in ks):
+            key = next(k for k in sorted(ks, key=len) if f" {k} " in said)
+            if (key, kind) in used and kind != "marine": continue
+            e = water_element(kind, nm, geom, auto=True)
+            if e: out.append(e); used.add((key, kind))
+    merged = {}                                   # "Atlantic Ocean" = North + South Atlantic: one element, one label
+    for e in out:
+        k_ = re.sub(r"^(north|south) ", "", next(iter(e["names"])))
+        if k_ in merged and e["kind"] == "sea":
+            m = merged[k_]; m["rings"] += e["rings"]; m["_pts"] = np.concatenate([m["_pts"], e["_pts"]]); continue
+        if k_ != next(iter(e["names"])): e["pill"] = label_pill(k_.upper(), dot=True); e["names"].add(k_)
+        merged[k_] = e
+    return list(merged.values())[:3]
+
 def get_flag(spec):
     if DEMO:
         img = Image.new("RGB", (640, 427)); d = ImageDraw.Draw(img)
@@ -850,6 +925,25 @@ def _fx_path(f, cam, x):
             r = (target - L[i-1]) / max(1e-12, L[i] - L[i-1]); path.append(tuple(pts[i-1] + (pts[i] - pts[i-1]) * r)); break
     return path, p
 
+def draw_water(flat, e, cam, pop):
+    """a highlighted sea / ocean / lake (glowing cyan fill + white coast line) or river (glowing line), like on a projection board"""
+    cx, cy, span = cam; k = FW / span; d = ImageDraw.Draw(flat, "RGBA"); al = min(1, pop * 1.5); pulse = .5 + .5 * math.sin(time_now * 2.4)
+    col = (70, 200, 255)
+    for r in e.get("rings", []):
+        p = (r - (cx, cy)) * k + (FW / 2, FH / 2)
+        if p[:, 0].max() < -50 or p[:, 0].min() > FW + 50 or p[:, 1].max() < -50 or p[:, 1].min() > FH + 50: continue
+        pl = [tuple(q) for q in p.tolist()]
+        d.polygon(pl, fill=col + (int((70 + 35 * pulse) * al),))
+        d.line(pl + [pl[0]], fill=(255, 255, 255, int(60 * al)), width=10, joint="curve")
+        d.line(pl + [pl[0]], fill=(200, 240, 255, int(230 * al)), width=3, joint="curve")
+    for r in e.get("lines", []):
+        p = (r - (cx, cy)) * k + (FW / 2, FH / 2)
+        if p[:, 0].max() < -50 or p[:, 0].min() > FW + 50 or p[:, 1].max() < -50 or p[:, 1].min() > FH + 50: continue
+        n = max(2, int(len(p) * min(1, pop * 1.2)))        # the river draws itself from its source
+        pl = [tuple(q) for q in p[:n].tolist()]
+        d.line(pl, fill=col + (int(110 * al),), width=16, joint="curve")
+        d.line(pl, fill=(210, 245, 255, int(255 * al)), width=6, joint="curve")
+
 def draw_zone(flat, e, cam, pop):
     cx, cy, span = cam; k = FW / span
     x, y = (e["xy"][0] - cx) * k + FW / 2, (e["xy"][1] - cy) * k + FH / 2; r = e["r"] * k * ease(pop / .8)
@@ -995,19 +1089,27 @@ def build_elements(scene, world):
             e = {"kind": "compare", "steps": steps, "names": {str(sh["admin"]).lower()}, "_pts": np.concatenate(steps[-1]),
                  "col": FXCOL.get(sh.get("color") or ["red", "cyan", "gold", "orange"][sum(map(ord, sh["admin"])) % 4])}
             e["pill"] = label_pill((sh.get("label") or sh["admin"]).upper(), dot=True)
+        elif k == "water":
+            hit = [w for w in load_water() if w[1] and w[1].lower() == str(sh["name"]).lower()] or \
+                  [w for w in load_water() if w[1] and str(sh["name"]).lower() in water_keys(w[0], w[1])]
+            e = water_element(*hit[0]) if hit else None
+            if e is None: print("water not found:", sh.get("name")); continue
         else:
             e = {"kind": "point", "xy": merc(sh["lon"], sh["lat"]), "pill": label_pill(sh["name"].upper(), dot=True), "names": {sh["name"].lower()}}
             e["_pts"] = np.array([e["xy"]])
         lo, hi = np.asarray(e["_pts"]).min(0), np.asarray(e["_pts"]).max(0); e["center"] = (lo + hi) / 2; e["size"] = hi - lo
-        if k not in ("point", "zone"): e["xy"] = e["center"]
+        if k not in ("point", "zone"): e["xy"] = e.get("_label_xy", e["center"])
         out.append(e)
+    for e in auto_water(scene, out):
+        lo, hi = e["_pts"].min(0), e["_pts"].max(0); e["center"] = (lo + hi) / 2; e["size"] = hi - lo; e["xy"] = e["_label_xy"]; out.append(e)
     return out
 
 def scene_view(scene, elems, prev):
     v = scene.get("view")
     if v: return (*merc(v["lon"], v["lat"]), max(v["span_deg"] / 360, .02))
     if not elems: return prev
-    pts = np.concatenate([e["_pts"] for e in elems]); lo, hi = pts.min(0), pts.max(0); c = (lo + hi) / 2; w, h = hi - lo
+    own = [e for e in elems if not e.get("auto")] or elems     # auto-lit water never moves the writer's camera
+    pts = np.concatenate([e["_pts"] for e in own]); lo, hi = pts.min(0), pts.max(0); c = (lo + hi) / 2; w, h = hi - lo
     return (c[0], c[1], max(w * 1.8, h * 1.45 * 1.28 * FW / FH if LONG else h * 1.45, .02))
 
 def draw_group(canvas, e, cam, pop):
@@ -1140,7 +1242,8 @@ def check_scene(s, i, need_show=True):
     s.setdefault("show", [])
     if need_show: assert s["show"], f"scene {i+1} has nothing to show"
     for sh in s["show"]:
-        assert sh["type"] in ("country", "group", "point", "zone", "compare"), "show type"
+        assert sh["type"] in ("country", "group", "point", "zone", "compare", "water"), "show type"
+        if sh["type"] == "water": assert sh.get("name"), "water name"
         if sh["type"] == "zone": sh["lat"], sh["lon"] = float(sh["lat"]), float(sh["lon"])
         if sh["type"] == "compare": assert sh.get("admin"), "compare admin"; sh["to_lat"], sh["to_lon"] = float(sh["to_lat"]), float(sh["to_lon"])
         if sh["type"] == "country": assert sh.get("admin"), "country admin"; sh["flag"] = str(sh.get("flag", "")).strip().lower()
@@ -1611,6 +1714,7 @@ def main():
             if e["kind"] == "country": draw_country(flat, e, cam, pop)
             elif e["kind"] == "group": draw_group(flat, e, cam, pop)
             elif e["kind"] == "zone": draw_zone(flat, e, cam, pop)
+            elif e["kind"] in ("sea", "river"): draw_water(flat, e, cam, pop)
         for e, pop, al in draws:
             if pop > 0 and e["kind"] == "compare": draw_compare(flat, e, cam, pop)
         fx_now = [(f, t - starts[s], 1.0) for f in fxs[s]] + ([(f, t - starts[s - 1], out_a) for f in fxs[s - 1]] if s > 0 and out_a > .02 else [])
