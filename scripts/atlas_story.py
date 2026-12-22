@@ -1457,7 +1457,7 @@ def main():
     if not any(sc_.get("photo") for sc_ in scenes):
         cand = [i for i in range(1, ns) if kinds[i] == "content" and not scenes[i].get("stat")
                 and any(sh.get("type") == "point" and sh.get("name") for sh in scenes[i].get("show", []))]
-        for i in cand[:1] + [c for c in cand if c >= (cand[0] + 3 if cand else 99)][:1]:
+        for i in cand[:1]:
             nm = next(sh["name"] for sh in scenes[i]["show"] if sh.get("type") == "point" and sh.get("name"))
             scenes[i]["photo"] = {"query": nm, "query_2": nm + " aerial", "label": nm.upper()[:22]}
             print("auto photo scene", i, nm)
