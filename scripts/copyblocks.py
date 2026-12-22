@@ -4,13 +4,14 @@
 
 After the photo + video, FIVE messages, each one a single tap-to-copy box with NO label, always in this order:
   1. TITLE
-  2. YOUTUBE DESCRIPTION + hashtags at the end      (max 5000 characters on YouTube; Telegram shows max 4096, we keep < 4000)
+  2. YOUTUBE DESCRIPTION + up to 8 hashtags at the end      (max 5000 characters on YouTube; Telegram shows max 4096, we keep < 4000)
   3. YOUTUBE TAGS                                    (comma-separated, max 500 characters on YouTube)
   4. INSTAGRAM caption + 5 hashtags                  (Instagram allows max 5 hashtags since Dec 2025)
   5. TIKTOK caption + 5 hashtags                     (TikTok allows max 5 hashtags since Aug 2025)
 
 Hashtag rules (checked 2026-12-22, see the sources at the bottom):
-  - YouTube: 3-5 hashtags that describe the video. Up to 3 appear above the title; more than 60 = YouTube ignores all of them;
+  - YouTube: up to 8 hashtags that describe the video (owner 2026-12-22: more than 3-5). Up to 3 appear above the title, the rest
+    are clickable search links in the description; more than 60 = YouTube ignores all of them;
     unrelated or misleading hashtags break YouTube's policy. Shorts: #shorts is one of them.
   - Instagram / TikTok: max 5, specific topic tags. Never #fyp #foryou #viral #trending #explore (no proven effect, they only
     take a slot of the 5). No #shorts outside YouTube.
@@ -78,8 +79,8 @@ def yt_tags(title, text='', extra=()):
 def make(title, desc, hashtags, question='', lang='en', short=True, extra_tags=(), credit='', social=''):
     """-> [title, youtube description, youtube tags, instagram caption, tiktok caption]"""
     title = title.strip(); question = question.strip(); desc = strip_hashtag_lines(desc or '')
-    topic = clean_tags(hashtags + ' ' + ' '.join(re.findall(r'#[\w\u00C0-\u024F]+', desc or '')), n=8)
-    yt_h = topic[:4] + ['#shorts'] if short else topic[:5]
+    topic = clean_tags(hashtags + ' ' + ' '.join(re.findall(r'#[\w\u00C0-\u024F]+', desc or '')), n=10)
+    yt_h = topic[:7] + ['#shorts'] if short else topic[:8]
     yt = '\n\n'.join(x for x in (desc, question, credit, ' '.join(yt_h)) if x)
     yt = fit(yt, min(YT_DESC_MAX, TG_MAX))
     tags = yt_tags(title, ' '.join(topic), extra_tags)

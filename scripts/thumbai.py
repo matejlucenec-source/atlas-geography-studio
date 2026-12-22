@@ -89,10 +89,19 @@ def make(s, seed=0):
 def plan(title, lang, context=''):
     """Gemini (free text quota) writes the picture prompt + the 2 thumbnail lines; fallback = the title."""
     key = os.environ.get('GEMINI_API_KEY', '')
+    # owner 2026-12-22: "the thumbnails look fine but the text is not punchy enough": strict rules + 6 candidates, the model scores
+    # them and returns the strongest (still true to the video: no false promise)
     ask = (f"YouTube thumbnail for a video titled: {title}\n{context[:1500]}\n"
+           "Write the thumbnail TEXT the way top YouTube channels do. RULES: 2-4 words in total, split into two lines; it must make "
+           "the viewer feel something at once (shock, danger, disbelief, 'that could be me', curiosity) and must NOT repeat or "
+           "answer the title. Use ONE of: a shocking concrete number with its unit ('3 MILLION KM CLOSER', '40 SECONDS'), a "
+           "warning or command to the viewer ('DON'T RUN', 'NEVER DO THIS'), a contradiction ('COLDER, BUT CLOSER'), a stake for "
+           "the viewer ('YOUR PHONE KNOWS'), or a hidden-truth angle ('NOBODY TOLD YOU'). Short punchy words, present tense, no "
+           "question words, no channel name, no topic label like 'EARTH FACTS' or a bare place name. It must be TRUE for this video. "
+           "Write 6 candidates, score each 1-10 for punch + truth, and put the best one into l1/l2. "
            f"Return JSON only: {{\"prompt\": \"English description of ONE dramatic picture with one clear main subject that shows the video's key moment, no text in it\", "
-           f"\"l1\": \"1-2 words\", \"l2\": \"1-2 words, the most curious part, a number if there is one\"}}. "
-           f"l1 and l2 in {'Slovak (simple everyday words, with diacritics)' if lang == 'sk' else 'English'}, together max 4 words, must not repeat the title, no emoji.")
+           f"\"candidates\": [[\"text\", score], ...], \"l1\": \"line 1 (1-2 words)\", \"l2\": \"line 2 (1-2 words, the strongest word or the number)\"}}. "
+           f"All text in {'Slovak (simple everyday words a normal person says, with diacritics; never a word-for-word English calque)' if lang == 'sk' else 'English'}, no emoji.")
     import time
     for m in ('gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-pro-latest'):
         if not key: break
