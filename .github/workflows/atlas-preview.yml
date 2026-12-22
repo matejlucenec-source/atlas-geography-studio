@@ -32,6 +32,6 @@ jobs:
         run: python scripts/atlas_story.py auto
       - name: Put stills on the 'preview' branch (small JPGs, replaced every time)
         run: |
-          mkdir -p /tmp/pv && for f in output/dbg_*.png output/thumb.jpg; do [ -f "$f" ] && python3 -c "import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=88)" "$f" "/tmp/pv/$(basename ${f%.*}).jpg"; done
+          mkdir -p /tmp/pv && for f in output/dbg_*.png output/thumb.jpg; do [ -f "$f" ] && python3 -c "import sys;from PIL import Image;Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2],quality=88)" "$f" "/tmp/pv/$(basename ${f%.*}).jpg"; done
           cd /tmp/pv && git init -q && git checkout -q -b preview && git add . && git -c user.name=atlas-bot -c user.email=atlas-bot@users.noreply.github.com commit -qm "preview stills"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview
