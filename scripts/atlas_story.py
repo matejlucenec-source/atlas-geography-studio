@@ -247,6 +247,17 @@ def draw_country(canvas, it, cam, pop):
     x0, y0, x1, y1 = max(x0, -200), max(y0, -200), min(x1, FW+200), min(y1, FH+200)
     if x1 <= x0 or y1 <= y0: return
     size = (int(x1-x0), int(y1-y0)); lift = int(34 * pop)
+    fw_, fh_ = pts.max(0) - pts.min(0)
+    if fw_ > 1.5 * FW or fh_ > 1.5 * FH:
+        # 2026-12-22 (owner: Atlas errors): zoomed in, a country is far bigger than the screen and its flag turned into one
+        # giant stripe (France all white, Spain a wall of red/yellow over the island). Then: a light tint + a white border only.
+        mask = Image.new("L", size); d = ImageDraw.Draw(mask)
+        for r in polys: d.polygon([(x-x0, y-y0) for x, y in r], fill=255)
+        col = tuple(int(v) for v in np.asarray(it["img"].convert("RGB").resize((1, 1)))[0, 0])
+        canvas.paste(col, (x0, y0), mask.point(lambda v: int(v * .22 * min(1, pop * 1.5))))
+        edge = ImageChops.subtract(mask.filter(ImageFilter.MaxFilter(7)), mask).point(lambda v: int(v * min(1, pop * 1.5)))
+        canvas.paste((255, 255, 255), (x0, y0), edge)
+        return
     ss = 2 if size[0] * size[1] < 700000 else 1
     mask = Image.new("L", (size[0]*ss, size[1]*ss)); d = ImageDraw.Draw(mask)
     for r in polys: d.polygon([((x-x0)*ss, (y-y0)*ss) for x, y in r], fill=255)
@@ -366,7 +377,7 @@ def make_phrases(word_times):
     return [c for c in chunks if any(x[1] for x in c)]
 
 def draw_caption(d, chunk, t, y=None):
-    y = LY["cap_y"] if y is None else y; size = LY["cap_size"]; gap = LY["cap_gap"]
+    y = LY["cap_y"] if y is None else y; size = LY["cap_size"]; gap = max(LY["cap_gap"], int(size * .42))   # 2026-12-22: the popping word ate the space ("a rarearrangement")
     while size > LY["cap_min"] and sum(font(size).getlength(w) for _, w, _e in chunk) + gap*(len(chunk)-1) > W-110 - (300 if LONG else 0): size -= 4
     f = font(size); widths = [f.getlength(w) for _, w, _e in chunk]
     x = W/2 - (sum(widths) + gap*(len(chunk)-1)) / 2
@@ -376,7 +387,7 @@ def draw_caption(d, chunk, t, y=None):
     for i, ((at, w, em), wd) in enumerate(zip(chunk, widths)):
         cx = x + wd/2
         if i == act:
-            sc = 1 + .10 * (1 - ease((t - at) / .18))
+            sc = 1 + .06 * (1 - ease((t - at) / .18))
             ff = font(int(size*sc)); col = GOLD
         else: ff = f; col = WHITE
         d.text((cx, y), w, font=ff, fill=col, anchor="mm")
