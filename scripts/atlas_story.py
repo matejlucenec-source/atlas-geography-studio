@@ -688,7 +688,7 @@ def auto_water(scene, have):
             m = merged[k_]; m["rings"] += e["rings"]; m["_pts"] = np.concatenate([m["_pts"], e["_pts"]]); continue
         if k_ != next(iter(e["names"])): e["pill"] = label_pill(k_.upper(), dot=True); e["names"].add(k_)
         merged[k_] = e
-    return list(merged.values())[:3]
+    return [e for e in merged.values() if not (e["names"] & shown)][:3]   # never a second label for something already shown
 
 def get_flag(spec):
     if DEMO:
