@@ -674,7 +674,7 @@ def auto_water(scene, have):
     shown = {n for e in have for n in e.get("names", ())}
     out, used = [], set()
     for kind, nm, geom in load_water():
-        if not nm or nm.lower() in shown: continue
+        if not nm: continue
         ks = water_keys(kind, nm)
         if any(f" {k} " in said for k in ks):
             key = next(k for k in sorted(ks, key=len) if f" {k} " in said)
@@ -688,7 +688,10 @@ def auto_water(scene, have):
             m = merged[k_]; m["rings"] += e["rings"]; m["_pts"] = np.concatenate([m["_pts"], e["_pts"]]); continue
         if k_ != next(iter(e["names"])): e["pill"] = label_pill(k_.upper(), dot=True); e["names"].add(k_)
         merged[k_] = e
-    return [e for e in merged.values() if not (e["names"] & shown)][:3]   # never a second label for something already shown
+    res = list(merged.values())[:3]
+    for e in res:                                  # already labelled by the writer (e.g. a point "Pacific Ocean"): light the water, no second label
+        if e["names"] & shown: e.pop("pill", None)
+    return res
 
 def get_flag(spec):
     if DEMO:
