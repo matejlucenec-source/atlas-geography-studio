@@ -35,7 +35,7 @@ jobs:
         id: gate
         run: |
           H=$(TZ=Europe/Zurich date +%H); TODAY=$(TZ=Europe/Zurich date +%F)
-          MADE=$(git log --since="$TODAY 00:00 +0100" --grep="Add daily episode" --format=%h | head -1)
+          MADE=$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="Add daily episode" --format=%h | head -1)
           if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 6 ] || [ -n "$MADE" ]; }; then
             echo "run=no" >> "$GITHUB_OUTPUT"; echo "Skipping: hour $H, already made today: ${MADE:-no}"
           else

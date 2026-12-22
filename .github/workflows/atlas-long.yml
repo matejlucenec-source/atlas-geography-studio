@@ -30,7 +30,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: atlas-long-${{ github.event.inputs.file || github.run_id }}
+  group: atlas-long-${{ github.event.inputs.file || 'scheduled' }}   # one after another (no double videos)
   cancel-in-progress: false
 jobs:
   long:
@@ -55,7 +55,7 @@ jobs:
         run: |
           TODAY=$(TZ=Europe/Zurich date +%F)
           EVEN=$(python3 -c "import datetime as d;print(d.date.fromisoformat('$TODAY').toordinal()%2==0)")
-          MADE=$(git log --since="$TODAY 00:00 +0100" --grep="Long video sent" --format=%h | head -1)
+          MADE=$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="Long video sent" --format=%h | head -1)
           if [ "${{ github.event_name }}" = "schedule" ] && { [ "$EVEN" != "True" ] || [ -n "$MADE" ]; }; then
             echo "run=no" >> "$GITHUB_OUTPUT"; echo "skip: even=$EVEN, already sent today: ${MADE:-no}"
           else
