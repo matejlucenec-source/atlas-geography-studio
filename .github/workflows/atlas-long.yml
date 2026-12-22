@@ -121,15 +121,13 @@ jobs:
           tg() { curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/$1" "${@:2}" > /dev/null; }
           python3 scripts/thumbai.py one output/thumb.jpg output/post_title.txt en output/post_desc.txt || true   # AI thumbnail (owner 2026-12-17)
           # 1) thumbnail (1280x720, upload it as the custom thumbnail)
-          tg sendPhoto -F chat_id="$TG_CHAT" -F photo=@output/thumb.jpg --form-string caption="Weekly LONG video: thumbnail (1280x720)"
+          tg sendPhoto -F chat_id="$TG_CHAT" -F photo=@output/thumb.jpg --form-string caption="ATLAS – DLHÉ VIDEO: miniatúra (1280x720)"
           # 2) video
           tg sendVideo -F chat_id="$TG_CHAT" -F video=@output/video_tg.mp4 -F width="$TG_W" -F height="$TG_H" -F supports_streaming=true \
-            --form-string caption="Weekly LONG video. Next 3 messages: YouTube title, YouTube description (chapters inside), Instagram/TikTok text."
+            --form-string caption="ATLAS – DLHÉ VIDEO. Ďalej: názov, popis YouTube, tagy YouTube, Instagram, TikTok."
           # 3-5) each text its own message, copy-ready, no labels inside
-          python3 -c "import sys;sys.path.insert(0,'scripts');from yt_tags import yt_tags;print(yt_tags(open('output/post_title.txt').read(),open('output/post_desc.txt').read()))" > output/post_tags.txt
-          for f in post_title.txt post_desc.txt post_social.txt post_tags.txt; do
-            curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" --data-urlencode "text@output/$f" > /dev/null
-          done
+          python3 scripts/tg_blocks.py output long   # owner 2026-12-22: five tap-to-copy boxes, the same in every bot
+
       - name: Mark the episode as done
         if: steps.gate.outputs.run == 'yes' && env.LONG_MARK == '1'
         run: |
