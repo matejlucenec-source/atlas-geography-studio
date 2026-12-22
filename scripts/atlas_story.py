@@ -649,6 +649,23 @@ def commons_photo(*queries):
                 im = Image.open(fetch([ii["thumburl"]], f"photo_{pg['pageid']}.jpg")).convert("RGB")
             except Exception: continue
             return im, f"Photo: {who}, {lic}, Wikimedia Commons ({pg['title'][5:]})"
+    for q in queries:                     # fallback: the main picture of the place's Wikipedia article (free, on Commons)
+        if not q: continue
+        try:
+            u = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", titles=q, redirects=1, prop="pageimages", piprop="name"))
+            pgs = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "atlas-video/2.0 (github bot)"}), timeout=30))["query"]["pages"]
+            fn = next((p_.get("pageimage") for p_ in pgs.values() if p_.get("pageimage")), None)
+            if not fn: continue
+            u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", titles="File:" + fn, prop="imageinfo", iiprop="url|extmetadata|size|mime", iiurlwidth=1400))
+            pg = next(iter(json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "atlas-video/2.0 (github bot)"}), timeout=30))["query"]["pages"].values()))
+            ii = pg["imageinfo"][0]; md = ii.get("extmetadata", {}); lic = md.get("LicenseShortName", {}).get("value", "")
+            if "NC" in lic or "ND" in lic or not any(k in lic for k in ("CC", "Public domain", "PD")) or ii.get("width", 0) < 700: continue
+            who = _html.unescape(re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", ""))).strip()[:60] or "unknown"
+            im = Image.open(fetch([ii["thumburl"]], f"photo_wp_{pg.get('pageid', 0)}.jpg")).convert("RGB")
+            print("photo from Wikipedia article:", q, fn)
+            return im, f"Photo: {who}, {lic}, Wikimedia Commons ({fn})"
+        except Exception as e:
+            print("wikipedia photo failed:", q, e)
     return None, None
 
 def photo_card(photo, label, w=None):
@@ -1433,7 +1450,7 @@ def main():
         pts_ = [sh for sh in scenes[i].get("show", []) if sh.get("type") == "point" and "lat" in sh]
         if not same or not pts_ or kinds[i] != "content": continue
         p0 = pts_[0]; zr = next((sh.get("radius_km", 5) for sh in scenes[i].get("show", []) if sh.get("type") == "zone"), 5)
-        sd = max(0.035, min(1.2, zr * 3.2 / 111)) * (1 if dive % 2 == 0 else 3.5)
+        sd = max(0.02, min(1.2, zr * 0.6 / 111)) * (1 if dive % 2 == 0 else 4)
         views[i] = (*merc(p0["lon"], p0["lat"]), max(sd / 360, .0001)); dive += 1
         print("auto zoom scene", i, p0.get("name"), round(sd, 3), "deg")
     # auto photo (owner 2026-12-22: "show a photo of the island"): if the writer added none, the main named place gets one
