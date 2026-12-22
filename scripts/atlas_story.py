@@ -1450,7 +1450,7 @@ def main():
         pts_ = [sh for sh in scenes[i].get("show", []) if sh.get("type") == "point" and "lat" in sh]
         if not same or not pts_ or kinds[i] != "content": continue
         p0 = pts_[0]; zr = next((sh.get("radius_km", 5) for sh in scenes[i].get("show", []) if sh.get("type") == "zone"), 5)
-        sd = max(0.02, min(1.2, zr * 0.6 / 111)) * (1 if dive % 2 == 0 else 4)
+        sd = max(0.08, min(1.2, zr * 0.6 / 111)) * (1 if dive % 2 == 0 else 3)
         views[i] = (*merc(p0["lon"], p0["lat"]), max(sd / 360, .0001)); dive += 1
         print("auto zoom scene", i, p0.get("name"), round(sd, 3), "deg")
     # auto photo (owner 2026-12-22: "show a photo of the island"): if the writer added none, the main named place gets one
