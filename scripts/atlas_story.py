@@ -59,7 +59,7 @@ FLAG_URLS = [
 ]
 # name, url template, max zoom, credit (goes to caption.txt only, never on the video)
 TILE_SOURCES = [   # look v2 (owner 2026-12-17): sharp Sentinel-2 satellite first
-    ("eox", "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", 12,
+    ("eox", "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", 14,   # 2026-12-22: z14 = native 10 m (was 12: 4x blurry dives)
      "Imagery: Sentinel-2 cloudless by EOX (modified Copernicus Sentinel data 2016), CC BY 4.0"),
     ("nasa", "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg", 8,
      "Imagery: NASA Blue Marble (public domain)"),
@@ -151,7 +151,7 @@ def find_feature(world, it):
 
 class Base:
     def __init__(self, x0, y0, x1, y1, minspan, borders, want=None, cap=900):
-        self.credit = ""; self.want = want
+        self.credit = ""; self.want = want; self.bb = (x0, y0, x1, y1)
         if DEMO:
             self.Z, maxz = 6, 8
         else:
@@ -1450,7 +1450,7 @@ def main():
         pts_ = [sh for sh in scenes[i].get("show", []) if sh.get("type") == "point" and "lat" in sh]
         if not same or not pts_ or kinds[i] != "content": continue
         p0 = pts_[0]; zr = next((sh.get("radius_km", 5) for sh in scenes[i].get("show", []) if sh.get("type") == "zone"), 5)
-        sd = max(0.08, min(1.2, zr * 0.6 / 111)) * (1 if dive % 2 == 0 else 3)
+        sd = max(0.15, min(1.2, zr * 0.6 / 111)) * (1 if dive % 2 == 0 else 3)   # 2026-12-22: 0.08 deg was below what 10 m imagery shows sharply
         views[i] = (*merc(p0["lon"], p0["lat"]), max(sd / 360, .0001)); dive += 1
         print("auto zoom scene", i, p0.get("name"), round(sd, 3), "deg")
     # auto photo (owner 2026-12-22: "show a photo of the island"): if the writer added none, the main named place gets one
@@ -1521,21 +1521,45 @@ def main():
         b = Base(min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad, ms, borders, want=want, cap=700)
         if b.credit and b.credit not in CREDITS: CREDITS.append(b.credit)
         BASES[i] = b; return b
-    DETAIL = {}
-    def get_detail(i):
-        """sharp close-up map for the scene's own view (Sentinel-2 when zoomed in), so zooms are never blurry"""
-        cx, cy, sp = views[i]
-        if sp * 360 > 40 or DEMO: return None
-        if i not in DETAIL:
-            for k in [k for k in DETAIL if k not in (i, i - 1)]: del DETAIL[k]
+    LAYERS = {}
+    def get_layers(i):
+        """owner 2026-12-22 ("when the map zooms in it is blurry"): a ladder of sharp maps along the camera's path into scene i,
+        each 2.5x closer than the one before, each centred where the camera is when it reaches that zoom. render() always shows
+        the coarsest layer that is sharp enough, so no frame upscales the imagery by more than ~1.4x."""
+        if DEMO: return []
+        if i in LAYERS: return LAYERS[i]
+        for k in [k for k in LAYERS if k not in (i, i - 1)]: del LAYERS[k]
+        cx, cy, sp = views[i]; px, py, psp = views[max(0, i - 1)]
+        bs = get_base(i); out = []; k = 0
+        hf = FH / FW * 1.0 if LONG else 1.25
+        while True:
+            sk = sp * 2.5 ** k
+            if sk * 360 > 40 or (k > 0 and sk >= psp) or (k > 0 and FW / sk <= bs.s * 1.05): break
+            mk = 1.0 if psp <= sp else max(0.0, min(1.0, math.log(sk / psp) / math.log(sp / psp)))
+            lx, ly = px + (cx - px) * mk, py + (cy - py) * mk
             try:
-                hf = FH / FW * 1.0 if LONG else 1.25
-                DETAIL[i] = Base(cx - sp * .9, cy - sp * hf, cx + sp * .9, cy + sp * hf, sp, borders,
-                                 want="eox" if sp * 360 < 25 else "nasa", cap=900)
-                if DETAIL[i].credit and DETAIL[i].credit not in CREDITS: CREDITS.append(DETAIL[i].credit)
+                L = Base(lx - sk * .9, ly - sk * hf, lx + sk * .9, ly + sk * hf, sk, borders, want="eox" if sk * 360 < 25 else "nasa", cap=900)
+                if L.credit and L.credit not in CREDITS: CREDITS.append(L.credit)
+                out.append(L)
             except SystemExit as e:
-                print("detail map skipped:", e); DETAIL[i] = None
-        return DETAIL[i]
+                print("detail map skipped:", e)
+            k += 1
+            if k > 6: break
+        out.sort(key=lambda L: -(L.bb[2] - L.bb[0]))            # coarse -> fine
+        LAYERS[i] = out; return out
+    def sharp_view(s, cam, flat, bs):
+        """pick the coarsest map whose resolution covers what the frame needs; cross-fade from the one before it"""
+        need = FW / cam[2]; hh = cam[2] * FH / FW / 2
+        chain = [(bs, flat)] + [(L, None) for L in get_layers(s)
+                                if L.bb[0] <= cam[0] - cam[2] / 2 and L.bb[2] >= cam[0] + cam[2] / 2 and L.bb[1] <= cam[1] - hh and L.bb[3] >= cam[1] + hh]
+        for j in range(1, len(chain)):
+            lo = chain[j - 1][0]
+            if need <= lo.s * 0.95: break                         # the coarser map is already sharp enough
+            w = ease(min(1.0, (need / lo.s - 0.95) / 0.45))
+            if j + 1 < len(chain) and need > chain[j][0].s * 0.95: continue   # an even finer map is needed: skip ahead
+            a = chain[j - 1][1] if chain[j - 1][1] is not None else lo.view(*cam)
+            return Image.blend(a, chain[j][0].view(*cam), w) if w < 1 else chain[j][0].view(*cam)
+        return flat
     LOGO = None
     try: LOGO = Image.open(Path(__file__).resolve().parent.parent / "assets" / "logo.png").convert("RGBA").resize((84, 84) if LONG else (104, 104), Image.LANCZOS)
     except Exception: pass
@@ -1557,9 +1581,7 @@ def main():
         bs = get_base(s); flat = bs.view(*cam); draws = []
         if s > 0 and local < .6 and (s - 1) in BASES and BASES[s - 1] is not bs:
             flat = Image.blend(BASES[s - 1].view(*cam), flat, ease(local / .6))
-        dt = get_detail(s)
-        if dt is not None and m > .45:
-            flat = Image.blend(flat, dt.view(*cam), ease((m - .45) / .55))
+        flat = sharp_view(s, cam, flat, bs)
         for j, e in enumerate(elems[s]):
             x = t - starts[s] - POP - .25 * j; draws.append((e, ease(x / .5), ease(x / .45)))
         out_a = 1 - ease((t - starts[s]) / .4) if s > 0 else 0
