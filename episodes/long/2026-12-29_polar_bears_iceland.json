@@ -1,0 +1,1370 @@
+{
+ "date": "2026-12-29",
+ "topic": "How Do Polar Bears Reach Iceland?",
+ "title": "BEARS ON|THE ICE",
+ "yt_title": "How Do Polar Bears Reach Iceland?",
+ "hook_line": "On December 20th, two polar bears came ashore in northern Iceland, a country where no bears live.",
+ "description": "In December 2026, two polar bears, probably a mother and her cub, came ashore near Skagaströnd in northern Iceland. Iceland has no bears of its own, so where do they come from? Follow the East Greenland Current on the map, see how sea ice drifts through the Denmark Strait, how many bears have reached Iceland over the centuries, and why Iceland's authorities usually do not send them back.",
+ "hook_chapter": "Bears Where None Live",
+ "thumb": {
+  "words": "300 KM|ON DRIFTING ICE"
+ },
+ "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
+ "yt_hashtags": [
+  "#polarbear",
+  "#iceland",
+  "#greenland",
+  "#arctic",
+  "#geography"
+ ],
+ "social": "Two polar bears just came ashore in Iceland, a country with no bears. This is the ocean current that carries them there.",
+ "social_tags": [
+  "#polarbear",
+  "#iceland",
+  "#greenland",
+  "#arctic",
+  "#geography"
+ ],
+ "sources": [
+  {
+   "title": "Reykjavík Grapevine – Two polar bears shot by authorities in northwest Iceland (21 Dec 2026)",
+   "url": "https://grapevine.is/news/2026/12/21/two-polar-bears-shot-by-authorities-in-northwest-iceland-authorities-state-threat-eliminated/"
+  },
+  {
+   "title": "Nature World News – Iceland shoots two polar bears, likely a mother and cub, after they reach the Skagi peninsula (21 Dec 2026)",
+   "url": "https://www.natureworldnews.com/articles/74641/20261221/iceland-shoots-two-polar-bears-likely-mother-cub-after-they-reach-skagi-peninsula.htm"
+  },
+  {
+   "title": "blue News (Keystone-SDA) – Polar bears on the move in Iceland, cub shot dead (20 Dec 2026)",
+   "url": "https://www.bluewin.ch/en/news/polar-bears-on-the-move-in-iceland-cub-shot-dead-li.3721413"
+  },
+  {
+   "title": "Natural Science Institute of Iceland – Polar bear (Hvítabjörn)",
+   "url": "https://www.natt.is/en/fauna/mammals/hvitabjorn"
+  },
+  {
+   "title": "Icelandic Meteorological Office – On sea ice",
+   "url": "https://en.vedur.is/sea-ice/sea/"
+  },
+  {
+   "title": "Encyclopedia.com (Columbia Encyclopedia) – Denmark Strait",
+   "url": "https://encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/denmark-strait"
+  },
+  {
+   "title": "NASA Earth Observatory – Sea ice in Denmark Strait",
+   "url": "https://science.nasa.gov/earth/earth-observatory/sea-ice-in-denmark-strait-146974/"
+  },
+  {
+   "title": "CBS News – Rare polar bear shot dead by police in Iceland (Sept 2024)",
+   "url": "https://www.cbsnews.com/news/polar-bear-iceland-shot-dead-police"
+  },
+  {
+   "title": "Iceland Monitor (mbl.is) – Killing polar bears in Iceland 'only logical thing to do' (2016)",
+   "url": "https://icelandmonitor.mbl.is/news/nature_and_travel/2016/07/18/killing_polar_bears_in_iceland_only_logical_thing_t"
+  },
+  {
+   "title": "Terra Daily (AFP) – Polar bear stranded on Iceland killed by police (June 2008)",
+   "url": "https://terradaily.com/reports/Polar_bear_stranded_on_Iceland_killed_by_police_999.html"
+  },
+  {
+   "title": "Polar Bears International – 7 facts about oceans and polar bears",
+   "url": "https://polarbearsinternational.org/news-media/articles/polar-bears-oceans-facts"
+  },
+  {
+   "title": "NBC News – Polar bears swim hundreds of miles in one go (USGS study)",
+   "url": "https://www.nbcnews.com/news/amp/wbna47260197"
+  },
+  {
+   "title": "Yale Environment 360 – Polar bears taking long swims in absence of summer sea ice",
+   "url": "https://e360.yale.edu/digest/polar_bears_taking_long_swims_in_absence_of_summer_sea_ice_study_says"
+  },
+  {
+   "title": "Perlan Museum – Polar bears in Iceland",
+   "url": "https://perlan.is/articles/polar-bears-in-iceland"
+  },
+  {
+   "title": "Langanesbyggð – Polar bear sightings (the Great Frost Winter of 1917-1918)",
+   "url": "https://www.langanesbyggd.is/info/polar-bear-sightings"
+  }
+ ],
+ "hook": [
+  {
+   "say": "On December 20th, two polar bears came ashore in northern Iceland, a country where no bears live.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Skagaströnd",
+     "lat": 65.826,
+     "lon": -20.32
+    }
+   ],
+   "view": {
+    "lat": 65.9,
+    "lon": -20.3,
+    "span_deg": 10
+   },
+   "fx": []
+  },
+  {
+   "say": "They were spotted near the small town of Skagaströnd, on the Skagi peninsula.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Skagaströnd",
+     "lat": 65.826,
+     "lon": -20.32
+    }
+   ],
+   "view": {
+    "lat": 65.9,
+    "lon": -20.3,
+    "span_deg": 10
+   },
+   "fx": []
+  },
+  {
+   "say": "So how does an Arctic predator end up on an island in the North Atlantic?",
+   "show": [
+    {
+     "type": "country",
+     "admin": "Greenland",
+     "flag": "gl"
+    },
+    {
+     "type": "country",
+     "admin": "Iceland",
+     "flag": "is"
+    }
+   ],
+   "view": {
+    "lat": 70.0,
+    "lon": -30.0,
+    "span_deg": 55
+   },
+   "fx": []
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Two Days in Skagaströnd",
+   "scenes": [
+    {
+     "say": "Police told people in and around Skagaströnd to stay indoors while the search began.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagaströnd",
+       "lat": 65.826,
+       "lon": -20.32
+      }
+     ],
+     "view": {
+      "lat": 65.83,
+      "lon": -20.3,
+      "span_deg": 8
+     },
+     "fx": [],
+     "photo": {
+      "query": "Skagaströnd",
+      "query_2": "Skagaströnd harbour",
+      "label": "SKAGASTRÖND",
+      "lat": 65.826,
+      "lon": -20.32
+     }
+    },
+    {
+     "say": "The Skagi peninsula sticks out into the Arctic waters of the north coast, between two large bays.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 65.95,
+       "lon": -20.1,
+       "radius_km": 25,
+       "label": "SKAGI PENINSULA",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 65.85,
+      "lon": -20.0,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "The smaller bear, reported to be a young cub, was shot by police around midday.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagaströnd",
+       "lat": 65.826,
+       "lon": -20.32
+      }
+     ],
+     "view": {
+      "lat": 65.83,
+      "lon": -20.3,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "The search for the larger bear went on through the night, with drones, thermal cameras and a Coast Guard helicopter.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 65.92,
+       "lon": -20.3,
+       "radius_km": 18,
+       "label": "SEARCH AREA",
+       "color": "orange"
+      }
+     ],
+     "view": {
+      "lat": 65.9,
+      "lon": -20.3,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "In the early hours of December 21st, the helicopter found it near a farm north of the town, and it was shot.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 65.95,
+       "lon": -20.3,
+       "radius_km": 10,
+       "label": "SECOND BEAR FOUND",
+       "color": "red"
+      }
+     ],
+     "view": {
+      "lat": 65.9,
+      "lon": -20.3,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "Police said the two were probably a mother and her cub.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagaströnd",
+       "lat": 65.826,
+       "lon": -20.32
+      }
+     ],
+     "view": {
+      "lat": 65.9,
+      "lon": -20.3,
+      "span_deg": 10
+     },
+     "fx": []
+    },
+    {
+     "say": "A few hours later, police found no sign of more bears, and the stay-indoors order was lifted.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagaströnd",
+       "lat": 65.826,
+       "lon": -20.32
+      }
+     ],
+     "view": {
+      "lat": 65.9,
+      "lon": -20.3,
+      "span_deg": 10
+     },
+     "fx": []
+    },
+    {
+     "say": "The last polar bear before them had come ashore in September 2024, in the remote Westfjords.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Westfjords",
+       "lat": 65.9,
+       "lon": -22.6
+      }
+     ],
+     "view": {
+      "lat": 65.9,
+      "lon": -22.6,
+      "span_deg": 8
+     },
+     "fx": [],
+     "photo": {
+      "query": "Westfjords",
+      "query_2": "Westfjords Iceland",
+      "label": "WESTFJORDS",
+      "lat": 65.9,
+      "lon": -22.6
+     }
+    },
+    {
+     "say": "So every few years, the same question comes back: how do these bears get here?",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 65.0,
+      "lon": -19.0,
+      "span_deg": 14
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "An Island Without Bears",
+   "scenes": [
+    {
+     "say": "Iceland has no polar bear population of its own.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 65.0,
+      "lon": -19.0,
+      "span_deg": 14
+     },
+     "fx": []
+    },
+    {
+     "say": "Polar bears are marine mammals. They depend on sea ice, using it as a platform to hunt seals.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 75.0,
+       "lon": -15.0,
+       "radius_km": 500,
+       "label": "ARCTIC SEA ICE",
+       "color": "cyan"
+      }
+     ],
+     "view": {
+      "lat": 73.0,
+      "lon": -18.0,
+      "span_deg": 40
+     },
+     "fx": []
+    },
+    {
+     "say": "Iceland does not have sea ice all year round, and without it, a bear cannot hunt or survive here for long.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 65.0,
+      "lon": -19.0,
+      "span_deg": 14
+     },
+     "fx": []
+    },
+    {
+     "say": "The nearest bears live in East Greenland, on the other side of the Denmark Strait.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Greenland",
+       "flag": "gl"
+      },
+      {
+       "type": "zone",
+       "lat": 71.0,
+       "lon": -22.0,
+       "radius_km": 400,
+       "label": "EAST GREENLAND BEARS",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 69.0,
+      "lon": -26.0,
+      "span_deg": 34
+     },
+     "fx": []
+    },
+    {
+     "say": "At its narrowest, the strait between Greenland and Iceland is about 300 kilometres wide.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Denmark Strait",
+       "lat": 67.2,
+       "lon": -26.5
+      }
+     ],
+     "view": {
+      "lat": 67.0,
+      "lon": -26.0,
+      "span_deg": 22
+     },
+     "fx": [
+      {
+       "type": "line",
+       "from": [
+        67.9,
+        -31.0
+       ],
+       "to": [
+        66.4,
+        -23.2
+       ],
+       "color": "gold",
+       "label": "About 300 km"
+      }
+     ],
+     "stat": {
+      "value": "~300 km",
+      "unit": "Greenland to Iceland"
+     }
+    },
+    {
+     "say": "Iceland's experts say the bears that reach Iceland come from this East Greenland population.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 71.0,
+       "lon": -22.0,
+       "radius_km": 400,
+       "label": "EAST GREENLAND BEARS",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 68.0,
+      "lon": -23.0,
+      "span_deg": 30
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "from": [
+        70.5,
+        -22.5
+       ],
+       "to": [
+        66.2,
+        -20.2
+       ],
+       "color": "gold",
+       "mover": "dot",
+       "label": "From East Greenland"
+      }
+     ]
+    },
+    {
+     "say": "And they have been coming for a very long time.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 65.0,
+      "lon": -19.0,
+      "span_deg": 14
+     },
+     "fx": []
+    },
+    {
+     "say": "Since Iceland was settled, records describe just over 600 polar bears reaching the island.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 65.0,
+      "lon": -19.0,
+      "span_deg": 14
+     },
+     "fx": [],
+     "stat": {
+      "value": "600+",
+      "unit": "bears recorded in Iceland"
+     }
+    },
+    {
+     "say": "Since 1951, a bear has been seen in Iceland about once every two years, on average.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 65.0,
+      "lon": -19.0,
+      "span_deg": 14
+     },
+     "fx": [],
+     "stat": {
+      "value": "1 in 2",
+      "unit": "years with a bear, since 1951"
+     }
+    },
+    {
+     "say": "Most of them land on the north and northeast coasts, the side that faces the drifting ice.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 66.3,
+       "lon": -17.5,
+       "radius_km": 120,
+       "label": "NORTH COAST",
+       "color": "cyan"
+      }
+     ],
+     "view": {
+      "lat": 65.8,
+      "lon": -18.5,
+      "span_deg": 12
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "A Ride on the Ice",
+   "scenes": [
+    {
+     "say": "The key is a cold ocean current called the East Greenland Current.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Greenland",
+       "flag": "gl"
+      }
+     ],
+     "view": {
+      "lat": 70.0,
+      "lon": -22.0,
+      "span_deg": 50
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         80.0,
+         -5.0
+        ],
+        [
+         76.0,
+         -12.0
+        ],
+        [
+         72.0,
+         -18.0
+        ],
+        [
+         69.0,
+         -21.5
+        ],
+        [
+         67.3,
+         -26.0
+        ],
+        [
+         65.5,
+         -31.0
+        ],
+        [
+         63.0,
+         -38.0
+        ],
+        [
+         60.5,
+         -43.0
+        ]
+       ],
+       "color": "cyan",
+       "mover": "dot",
+       "label": "East Greenland Current"
+      }
+     ]
+    },
+    {
+     "say": "It flows south out of the Arctic Ocean, along the east coast of Greenland.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Fram Strait",
+       "lat": 79.0,
+       "lon": -3.0
+      }
+     ],
+     "view": {
+      "lat": 72.0,
+      "lon": -15.0,
+      "span_deg": 50
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         80.0,
+         -5.0
+        ],
+        [
+         76.0,
+         -12.0
+        ],
+        [
+         72.0,
+         -18.0
+        ],
+        [
+         69.0,
+         -21.5
+        ],
+        [
+         67.3,
+         -26.0
+        ],
+        [
+         65.5,
+         -31.0
+        ],
+        [
+         63.0,
+         -38.0
+        ],
+        [
+         60.5,
+         -43.0
+        ]
+       ],
+       "color": "cyan",
+       "mover": "dot",
+       "label": "East Greenland Current"
+      }
+     ]
+    },
+    {
+     "say": "On its way, it carries sea ice and icebergs south through the Denmark Strait.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Denmark Strait",
+       "lat": 67.2,
+       "lon": -26.5
+      }
+     ],
+     "view": {
+      "lat": 67.5,
+      "lon": -25.0,
+      "span_deg": 26
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         80.0,
+         -5.0
+        ],
+        [
+         76.0,
+         -12.0
+        ],
+        [
+         72.0,
+         -18.0
+        ],
+        [
+         69.0,
+         -21.5
+        ],
+        [
+         67.3,
+         -26.0
+        ],
+        [
+         65.5,
+         -31.0
+        ],
+        [
+         63.0,
+         -38.0
+        ],
+        [
+         60.5,
+         -43.0
+        ]
+       ],
+       "color": "cyan",
+       "mover": "dot",
+       "label": "East Greenland Current"
+      }
+     ]
+    },
+    {
+     "say": "Some of it is sea ice from the Arctic Ocean, and some are icebergs that broke off Greenland's glaciers.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Greenland",
+       "flag": "gl"
+      }
+     ],
+     "view": {
+      "lat": 70.0,
+      "lon": -25.0,
+      "span_deg": 40
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         80.0,
+         -5.0
+        ],
+        [
+         76.0,
+         -12.0
+        ],
+        [
+         72.0,
+         -18.0
+        ],
+        [
+         69.0,
+         -21.5
+        ],
+        [
+         67.3,
+         -26.0
+        ],
+        [
+         65.5,
+         -31.0
+        ],
+        [
+         63.0,
+         -38.0
+        ],
+        [
+         60.5,
+         -43.0
+        ]
+       ],
+       "color": "cyan",
+       "mover": "dot",
+       "label": "East Greenland Current"
+      }
+     ]
+    },
+    {
+     "say": "The current passes northwest of Iceland, and in late winter its ice can drift toward Iceland's coasts.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      },
+      {
+       "type": "point",
+       "name": "Denmark Strait",
+       "lat": 67.2,
+       "lon": -26.5
+      }
+     ],
+     "view": {
+      "lat": 66.5,
+      "lon": -22.0,
+      "span_deg": 22
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         69.5,
+         -21.0
+        ],
+        [
+         68.0,
+         -21.5
+        ],
+        [
+         66.9,
+         -21.0
+        ],
+        [
+         66.1,
+         -20.4
+        ]
+       ],
+       "color": "white",
+       "mover": "dot",
+       "label": "Drifting sea ice"
+      }
+     ],
+     "thumb": true,
+     "thumb_at": [
+      65.6,
+      -18.5
+     ]
+    },
+    {
+     "say": "Sometimes the ice reaches right into Icelandic fjords and bays.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Westfjords",
+       "lat": 65.9,
+       "lon": -22.6
+      }
+     ],
+     "view": {
+      "lat": 66.0,
+      "lon": -22.0,
+      "span_deg": 10
+     },
+     "fx": []
+    },
+    {
+     "say": "The ice usually arrives in late winter. This year's bears came earlier, in December.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagaströnd",
+       "lat": 65.826,
+       "lon": -20.32
+      }
+     ],
+     "view": {
+      "lat": 66.0,
+      "lon": -20.5,
+      "span_deg": 12
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         69.5,
+         -21.0
+        ],
+        [
+         68.0,
+         -21.5
+        ],
+        [
+         66.9,
+         -21.0
+        ],
+        [
+         66.1,
+         -20.4
+        ]
+       ],
+       "color": "white",
+       "mover": "dot",
+       "label": "Drifting sea ice"
+      }
+     ]
+    },
+    {
+     "say": "A bear living and hunting on that ice can be carried far away from Greenland.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Greenland",
+       "flag": "gl"
+      },
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 68.0,
+      "lon": -24.0,
+      "span_deg": 30
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         69.5,
+         -21.0
+        ],
+        [
+         68.0,
+         -21.5
+        ],
+        [
+         66.9,
+         -21.0
+        ],
+        [
+         66.1,
+         -20.4
+        ]
+       ],
+       "color": "white",
+       "mover": "dot",
+       "label": "Drifting sea ice"
+      }
+     ]
+    },
+    {
+     "say": "Bears usually arrive on drifting ice floes, or swim the last part when the ice runs out.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 66.3,
+      "lon": -20.0,
+      "span_deg": 12
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         69.5,
+         -21.0
+        ],
+        [
+         68.0,
+         -21.5
+        ],
+        [
+         66.9,
+         -21.0
+        ],
+        [
+         66.1,
+         -20.4
+        ]
+       ],
+       "color": "white",
+       "mover": "dot",
+       "label": "Drifting sea ice"
+      }
+     ]
+    },
+    {
+     "say": "They are strong swimmers. US Geological Survey trackers recorded polar bear swims lasting up to about ten days.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 66.8,
+       "lon": -24.0,
+       "radius_km": 120,
+       "label": "OPEN WATER",
+       "color": "cyan"
+      }
+     ],
+     "view": {
+      "lat": 66.8,
+      "lon": -23.0,
+      "span_deg": 14
+     },
+     "fx": [],
+     "stat": {
+      "value": "~10 days",
+      "unit": "longest tracked swims"
+     }
+    },
+    {
+     "say": "In the Great Frost Winter of 1917 to 1918, sea ice surrounded much of Iceland, and an unusually large number of bears came ashore.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 65.0,
+      "lon": -19.0,
+      "span_deg": 14
+     },
+     "fx": []
+    },
+    {
+     "say": "How this year's two bears reached Iceland, and how long they were at sea, is not known.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagaströnd",
+       "lat": 65.826,
+       "lon": -20.32
+      }
+     ],
+     "view": {
+      "lat": 66.0,
+      "lon": -20.5,
+      "span_deg": 12
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "What Iceland Does",
+   "scenes": [
+    {
+     "say": "Polar bears are listed as vulnerable on the IUCN Red List, mainly because of sea ice loss.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 75.0,
+       "lon": -15.0,
+       "radius_km": 500,
+       "label": "POLAR BEAR RANGE",
+       "color": "cyan"
+      }
+     ],
+     "view": {
+      "lat": 72.0,
+      "lon": -18.0,
+      "span_deg": 40
+     },
+     "fx": []
+    },
+    {
+     "say": "In June 2008, two polar bears came ashore in northern Iceland, just weeks apart.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagafjörður",
+       "lat": 65.8,
+       "lon": -19.6
+      }
+     ],
+     "view": {
+      "lat": 65.8,
+      "lon": -19.8,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "For the second one, a vet from Copenhagen Zoo was flown in to sedate it, but the team could not get close enough.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagafjörður",
+       "lat": 65.8,
+       "lon": -19.6
+      }
+     ],
+     "view": {
+      "lat": 65.8,
+      "lon": -19.8,
+      "span_deg": 9
+     },
+     "fx": [
+      {
+       "type": "line",
+       "from": [
+        55.68,
+        12.57
+       ],
+       "to": [
+        65.8,
+        -19.6
+       ],
+       "color": "white",
+       "mover": "plane",
+       "label": "Vet from Copenhagen"
+      }
+     ]
+    },
+    {
+     "say": "The bear started running, and police shot it.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagafjörður",
+       "lat": 65.8,
+       "lon": -19.6
+      }
+     ],
+     "view": {
+      "lat": 65.8,
+      "lon": -19.6,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "Afterwards, a government task force recommended that bears reaching Iceland should, as a rule, be killed.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 65.0,
+      "lon": -19.0,
+      "span_deg": 14
+     },
+     "fx": []
+    },
+    {
+     "say": "Its reasons were the danger to people and livestock, the high cost of rescue, and an East Greenland population that can absorb occasional losses.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      },
+      {
+       "type": "zone",
+       "lat": 71.0,
+       "lon": -22.0,
+       "radius_km": 400,
+       "label": "EAST GREENLAND BEARS",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 68.0,
+      "lon": -23.0,
+      "span_deg": 30
+     },
+     "fx": []
+    },
+    {
+     "say": "A rescue would mean sedating the bear and moving it to Greenland by ship or aircraft.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Greenland",
+       "flag": "gl"
+      },
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 68.0,
+      "lon": -24.0,
+      "span_deg": 30
+     },
+     "fx": [
+      {
+       "type": "line",
+       "from": [
+        65.9,
+        -20.3
+       ],
+       "to": [
+        70.5,
+        -22.0
+       ],
+       "color": "white",
+       "mover": "plane",
+       "label": "Return to Greenland"
+      }
+     ]
+    },
+    {
+     "say": "Since then, bears were also shot in 2010, in 2016, and in the Westfjords in 2024.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Westfjords",
+       "lat": 65.9,
+       "lon": -22.6
+      }
+     ],
+     "view": {
+      "lat": 65.9,
+      "lon": -22.6,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "The 2016 bear was killed immediately, and the decision drew criticism from abroad.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 65.0,
+      "lon": -19.0,
+      "span_deg": 14
+     },
+     "fx": []
+    },
+    {
+     "say": "In 2024, a bear searched through rubbish outside a summer house, while the woman inside locked herself upstairs.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Westfjords",
+       "lat": 65.9,
+       "lon": -22.6
+      }
+     ],
+     "view": {
+      "lat": 65.9,
+      "lon": -22.6,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "Each time the policy is debated, and some Icelanders argue that a mother with a cub should be spared.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Skagaströnd",
+       "lat": 65.826,
+       "lon": -20.32
+      }
+     ],
+     "view": {
+      "lat": 65.9,
+      "lon": -20.3,
+      "span_deg": 10
+     },
+     "fx": []
+    },
+    {
+     "say": "Scientists warn that shrinking Arctic ice drives more hungry bears onto land, but no one has linked this visit to it.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 75.0,
+       "lon": -15.0,
+       "radius_km": 500,
+       "label": "ARCTIC SEA ICE",
+       "color": "cyan"
+      }
+     ],
+     "view": {
+      "lat": 72.0,
+      "lon": -18.0,
+      "span_deg": 40
+     },
+     "fx": []
+    },
+    {
+     "say": "For now, a polar bear in Iceland remains a rare visitor, carried by the ice from Greenland.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Greenland",
+       "flag": "gl"
+      },
+      {
+       "type": "country",
+       "admin": "Iceland",
+       "flag": "is"
+      }
+     ],
+     "view": {
+      "lat": 68.0,
+      "lon": -24.0,
+      "span_deg": 30
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         80.0,
+         -5.0
+        ],
+        [
+         76.0,
+         -12.0
+        ],
+        [
+         72.0,
+         -18.0
+        ],
+        [
+         69.0,
+         -21.5
+        ],
+        [
+         67.3,
+         -26.0
+        ],
+        [
+         65.5,
+         -31.0
+        ],
+        [
+         63.0,
+         -38.0
+        ],
+        [
+         60.5,
+         -43.0
+        ]
+       ],
+       "color": "cyan",
+       "mover": "dot",
+       "label": "East Greenland Current"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "question": {
+  "say": "If a polar bear came ashore near your home, what should happen: a rescue back to Greenland, or Iceland's approach? Tell me in the comments.",
+  "show": [
+   {
+    "type": "point",
+    "name": "Skagaströnd",
+    "lat": 65.826,
+    "lon": -20.32
+   }
+  ],
+  "view": {
+   "lat": 65.9,
+   "lon": -20.3,
+   "span_deg": 10
+  },
+  "card": "Rescue or Iceland's way?"
+ }
+}

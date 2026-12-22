@@ -1,0 +1,2317 @@
+{
+ "date": "2027-01-02",
+ "topic": "Why Is Rovaniemi Santa's Hometown? The Arctic Circle Explained",
+ "title": "SANTA'S TOWN|ON A MOVING LINE",
+ "yt_title": "Why Is Rovaniemi Santa's Hometown? The Arctic Circle Explained",
+ "hook_line": "A Finnish city that burned in 1944, sits on a line that moves every year and gets about two hours of daylight in December became Santa's hometown. Here is how.",
+ "description": "Rovaniemi, the capital of Finnish Lapland, lies about 6 km south of the Arctic Circle. We explain what the Arctic Circle is and why it drifts north, what polar night and the midnight sun really look like in Rovaniemi, how the town was destroyed in the Lapland War and rebuilt on Alvar Aalto's reindeer-antler plan, and how Santa Claus Village became a Christmas brand with hundreds of thousands of visitors a year.",
+ "hook_chapter": "Santa's Strange Hometown",
+ "thumb": {
+  "words": "90%|BURNED"
+ },
+ "subscribe": "If you like the stories behind places on the map, subscribe. There's a new map story every week.",
+ "yt_hashtags": [
+  "#rovaniemi",
+  "#arcticcircle",
+  "#lapland",
+  "#santaclaus",
+  "#geography"
+ ],
+ "social": "Santa's hometown burned in 1944, gets about 2 hours of daylight in December and sits next to a line that moves north every year. Would you go?",
+ "social_tags": [
+  "#rovaniemi",
+  "#lapland",
+  "#arcticcircle",
+  "#santaclausvillage",
+  "#finland"
+ ],
+ "sources": [
+  {
+   "title": "Wikipedia - Arctic Circle (66°33′ N, drifts about 14.5 m a year, 41,000-year tilt cycle, countries crossed, Rovaniemi 6 km south)",
+   "url": "https://en.wikipedia.org/wiki/Arctic_Circle"
+  },
+  {
+   "title": "EBSCO Research Starters - Arctic Circle (about 66°33′ N, drifts north roughly 15 m a year, midnight sun and polar night)",
+   "url": "https://www.ebsco.com/research-starters/geography-and-cartography/arctic-circle"
+  },
+  {
+   "title": "The World (PRI) - In Iceland, a shifting sculpture for a changing Arctic (Grímsey, Orbis et Globus, ~14 m a year, leaves by 2047)",
+   "url": "https://theworld.org/stories/2018/10/15/orbis-shell"
+  },
+  {
+   "title": "Wikipedia - Grímsey (Arctic Circle leaves the island around 2047)",
+   "url": "https://en.wikipedia.org/wiki/Gr%C3%ADmsey"
+  },
+  {
+   "title": "Yle News - daylight in Rovaniemi on the shortest day (2 h 15 min), polar night in Utsjoki",
+   "url": "https://yle.fi/news/3-10569812"
+  },
+  {
+   "title": "Finavia - Polar night in Finnish Lapland (up to 52 days in Utsjoki and Nuorgam)",
+   "url": "https://www.finavia.fi/en/newsroom/2023/what-polar-night-experience-unique-darkness-finnish-lapland"
+  },
+  {
+   "title": "Visit Rovaniemi - Midnight Sun (about one month, early June to early July)",
+   "url": "https://visitrovaniemi.fi/love/midnight-sun"
+  },
+  {
+   "title": "Wikipedia - Rovaniemi (German destruction from October 1944, about 90%, Aalto's 1945 reindeer antler plan, population)",
+   "url": "https://en.wikipedia.org/wiki/Rovaniemi"
+  },
+  {
+   "title": "Wikipedia - Lapland War (Moscow Armistice of September 1944)",
+   "url": "https://en.wikipedia.org/wiki/Lapland_War"
+  },
+  {
+   "title": "Visit Alvar Aalto - Reindeer antler city plan (90% of buildings destroyed, 1945 plan, rivers and sports field)",
+   "url": "https://visit.alvaraalto.fi/en/destinations/reindeer-antler-city-plan/"
+  },
+  {
+   "title": "Visit Rovaniemi - Alvar Aalto architecture in Rovaniemi",
+   "url": "https://www.visitrovaniemi.fi/alvar-aalto-architecture-in-rovaniemi/"
+  },
+  {
+   "title": "Eye on the Arctic (RCI) - How Santa became Finnish (Markus Rautio, Korvatunturi, Eleanor Roosevelt 1950)",
+   "url": "https://www.rcinet.ca/eye-on-the-arctic/2019/12/25/christmas-special-how-santa-became-finnish-finland-rovaniemi-office-history/"
+  },
+  {
+   "title": "Santa Claus Village - Roosevelt Cottage (June 1950)",
+   "url": "https://santaclausvillage.info/info-and-tips/roosevelt-cottage/"
+  },
+  {
+   "title": "AP via ABC News - Tourists discover Finland's Santa Claus Village (600,000+ visitors, record 1.2 million overnight visitors in 2023)",
+   "url": "https://abcnews.go.com/Travel/wireStory/tourists-discover-finlands-santa-claus-village-locals-call-116710943"
+  },
+  {
+   "title": "Euronews - Holiday rentals in Santa Claus' hometown (600,000+ visitors, 1.2 million overnight visitors in 2023)",
+   "url": "https://www.euronews.com/travel/2024/12/12/no-room-at-the-inn-locals-say-holiday-rentals-are-overtaking-santa-claus-hometown"
+  }
+ ],
+ "hook": [
+  {
+   "say": "One Finnish city calls itself the official hometown of Santa Claus. And it sits right next to a line that moves every year.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Rovaniemi",
+     "lat": 66.5,
+     "lon": 25.73
+    }
+   ],
+   "view": {
+    "lat": 66.5,
+    "lon": 25.73,
+    "span_deg": 6
+   },
+   "fx": []
+  },
+  {
+   "say": "That line is the Arctic Circle. In December the sun barely rises here, and in June it does not set at all.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Rovaniemi",
+     "lat": 66.5,
+     "lon": 25.73
+    }
+   ],
+   "view": {
+    "lat": 66,
+    "lon": 22,
+    "span_deg": 40
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       66.56,
+       -30.0
+      ],
+      [
+       66.56,
+       -26.25
+      ],
+      [
+       66.56,
+       -22.5
+      ],
+      [
+       66.56,
+       -18.75
+      ],
+      [
+       66.56,
+       -15.0
+      ],
+      [
+       66.56,
+       -11.25
+      ],
+      [
+       66.56,
+       -7.5
+      ],
+      [
+       66.56,
+       -3.75
+      ],
+      [
+       66.56,
+       0.0
+      ],
+      [
+       66.56,
+       3.75
+      ],
+      [
+       66.56,
+       7.5
+      ],
+      [
+       66.56,
+       11.25
+      ],
+      [
+       66.56,
+       15.0
+      ],
+      [
+       66.56,
+       18.75
+      ],
+      [
+       66.56,
+       22.5
+      ],
+      [
+       66.56,
+       26.25
+      ],
+      [
+       66.56,
+       30.0
+      ],
+      [
+       66.56,
+       33.75
+      ],
+      [
+       66.56,
+       37.5
+      ],
+      [
+       66.56,
+       41.25
+      ],
+      [
+       66.56,
+       45.0
+      ],
+      [
+       66.56,
+       48.75
+      ],
+      [
+       66.56,
+       52.5
+      ],
+      [
+       66.56,
+       56.25
+      ],
+      [
+       66.56,
+       60.0
+      ]
+     ],
+     "color": "cyan",
+     "label": "ARCTIC CIRCLE"
+    }
+   ]
+  },
+  {
+   "say": "In 1944, about ninety percent of the town's buildings were destroyed. So how did this place become Santa's hometown?",
+   "show": [
+    {
+     "type": "point",
+     "name": "Rovaniemi",
+     "lat": 66.5,
+     "lon": 25.73
+    }
+   ],
+   "view": {
+    "lat": 66.5,
+    "lon": 25.73,
+    "span_deg": 3
+   },
+   "fx": [],
+   "stat": {
+    "value": "90%",
+    "unit": "of buildings destroyed, 1944"
+   },
+   "thumb": true
+  }
+ ],
+ "chapters": [
+  {
+   "title": "What Is the Arctic Circle?",
+   "scenes": [
+    {
+     "say": "Rovaniemi is the capital of Finnish Lapland. Its centre lies about six kilometres south of the Arctic Circle.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.52,
+      "lon": 25.78,
+      "span_deg": 1.2
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         24.5
+        ],
+        [
+         66.56,
+         25.0
+        ],
+        [
+         66.56,
+         25.5
+        ],
+        [
+         66.56,
+         26.0
+        ],
+        [
+         66.56,
+         26.5
+        ],
+        [
+         66.56,
+         27.0
+        ],
+        [
+         66.56,
+         27.5
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ],
+     "stat": {
+      "value": "6 km",
+      "unit": "south of the Arctic Circle"
+     }
+    },
+    {
+     "say": "The Arctic Circle is an imaginary line around the whole planet, at about 66.56 degrees north.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 55,
+      "lon": 10,
+      "span_deg": 300
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         -179.0
+        ],
+        [
+         66.56,
+         -171.54
+        ],
+        [
+         66.56,
+         -164.08
+        ],
+        [
+         66.56,
+         -156.62
+        ],
+        [
+         66.56,
+         -149.17
+        ],
+        [
+         66.56,
+         -141.71
+        ],
+        [
+         66.56,
+         -134.25
+        ],
+        [
+         66.56,
+         -126.79
+        ],
+        [
+         66.56,
+         -119.33
+        ],
+        [
+         66.56,
+         -111.88
+        ],
+        [
+         66.56,
+         -104.42
+        ],
+        [
+         66.56,
+         -96.96
+        ],
+        [
+         66.56,
+         -89.5
+        ],
+        [
+         66.56,
+         -82.04
+        ],
+        [
+         66.56,
+         -74.58
+        ],
+        [
+         66.56,
+         -67.12
+        ],
+        [
+         66.56,
+         -59.67
+        ],
+        [
+         66.56,
+         -52.21
+        ],
+        [
+         66.56,
+         -44.75
+        ],
+        [
+         66.56,
+         -37.29
+        ],
+        [
+         66.56,
+         -29.83
+        ],
+        [
+         66.56,
+         -22.38
+        ],
+        [
+         66.56,
+         -14.92
+        ],
+        [
+         66.56,
+         -7.46
+        ],
+        [
+         66.56,
+         0.0
+        ],
+        [
+         66.56,
+         7.46
+        ],
+        [
+         66.56,
+         14.92
+        ],
+        [
+         66.56,
+         22.38
+        ],
+        [
+         66.56,
+         29.83
+        ],
+        [
+         66.56,
+         37.29
+        ],
+        [
+         66.56,
+         44.75
+        ],
+        [
+         66.56,
+         52.21
+        ],
+        [
+         66.56,
+         59.67
+        ],
+        [
+         66.56,
+         67.12
+        ],
+        [
+         66.56,
+         74.58
+        ],
+        [
+         66.56,
+         82.04
+        ],
+        [
+         66.56,
+         89.5
+        ],
+        [
+         66.56,
+         96.96
+        ],
+        [
+         66.56,
+         104.42
+        ],
+        [
+         66.56,
+         111.88
+        ],
+        [
+         66.56,
+         119.33
+        ],
+        [
+         66.56,
+         126.79
+        ],
+        [
+         66.56,
+         134.25
+        ],
+        [
+         66.56,
+         141.71
+        ],
+        [
+         66.56,
+         149.17
+        ],
+        [
+         66.56,
+         156.62
+        ],
+        [
+         66.56,
+         164.08
+        ],
+        [
+         66.56,
+         171.54
+        ],
+        [
+         66.56,
+         179.0
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ],
+     "stat": {
+      "value": "66.56° N",
+      "unit": "latitude of the Arctic Circle"
+     }
+    },
+    {
+     "say": "North of this line, there is at least one day a year when the sun never sets, and one when it never rises.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66,
+      "lon": 22,
+      "span_deg": 40
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         -30.0
+        ],
+        [
+         66.56,
+         -26.25
+        ],
+        [
+         66.56,
+         -22.5
+        ],
+        [
+         66.56,
+         -18.75
+        ],
+        [
+         66.56,
+         -15.0
+        ],
+        [
+         66.56,
+         -11.25
+        ],
+        [
+         66.56,
+         -7.5
+        ],
+        [
+         66.56,
+         -3.75
+        ],
+        [
+         66.56,
+         0.0
+        ],
+        [
+         66.56,
+         3.75
+        ],
+        [
+         66.56,
+         7.5
+        ],
+        [
+         66.56,
+         11.25
+        ],
+        [
+         66.56,
+         15.0
+        ],
+        [
+         66.56,
+         18.75
+        ],
+        [
+         66.56,
+         22.5
+        ],
+        [
+         66.56,
+         26.25
+        ],
+        [
+         66.56,
+         30.0
+        ],
+        [
+         66.56,
+         33.75
+        ],
+        [
+         66.56,
+         37.5
+        ],
+        [
+         66.56,
+         41.25
+        ],
+        [
+         66.56,
+         45.0
+        ],
+        [
+         66.56,
+         48.75
+        ],
+        [
+         66.56,
+         52.5
+        ],
+        [
+         66.56,
+         56.25
+        ],
+        [
+         66.56,
+         60.0
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    },
+    {
+     "say": "The circle crosses Norway, Sweden, Finland, Russia, Alaska, Canada, Greenland and Iceland.",
+     "show": [
+      {
+       "type": "group",
+       "label": "ARCTIC CIRCLE COUNTRIES",
+       "countries": [
+        "Norway",
+        "Sweden",
+        "Finland",
+        "Russia",
+        "United States of America",
+        "Canada",
+        "Greenland",
+        "Iceland"
+       ]
+      }
+     ],
+     "view": {
+      "lat": 60,
+      "lon": 10,
+      "span_deg": 300
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         -179.0
+        ],
+        [
+         66.56,
+         -171.54
+        ],
+        [
+         66.56,
+         -164.08
+        ],
+        [
+         66.56,
+         -156.62
+        ],
+        [
+         66.56,
+         -149.17
+        ],
+        [
+         66.56,
+         -141.71
+        ],
+        [
+         66.56,
+         -134.25
+        ],
+        [
+         66.56,
+         -126.79
+        ],
+        [
+         66.56,
+         -119.33
+        ],
+        [
+         66.56,
+         -111.88
+        ],
+        [
+         66.56,
+         -104.42
+        ],
+        [
+         66.56,
+         -96.96
+        ],
+        [
+         66.56,
+         -89.5
+        ],
+        [
+         66.56,
+         -82.04
+        ],
+        [
+         66.56,
+         -74.58
+        ],
+        [
+         66.56,
+         -67.12
+        ],
+        [
+         66.56,
+         -59.67
+        ],
+        [
+         66.56,
+         -52.21
+        ],
+        [
+         66.56,
+         -44.75
+        ],
+        [
+         66.56,
+         -37.29
+        ],
+        [
+         66.56,
+         -29.83
+        ],
+        [
+         66.56,
+         -22.38
+        ],
+        [
+         66.56,
+         -14.92
+        ],
+        [
+         66.56,
+         -7.46
+        ],
+        [
+         66.56,
+         0.0
+        ],
+        [
+         66.56,
+         7.46
+        ],
+        [
+         66.56,
+         14.92
+        ],
+        [
+         66.56,
+         22.38
+        ],
+        [
+         66.56,
+         29.83
+        ],
+        [
+         66.56,
+         37.29
+        ],
+        [
+         66.56,
+         44.75
+        ],
+        [
+         66.56,
+         52.21
+        ],
+        [
+         66.56,
+         59.67
+        ],
+        [
+         66.56,
+         67.12
+        ],
+        [
+         66.56,
+         74.58
+        ],
+        [
+         66.56,
+         82.04
+        ],
+        [
+         66.56,
+         89.5
+        ],
+        [
+         66.56,
+         96.96
+        ],
+        [
+         66.56,
+         104.42
+        ],
+        [
+         66.56,
+         111.88
+        ],
+        [
+         66.56,
+         119.33
+        ],
+        [
+         66.56,
+         126.79
+        ],
+        [
+         66.56,
+         134.25
+        ],
+        [
+         66.56,
+         141.71
+        ],
+        [
+         66.56,
+         149.17
+        ],
+        [
+         66.56,
+         156.62
+        ],
+        [
+         66.56,
+         164.08
+        ],
+        [
+         66.56,
+         171.54
+        ],
+        [
+         66.56,
+         179.0
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    },
+    {
+     "say": "Why exactly there? Earth's axis is tilted by about 23.4 degrees, so the circle sits that far from the North Pole.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66,
+      "lon": 22,
+      "span_deg": 40
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         -30.0
+        ],
+        [
+         66.56,
+         -26.25
+        ],
+        [
+         66.56,
+         -22.5
+        ],
+        [
+         66.56,
+         -18.75
+        ],
+        [
+         66.56,
+         -15.0
+        ],
+        [
+         66.56,
+         -11.25
+        ],
+        [
+         66.56,
+         -7.5
+        ],
+        [
+         66.56,
+         -3.75
+        ],
+        [
+         66.56,
+         0.0
+        ],
+        [
+         66.56,
+         3.75
+        ],
+        [
+         66.56,
+         7.5
+        ],
+        [
+         66.56,
+         11.25
+        ],
+        [
+         66.56,
+         15.0
+        ],
+        [
+         66.56,
+         18.75
+        ],
+        [
+         66.56,
+         22.5
+        ],
+        [
+         66.56,
+         26.25
+        ],
+        [
+         66.56,
+         30.0
+        ],
+        [
+         66.56,
+         33.75
+        ],
+        [
+         66.56,
+         37.5
+        ],
+        [
+         66.56,
+         41.25
+        ],
+        [
+         66.56,
+         45.0
+        ],
+        [
+         66.56,
+         48.75
+        ],
+        [
+         66.56,
+         52.5
+        ],
+        [
+         66.56,
+         56.25
+        ],
+        [
+         66.56,
+         60.0
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    },
+    {
+     "say": "But the tilt is not fixed. It slowly rocks back and forth over a cycle of roughly forty thousand years.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66,
+      "lon": 22,
+      "span_deg": 40
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         -30.0
+        ],
+        [
+         66.56,
+         -26.25
+        ],
+        [
+         66.56,
+         -22.5
+        ],
+        [
+         66.56,
+         -18.75
+        ],
+        [
+         66.56,
+         -15.0
+        ],
+        [
+         66.56,
+         -11.25
+        ],
+        [
+         66.56,
+         -7.5
+        ],
+        [
+         66.56,
+         -3.75
+        ],
+        [
+         66.56,
+         0.0
+        ],
+        [
+         66.56,
+         3.75
+        ],
+        [
+         66.56,
+         7.5
+        ],
+        [
+         66.56,
+         11.25
+        ],
+        [
+         66.56,
+         15.0
+        ],
+        [
+         66.56,
+         18.75
+        ],
+        [
+         66.56,
+         22.5
+        ],
+        [
+         66.56,
+         26.25
+        ],
+        [
+         66.56,
+         30.0
+        ],
+        [
+         66.56,
+         33.75
+        ],
+        [
+         66.56,
+         37.5
+        ],
+        [
+         66.56,
+         41.25
+        ],
+        [
+         66.56,
+         45.0
+        ],
+        [
+         66.56,
+         48.75
+        ],
+        [
+         66.56,
+         52.5
+        ],
+        [
+         66.56,
+         56.25
+        ],
+        [
+         66.56,
+         60.0
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    },
+    {
+     "say": "Right now, that makes the Arctic Circle drift north by about fourteen to fifteen metres every year.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.52,
+      "lon": 25.78,
+      "span_deg": 1.2
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         24.5
+        ],
+        [
+         66.56,
+         25.0
+        ],
+        [
+         66.56,
+         25.5
+        ],
+        [
+         66.56,
+         26.0
+        ],
+        [
+         66.56,
+         26.5
+        ],
+        [
+         66.56,
+         27.0
+        ],
+        [
+         66.56,
+         27.5
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ],
+     "stat": {
+      "value": "~15 m",
+      "unit": "northward drift per year"
+     }
+    },
+    {
+     "say": "On Iceland's tiny island of Grímsey, the line is expected to leave the island completely around 2047.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Grímsey",
+       "lat": 66.54,
+       "lon": -18.0
+      }
+     ],
+     "view": {
+      "lat": 66.54,
+      "lon": -18.0,
+      "span_deg": 1.2
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         -18.3
+        ],
+        [
+         66.56,
+         -18.15
+        ],
+        [
+         66.56,
+         -18.0
+        ],
+        [
+         66.56,
+         -17.85
+        ],
+        [
+         66.56,
+         -17.7
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ],
+     "photo": {
+      "query": "Grímsey",
+      "label": "GRÍMSEY, ICELAND",
+      "lat": 66.54,
+      "lon": -18.0
+     }
+    },
+    {
+     "say": "The islanders placed a giant stone ball on the line, and they move it whenever the circle moves.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Grímsey",
+       "lat": 66.54,
+       "lon": -18.0
+      }
+     ],
+     "view": {
+      "lat": 66.54,
+      "lon": -18.0,
+      "span_deg": 1.2
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         -18.3
+        ],
+        [
+         66.56,
+         -18.15
+        ],
+        [
+         66.56,
+         -18.0
+        ],
+        [
+         66.56,
+         -17.85
+        ],
+        [
+         66.56,
+         -17.7
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Hours of Daylight",
+   "scenes": [
+    {
+     "say": "Back in Rovaniemi, the shortest day of the year has only about two hours and fifteen minutes of daylight.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.52,
+      "lon": 25.78,
+      "span_deg": 1.2
+     },
+     "fx": [],
+     "stat": {
+      "value": "2 h 15 min",
+      "unit": "daylight on the shortest day"
+     }
+    },
+    {
+     "say": "The town lies just south of the circle, so on that day the sun still peeks over the horizon, briefly.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.52,
+      "lon": 25.78,
+      "span_deg": 1.2
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         24.5
+        ],
+        [
+         66.56,
+         25.0
+        ],
+        [
+         66.56,
+         25.5
+        ],
+        [
+         66.56,
+         26.0
+        ],
+        [
+         66.56,
+         26.5
+        ],
+        [
+         66.56,
+         27.0
+        ],
+        [
+         66.56,
+         27.5
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    },
+    {
+     "say": "Further north, in Utsjoki, the sun stays below the horizon for weeks. This is the polar night.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Utsjoki",
+       "lat": 69.91,
+       "lon": 27.03
+      }
+     ],
+     "view": {
+      "lat": 69.91,
+      "lon": 27.03,
+      "span_deg": 2.5
+     },
+     "fx": []
+    },
+    {
+     "say": "In Utsjoki and Nuorgam, the polar night can last up to fifty-two days.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Utsjoki",
+       "lat": 69.91,
+       "lon": 27.03
+      }
+     ],
+     "view": {
+      "lat": 69.91,
+      "lon": 27.03,
+      "span_deg": 2.5
+     },
+     "fx": [],
+     "stat": {
+      "value": "52 days",
+      "unit": "of polar night in Utsjoki"
+     }
+    },
+    {
+     "say": "It is not pitch black. Around noon there is a blue twilight, and the snow reflects what little light there is.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 67.9,
+       "lon": 26.0,
+       "radius_km": 260,
+       "label": "FINNISH LAPLAND",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 67.9,
+      "lon": 26,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "In summer, everything flips. Around the June solstice, the sun stays above the horizon all night.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66,
+      "lon": 22,
+      "span_deg": 40
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         -30.0
+        ],
+        [
+         66.56,
+         -26.25
+        ],
+        [
+         66.56,
+         -22.5
+        ],
+        [
+         66.56,
+         -18.75
+        ],
+        [
+         66.56,
+         -15.0
+        ],
+        [
+         66.56,
+         -11.25
+        ],
+        [
+         66.56,
+         -7.5
+        ],
+        [
+         66.56,
+         -3.75
+        ],
+        [
+         66.56,
+         0.0
+        ],
+        [
+         66.56,
+         3.75
+        ],
+        [
+         66.56,
+         7.5
+        ],
+        [
+         66.56,
+         11.25
+        ],
+        [
+         66.56,
+         15.0
+        ],
+        [
+         66.56,
+         18.75
+        ],
+        [
+         66.56,
+         22.5
+        ],
+        [
+         66.56,
+         26.25
+        ],
+        [
+         66.56,
+         30.0
+        ],
+        [
+         66.56,
+         33.75
+        ],
+        [
+         66.56,
+         37.5
+        ],
+        [
+         66.56,
+         41.25
+        ],
+        [
+         66.56,
+         45.0
+        ],
+        [
+         66.56,
+         48.75
+        ],
+        [
+         66.56,
+         52.5
+        ],
+        [
+         66.56,
+         56.25
+        ],
+        [
+         66.56,
+         60.0
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    },
+    {
+     "say": "In Rovaniemi, this midnight sun lasts about a month, from early June to early July.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.52,
+      "lon": 25.78,
+      "span_deg": 1.2
+     },
+     "fx": [],
+     "stat": {
+      "value": "~1 month",
+      "unit": "of midnight sun"
+     }
+    },
+    {
+     "say": "Endless winter darkness and endless summer light: that contrast is a big part of the Arctic Circle's pull on visitors.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Santa Claus Village",
+       "lat": 66.5436,
+       "lon": 25.8472
+      }
+     ],
+     "view": {
+      "lat": 66.52,
+      "lon": 25.78,
+      "span_deg": 1.2
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         24.5
+        ],
+        [
+         66.56,
+         25.0
+        ],
+        [
+         66.56,
+         25.5
+        ],
+        [
+         66.56,
+         26.0
+        ],
+        [
+         66.56,
+         26.5
+        ],
+        [
+         66.56,
+         27.0
+        ],
+        [
+         66.56,
+         27.5
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Town That Burned",
+   "scenes": [
+    {
+     "say": "Rovaniemi's story took a dark turn in the Second World War.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.5,
+      "lon": 25.73,
+      "span_deg": 6
+     },
+     "fx": []
+    },
+    {
+     "say": "In September 1944, Finland signed an armistice with the Soviet Union. It now had to expel the German troops in Lapland.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Finland",
+       "flag": "fi"
+      },
+      {
+       "type": "zone",
+       "lat": 67.9,
+       "lon": 26.0,
+       "radius_km": 260,
+       "label": "FINNISH LAPLAND",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 65,
+      "lon": 26,
+      "span_deg": 18
+     },
+     "fx": []
+    },
+    {
+     "say": "This was the Lapland War. As German forces retreated north, they burned much of Lapland behind them.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 67.9,
+       "lon": 26.0,
+       "radius_km": 260,
+       "label": "FINNISH LAPLAND",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 67.9,
+      "lon": 26,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "The destruction of Rovaniemi began in October 1944. About ninety percent of the town was destroyed.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.5,
+      "lon": 25.73,
+      "span_deg": 1.2
+     },
+     "fx": []
+    },
+    {
+     "say": "After the war, the capital of Lapland had to be rebuilt almost from nothing.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.5,
+      "lon": 25.73,
+      "span_deg": 1.2
+     },
+     "fx": [],
+     "photo": {
+      "query": "Rovaniemi",
+      "query_2": "Rovaniemi aerial",
+      "label": "ROVANIEMI",
+      "lat": 66.5,
+      "lon": 25.73
+     }
+    },
+    {
+     "say": "In 1945, the Finnish architect Alvar Aalto drew a new town plan for Rovaniemi.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Aalto Centre",
+       "lat": 66.4969,
+       "lon": 25.723
+      }
+     ],
+     "view": {
+      "lat": 66.4969,
+      "lon": 25.723,
+      "span_deg": 1
+     },
+     "fx": [],
+     "photo": {
+      "query": "Aalto Centre, Rovaniemi",
+      "query_2": "Rovaniemi Library",
+      "label": "AALTO CENTRE",
+      "lat": 66.4969,
+      "lon": 25.723
+     }
+    },
+    {
+     "say": "Seen from above, its main roads and green strips form the head and antlers of a reindeer.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.5,
+      "lon": 25.72,
+      "span_deg": 1
+     },
+     "fx": []
+    },
+    {
+     "say": "The Kemijoki and Ounasjoki rivers frame the head, and the central sports field is the reindeer's eye.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Kemijoki and Ounasjoki",
+       "lat": 66.493,
+       "lon": 25.7
+      },
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.5,
+      "lon": 25.72,
+      "span_deg": 1
+     },
+     "fx": []
+    },
+    {
+     "say": "Aalto also designed the town's cultural centre: the library, Lappia Hall and the town hall.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Aalto Centre",
+       "lat": 66.4969,
+       "lon": 25.723
+      }
+     ],
+     "view": {
+      "lat": 66.4969,
+      "lon": 25.723,
+      "span_deg": 1
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "How Santa Moved In",
+   "scenes": [
+    {
+     "say": "So where does Santa come in? In Finland, his story started on the radio.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Finland",
+       "flag": "fi"
+      }
+     ],
+     "view": {
+      "lat": 64.5,
+      "lon": 26,
+      "span_deg": 16
+     },
+     "fx": []
+    },
+    {
+     "say": "In the late 1920s, radio host Markus Rautio told children that Santa lives on Korvatunturi, a fell in Lapland.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Korvatunturi",
+       "lat": 68.07,
+       "lon": 29.32
+      }
+     ],
+     "view": {
+      "lat": 68.07,
+      "lon": 29.32,
+      "span_deg": 2.5
+     },
+     "fx": [],
+     "photo": {
+      "query": "Korvatunturi",
+      "label": "KORVATUNTURI",
+      "lat": 68.07,
+      "lon": 29.32
+     }
+    },
+    {
+     "say": "The name means Ear Fell. From there, the story goes, Santa can hear whether children are naughty or nice.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Korvatunturi",
+       "lat": 68.07,
+       "lon": 29.32
+      }
+     ],
+     "view": {
+      "lat": 68.07,
+      "lon": 29.32,
+      "span_deg": 2.5
+     },
+     "fx": []
+    },
+    {
+     "say": "But Korvatunturi lies right on the border with Russia, in a remote fell area that few people can reach.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Korvatunturi",
+       "lat": 68.07,
+       "lon": 29.32
+      },
+      {
+       "type": "country",
+       "admin": "Russia",
+       "flag": "ru"
+      }
+     ],
+     "view": {
+      "lat": 68,
+      "lon": 29,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "Rovaniemi, the capital of Lapland, was much easier to reach.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Korvatunturi",
+       "lat": 68.07,
+       "lon": 29.32
+      },
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 67.3,
+      "lon": 27.5,
+      "span_deg": 7
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "from": [
+        68.07,
+        29.32
+       ],
+       "to": [
+        66.5,
+        25.73
+       ],
+       "color": "gold",
+       "mover": "dot"
+      }
+     ]
+    },
+    {
+     "say": "In June 1950, Eleanor Roosevelt visited the town that was still rebuilding. A small cabin was put up for her near the Arctic Circle.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Santa Claus Village",
+       "lat": 66.5436,
+       "lon": 25.8472
+      }
+     ],
+     "view": {
+      "lat": 66.52,
+      "lon": 25.78,
+      "span_deg": 1.2
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         24.5
+        ],
+        [
+         66.56,
+         25.0
+        ],
+        [
+         66.56,
+         25.5
+        ],
+        [
+         66.56,
+         26.0
+        ],
+        [
+         66.56,
+         26.5
+        ],
+        [
+         66.56,
+         27.0
+        ],
+        [
+         66.56,
+         27.5
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    },
+    {
+     "say": "That cabin still stands today, in Santa Claus Village, next to Santa's post office.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Santa Claus Village",
+       "lat": 66.5436,
+       "lon": 25.8472
+      }
+     ],
+     "view": {
+      "lat": 66.5436,
+      "lon": 25.8472,
+      "span_deg": 1
+     },
+     "fx": [],
+     "photo": {
+      "query": "Santa Claus Village",
+      "label": "SANTA CLAUS VILLAGE",
+      "lat": 66.5436,
+      "lon": 25.8472
+     }
+    },
+    {
+     "say": "The Arctic Circle line itself is marked in the village's central square, so visitors can step across it.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Santa Claus Village",
+       "lat": 66.5436,
+       "lon": 25.8472
+      }
+     ],
+     "view": {
+      "lat": 66.5436,
+      "lon": 25.8472,
+      "span_deg": 1
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         24.5
+        ],
+        [
+         66.56,
+         25.0
+        ],
+        [
+         66.56,
+         25.5
+        ],
+        [
+         66.56,
+         26.0
+        ],
+        [
+         66.56,
+         26.5
+        ],
+        [
+         66.56,
+         27.0
+        ],
+        [
+         66.56,
+         27.5
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A Christmas Brand",
+   "scenes": [
+    {
+     "say": "Today, Rovaniemi markets itself as the Official Hometown of Santa Claus.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.5,
+      "lon": 25.73,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "More than six hundred thousand people visit Santa Claus Village every year.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Santa Claus Village",
+       "lat": 66.5436,
+       "lon": 25.8472
+      }
+     ],
+     "view": {
+      "lat": 66.5436,
+      "lon": 25.8472,
+      "span_deg": 1.5
+     },
+     "fx": [],
+     "stat": {
+      "value": "600,000+",
+      "unit": "visitors to the village a year"
+     }
+    },
+    {
+     "say": "In 2023, Rovaniemi counted a record 1.2 million overnight visitors.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.5,
+      "lon": 25.73,
+      "span_deg": 3
+     },
+     "fx": [],
+     "stat": {
+      "value": "1.2 million",
+      "unit": "overnight visitors, 2023"
+     }
+    },
+    {
+     "say": "That is a lot for a city of only about sixty-six thousand people.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66.5,
+      "lon": 25.73,
+      "span_deg": 3
+     },
+     "fx": [],
+     "stat": {
+      "value": "~66,000",
+      "unit": "people live in Rovaniemi"
+     }
+    },
+    {
+     "say": "Some locals now say the crowds have grown too big, and call for rules to manage them.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Santa Claus Village",
+       "lat": 66.5436,
+       "lon": 25.8472
+      }
+     ],
+     "view": {
+      "lat": 66.5436,
+      "lon": 25.8472,
+      "span_deg": 1.5
+     },
+     "fx": []
+    },
+    {
+     "say": "A burned town, a moving line and months of light and darkness turned Rovaniemi into a Christmas destination known around the world.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rovaniemi",
+       "lat": 66.5,
+       "lon": 25.73
+      }
+     ],
+     "view": {
+      "lat": 66,
+      "lon": 22,
+      "span_deg": 40
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         66.56,
+         -30.0
+        ],
+        [
+         66.56,
+         -26.25
+        ],
+        [
+         66.56,
+         -22.5
+        ],
+        [
+         66.56,
+         -18.75
+        ],
+        [
+         66.56,
+         -15.0
+        ],
+        [
+         66.56,
+         -11.25
+        ],
+        [
+         66.56,
+         -7.5
+        ],
+        [
+         66.56,
+         -3.75
+        ],
+        [
+         66.56,
+         0.0
+        ],
+        [
+         66.56,
+         3.75
+        ],
+        [
+         66.56,
+         7.5
+        ],
+        [
+         66.56,
+         11.25
+        ],
+        [
+         66.56,
+         15.0
+        ],
+        [
+         66.56,
+         18.75
+        ],
+        [
+         66.56,
+         22.5
+        ],
+        [
+         66.56,
+         26.25
+        ],
+        [
+         66.56,
+         30.0
+        ],
+        [
+         66.56,
+         33.75
+        ],
+        [
+         66.56,
+         37.5
+        ],
+        [
+         66.56,
+         41.25
+        ],
+        [
+         66.56,
+         45.0
+        ],
+        [
+         66.56,
+         48.75
+        ],
+        [
+         66.56,
+         52.5
+        ],
+        [
+         66.56,
+         56.25
+        ],
+        [
+         66.56,
+         60.0
+        ]
+       ],
+       "color": "cyan",
+       "label": "ARCTIC CIRCLE"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "question": {
+  "say": "Would you visit Rovaniemi in the polar night of December or under the midnight sun of June? Tell me in the comments.",
+  "show": [
+   {
+    "type": "point",
+    "name": "Rovaniemi",
+    "lat": 66.5,
+    "lon": 25.73
+   }
+  ],
+  "view": {
+   "lat": 66.5,
+   "lon": 25.73,
+   "span_deg": 6
+  },
+  "card": "Polar night or midnight sun?"
+ }
+}

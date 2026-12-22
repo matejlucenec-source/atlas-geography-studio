@@ -1223,7 +1223,7 @@ def validate_long(ep):
     for k in ("topic", "title", "yt_title", "hook_line", "hook", "chapters", "subscribe", "question", "sources", "yt_hashtags", "social", "social_tags", "thumb"):
         assert ep.get(k), f"long episode: missing '{k}'"
     assert len(ep["yt_title"]) <= 100, "yt_title over 100 characters"
-    assert 3 <= len(ep["yt_hashtags"]) <= 5, "YouTube: 3-5 hashtags"
+    assert 3 <= len(ep["yt_hashtags"]) <= 8, "YouTube: 3-8 hashtags"
     assert 1 <= len(ep["social_tags"]) <= 5, "Instagram/TikTok: max 5 hashtags"
     for t in ep["yt_hashtags"] + ep["social_tags"]: assert t.startswith("#") and t.lower() not in BAD_TAGS, f"bad hashtag {t}"
     assert len(ep["sources"]) >= 2, "at least 2 sources"

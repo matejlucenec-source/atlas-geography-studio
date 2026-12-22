@@ -1,0 +1,2018 @@
+{
+ "date": "2026-12-27",
+ "topic": "Why Does Turkey Have So Many Earthquakes?",
+ "title": "WHY TURKEY|KEEPS SHAKING",
+ "yt_title": "Why Does Turkey Have So Many Earthquakes?",
+ "hook_line": "Two strong earthquakes hit eastern Turkey in less than two days. The reason lies deep under the whole country.",
+ "description": "In December 2026, a magnitude 5.7 and a magnitude 5.4 earthquake shook Van province in eastern Turkey. They are part of a much bigger story: most of Turkey sits on the small Anatolian plate, squeezed between the Arabian and Eurasian plates and pushed west. Follow the North and East Anatolian faults on the map, see where the 1999 İzmit and 2023 Kahramanmaraş earthquakes struck, and find out what scientists say about the fault under the Sea of Marmara, right next to Istanbul.",
+ "hook_chapter": "Two Quakes in Two Days",
+ "thumb": {
+  "words": "LOCKED|SINCE 1766"
+ },
+ "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
+ "yt_hashtags": [
+  "#turkey",
+  "#earthquake",
+  "#istanbul",
+  "#platetectonics",
+  "#geography"
+ ],
+ "social": "Two strong quakes in two days in eastern Turkey. Here is why the whole country keeps shaking, and why scientists watch the fault next to Istanbul.",
+ "social_tags": [
+  "#turkey",
+  "#earthquake",
+  "#istanbul",
+  "#geography",
+  "#maps"
+ ],
+ "sources": [
+  {
+   "title": "Hürriyet Daily News – Magnitude 5.7 earthquake injures 5 in eastern Türkiye (AFAD data, 20 Dec 2026)",
+   "url": "https://www.hurriyetdailynews.com/magnitude-5-7-earthquake-injures-5-in-eastern-turkiye-230768"
+  },
+  {
+   "title": "Hürriyet Daily News – Magnitude 5.4 quake hits Van a day after stronger tremor (AFAD data, 21 Dec 2026)",
+   "url": "https://www.hurriyetdailynews.com/magnitude-5-4-quake-hits-van-a-day-after-stronger-tremor-230852"
+  },
+  {
+   "title": "Turkish Minute – Another earthquake strikes eastern Turkey after hundreds given emergency shelter (21 Dec 2026)",
+   "url": "https://www.turkishminute.com/2026/12/21/another-earthquake-strikes-eastern-turkey-after-hundreds-given-emergency-shelter/"
+  },
+  {
+   "title": "USGS – Frequently Asked Questions about the 2023 Earthquakes in Türkiye",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/science/frequently-asked-questions-about-2023-earthquakes-turkiye"
+  },
+  {
+   "title": "Geological Society of London – North Anatolian Fault",
+   "url": "https://www.geolsoc.org.uk/Policy-and-Media/Outreach/Plate-Tectonic-Stories/Great-Glen-Fault/North-Anatolian-Fault"
+  },
+  {
+   "title": "National Geographic – Anatolian Fault",
+   "url": "https://www.nationalgeographic.com/science/article/anatolian-fault"
+  },
+  {
+   "title": "McClusky et al. 2000, Journal of Geophysical Research – GPS constraints on plate kinematics in the eastern Mediterranean",
+   "url": "https://ui.adsabs.harvard.edu/abs/2000JGR...105.5695M/abstract"
+  },
+  {
+   "title": "USGS Circular 1193 – Implications for earthquake risk reduction from the Kocaeli, Turkey, earthquake of August 17, 1999",
+   "url": "https://pubs.usgs.gov/publication/cir1193"
+  },
+  {
+   "title": "PreventionWeb – Türkiye: Izmit earthquake 1999",
+   "url": "https://www.preventionweb.net/collections/turkiye-izmit-earthquake-1999"
+  },
+  {
+   "title": "Duvar English – Turkish authorities update death toll of Feb. 6 earthquakes to 53,537",
+   "url": "https://www.duvarenglish.com/turkish-authorities-update-death-toll-of-feb-6-earthquakes-to-53500-news-63755"
+  },
+  {
+   "title": "Daily Sabah – Türkiye remembers 53,537 lives lost in Feb. 6 quake",
+   "url": "https://www.dailysabah.com/turkiye/turkiye-remembers-53537-lives-lost-in-feb-6-quakeminister/news"
+  },
+  {
+   "title": "NPR – Here's what we know about what caused the Turkey earthquake (2023)",
+   "url": "https://www.npr.org/2023/02/07/1154913148/turkey-earthquake-fault-lines-syria"
+  },
+  {
+   "title": "Live Science – Turkey earthquake explained (Arabian plate moving into Eurasia)",
+   "url": "https://www.livescience.com/16688-turkey-earthquake-explained.html"
+  },
+  {
+   "title": "EERI – The Mw 7.1 Erciş-Van, Turkey earthquake of October 23, 2011",
+   "url": "https://learningfromearthquakes.org/resources/the-mw-7-1-erci-van-turkey-earthquake-of-october-23-2011/"
+  },
+  {
+   "title": "GFZ Potsdam – Earthquakes along the Marmara fault zone migrate eastward toward Istanbul (Science, 2025)",
+   "url": "https://www.gfz.de/en/press/news/details/erdbeben-und-seismische-energieausbreitung-entlang-der-marmara-stoerungszone-wandern-ostwaerts-richtung-istanbul"
+  },
+  {
+   "title": "MIT News – Seismic gap may be filling up near Istanbul",
+   "url": "https://news.mit.edu/2014/seismic-gap-earthquake-istanbul-0911"
+  },
+  {
+   "title": "Al Jazeera – Magnitude 6.2 earthquake jolts Türkiye's Istanbul (23 Apr 2025)",
+   "url": "https://www.aljazeera.com/news/2025/4/23/powerful-6-2-magnitude-earthquake-shakes-turkiyes-istanbul"
+  },
+  {
+   "title": "Hürriyet Daily News – Istanbul's population surpasses that of 131 countries (TÜİK data)",
+   "url": "https://www.hurriyetdailynews.com/istanbuls-population-surpasses-that-of-131-countries-205571"
+  }
+ ],
+ "hook": [
+  {
+   "say": "This week, two strong earthquakes shook the same corner of eastern Turkey, less than two days apart.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Muradiye",
+     "lat": 39.0,
+     "lon": 43.76
+    }
+   ],
+   "view": {
+    "lat": 39.0,
+    "lon": 43.6,
+    "span_deg": 12
+   },
+   "fx": []
+  },
+  {
+   "say": "A magnitude 5.7 struck near Lake Van just after midnight on December 20th, and a 5.4 followed the next afternoon.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Muradiye",
+     "lat": 39.0,
+     "lon": 43.76
+    }
+   ],
+   "view": {
+    "lat": 39.0,
+    "lon": 43.6,
+    "span_deg": 12
+   },
+   "fx": [],
+   "stat": {
+    "value": "5.7",
+    "unit": "magnitude, Van, 20 Dec 2026"
+   }
+  },
+  {
+   "say": "But these quakes are part of a much bigger story. Turkey sits on a piece of crust that is being squeezed.",
+   "show": [
+    {
+     "type": "country",
+     "admin": "Turkey",
+     "flag": "tr"
+    }
+   ],
+   "view": {
+    "lat": 39.0,
+    "lon": 35.5,
+    "span_deg": 26
+   },
+   "fx": []
+  }
+ ],
+ "chapters": [
+  {
+   "title": "A Country on the Move",
+   "scenes": [
+    {
+     "say": "Most of Turkey sits on a small piece of Earth's crust called the Anatolian plate.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 39.0,
+       "lon": 33.5,
+       "radius_km": 450,
+       "label": "ANATOLIAN PLATE",
+       "color": "cyan"
+      }
+     ],
+     "view": {
+      "lat": 39.0,
+      "lon": 34.0,
+      "span_deg": 26
+     },
+     "fx": []
+    },
+    {
+     "say": "To the south lies the Arabian plate, which collides with the much larger Eurasian plate to the north.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 29.0,
+       "lon": 44.0,
+       "radius_km": 450,
+       "label": "ARABIAN PLATE",
+       "color": "orange"
+      },
+      {
+       "type": "zone",
+       "lat": 44.5,
+       "lon": 36.0,
+       "radius_km": 400,
+       "label": "EURASIAN PLATE",
+       "color": "gold"
+      }
+     ],
+     "view": {
+      "lat": 37.0,
+      "lon": 38.0,
+      "span_deg": 34
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "from": [
+        31.0,
+        44.0
+       ],
+       "to": [
+        36.8,
+        41.6
+       ],
+       "color": "orange",
+       "label": "Arabia pushes north"
+      }
+     ]
+    },
+    {
+     "say": "GPS measurements show Arabia pushing into Eurasia by about two centimetres every year.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 29.0,
+       "lon": 44.0,
+       "radius_km": 450,
+       "label": "ARABIAN PLATE",
+       "color": "orange"
+      }
+     ],
+     "view": {
+      "lat": 33.0,
+      "lon": 42.0,
+      "span_deg": 26
+     },
+     "fx": [],
+     "stat": {
+      "value": "~2 cm",
+      "unit": "per year, Arabia into Eurasia"
+     }
+    },
+    {
+     "say": "Caught in this collision, Anatolia is pushed out sideways, toward the west and the Aegean Sea.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 39.0,
+       "lon": 33.5,
+       "radius_km": 450,
+       "label": "ANATOLIAN PLATE",
+       "color": "cyan"
+      }
+     ],
+     "view": {
+      "lat": 39.0,
+      "lon": 33.0,
+      "span_deg": 28
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "from": [
+        39.2,
+        38.5
+       ],
+       "to": [
+        38.6,
+        27.5
+       ],
+       "color": "cyan",
+       "mover": "dot",
+       "label": "Anatolia moves west"
+      }
+     ]
+    },
+    {
+     "say": "Measured over a century, that adds up to about two and a half metres of movement to the west.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 39.0,
+       "lon": 33.5,
+       "radius_km": 450,
+       "label": "ANATOLIAN PLATE",
+       "color": "cyan"
+      }
+     ],
+     "view": {
+      "lat": 39.0,
+      "lon": 33.0,
+      "span_deg": 28
+     },
+     "fx": [],
+     "stat": {
+      "value": "2.5 m",
+      "unit": "westward per century"
+     }
+    },
+    {
+     "say": "That sounds slow. But where plates meet, the rocks are stuck together by friction, so strain builds up for decades.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Turkey",
+       "flag": "tr"
+      }
+     ],
+     "view": {
+      "lat": 39.0,
+      "lon": 35.5,
+      "span_deg": 26
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         39.75,
+         39.5
+        ],
+        [
+         40.3,
+         37.5
+        ],
+        [
+         40.7,
+         35.0
+        ],
+        [
+         40.8,
+         32.5
+        ],
+        [
+         40.75,
+         31.6
+        ],
+        [
+         40.7,
+         30.4
+        ],
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.85,
+         28.5
+        ],
+        [
+         40.6,
+         27.0
+        ],
+        [
+         40.5,
+         26.2
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "North Anatolian Fault"
+      }
+     ]
+    },
+    {
+     "say": "When a stuck section finally slips, the stored energy is released in seconds, and the ground shakes.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Turkey",
+       "flag": "tr"
+      }
+     ],
+     "view": {
+      "lat": 39.0,
+      "lon": 35.5,
+      "span_deg": 26
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         38.7,
+         39.8
+        ],
+        [
+         38.3,
+         38.5
+        ],
+        [
+         37.6,
+         37.4
+        ],
+        [
+         37.0,
+         36.6
+        ],
+        [
+         36.4,
+         36.2
+        ]
+       ],
+       "color": "orange",
+       "mover": "dot",
+       "label": "East Anatolian Fault"
+      }
+     ]
+    },
+    {
+     "say": "In Turkey, much of that energy is released along two long plate edges, the country's two great faults.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Turkey",
+       "flag": "tr"
+      }
+     ],
+     "view": {
+      "lat": 39.0,
+      "lon": 35.5,
+      "span_deg": 26
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         39.75,
+         39.5
+        ],
+        [
+         40.3,
+         37.5
+        ],
+        [
+         40.7,
+         35.0
+        ],
+        [
+         40.8,
+         32.5
+        ],
+        [
+         40.75,
+         31.6
+        ],
+        [
+         40.7,
+         30.4
+        ],
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.85,
+         28.5
+        ],
+        [
+         40.6,
+         27.0
+        ],
+        [
+         40.5,
+         26.2
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "North Anatolian Fault"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         38.7,
+         39.8
+        ],
+        [
+         38.3,
+         38.5
+        ],
+        [
+         37.6,
+         37.4
+        ],
+        [
+         37.0,
+         36.6
+        ],
+        [
+         36.4,
+         36.2
+        ]
+       ],
+       "color": "orange",
+       "mover": "dot",
+       "label": "East Anatolian Fault"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Great Faults",
+   "scenes": [
+    {
+     "say": "The North Anatolian Fault runs for about 1,500 kilometres, from eastern Turkey to the Aegean Sea.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Erzincan",
+       "lat": 39.75,
+       "lon": 39.49
+      },
+      {
+       "type": "point",
+       "name": "Sea of Marmara",
+       "lat": 40.7,
+       "lon": 28.2
+      }
+     ],
+     "view": {
+      "lat": 40.0,
+      "lon": 34.0,
+      "span_deg": 26
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         39.75,
+         39.5
+        ],
+        [
+         40.3,
+         37.5
+        ],
+        [
+         40.7,
+         35.0
+        ],
+        [
+         40.8,
+         32.5
+        ],
+        [
+         40.75,
+         31.6
+        ],
+        [
+         40.7,
+         30.4
+        ],
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.85,
+         28.5
+        ],
+        [
+         40.6,
+         27.0
+        ],
+        [
+         40.5,
+         26.2
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "North Anatolian Fault"
+      }
+     ],
+     "stat": {
+      "value": "1,500 km",
+      "unit": "North Anatolian Fault"
+     }
+    },
+    {
+     "say": "It is a strike-slip fault: the two sides slide past each other sideways, much like California's San Andreas Fault.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Bolu",
+       "lat": 40.73,
+       "lon": 31.61
+      }
+     ],
+     "view": {
+      "lat": 40.6,
+      "lon": 32.0,
+      "span_deg": 12
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         39.75,
+         39.5
+        ],
+        [
+         40.3,
+         37.5
+        ],
+        [
+         40.7,
+         35.0
+        ],
+        [
+         40.8,
+         32.5
+        ],
+        [
+         40.75,
+         31.6
+        ],
+        [
+         40.7,
+         30.4
+        ],
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.85,
+         28.5
+        ],
+        [
+         40.6,
+         27.0
+        ],
+        [
+         40.5,
+         26.2
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "North Anatolian Fault"
+      }
+     ]
+    },
+    {
+     "say": "In the east, it meets a second great fault: the East Anatolian Fault.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 39.3,
+       "lon": 41.0,
+       "radius_km": 60,
+       "label": "THE FAULTS MEET",
+       "color": "red"
+      }
+     ],
+     "view": {
+      "lat": 38.8,
+      "lon": 39.5,
+      "span_deg": 12
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         38.7,
+         39.8
+        ],
+        [
+         38.3,
+         38.5
+        ],
+        [
+         37.6,
+         37.4
+        ],
+        [
+         37.0,
+         36.6
+        ],
+        [
+         36.4,
+         36.2
+        ]
+       ],
+       "color": "orange",
+       "mover": "dot",
+       "label": "East Anatolian Fault"
+      }
+     ]
+    },
+    {
+     "say": "The East Anatolian Fault runs southwest, past Malatya and Kahramanmaraş, toward the Mediterranean coast.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Malatya",
+       "lat": 38.35,
+       "lon": 38.31
+      },
+      {
+       "type": "point",
+       "name": "Kahramanmaraş",
+       "lat": 37.58,
+       "lon": 36.93
+      }
+     ],
+     "view": {
+      "lat": 38.0,
+      "lon": 38.0,
+      "span_deg": 12
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         38.7,
+         39.8
+        ],
+        [
+         38.3,
+         38.5
+        ],
+        [
+         37.6,
+         37.4
+        ],
+        [
+         37.0,
+         36.6
+        ],
+        [
+         36.4,
+         36.2
+        ]
+       ],
+       "color": "orange",
+       "mover": "dot",
+       "label": "East Anatolian Fault"
+      }
+     ]
+    },
+    {
+     "say": "Near its southern end, three plates meet: the Anatolian, the Arabian and the African plate.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 36.6,
+       "lon": 36.4,
+       "radius_km": 120,
+       "label": "TRIPLE JUNCTION",
+       "color": "red"
+      }
+     ],
+     "view": {
+      "lat": 36.5,
+      "lon": 36.0,
+      "span_deg": 14
+     },
+     "fx": []
+    },
+    {
+     "say": "Far to the east, around Lake Van, the land is crumpled by the same collision, and has its own active faults.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Lake Van",
+       "lat": 38.65,
+       "lon": 42.9
+      }
+     ],
+     "view": {
+      "lat": 38.8,
+      "lon": 43.0,
+      "span_deg": 10
+     },
+     "fx": [],
+     "photo": {
+      "query": "Lake Van",
+      "query_2": "Lake Van Turkey",
+      "label": "LAKE VAN",
+      "lat": 38.65,
+      "lon": 42.9
+     }
+    },
+    {
+     "say": "In October 2011, a magnitude 7.1 earthquake hit Van province, and the town of Erciş was hit hardest.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Erciş",
+       "lat": 39.03,
+       "lon": 43.36
+      },
+      {
+       "type": "point",
+       "name": "Van",
+       "lat": 38.49,
+       "lon": 43.38
+      }
+     ],
+     "view": {
+      "lat": 38.8,
+      "lon": 43.2,
+      "span_deg": 9
+     },
+     "fx": [],
+     "stat": {
+      "value": "7.1",
+      "unit": "magnitude, Van, Oct 2011"
+     }
+    },
+    {
+     "say": "So Turkey's earthquakes are not random. On the map, they line up along these plate boundaries.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Turkey",
+       "flag": "tr"
+      }
+     ],
+     "view": {
+      "lat": 39.0,
+      "lon": 35.5,
+      "span_deg": 26
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         39.75,
+         39.5
+        ],
+        [
+         40.3,
+         37.5
+        ],
+        [
+         40.7,
+         35.0
+        ],
+        [
+         40.8,
+         32.5
+        ],
+        [
+         40.75,
+         31.6
+        ],
+        [
+         40.7,
+         30.4
+        ],
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.85,
+         28.5
+        ],
+        [
+         40.6,
+         27.0
+        ],
+        [
+         40.5,
+         26.2
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "North Anatolian Fault"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         38.7,
+         39.8
+        ],
+        [
+         38.3,
+         38.5
+        ],
+        [
+         37.6,
+         37.4
+        ],
+        [
+         37.0,
+         36.6
+        ],
+        [
+         36.4,
+         36.2
+        ]
+       ],
+       "color": "orange",
+       "mover": "dot",
+       "label": "East Anatolian Fault"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Fault That Moved West",
+   "scenes": [
+    {
+     "say": "In 1939, a magnitude 7.8 earthquake struck near Erzincan, on the eastern part of the North Anatolian Fault.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Erzincan",
+       "lat": 39.75,
+       "lon": 39.49
+      }
+     ],
+     "view": {
+      "lat": 39.75,
+      "lon": 39.5,
+      "span_deg": 10
+     },
+     "fx": [],
+     "stat": {
+      "value": "7.8",
+      "unit": "magnitude, Erzincan, 1939"
+     }
+    },
+    {
+     "say": "Over the next decades, large earthquakes broke the fault piece by piece, mostly moving further west.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Erzincan",
+       "lat": 39.75,
+       "lon": 39.49
+      },
+      {
+       "type": "point",
+       "name": "Bolu",
+       "lat": 40.73,
+       "lon": 31.61
+      }
+     ],
+     "view": {
+      "lat": 40.2,
+      "lon": 35.0,
+      "span_deg": 18
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "points": [
+        [
+         39.75,
+         39.5
+        ],
+        [
+         40.3,
+         37.5
+        ],
+        [
+         40.7,
+         35.0
+        ],
+        [
+         40.8,
+         32.5
+        ],
+        [
+         40.75,
+         31.6
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "Ruptures move west"
+      }
+     ]
+    },
+    {
+     "say": "Seismologists think each big quake added stress to the next section further west.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Bolu",
+       "lat": 40.73,
+       "lon": 31.61
+      }
+     ],
+     "view": {
+      "lat": 40.5,
+      "lon": 32.5,
+      "span_deg": 12
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         39.75,
+         39.5
+        ],
+        [
+         40.3,
+         37.5
+        ],
+        [
+         40.7,
+         35.0
+        ],
+        [
+         40.8,
+         32.5
+        ],
+        [
+         40.75,
+         31.6
+        ],
+        [
+         40.7,
+         30.4
+        ],
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.85,
+         28.5
+        ],
+        [
+         40.6,
+         27.0
+        ],
+        [
+         40.5,
+         26.2
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "North Anatolian Fault"
+      }
+     ]
+    },
+    {
+     "say": "By 1999, one of the last unbroken stretches ran from Bolu to the western end of the Sea of Marmara.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Bolu",
+       "lat": 40.73,
+       "lon": 31.61
+      },
+      {
+       "type": "point",
+       "name": "Sea of Marmara",
+       "lat": 40.7,
+       "lon": 28.2
+      }
+     ],
+     "view": {
+      "lat": 40.7,
+      "lon": 30.0,
+      "span_deg": 10
+     },
+     "fx": []
+    },
+    {
+     "say": "On the 17th of August 1999, that stretch broke near İzmit, east of Istanbul.",
+     "show": [
+      {
+       "type": "point",
+       "name": "İzmit",
+       "lat": 40.77,
+       "lon": 29.92
+      }
+     ],
+     "view": {
+      "lat": 40.75,
+      "lon": 29.9,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "The US Geological Survey measured it at magnitude 7.6.",
+     "show": [
+      {
+       "type": "point",
+       "name": "İzmit",
+       "lat": 40.77,
+       "lon": 29.92
+      }
+     ],
+     "view": {
+      "lat": 40.75,
+      "lon": 29.9,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "About 17,000 people lost their lives, and Istanbul, about 110 kilometres away, was also damaged.",
+     "show": [
+      {
+       "type": "point",
+       "name": "İzmit",
+       "lat": 40.77,
+       "lon": 29.92
+      },
+      {
+       "type": "point",
+       "name": "Istanbul",
+       "lat": 41.01,
+       "lon": 28.98
+      }
+     ],
+     "view": {
+      "lat": 40.9,
+      "lon": 29.4,
+      "span_deg": 8
+     },
+     "fx": [],
+     "stat": {
+      "value": "17,000",
+      "unit": "lives lost, August 1999"
+     }
+    },
+    {
+     "say": "Three months later, another large earthquake hit Düzce, just east of the first break.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Düzce",
+       "lat": 40.84,
+       "lon": 31.16
+      }
+     ],
+     "view": {
+      "lat": 40.8,
+      "lon": 30.8,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "After 1999, one important section was left unbroken: the part that runs under the Sea of Marmara.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 40.75,
+       "lon": 28.4,
+       "radius_km": 60,
+       "label": "SEA OF MARMARA",
+       "color": "red"
+      }
+     ],
+     "view": {
+      "lat": 40.8,
+      "lon": 28.6,
+      "span_deg": 8
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.84,
+         29.3
+        ],
+        [
+         40.86,
+         29.0
+        ],
+        [
+         40.88,
+         28.6
+        ],
+        [
+         40.82,
+         28.1
+        ],
+        [
+         40.7,
+         27.6
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "Main Marmara Fault"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "February 2023",
+   "scenes": [
+    {
+     "say": "On the 6th of February 2023, a magnitude 7.8 earthquake struck southern Turkey near the Syrian border.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Pazarcık",
+       "lat": 37.23,
+       "lon": 37.01
+      }
+     ],
+     "view": {
+      "lat": 37.4,
+      "lon": 37.0,
+      "span_deg": 10
+     },
+     "fx": [],
+     "stat": {
+      "value": "7.8",
+      "unit": "magnitude, 6 Feb 2023"
+     }
+    },
+    {
+     "say": "It ruptured the East Anatolian Fault along about 350 kilometres, from one end of the region almost to the other.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Pazarcık",
+       "lat": 37.23,
+       "lon": 37.01
+      }
+     ],
+     "view": {
+      "lat": 37.4,
+      "lon": 37.5,
+      "span_deg": 12
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         38.7,
+         39.8
+        ],
+        [
+         38.3,
+         38.5
+        ],
+        [
+         37.6,
+         37.4
+        ],
+        [
+         37.0,
+         36.6
+        ],
+        [
+         36.4,
+         36.2
+        ]
+       ],
+       "color": "orange",
+       "mover": "dot",
+       "label": "East Anatolian Fault"
+      }
+     ],
+     "stat": {
+      "value": "350 km",
+      "unit": "of fault broke in 2023"
+     }
+    },
+    {
+     "say": "About nine hours later, a magnitude 7.5 earthquake broke a separate fault further north.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 38.02,
+       "lon": 37.2,
+       "radius_km": 50,
+       "label": "SECOND QUAKE",
+       "color": "red"
+      }
+     ],
+     "view": {
+      "lat": 37.7,
+      "lon": 37.3,
+      "span_deg": 10
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         38.15,
+         36.4
+        ],
+        [
+         38.05,
+         37.0
+        ],
+        [
+         38.1,
+         37.7
+        ],
+        [
+         38.25,
+         38.3
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "Çardak Fault"
+      }
+     ]
+    },
+    {
+     "say": "Together, the earthquakes affected 11 provinces, across an area of about 120,000 square kilometres.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 37.5,
+       "lon": 37.5,
+       "radius_km": 200,
+       "label": "11 PROVINCES",
+       "color": "orange"
+      }
+     ],
+     "view": {
+      "lat": 37.6,
+      "lon": 37.8,
+      "span_deg": 14
+     },
+     "fx": [],
+     "stat": {
+      "value": "11",
+      "unit": "provinces in Turkey affected"
+     }
+    },
+    {
+     "say": "Turkish authorities put the number of people killed in Turkey at 53,537.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 37.5,
+       "lon": 37.5,
+       "radius_km": 200,
+       "label": "AFFECTED AREA",
+       "color": "orange"
+      }
+     ],
+     "view": {
+      "lat": 37.6,
+      "lon": 37.8,
+      "span_deg": 14
+     },
+     "fx": [],
+     "stat": {
+      "value": "53,537",
+      "unit": "lives lost in Turkey"
+     }
+    },
+    {
+     "say": "Before 2023, scientists described the East Anatolian Fault as unusually quiet during the last century.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Kahramanmaraş",
+       "lat": 37.58,
+       "lon": 36.93
+      }
+     ],
+     "view": {
+      "lat": 37.6,
+      "lon": 37.4,
+      "span_deg": 12
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         38.7,
+         39.8
+        ],
+        [
+         38.3,
+         38.5
+        ],
+        [
+         37.6,
+         37.4
+        ],
+        [
+         37.0,
+         36.6
+        ],
+        [
+         36.4,
+         36.2
+        ]
+       ],
+       "color": "orange",
+       "mover": "dot",
+       "label": "East Anatolian Fault"
+      }
+     ]
+    },
+    {
+     "say": "A quiet fault is not a safe fault. Long quiet periods can mean that strain has been building up.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Turkey",
+       "flag": "tr"
+      }
+     ],
+     "view": {
+      "lat": 39.0,
+      "lon": 35.5,
+      "span_deg": 26
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         39.75,
+         39.5
+        ],
+        [
+         40.3,
+         37.5
+        ],
+        [
+         40.7,
+         35.0
+        ],
+        [
+         40.8,
+         32.5
+        ],
+        [
+         40.75,
+         31.6
+        ],
+        [
+         40.7,
+         30.4
+        ],
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.85,
+         28.5
+        ],
+        [
+         40.6,
+         27.0
+        ],
+        [
+         40.5,
+         26.2
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "North Anatolian Fault"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         38.7,
+         39.8
+        ],
+        [
+         38.3,
+         38.5
+        ],
+        [
+         37.6,
+         37.4
+        ],
+        [
+         37.0,
+         36.6
+        ],
+        [
+         36.4,
+         36.2
+        ]
+       ],
+       "color": "orange",
+       "mover": "dot",
+       "label": "East Anatolian Fault"
+      }
+     ]
+    },
+    {
+     "say": "And in Turkey, that raises one question more than any other: what about Istanbul?",
+     "show": [
+      {
+       "type": "point",
+       "name": "Istanbul",
+       "lat": 41.01,
+       "lon": 28.98
+      }
+     ],
+     "view": {
+      "lat": 41.0,
+      "lon": 29.0,
+      "span_deg": 10
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "Istanbul's Fault",
+   "scenes": [
+    {
+     "say": "Istanbul sits on the Bosphorus, the strait between Europe and Asia, and is Turkey's largest city.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Istanbul",
+       "lat": 41.01,
+       "lon": 28.98
+      }
+     ],
+     "view": {
+      "lat": 41.05,
+      "lon": 29.0,
+      "span_deg": 8
+     },
+     "fx": [],
+     "photo": {
+      "query": "Bosphorus",
+      "query_2": "Bosphorus Istanbul",
+      "label": "BOSPHORUS",
+      "lat": 41.1,
+      "lon": 29.05
+     }
+    },
+    {
+     "say": "Official data put its population at about 15.7 million people, more than many entire countries.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Istanbul",
+       "lat": 41.01,
+       "lon": 28.98
+      }
+     ],
+     "view": {
+      "lat": 41.05,
+      "lon": 29.0,
+      "span_deg": 8
+     },
+     "fx": [],
+     "stat": {
+      "value": "15.7 million",
+      "unit": "people in Istanbul, 2024"
+     }
+    },
+    {
+     "say": "Just south of the city, under the Sea of Marmara, runs the Main Marmara Fault, part of the North Anatolian Fault system.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Sea of Marmara",
+       "lat": 40.75,
+       "lon": 28.5
+      }
+     ],
+     "view": {
+      "lat": 40.85,
+      "lon": 28.8,
+      "span_deg": 9
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.84,
+         29.3
+        ],
+        [
+         40.86,
+         29.0
+        ],
+        [
+         40.88,
+         28.6
+        ],
+        [
+         40.82,
+         28.1
+        ],
+        [
+         40.7,
+         27.6
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "Main Marmara Fault"
+      }
+     ],
+     "thumb": true,
+     "thumb_at": [
+      40.87,
+      29.09
+     ]
+    },
+    {
+     "say": "One segment, off the Princes' Islands, is described by scientists as fully locked.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Princes' Islands",
+       "lat": 40.87,
+       "lon": 29.09
+      }
+     ],
+     "view": {
+      "lat": 40.87,
+      "lon": 29.09,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "Locked means it is not slipping, while the plates around it keep moving, so strain keeps building.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Princes' Islands",
+       "lat": 40.87,
+       "lon": 29.09
+      }
+     ],
+     "view": {
+      "lat": 40.87,
+      "lon": 29.09,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "The Main Marmara Fault has not produced an earthquake above magnitude 7 since 1766.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Sea of Marmara",
+       "lat": 40.75,
+       "lon": 28.5
+      }
+     ],
+     "view": {
+      "lat": 40.85,
+      "lon": 28.8,
+      "span_deg": 9
+     },
+     "fx": [],
+     "stat": {
+      "value": "1766",
+      "unit": "last M7+ on the Marmara fault"
+     }
+    },
+    {
+     "say": "On the 23rd of April 2025, a magnitude 6.2 quake struck under the Sea of Marmara, off Istanbul's Silivri district.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Silivri",
+       "lat": 41.07,
+       "lon": 28.25
+      }
+     ],
+     "view": {
+      "lat": 40.95,
+      "lon": 28.4,
+      "span_deg": 8
+     },
+     "fx": [],
+     "stat": {
+      "value": "6.2",
+      "unit": "magnitude, 23 April 2025"
+     }
+    },
+    {
+     "say": "A 2025 study in the journal Science found that quakes along this fault have been moving eastward, toward the locked segment.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Silivri",
+       "lat": 41.07,
+       "lon": 28.25
+      },
+      {
+       "type": "point",
+       "name": "Princes' Islands",
+       "lat": 40.87,
+       "lon": 29.09
+      }
+     ],
+     "view": {
+      "lat": 40.9,
+      "lon": 28.7,
+      "span_deg": 9
+     },
+     "fx": [
+      {
+       "type": "arrow",
+       "from": [
+        40.82,
+        27.9
+       ],
+       "to": [
+        40.86,
+        28.95
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "Quakes move east"
+      }
+     ]
+    },
+    {
+     "say": "Scientists estimate that the locked segment alone could produce an earthquake of around magnitude 7.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Princes' Islands",
+       "lat": 40.87,
+       "lon": 29.09
+      }
+     ],
+     "view": {
+      "lat": 40.87,
+      "lon": 29.09,
+      "span_deg": 9
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.84,
+         29.3
+        ],
+        [
+         40.86,
+         29.0
+        ],
+        [
+         40.88,
+         28.6
+        ],
+        [
+         40.82,
+         28.1
+        ],
+        [
+         40.7,
+         27.6
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "Main Marmara Fault"
+      }
+     ]
+    },
+    {
+     "say": "But the researchers stress that this does not tell us when a major earthquake will happen.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Istanbul",
+       "lat": 41.01,
+       "lon": 28.98
+      }
+     ],
+     "view": {
+      "lat": 41.0,
+      "lon": 29.0,
+      "span_deg": 12
+     },
+     "fx": []
+    },
+    {
+     "say": "That is why Istanbul's preparation matters so much: stronger buildings, warning systems and earthquake drills.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Istanbul",
+       "lat": 41.01,
+       "lon": 28.98
+      }
+     ],
+     "view": {
+      "lat": 41.0,
+      "lon": 29.0,
+      "span_deg": 12
+     },
+     "fx": []
+    },
+    {
+     "say": "Turkey shakes because it sits where plates collide. The faults will keep moving. The question is only when.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Turkey",
+       "flag": "tr"
+      }
+     ],
+     "view": {
+      "lat": 39.0,
+      "lon": 35.5,
+      "span_deg": 26
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         39.75,
+         39.5
+        ],
+        [
+         40.3,
+         37.5
+        ],
+        [
+         40.7,
+         35.0
+        ],
+        [
+         40.8,
+         32.5
+        ],
+        [
+         40.75,
+         31.6
+        ],
+        [
+         40.7,
+         30.4
+        ],
+        [
+         40.75,
+         29.9
+        ],
+        [
+         40.85,
+         28.5
+        ],
+        [
+         40.6,
+         27.0
+        ],
+        [
+         40.5,
+         26.2
+        ]
+       ],
+       "color": "red",
+       "mover": "dot",
+       "label": "North Anatolian Fault"
+      },
+      {
+       "type": "line",
+       "points": [
+        [
+         39.3,
+         41.0
+        ],
+        [
+         38.7,
+         39.8
+        ],
+        [
+         38.3,
+         38.5
+        ],
+        [
+         37.6,
+         37.4
+        ],
+        [
+         37.0,
+         36.6
+        ],
+        [
+         36.4,
+         36.2
+        ]
+       ],
+       "color": "orange",
+       "mover": "dot",
+       "label": "East Anatolian Fault"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "question": {
+  "say": "Would you live in a beautiful city next to a big fault, like Istanbul? Tell me in the comments.",
+  "show": [
+   {
+    "type": "point",
+    "name": "Istanbul",
+    "lat": 41.01,
+    "lon": 28.98
+   }
+  ],
+  "view": {
+   "lat": 41.0,
+   "lon": 29.0,
+   "span_deg": 12
+  },
+  "card": "Would you live near a fault?"
+ }
+}

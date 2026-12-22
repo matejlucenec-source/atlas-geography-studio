@@ -1,0 +1,1607 @@
+{
+ "date": "2026-12-31",
+ "topic": "What If the Panama Canal Closed Tomorrow?",
+ "title": "PANAMA CANAL|CLOSED?",
+ "yt_title": "What If the Panama Canal Closed Tomorrow?",
+ "hook_line": "What would happen if the 82-kilometre shortcut between the Atlantic and the Pacific closed overnight? A thought experiment with real numbers.",
+ "description": "This is a hypothetical: the Panama Canal is open today. We follow two invented people, a container ship captain and a banana exporter in Ecuador, to see what a closure would mean, using real data: the detour around South America, the canal's role for US container traffic, Ecuador's bananas, and the 2023-2024 drought that already cut traffic and gave the world a preview.",
+ "hook_chapter": "The Canal Closes",
+ "thumb": {
+  "words": "13,000 KM|DETOUR"
+ },
+ "subscribe": "If you like thought experiments built on real maps, subscribe. There's a new map story every week.",
+ "yt_hashtags": [
+  "#panamacanal",
+  "#whatif",
+  "#shipping",
+  "#geography",
+  "#maps"
+ ],
+ "social": "What if the Panama Canal closed tomorrow? A 13,000 km detour, stuck bananas and a 4 million dollar queue. Who would feel it first?",
+ "social_tags": [
+  "#panamacanal",
+  "#whatif",
+  "#shipping",
+  "#geography",
+  "#maps"
+ ],
+ "sources": [
+  {
+   "title": "Panama Canal Authority - Panama Canal to increase daily transits to 24 starting in January (15 Dec 2023): 22 transits a day, earlier plan of 18 for February, driest October on record",
+   "url": "https://pancanal.com/en/panama-canal-to-increase-daily-transits-to-24-starting-in-january/"
+  },
+  {
+   "title": "Panama Canal Authority - FY24 financial results: 9,944 transits, 423 million tons",
+   "url": "https://pancanal.com/en/presents-financial-results-for-fy24-with-a-focus-on-sustainability-and-the-future/"
+  },
+  {
+   "title": "Panama Canal Authority - Direct contributions to the National Treasury, FY2024: B/.2.47 billion",
+   "url": "https://pancanal.com/en/the-panama-canal-makes-direct-contributions-to-the-national-treasury/"
+  },
+  {
+   "title": "European Parliament Research Service - The Panama Canal (2025): about 40% of US container traffic",
+   "url": "https://www.europarl.europa.eu/thinktank/en/document/EPRS_ATA(2025)772852"
+  },
+  {
+   "title": "Port Technology / US Federal Maritime Commission - over 40% of US container traffic transits the canal",
+   "url": "https://www.porttechnology.org/news/fmc-highlights-panama-canals-importance-to-us-economy/"
+  },
+  {
+   "title": "McKinsey - How could Panama Canal restrictions affect supply chains? (36 ships a day before restrictions, alternative routes)",
+   "url": "https://www.mckinsey.com/industries/travel-logistics-and-infrastructure/our-insights/how-could-panama-canal-restrictions-affect-supply-chains"
+  },
+  {
+   "title": "The Geography of Transport Systems (J.-P. Rodrigue) - Suez and Panama canals: 13,000 km shorter between US coasts",
+   "url": "https://transportgeography.org/contents/chapter1/emergence-of-mechanized-transportation-systems/suez-panama-canal-geography-impacts/"
+  },
+  {
+   "title": "University of South Florida, Maps ETC - distances saved from New York by the Panama Canal (New York-San Francisco 13,135 vs 5,262 nautical miles)",
+   "url": "https://etc.usf.edu/maps/pages/10400/10479/10479z.htm"
+  },
+  {
+   "title": "Maritime Executive - Panama Canal auction sets record $4M for slot (Nov 2023)",
+   "url": "https://maritime-executive.com/article/panama-canal-auction-sets-record-4m-for-slot-as-congestion-grows"
+  },
+  {
+   "title": "FreshPlaza - Panama Canal delays worrying for Ecuador's banana sector (82% of banana cargo uses the canal)",
+   "url": "https://www.freshplaza.com/europe/article/9586903/panama-canal-delays-worrying-for-ecuador-s-banana-sector/"
+  },
+  {
+   "title": "Wikipedia - 2021 Suez Canal obstruction (Ever Given, six days)",
+   "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction"
+  },
+  {
+   "title": "Wikipedia - Panama Canal (82 km, opened 1914, locks 26 m, 200 million litres per transit, Panamanian control 1999)",
+   "url": "https://en.wikipedia.org/wiki/Panama_Canal"
+  }
+ ],
+ "hook": [
+  {
+   "say": "Imagine you wake up tomorrow to one headline: the Panama Canal is closed. No ships in, no ships out.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Panama Canal",
+     "lat": 9.12,
+     "lon": -79.75
+    }
+   ],
+   "view": {
+    "lat": 9.1,
+    "lon": -79.7,
+    "span_deg": 5
+   },
+   "fx": []
+  },
+  {
+   "say": "This is only a thought experiment. The canal is open today. But real numbers can show us what would happen.",
+   "show": [
+    {
+     "type": "point",
+     "name": "Panama Canal",
+     "lat": 9.12,
+     "lon": -79.75
+    }
+   ],
+   "view": {
+    "lat": 5,
+    "lon": -85,
+    "span_deg": 120
+   },
+   "fx": []
+  },
+  {
+   "say": "Some ships would suddenly face a detour of more than thirteen thousand kilometres.",
+   "show": [
+    {
+     "type": "point",
+     "name": "New York",
+     "lat": 40.71,
+     "lon": -74.01
+    },
+    {
+     "type": "point",
+     "name": "San Francisco",
+     "lat": 37.77,
+     "lon": -122.42
+    }
+   ],
+   "view": {
+    "lat": -5,
+    "lon": -85,
+    "span_deg": 125
+   },
+   "fx": [
+    {
+     "type": "line",
+     "points": [
+      [
+       40.71,
+       -74.01
+      ],
+      [
+       28,
+       -62
+      ],
+      [
+       10,
+       -40
+      ],
+      [
+       -5,
+       -33
+      ],
+      [
+       -20,
+       -38
+      ],
+      [
+       -35,
+       -52
+      ],
+      [
+       -48,
+       -63
+      ],
+      [
+       -56.5,
+       -67
+      ],
+      [
+       -53,
+       -77
+      ],
+      [
+       -40,
+       -76
+      ],
+      [
+       -20,
+       -73
+      ],
+      [
+       -2,
+       -84
+      ],
+      [
+       15,
+       -105
+      ],
+      [
+       30,
+       -118
+      ],
+      [
+       37.77,
+       -122.42
+      ]
+     ],
+     "mover": "ship",
+     "color": "red",
+     "label": "Around South America"
+    }
+   ],
+   "stat": {
+    "value": "13,000+ km",
+    "unit": "longer without the canal"
+   },
+   "thumb": true
+  }
+ ],
+ "chapters": [
+  {
+   "title": "The Shortcut Between Two Oceans",
+   "scenes": [
+    {
+     "say": "The Panama Canal cuts across the narrow land bridge of Panama, joining the Atlantic Ocean and the Pacific.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Panama",
+       "flag": "pa"
+      }
+     ],
+     "view": {
+      "lat": 8.7,
+      "lon": -80,
+      "span_deg": 8
+     },
+     "fx": []
+    },
+    {
+     "say": "It is about eighty-two kilometres long, from Colón on the Caribbean side to Panama City on the Pacific side.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Colón",
+       "lat": 9.36,
+       "lon": -79.9
+      },
+      {
+       "type": "point",
+       "name": "Panama City",
+       "lat": 8.98,
+       "lon": -79.52
+      }
+     ],
+     "view": {
+      "lat": 9.15,
+      "lon": -79.72,
+      "span_deg": 1.4
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         9.36,
+         -79.92
+        ],
+        [
+         9.27,
+         -79.92
+        ],
+        [
+         9.12,
+         -79.78
+        ],
+        [
+         9.02,
+         -79.62
+        ],
+        [
+         8.9,
+         -79.53
+        ]
+       ],
+       "mover": "ship",
+       "color": "gold",
+       "label": "Panama Canal"
+      }
+     ],
+     "stat": {
+      "value": "82 km",
+      "unit": "length of the canal"
+     }
+    },
+    {
+     "say": "It opened in August 1914. Since the last day of 1999, Panama has fully controlled it.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Miraflores Locks",
+       "lat": 9.016,
+       "lon": -79.593
+      }
+     ],
+     "view": {
+      "lat": 9.016,
+      "lon": -79.593,
+      "span_deg": 1.2
+     },
+     "fx": [],
+     "photo": {
+      "query": "Miraflores Locks",
+      "query_2": "Panama Canal locks",
+      "label": "MIRAFLORES LOCKS",
+      "lat": 9.016,
+      "lon": -79.593
+     }
+    },
+    {
+     "say": "Ships do not sail straight through. Locks lift them about twenty-six metres up to Gatun Lake.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Gatun Locks",
+       "lat": 9.272,
+       "lon": -79.922
+      }
+     ],
+     "view": {
+      "lat": 9.272,
+      "lon": -79.922,
+      "span_deg": 1.2
+     },
+     "fx": [],
+     "stat": {
+      "value": "26 m",
+      "unit": "lift up to Gatun Lake"
+     }
+    },
+    {
+     "say": "Gatun Lake is an artificial lake, and it is the water heart of the whole canal.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Gatun Lake",
+       "lat": 9.17,
+       "lon": -79.83
+      }
+     ],
+     "view": {
+      "lat": 9.17,
+      "lon": -79.83,
+      "span_deg": 1.2
+     },
+     "fx": [],
+     "photo": {
+      "query": "Gatun Lake",
+      "label": "GATUN LAKE",
+      "lat": 9.17,
+      "lon": -79.83
+     }
+    },
+    {
+     "say": "Every ship that passes uses around two hundred million litres of fresh water from the lake.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Gatun Lake",
+       "lat": 9.17,
+       "lon": -79.83
+      }
+     ],
+     "view": {
+      "lat": 9.17,
+      "lon": -79.83,
+      "span_deg": 1.2
+     },
+     "fx": [],
+     "stat": {
+      "value": "200 million L",
+      "unit": "fresh water per ship"
+     }
+    },
+    {
+     "say": "In normal times, around thirty-six ships a day make this crossing.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      }
+     ],
+     "view": {
+      "lat": 9.12,
+      "lon": -79.75,
+      "span_deg": 1.6
+     },
+     "fx": [],
+     "stat": {
+      "value": "36",
+      "unit": "ships a day in normal times"
+     }
+    },
+    {
+     "say": "Before 1914, a ship from New York to San Francisco had to sail all the way around South America.",
+     "show": [
+      {
+       "type": "point",
+       "name": "New York",
+       "lat": 40.71,
+       "lon": -74.01
+      },
+      {
+       "type": "point",
+       "name": "San Francisco",
+       "lat": 37.77,
+       "lon": -122.42
+      }
+     ],
+     "view": {
+      "lat": -5,
+      "lon": -85,
+      "span_deg": 125
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         40.71,
+         -74.01
+        ],
+        [
+         28,
+         -62
+        ],
+        [
+         10,
+         -40
+        ],
+        [
+         -5,
+         -33
+        ],
+        [
+         -20,
+         -38
+        ],
+        [
+         -35,
+         -52
+        ],
+        [
+         -48,
+         -63
+        ],
+        [
+         -56.5,
+         -67
+        ],
+        [
+         -53,
+         -77
+        ],
+        [
+         -40,
+         -76
+        ],
+        [
+         -20,
+         -73
+        ],
+        [
+         -2,
+         -84
+        ],
+        [
+         15,
+         -105
+        ],
+        [
+         30,
+         -118
+        ],
+        [
+         37.77,
+         -122.42
+        ]
+       ],
+       "mover": "ship",
+       "color": "red",
+       "label": "Before 1914"
+      }
+     ]
+    },
+    {
+     "say": "Through the canal, the same trip became more than thirteen thousand kilometres shorter.",
+     "show": [
+      {
+       "type": "point",
+       "name": "New York",
+       "lat": 40.71,
+       "lon": -74.01
+      },
+      {
+       "type": "point",
+       "name": "San Francisco",
+       "lat": 37.77,
+       "lon": -122.42
+      }
+     ],
+     "view": {
+      "lat": 25,
+      "lon": -95,
+      "span_deg": 70
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         40.71,
+         -74.01
+        ],
+        [
+         32,
+         -75
+        ],
+        [
+         22,
+         -75
+        ],
+        [
+         13,
+         -78
+        ],
+        [
+         9.36,
+         -79.9
+        ],
+        [
+         8.9,
+         -79.53
+        ],
+        [
+         7,
+         -82
+        ],
+        [
+         14,
+         -96
+        ],
+        [
+         24,
+         -112
+        ],
+        [
+         33,
+         -119
+        ],
+        [
+         37.77,
+         -122.42
+        ]
+       ],
+       "mover": "ship",
+       "color": "gold",
+       "label": "Through the canal"
+      }
+     ]
+    },
+    {
+     "say": "So what happens if this shortcut disappears overnight? Let's follow two people.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      }
+     ],
+     "view": {
+      "lat": 9.1,
+      "lon": -79.7,
+      "span_deg": 5
+     },
+     "fx": [],
+     "photo": {
+      "query": "Panama Canal",
+      "query_2": "Panama Canal aerial",
+      "label": "PANAMA CANAL",
+      "lat": 9.12,
+      "lon": -79.75
+     }
+    }
+   ]
+  },
+  {
+   "title": "Captain Elena's Detour",
+   "scenes": [
+    {
+     "say": "Meet Elena. She is invented, but her problem is real. She captains a container ship from Asia to New York.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Shanghai",
+       "lat": 31.23,
+       "lon": 121.47
+      },
+      {
+       "type": "point",
+       "name": "New York",
+       "lat": 40.71,
+       "lon": -74.01
+      }
+     ],
+     "view": {
+      "lat": 28,
+      "lon": 25,
+      "span_deg": 220
+     },
+     "fx": []
+    },
+    {
+     "say": "Her usual route crosses the Pacific, passes through the canal and reaches the US East Coast.",
+     "show": [
+      {
+       "type": "point",
+       "name": "New York",
+       "lat": 40.71,
+       "lon": -74.01
+      },
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      }
+     ],
+     "view": {
+      "lat": 22,
+      "lon": -110,
+      "span_deg": 95
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         22,
+         -150
+        ],
+        [
+         16,
+         -120
+        ],
+        [
+         10,
+         -95
+        ],
+        [
+         7.5,
+         -80.5
+        ],
+        [
+         8.9,
+         -79.53
+        ],
+        [
+         9.36,
+         -79.9
+        ],
+        [
+         16,
+         -76
+        ],
+        [
+         28,
+         -74
+        ],
+        [
+         40.71,
+         -74.01
+        ]
+       ],
+       "mover": "ship",
+       "color": "gold",
+       "label": "Usual route"
+      }
+     ]
+    },
+    {
+     "say": "Tomorrow, the lock gates stay shut. Elena gets a message: no transit, and no date for reopening.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Miraflores Locks",
+       "lat": 9.016,
+       "lon": -79.593
+      }
+     ],
+     "view": {
+      "lat": 9.016,
+      "lon": -79.593,
+      "span_deg": 1.2
+     },
+     "fx": []
+    },
+    {
+     "say": "Her first option is to turn west, cross the Indian Ocean and use the Suez Canal.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Shanghai",
+       "lat": 31.23,
+       "lon": 121.47
+      },
+      {
+       "type": "point",
+       "name": "Suez Canal",
+       "lat": 30.5,
+       "lon": 32.33
+      }
+     ],
+     "view": {
+      "lat": 28,
+      "lon": 25,
+      "span_deg": 220
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         31.23,
+         121.47
+        ],
+        [
+         22,
+         115
+        ],
+        [
+         6,
+         106
+        ],
+        [
+         2,
+         104
+        ],
+        [
+         6,
+         82
+        ],
+        [
+         11,
+         60
+        ],
+        [
+         12.5,
+         45
+        ],
+        [
+         20,
+         38.5
+        ],
+        [
+         27.5,
+         34
+        ],
+        [
+         30.5,
+         32.33
+        ],
+        [
+         32.5,
+         30
+        ],
+        [
+         36,
+         14
+        ],
+        [
+         36,
+         -6
+        ],
+        [
+         37,
+         -30
+        ],
+        [
+         40.71,
+         -74.01
+        ]
+       ],
+       "mover": "ship",
+       "color": "orange",
+       "label": "Via Suez"
+      }
+     ]
+    },
+    {
+     "say": "Her second option is to sail around the southern tip of Africa, past the Cape of Good Hope.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Cape of Good Hope",
+       "lat": -34.36,
+       "lon": 18.47
+      }
+     ],
+     "view": {
+      "lat": 5,
+      "lon": 15,
+      "span_deg": 200
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         2,
+         104
+        ],
+        [
+         -8,
+         80
+        ],
+        [
+         -25,
+         45
+        ],
+        [
+         -35,
+         20
+        ],
+        [
+         -25,
+         2
+        ],
+        [
+         -5,
+         -20
+        ],
+        [
+         15,
+         -45
+        ],
+        [
+         30,
+         -62
+        ],
+        [
+         40.71,
+         -74.01
+        ]
+       ],
+       "mover": "ship",
+       "color": "orange",
+       "label": "Around Africa"
+      }
+     ]
+    },
+    {
+     "say": "Her third option is the long way around South America, through the Strait of Magellan or past Cape Horn.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Strait of Magellan",
+       "lat": -53.5,
+       "lon": -70.9
+      },
+      {
+       "type": "point",
+       "name": "Cape Horn",
+       "lat": -55.98,
+       "lon": -67.27
+      }
+     ],
+     "view": {
+      "lat": -54,
+      "lon": -69,
+      "span_deg": 12
+     },
+     "fx": []
+    },
+    {
+     "say": "Cape Horn faces the Drake Passage, a stretch of sea long feared by sailors.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Cape Horn",
+       "lat": -55.98,
+       "lon": -67.27
+      }
+     ],
+     "view": {
+      "lat": -55.98,
+      "lon": -67.27,
+      "span_deg": 2.5
+     },
+     "fx": [],
+     "photo": {
+      "query": "Cape Horn",
+      "label": "CAPE HORN",
+      "lat": -55.98,
+      "lon": -67.27
+     }
+    },
+    {
+     "say": "This is exactly the dangerous route the canal was built to avoid.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Cape Horn",
+       "lat": -55.98,
+       "lon": -67.27
+      }
+     ],
+     "view": {
+      "lat": -55.98,
+      "lon": -67.27,
+      "span_deg": 2.5
+     },
+     "fx": []
+    },
+    {
+     "say": "Every extra day at sea means more fuel, more crew wages and later deliveries for the cargo on board.",
+     "show": [
+      {
+       "type": "point",
+       "name": "New York",
+       "lat": 40.71,
+       "lon": -74.01
+      }
+     ],
+     "view": {
+      "lat": 40.71,
+      "lon": -74.01,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "And Elena would not be alone. More than forty percent of US container traffic normally uses the Panama Canal.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "United States of America",
+       "flag": "us"
+      }
+     ],
+     "view": {
+      "lat": 38,
+      "lon": -97,
+      "span_deg": 60
+     },
+     "fx": [],
+     "stat": {
+      "value": "40%+",
+      "unit": "of US container traffic"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Javier's Bananas",
+   "scenes": [
+    {
+     "say": "Now meet Javier, also invented. He ships bananas from Guayaquil, the big port city of Ecuador.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Guayaquil",
+       "lat": -2.19,
+       "lon": -79.89
+      }
+     ],
+     "view": {
+      "lat": -2.19,
+      "lon": -79.89,
+      "span_deg": 2
+     },
+     "fx": [],
+     "photo": {
+      "query": "Guayaquil",
+      "label": "GUAYAQUIL",
+      "lat": -2.19,
+      "lon": -79.89
+     }
+    },
+    {
+     "say": "Ecuador is one of the world's leading banana exporters.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Ecuador",
+       "flag": "ec"
+      }
+     ],
+     "view": {
+      "lat": -1.5,
+      "lon": -78.5,
+      "span_deg": 9
+     },
+     "fx": []
+    },
+    {
+     "say": "Its exporters say about eighty-two percent of their banana cargo has to pass through the Panama Canal.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Ecuador",
+       "flag": "ec"
+      },
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      }
+     ],
+     "view": {
+      "lat": 3.5,
+      "lon": -79.5,
+      "span_deg": 18
+     },
+     "fx": [],
+     "stat": {
+      "value": "82%",
+      "unit": "of Ecuador's banana cargo"
+     }
+    },
+    {
+     "say": "From Guayaquil, the ships sail north, cross the canal and head for the US East Coast and Europe.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Guayaquil",
+       "lat": -2.19,
+       "lon": -79.89
+      },
+      {
+       "type": "point",
+       "name": "Rotterdam",
+       "lat": 51.92,
+       "lon": 4.48
+      }
+     ],
+     "view": {
+      "lat": 25,
+      "lon": -40,
+      "span_deg": 115
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         -2.19,
+         -79.89
+        ],
+        [
+         -1,
+         -81.5
+        ],
+        [
+         5,
+         -80.5
+        ],
+        [
+         8.9,
+         -79.53
+        ],
+        [
+         9.36,
+         -79.9
+        ],
+        [
+         15,
+         -73
+        ],
+        [
+         24,
+         -58
+        ],
+        [
+         38,
+         -30
+        ],
+        [
+         47,
+         -10
+        ],
+        [
+         51.92,
+         4.48
+        ]
+       ],
+       "mover": "ship",
+       "color": "gold",
+       "label": "Banana route"
+      }
+     ]
+    },
+    {
+     "say": "Bananas travel in refrigerated containers, so every extra day at sea costs money.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Guayaquil",
+       "lat": -2.19,
+       "lon": -79.89
+      }
+     ],
+     "view": {
+      "lat": -2.19,
+      "lon": -79.89,
+      "span_deg": 2
+     },
+     "fx": []
+    },
+    {
+     "say": "Without the canal, Javier's ships would have to go south, around the tip of South America.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Guayaquil",
+       "lat": -2.19,
+       "lon": -79.89
+      },
+      {
+       "type": "point",
+       "name": "Strait of Magellan",
+       "lat": -53.5,
+       "lon": -70.9
+      }
+     ],
+     "view": {
+      "lat": 0,
+      "lon": -45,
+      "span_deg": 120
+     },
+     "fx": [
+      {
+       "type": "line",
+       "points": [
+        [
+         -2.19,
+         -79.89
+        ],
+        [
+         -15,
+         -77
+        ],
+        [
+         -35,
+         -75
+        ],
+        [
+         -53,
+         -74
+        ],
+        [
+         -53.5,
+         -70.9
+        ],
+        [
+         -52.5,
+         -67
+        ],
+        [
+         -40,
+         -55
+        ],
+        [
+         -20,
+         -35
+        ],
+        [
+         5,
+         -28
+        ],
+        [
+         30,
+         -22
+        ],
+        [
+         47,
+         -10
+        ],
+        [
+         51.92,
+         4.48
+        ]
+       ],
+       "mover": "ship",
+       "color": "red",
+       "label": "Without the canal"
+      }
+     ]
+    },
+    {
+     "say": "This worry is not just theory. During the 2023 drought, Ecuador's banana sector was already alarmed by delays at the canal.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Guayaquil",
+       "lat": -2.19,
+       "lon": -79.89
+      },
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      }
+     ],
+     "view": {
+      "lat": 3.5,
+      "lon": -79.5,
+      "span_deg": 18
+     },
+     "fx": []
+    },
+    {
+     "say": "In a real closure, those extra costs could end up in shop prices far away.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Rotterdam",
+       "lat": 51.92,
+       "lon": 4.48
+      }
+     ],
+     "view": {
+      "lat": 51.92,
+      "lon": 4.48,
+      "span_deg": 3
+     },
+     "fx": []
+    }
+   ]
+  },
+  {
+   "title": "The Real Preview: The 2023 Drought",
+   "scenes": [
+    {
+     "say": "We don't have to imagine everything. In 2023, the canal got a real taste of this crisis.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Gatun Lake",
+       "lat": 9.17,
+       "lon": -79.83
+      }
+     ],
+     "view": {
+      "lat": 9.17,
+      "lon": -79.83,
+      "span_deg": 1.5
+     },
+     "fx": []
+    },
+    {
+     "say": "A severe drought linked to El Niño left Gatun Lake at unusually low levels.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Gatun Lake",
+       "lat": 9.17,
+       "lon": -79.83
+      },
+      {
+       "type": "zone",
+       "lat": 9.17,
+       "lon": -79.83,
+       "radius_km": 14,
+       "color": "orange",
+       "label": "LOW WATER"
+      }
+     ],
+     "view": {
+      "lat": 9.17,
+      "lon": -79.83,
+      "span_deg": 1.5
+     },
+     "fx": []
+    },
+    {
+     "say": "October 2023 was the driest October on record in the canal's watershed.",
+     "show": [
+      {
+       "type": "zone",
+       "lat": 9.2,
+       "lon": -79.75,
+       "radius_km": 40,
+       "label": "CANAL WATERSHED",
+       "color": "orange"
+      }
+     ],
+     "view": {
+      "lat": 9.2,
+      "lon": -79.75,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "Less water meant fewer lock fillings, so the canal limited how many ships could pass each day.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Gatun Locks",
+       "lat": 9.272,
+       "lon": -79.922
+      }
+     ],
+     "view": {
+      "lat": 9.272,
+      "lon": -79.922,
+      "span_deg": 1.2
+     },
+     "fx": []
+    },
+    {
+     "say": "By December 2023, only twenty-two ships a day could cross, instead of around thirty-six.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      }
+     ],
+     "view": {
+      "lat": 9.12,
+      "lon": -79.75,
+      "span_deg": 1.6
+     },
+     "fx": [],
+     "stat": {
+      "value": "22 a day",
+      "unit": "instead of about 36"
+     }
+    },
+    {
+     "say": "The plan was to cut even further, to eighteen ships a day by February 2024.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      }
+     ],
+     "view": {
+      "lat": 9.12,
+      "lon": -79.75,
+      "span_deg": 1.6
+     },
+     "fx": [],
+     "stat": {
+      "value": "18",
+      "unit": "planned ships a day, Feb 2024"
+     }
+    },
+    {
+     "say": "Then November turned out less dry than feared, and the limit was raised to twenty-four ships a day in January 2024.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Gatun Lake",
+       "lat": 9.17,
+       "lon": -79.83
+      }
+     ],
+     "view": {
+      "lat": 9.17,
+      "lon": -79.83,
+      "span_deg": 2.5
+     },
+     "fx": []
+    },
+    {
+     "say": "Ships without a booking waited in long queues at both ends of the canal.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Colón",
+       "lat": 9.36,
+       "lon": -79.9
+      },
+      {
+       "type": "point",
+       "name": "Balboa",
+       "lat": 8.95,
+       "lon": -79.57
+      }
+     ],
+     "view": {
+      "lat": 9.15,
+      "lon": -79.72,
+      "span_deg": 1.4
+     },
+     "fx": []
+    },
+    {
+     "say": "In November 2023, one gas tanker paid a record of almost four million dollars at an auction, just to win a crossing slot.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Miraflores Locks",
+       "lat": 9.016,
+       "lon": -79.593
+      }
+     ],
+     "view": {
+      "lat": 9.016,
+      "lon": -79.593,
+      "span_deg": 1.2
+     },
+     "fx": [],
+     "stat": {
+      "value": "$4 million",
+      "unit": "record slot auction, Nov 2023"
+     }
+    },
+    {
+     "say": "In fiscal year 2024, the canal counted only 9,944 transits.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      }
+     ],
+     "view": {
+      "lat": 9.12,
+      "lon": -79.75,
+      "span_deg": 1.6
+     },
+     "fx": [],
+     "stat": {
+      "value": "9,944",
+      "unit": "transits in fiscal year 2024"
+     }
+    }
+   ]
+  },
+  {
+   "title": "What a Full Closure Would Mean",
+   "scenes": [
+    {
+     "say": "The drought only slowed the canal down. A full closure would remove the shortcut completely.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      }
+     ],
+     "view": {
+      "lat": 5,
+      "lon": -85,
+      "span_deg": 120
+     },
+     "fx": []
+    },
+    {
+     "say": "Panama would feel it first. In fiscal year 2024, the canal paid 2.47 billion dollars directly to Panama's national treasury.",
+     "show": [
+      {
+       "type": "country",
+       "admin": "Panama",
+       "flag": "pa"
+      }
+     ],
+     "view": {
+      "lat": 8.7,
+      "lon": -80,
+      "span_deg": 8
+     },
+     "fx": [],
+     "stat": {
+      "value": "$2.47 billion",
+      "unit": "to Panama's treasury, FY2024"
+     }
+    },
+    {
+     "say": "Ports at both ends, like Colón and Balboa, live from the ships that pass through.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Colón",
+       "lat": 9.36,
+       "lon": -79.9
+      },
+      {
+       "type": "point",
+       "name": "Balboa",
+       "lat": 8.95,
+       "lon": -79.57
+      }
+     ],
+     "view": {
+      "lat": 9.15,
+      "lon": -79.72,
+      "span_deg": 1.4
+     },
+     "fx": []
+    },
+    {
+     "say": "Ships from Asia to New York would crowd into the Suez Canal or sail around Africa instead.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Suez Canal",
+       "lat": 30.5,
+       "lon": 32.33
+      }
+     ],
+     "view": {
+      "lat": 30.5,
+      "lon": 32.33,
+      "span_deg": 3
+     },
+     "fx": [],
+     "photo": {
+      "query": "Suez Canal",
+      "label": "SUEZ CANAL",
+      "lat": 30.5,
+      "lon": 32.33
+     }
+    },
+    {
+     "say": "But Suez has its own weak spots, as the six-day blockage by the Ever Given showed in 2021.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Suez Canal",
+       "lat": 30.5,
+       "lon": 32.33
+      }
+     ],
+     "view": {
+      "lat": 30.5,
+      "lon": 32.33,
+      "span_deg": 3
+     },
+     "fx": []
+    },
+    {
+     "say": "That is why a few narrow waterways matter so much. They are shortcuts the whole world shares.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Panama Canal",
+       "lat": 9.12,
+       "lon": -79.75
+      },
+      {
+       "type": "point",
+       "name": "Suez Canal",
+       "lat": 30.5,
+       "lon": 32.33
+      }
+     ],
+     "view": {
+      "lat": 20,
+      "lon": -20,
+      "span_deg": 200
+     },
+     "fx": []
+    },
+    {
+     "say": "The Panama Canal is open, but its water comes from rain. Its future depends on Gatun Lake staying full.",
+     "show": [
+      {
+       "type": "point",
+       "name": "Gatun Lake",
+       "lat": 9.17,
+       "lon": -79.83
+      }
+     ],
+     "view": {
+      "lat": 9.17,
+      "lon": -79.83,
+      "span_deg": 1.5
+     },
+     "fx": []
+    }
+   ]
+  }
+ ],
+ "question": {
+  "say": "If the Panama Canal closed tomorrow, who would feel it first: ship captains, farmers or shoppers? Tell me in the comments.",
+  "show": [
+   {
+    "type": "point",
+    "name": "Panama Canal",
+    "lat": 9.12,
+    "lon": -79.75
+   }
+  ],
+  "view": {
+   "lat": 9.1,
+   "lon": -79.7,
+   "span_deg": 5
+  },
+  "card": "Who feels it first?"
+ }
+}
