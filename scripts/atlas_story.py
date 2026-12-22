@@ -1425,6 +1425,25 @@ def main():
         if s.get("stat"): s["_statdef"] = (s["stat"]["value"], s["stat"]["unit"])
     views, v = [], (*merc(10, 30), .3)
     for s, e in zip(scenes, elems): v = scene_view(s, e, v); views.append(v)
+    # auto camera (owner 2026-12-22: "the picture is completely static"): when a scene keeps the same view as the one
+    # before and shows a point, the camera dives in on that point (close satellite view), then the next repeat pulls out a bit
+    dive = 0
+    for i in range(1, ns):
+        same = abs(views[i][2] - views[i - 1][2]) < 1e-6 and abs(views[i][0] - views[i - 1][0]) < 1e-6
+        pts_ = [sh for sh in scenes[i].get("show", []) if sh.get("type") == "point" and "lat" in sh]
+        if not same or not pts_ or kinds[i] != "content": continue
+        p0 = pts_[0]; zr = next((sh.get("radius_km", 5) for sh in scenes[i].get("show", []) if sh.get("type") == "zone"), 5)
+        sd = max(0.035, min(1.2, zr * 3.2 / 111)) * (1 if dive % 2 == 0 else 3.5)
+        views[i] = (*merc(p0["lon"], p0["lat"]), max(sd / 360, .0001)); dive += 1
+        print("auto zoom scene", i, p0.get("name"), round(sd, 3), "deg")
+    # auto photo (owner 2026-12-22: "show a photo of the island"): if the writer added none, the main named place gets one
+    if not any(sc_.get("photo") for sc_ in scenes):
+        cand = [i for i in range(1, ns) if kinds[i] == "content" and not scenes[i].get("stat")
+                and any(sh.get("type") == "point" and sh.get("name") for sh in scenes[i].get("show", []))]
+        for i in cand[:1] + [c for c in cand if c >= (cand[0] + 3 if cand else 99)][:1]:
+            nm = next(sh["name"] for sh in scenes[i]["show"] if sh.get("type") == "point" and sh.get("name"))
+            scenes[i]["photo"] = {"query": nm, "query_2": nm + " aerial", "label": nm.upper()[:22]}
+            print("auto photo scene", i, nm)
     if LONG:
         for i in range(ns):
             if kinds[i] == "subscribe" and not scenes[i].get("view"): views[i] = (views[i][0], views[i][1], min(1.0, views[i][2] * 1.3))
