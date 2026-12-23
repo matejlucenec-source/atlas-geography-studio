@@ -1260,14 +1260,14 @@ def check_scene(s, i, need_show=True):
     for ic in s.get("icons", []): assert str(ic.get("emoji", "")).strip(), "icon emoji"
     for fx in s.get("fx", []): assert "points" in fx or ("from" in fx and "to" in fx), "fx points"
     if s.get("view"):
-        v = s["view"]; v["lat"], v["lon"], v["span_deg"] = float(v["lat"]), float(v["lon"]), float(v["span_deg"]); assert 1 <= v["span_deg"] <= (345 if LONG else 140), "span"
+        v = s["view"]; v["lat"], v["lon"], v["span_deg"] = float(v["lat"]), float(v["lon"]), float(v["span_deg"]); assert 0.15 <= v["span_deg"] <= (345 if LONG else 140), "span"   # 2026-12-23: close views down to 0.15 deg are sharp now (Sentinel-2 z14)
     else: s.pop("view", None)
     return st
 
 def validate_story(ep):
     sc = ep["scenes"]; assert 6 <= len(sc) <= 10, "scene count"
     stats = sum(check_scene(s, i) for i, s in enumerate(sc))
-    assert stats <= 3, "too many stats"
+    assert stats <= 4, "too many stats"   # 2026-12-23: hypothetical episodes carry 4 sourced numbers
     for k in ("title", "caption"): assert str(ep[k]).strip(), f"empty {k}"
     if ep.get("ask"): ep["ask"] = str(ep["ask"]).strip()[:34]
     else: ep.pop("ask", None)
@@ -1296,7 +1296,12 @@ def generate_episode():
         t = cand.get("topic", "")
         if want and want not in t.lower(): continue
         if not want and t in done: continue
-        ep = validate_story(cand); break
+        try: ep = validate_story(cand); break
+        except AssertionError as e:          # 2026-12-23: one bad queue item must not kill the day: skip it, tell the owner, take the next
+            print(f"queue item skipped ({t}): {e}")
+            if os.environ.get("TG_TOKEN") and os.environ.get("TG_CHAT"):
+                try: urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TG_TOKEN']}/sendMessage", urllib.parse.urlencode({"chat_id": os.environ["TG_CHAT"], "text": f"⚠️ Atlas: epizóda „{t}“ má chybu ({e}), dnes som ju preskočil a dal ďalšiu. Napíš Claudovi, nech ju opraví."}).encode(), timeout=30)
+                except Exception: pass
     if ep is None:
         if not os.environ.get("GEMINI_API_KEY"):
             raise SystemExit("The episode queue is empty. Add new episodes to episodes/queue.json.")
