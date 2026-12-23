@@ -597,6 +597,26 @@ def demo_pos(spec):
     h = zlib.crc32((spec.get("admin") or spec.get("name") or "x").encode())
     return spec.get("demo") or (h % 50 - 10, 38 + (h >> 8) % 24)
 
+def point_flag(world, sh):
+    """flag of the country a point lies in (design B place tag); None if unknown / at sea"""
+    if DEMO or not world: return None
+    try:
+        lon, lat = float(sh["lon"]), float(sh["lat"])
+        for f in world["features"]:
+            g = f["geometry"]; polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+            for pg in polys:
+                r = np.asarray(pg[0]); x, y = r[:, 0], r[:, 1]
+                if not (x.min() <= lon <= x.max() and y.min() <= lat <= y.max()): continue
+                inside = False; j = len(r) - 1
+                for i in range(len(r)):
+                    if (y[i] > lat) != (y[j] > lat) and lon < (x[j] - x[i]) * (lat - y[i]) / (y[j] - y[i] + 1e-12) + x[i]: inside = not inside
+                    j = i
+                if inside:
+                    code = f["properties"].get("ISO_A2_EH") or f["properties"].get("ISO_A2")
+                    if code and code != "-99": return get_flag({"flag": code.lower()})
+    except Exception as e: print("point flag:", e)
+    return None
+
 def country_rings(world, spec, parts="main"):
     """Mercator rings of a country. 'main' drops far overseas bits, 'all' keeps every sizeable part (e.g. Alaska)."""
     if DEMO:
@@ -665,7 +685,7 @@ def water_element(kind, nm, geom, auto=False):
         e = {"kind": "sea", "rings": rings}
     allp = np.concatenate(e.get("rings") or e["lines"])
     main = max(e.get("rings") or e["lines"], key=lambda r: np.ptp(r[:, 0]) * np.ptp(r[:, 1]) + len(r) * 1e-9)
-    e.update({"_pts": allp, "pill": label_pill(nm.upper(), dot=True), "names": {nm.lower()}, "auto": auto, "_label_xy": main.mean(0)})
+    e.update({"_pts": allp, "pill": place_tag(nm.upper(), water=True), "names": {nm.lower()}, "auto": auto, "_label_xy": main.mean(0)})
     return e
 
 def auto_water(scene, have):
@@ -686,7 +706,7 @@ def auto_water(scene, have):
         k_ = re.sub(r"^(north|south) ", "", next(iter(e["names"])))
         if k_ in merged and e["kind"] == "sea":
             m = merged[k_]; m["rings"] += e["rings"]; m["_pts"] = np.concatenate([m["_pts"], e["_pts"]]); continue
-        if k_ != next(iter(e["names"])): e["pill"] = label_pill(k_.upper(), dot=True); e["names"].add(k_)
+        if k_ != next(iter(e["names"])): e["pill"] = place_tag(k_.upper(), water=True); e["names"].add(k_)
         merged[k_] = e
     res = list(merged.values())[:3]
     for e in res:                                  # already labelled by the writer (e.g. a point "Pacific Ocean"): light the water, no second label
@@ -715,6 +735,65 @@ def label_pill(text, chip=None, dot=False, size=None):
         d.ellipse([x, M + ph/2 - 11, x + 22, M + ph/2 + 11], fill=GOLD + (255,)); x += 38
     d.text((x, M + ph // 2 + 2), text, font=f, fill=WHITE, anchor="lm")
     return lay
+
+# ---------- design B (owner 2026-12-23: "Béčko sa mi páči, zakomponuj do každého videa! A aj malé obrázkové ukážky!") ----------
+# PLACES (cities, points, seas) = a WHITE tag with the country's flag (or a water chip) and dark text, with a small pointer.
+# INFORMATION (zone labels, route labels, facts) = a YELLOW card with dark text; numbers (stat cards) are a big yellow card with
+# a small picture example (emoji illustration) on the left. So a place never looks like a piece of information.
+INK = (22, 24, 30)
+
+def _shadowed(card, radius_blur=16, dy=12):
+    out = Image.new("RGBA", (card.width + 80, card.height + 80), (0, 0, 0, 0))
+    sh = Image.new("RGBA", out.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 150), (40, 40 + dy), card.getchannel("A"))
+    out = Image.alpha_composite(out, sh.filter(ImageFilter.GaussianBlur(radius_blur))); out.alpha_composite(card, (40, 40)); return out
+
+def place_tag(text, flag=None, water=False, size=None):
+    """white place tag: [flag] NAME, pointer at the bottom centre"""
+    size = size or LY["pill"]; f = fit_font(text, size, 900); tw = f.getlength(text)
+    chip_w = 64 if (flag is not None or water) else 0
+    pw, ph = int(tw + chip_w + (28 if chip_w else 0) + 56), int(size * 1.75); tip = int(size * .42)
+    card = Image.new("RGBA", (pw, ph + tip), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+    d.rounded_rectangle([0, 0, pw - 1, ph - 1], int(ph * .28), fill=(255, 255, 255, 250))
+    d.polygon([(pw / 2 - tip, ph - 2), (pw / 2 + tip, ph - 2), (pw / 2, ph + tip - 2)], fill=(255, 255, 255, 250))
+    x = 28
+    if flag is not None:
+        c, cm = rrect_chip(flag, chip_w, int(chip_w * .66), 6); card.paste(c, (x, (ph - c.height) // 2), cm); x += chip_w + 18
+    elif water:
+        cy = ph / 2; d.rounded_rectangle([x, cy - chip_w * .33, x + chip_w, cy + chip_w * .33], 6, fill=(40, 150, 230, 255))
+        for k in range(2):
+            yy = cy - 6 + k * 12; pts = [(x + 6 + i * 4, yy + 4 * math.sin(i * .9)) for i in range(14)]
+            d.line(pts, fill=(255, 255, 255, 255), width=3)
+        x += chip_w + 18
+    d.text((x, ph / 2 + 2), text, font=f, fill=INK, anchor="lm")
+    return _shadowed(card)
+
+def info_tag(text, size=None):
+    """yellow information label"""
+    size = size or LY["pill"]; f = fit_font(text, size, 900); tw = f.getlength(text)
+    pw, ph = int(tw + 64), int(size * 1.75)
+    card = Image.new("RGBA", (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+    d.rounded_rectangle([0, 0, pw - 1, ph - 1], int(ph * .3), fill=GOLD + (245,))
+    d.text((pw / 2, ph / 2 + 2), text, font=f, fill=INK, anchor="mm")
+    return _shadowed(card)
+
+STAT_PICS = [   # small picture examples for the number cards (keyword in the unit -> emoji illustration)
+    (("meat", "beef", "pork", "mäs"), "🥩"), (("people", "person", "inhabitant", "resident", "population", "ľud", "obyvat"), "👥"),
+    (("ship", "vessel", "boat", "cargo", "container", "loď"), "🚢"), (("plane", "flight", "airport", "lietad"), "✈️"),
+    (("car", "vehicle", "auto"), "🚗"), (("train", "rail", "vlak"), "🚆"), (("water", "rain", "litre", "liter", "voda"), "💧"),
+    (("°c", "°f", "temperat", "hot", "cold", "teplot"), "🌡️"), (("km²", "square", "area", "rozloh"), "🗺️"),
+    (("km", "mile", "metre", "meter", "long", "wide", "tall", "high", "deep", "dĺž", "výš"), "📏"),
+    (("year", "rok", "century", "storoč"), "📅"), (("day", "hour", "minute", "deň", "hodin", "minút"), "⏱️"),
+    (("chf", "eur", "€", "$", "dollar", "price", "cost", "tax", "vat", "money", "gdp", "cena", "daň"), "💶"),
+    (("oil", "gas", "energy", "barrel", "ropa", "plyn"), "🛢️"), (("tree", "forest", "les"), "🌲"), (("ice", "snow", "glacier", "ľad", "sneh"), "🧊"),
+    (("earthquake", "quake", "magnitude", "zemetras"), "🌋"), (("bear", "medve"), "🐻"), (("house", "home", "building", "dom"), "🏠"),
+    (("vote", "voted", "referendum", "hlas"), "🗳️"), (("shop", "buy", "nákup"), "🛒"), (("island", "ostrov"), "🏝️"), (("mountain", "hor"), "⛰️")]
+
+def stat_pic(value, unit, explicit=None):
+    if explicit: return explicit
+    u = f"{unit} {value}".lower()
+    for keys, em in STAT_PICS:
+        if any(k in u for k in keys): return em
+    return None
 
 # ---------- real photos (look v2, owner 2026-12-17) ----------
 def commons_photo(*queries):
@@ -780,13 +859,22 @@ def photo_card(photo, label, w=None):
     sh.alpha_composite(card, (40, 40))
     return sh
 
-def stat_card(value, unit):
-    PW, PH, M = 860, 300, 40
-    lay = panel((PW + 2*M, PH + 2*M), (M, M, M + PW, M + PH), 44); d = ImageDraw.Draw(lay)
-    d.rounded_rectangle([M + PW/2 - 60, M + 34, M + PW/2 + 60, M + 42], 4, fill=GOLD + (255,))
-    d.text((M + PW/2, M + PH/2 - 6), value, font=fit_anton(value, 150, PW - 90), fill=GOLD, anchor="mm")
-    d.text((M + PW/2, M + PH - 58), unit, font=fit_font(unit, 40, PW - 90), fill=WHITE, anchor="mm")
-    return lay
+def stat_card(value, unit, pic=None):
+    """design B: big yellow number card (dark text) with a small picture example on the left"""
+    PW, PH = 880, 290
+    card = Image.new("RGBA", (PW, PH), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+    d.rounded_rectangle([0, 0, PW - 1, PH - 1], 46, fill=GOLD + (248,))
+    x0 = 40; tx = PW / 2
+    em = emoji_img(pic, 120) if pic else None
+    if em is not None:
+        r = 88; cx, cy = 40 + r, PH / 2
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255, 255))
+        e2 = em.copy(); e2.thumbnail((int(r * 1.5), int(r * 1.5))); card.alpha_composite(e2, (int(cx - e2.width / 2), int(cy - e2.height / 2)))
+        x0 = 40 + 2 * r + 20; tx = (x0 + PW - 30) / 2
+    tw = PW - x0 - 30
+    d.text((tx, PH / 2 - 26), value, font=fit_anton(value, 140, tw), fill=INK, anchor="mm")
+    d.text((tx, PH - 52), unit, font=fit_font(unit, 38, tw), fill=INK, anchor="mm")
+    return _shadowed(card, 18, 14)
 
 def count_value(value, prog):
     m = re.match(r"^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$", value)
@@ -797,11 +885,11 @@ def count_value(value, prog):
     return pre + (f"{cur:,.{dec}f}" if "," in num else f"{cur:.{dec}f}") + suf
 
 _STAT = {}
-def stat_cached(value, unit):
-    k = (value, unit)
+def stat_cached(value, unit, pic=None):
+    k = (value, unit, pic)
     if k not in _STAT:
         if len(_STAT) > 200: _STAT.clear()
-        _STAT[k] = stat_card(value, unit)
+        _STAT[k] = stat_card(value, unit, pic)
     return _STAT[k]
 
 # ---------- icons, lines, arrows ----------
@@ -900,7 +988,7 @@ def build_fx(scene):
         L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
         e = {"type": f.get("type", "line"), "pts": pts, "L": L, "col": FXCOL.get(f.get("color", "gold"), FXCOL["gold"]),
              "dur": f.get("draw", 1.4), "delay": f.get("delay", .5), "label": f.get("label"), "mover": f.get("mover")}
-        if e["label"]: e["pill"] = label_pill(e["label"].upper(), dot=True, size=40)
+        if e["label"]: e["pill"] = info_tag(e["label"].upper(), size=40)
         out.append(e)
     return out
 
@@ -1047,7 +1135,7 @@ def build_elements(scene, world):
                 fill = img.convert("RGB"); avg = np.asarray(fill.resize((8, 8)), dtype=np.float32).reshape(-1, 3).mean(0)
                 side = tuple(int(v * .5) for v in avg)
             e = {"kind": "country", "rings": [r.tolist() for r in rings], "img": fill, "side": side, "_pts": np.concatenate(rings)}
-            e["pill"] = label_pill((sh.get("label") or sh.get("name") or sh["admin"]).upper(), chip=img)
+            e["pill"] = place_tag((sh.get("label") or sh.get("name") or sh["admin"]).upper(), flag=img)
             e["names"] = {str(x).lower() for x in (sh.get("label"), sh.get("name"), sh["admin"]) if x}
         elif k == "group":
             polys = []
@@ -1057,7 +1145,7 @@ def build_elements(scene, world):
             if not polys: continue
             e = {"kind": "group", "polys": polys, "cols": [FXCOL.get(sh.get("color") or ("orange" if sh.get("style") == "heat" else "gold"), GOLD)] * len(polys),
                  "_pts": np.concatenate([r for p in polys for r in p])}
-            if sh.get("label"): e["pill"] = label_pill(sh["label"].upper())
+            if sh.get("label"): e["pill"] = info_tag(sh["label"].upper())
             if len(sh["countries"]) <= 8 and sh.get("labels", True) and sh.get("style") != "heat":
                 e["tags"] = []
                 for nm, pg in zip(sh["countries"], polys):
@@ -1072,7 +1160,7 @@ def build_elements(scene, world):
         elif k == "zone":
             cx_, cy_ = merc(sh["lon"], sh["lat"]); r = float(sh.get("radius_km", 300)) / (40075 * max(.2, math.cos(math.radians(sh["lat"]))))
             e = {"kind": "zone", "xy": (cx_, cy_), "r": r, "col": FXCOL.get(sh.get("color", "red"), FXCOL["red"]), "names": set()}
-            if sh.get("label"): e["pill"] = label_pill(sh["label"].upper(), dot=True); e["names"] = {sh["label"].lower()}
+            if sh.get("label"): e["pill"] = info_tag(sh["label"].upper()); e["names"] = {sh["label"].lower()}
             e["_pts"] = np.array([(cx_ - r, cy_ - r), (cx_ + r, cy_ + r)])
         elif k == "compare":
             rings = country_rings(world, sh, "main")
@@ -1091,14 +1179,14 @@ def build_elements(scene, world):
                 steps.append(st)
             e = {"kind": "compare", "steps": steps, "names": {str(sh["admin"]).lower()}, "_pts": np.concatenate(steps[-1]),
                  "col": FXCOL.get(sh.get("color") or ["red", "cyan", "gold", "orange"][sum(map(ord, sh["admin"])) % 4])}
-            e["pill"] = label_pill((sh.get("label") or sh["admin"]).upper(), dot=True)
+            e["pill"] = place_tag((sh.get("label") or sh["admin"]).upper())
         elif k == "water":
             hit = [w for w in load_water() if w[1] and w[1].lower() == str(sh["name"]).lower()] or \
                   [w for w in load_water() if w[1] and str(sh["name"]).lower() in water_keys(w[0], w[1])]
             e = water_element(*hit[0]) if hit else None
             if e is None: print("water not found:", sh.get("name")); continue
         else:
-            e = {"kind": "point", "xy": merc(sh["lon"], sh["lat"]), "pill": label_pill(sh["name"].upper(), dot=True), "names": {sh["name"].lower()}}
+            e = {"kind": "point", "xy": merc(sh["lon"], sh["lat"]), "pill": place_tag(sh["name"].upper(), flag=point_flag(world, sh)), "names": {sh["name"].lower()}}
             e["_pts"] = np.array([e["xy"]])
         lo, hi = np.asarray(e["_pts"]).min(0), np.asarray(e["_pts"]).max(0); e["center"] = (lo + hi) / 2; e["size"] = hi - lo
         if k not in ("point", "zone"): e["xy"] = e.get("_label_xy", e["center"])
@@ -1569,7 +1657,7 @@ def main():
         fxs[i].append({"type": "arrow", "pts": pts, "L": L, "col": FXCOL["gold"], "dur": 1.1, "delay": .15, "label": None, "mover": None})
     print("icons per scene:", [len(i) for i in icons])
     for s in scenes:
-        if s.get("stat"): s["_statdef"] = (s["stat"]["value"], s["stat"]["unit"])
+        if s.get("stat"): s["_statdef"] = (s["stat"]["value"], s["stat"]["unit"], stat_pic(s["stat"]["value"], s["stat"]["unit"], s["stat"].get("pic")))
     views, v = [], (*merc(10, 30), .3)
     for s, e in zip(scenes, elems): v = scene_view(s, e, v); views.append(v)
     # auto camera (owner 2026-12-22: "the picture is completely static"): when a scene keeps the same view as the one
@@ -1753,7 +1841,7 @@ def main():
         sd = scenes[s].get("_statdef")
         if sd is not None:
             x0 = starts[s] + POP + .9; a = ease((t - x0) / .4)
-            if a > 0 and not clean: paste_rgba(frame, stat_cached(count_value(sd[0], (t - x0 - .1) / 1.0), sd[1]), LY["stat_xy"], a, (.85 + .15 * out_back((t - x0) / .5)) * LY["stat_scale"])
+            if a > 0 and not clean: paste_rgba(frame, stat_cached(count_value(sd[0], (t - x0 - .1) / 1.0), sd[1], sd[2]), LY["stat_xy"], a, (.85 + .15 * out_back((t - x0) / .5)) * LY["stat_scale"])
         pc = scenes[s].get("_photo")
         if pc is not None and not clean and not thumb:
             x0 = starts[s] + POP + .5; a = ease((t - x0) / .35) * (1 - ease((t - (ends[s] - .3)) / .3))
