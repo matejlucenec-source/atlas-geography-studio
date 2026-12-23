@@ -851,17 +851,18 @@ def openverse_photo(*queries):
     for q in queries:
         if not q: continue
         api = "https://api.openverse.org/v1/images/?" + urllib.parse.urlencode(dict(q=q, license_type="commercial,modification",
-              aspect_ratio="wide", size="large", page_size=20, mature="false"))
+              aspect_ratio="wide", page_size=20, mature="false"))
         try:
             data = json.load(urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": "atlas-video/2.0 (github bot)"}), timeout=40))
         except Exception as e:
             print("openverse search failed:", q, e); continue
         need = [w for w in re.findall(r"[a-z0-9]+", fold(q)) if len(w) > 2 and w not in ("the", "aerial", "view", "photo", "and")]
-        for r in data.get("results", []):
+        res = data.get("results", []); print("openverse:", q, len(res), "results", [(r.get("source"), (r.get("title") or "")[:30]) for r in res[:5]])
+        for r in res:
             if "wikimedia" in (r.get("source") or "") or "wikimedia.org" in (r.get("url") or ""): continue
             if (r.get("license") or "") in ("by-nc", "by-nd", "by-nc-sa", "by-nc-nd", "nc-sampling+", "sampling+"): continue
             text = fold((r.get("title") or "") + " " + " ".join(t.get("name", "") for t in (r.get("tags") or [])))
-            if not all(w in text for w in need): continue
+            if sum(w in text for w in need) * 2 < len(need): continue
             if (r.get("width") or 0) and (r.get("width", 0) < 900 or r.get("width", 0) < (r.get("height") or 0)): continue
             try: im = Image.open(fetch([r["url"]], "ov_" + hashlib.sha1(r["url"].encode()).hexdigest()[:16] + ".jpg", tries=2)).convert("RGB")
             except Exception: continue
