@@ -1671,6 +1671,17 @@ def main():
         sd = max(0.15, min(1.2, zr * 0.6 / 111)) * (1 if dive % 2 == 0 else 3)   # 2026-12-22: 0.08 deg was below what 10 m imagery shows sharply
         views[i] = (*merc(p0["lon"], p0["lat"]), max(sd / 360, .0001)); dive += 1
         print("auto zoom scene", i, p0.get("name"), round(sd, 3), "deg")
+    # owner 2026-12-23 ("Prečo sa to začína takto?"): a camera wider than the world (e.g. "country Antarctica" with no view)
+    # showed a small map card floating on the dark background. The map must always fill the whole frame: cap the span and keep
+    # the camera inside the map's edges.
+    def fill_view(v):
+        cx, cy, sp = v; sp = min(sp, .98, FW / FH * .98); hh = sp * FH / FW / 2 * 1.02; hw = sp / 2 * 1.02
+        cy = min(max(cy, hh), 1 - hh)
+        if not CENTER_LON: cx = min(max(cx, hw), 1 - hw)
+        return (cx, cy, sp)
+    for i, v in enumerate(views):
+        if fill_view(v) != v: print("camera kept inside the map, scene", i, [round(x, 3) for x in v], "->", [round(x, 3) for x in fill_view(v)])
+    views = [fill_view(v) for v in views]
     # auto photo (owner 2026-12-22: "show a photo of the island"): if the writer added none, the main named place gets one
     if not any(sc_.get("photo") for sc_ in scenes):
         cand = [i for i in range(1, ns) if kinds[i] == "content" and not scenes[i].get("stat")
@@ -1790,6 +1801,7 @@ def main():
         zoom = math.exp(math.log(prev[2]) + (math.log(cur[2]) - math.log(prev[2])) * m) * (1 - 0.035 * local / max(.1, ends[s] - starts[s]))
         if s == 0: zoom *= 1 + .45 * (1 - ease(local / max(.1, ends[0] - starts[0])))
         cam = (prev[0] + (cur[0] - prev[0]) * m + zoom * .006 * math.sin(t * .55), prev[1] + (cur[1] - prev[1]) * m + zoom * .004 * math.cos(t * .45), zoom)
+        cam = fill_view(cam)              # the opening zoom-out and the drift never show the empty space around the map
         return (s, local, m, cam) if full else cam
 
     def render(t, thumb=False):

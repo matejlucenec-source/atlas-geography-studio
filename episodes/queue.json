@@ -12,7 +12,19 @@
       "type": "country",
       "admin": "Antarctica"
      }
-    ]
+    ],
+    "view": {
+     "lat": -61,
+     "lon": -62,
+     "span_deg": 46
+    },
+    "photo": {
+     "query": "Antarctica",
+     "query_2": "Antarctica iceberg",
+     "label": "ANTARCTICA",
+     "lat": -64.5,
+     "lon": -61
+    }
    },
    {
     "say": "First you fly to Ushuaia, one of the southernmost cities on Earth.",
@@ -24,38 +36,75 @@
       "lon": -68.3
      }
     ],
-    "icons": [
-     {
-      "emoji": "✈️",
-      "at": "ushuaia",
-      "word": "fly",
-      "dy": 110
-     }
-    ],
     "view": {
      "lat": -54.8,
      "lon": -68.3,
      "span_deg": 12
+    },
+    "fx": [
+     {
+      "type": "arrow",
+      "from": [
+       -34.6,
+       -58.4
+      ],
+      "to": [
+       -54.8,
+       -68.3
+      ],
+      "color": "gold",
+      "mover": "plane"
+     }
+    ],
+    "photo": {
+     "query": "Ushuaia",
+     "label": "USHUAIA",
+     "lat": -54.8,
+     "lon": -68.3
     }
    },
    {
     "say": "Then the Drake Passage: about nine hundred seventy kilometers of open sea, two days by ship.",
     "show": [
      {
-      "type": "point",
-      "name": "Drake Passage",
-      "lat": -58.5,
-      "lon": -64.5
+      "type": "water",
+      "name": "Drake Passage"
+     }
+    ],
+    "view": {
+     "lat": -59,
+     "lon": -64,
+     "span_deg": 26
+    },
+    "fx": [
+     {
+      "type": "line",
+      "points": [
+       [
+        -54.8,
+        -68.3
+       ],
+       [
+        -57.5,
+        -65.5
+       ],
+       [
+        -60.5,
+        -62.5
+       ],
+       [
+        -63.2,
+        -58.5
+       ]
+      ],
+      "color": "gold",
+      "label": "970 KM",
+      "mover": "ship"
      }
     ],
     "stat": {
      "value": "970 km",
      "unit": "of open sea, about 2 days"
-    },
-    "view": {
-     "lat": -58.5,
-     "lon": -64,
-     "span_deg": 22
     }
    },
    {
@@ -68,17 +117,43 @@
       "lon": -64.5
      }
     ],
-    "icons": [
+    "view": {
+     "lat": -59,
+     "lon": -64,
+     "span_deg": 30
+    },
+    "fx": [
      {
-      "emoji": "🌊",
-      "at": "drake passage",
-      "word": "waves",
-      "dy": 110
+      "type": "arrow",
+      "points": [
+       [
+        -57.5,
+        -80
+       ],
+       [
+        -58.3,
+        -70
+       ],
+       [
+        -58.8,
+        -60
+       ],
+       [
+        -58.5,
+        -50
+       ]
+      ],
+      "color": "cyan",
+      "label": "STRONGEST CURRENT",
+      "mover": "dot"
      }
     ],
-    "stat": {
-     "value": "15 m",
-     "unit": "storm waves"
+    "photo": {
+     "query": "Drake Passage",
+     "query_2": "Drake Passage waves",
+     "label": "DRAKE PASSAGE",
+     "lat": -58.5,
+     "lon": -64.5
     }
    },
    {
@@ -91,18 +166,17 @@
       "lon": -62.0
      }
     ],
-    "icons": [
-     {
-      "emoji": "🚢",
-      "at": "antarctic peninsula",
-      "word": "ships",
-      "dx": 160
-     }
-    ],
     "view": {
      "lat": -64,
      "lon": -61,
      "span_deg": 14
+    },
+    "photo": {
+     "query": "Antarctic Peninsula",
+     "query_2": "Antarctic Peninsula ship",
+     "label": "ANTARCTIC PENINSULA",
+     "lat": -64.5,
+     "lon": -62.0
     }
    },
    {
@@ -128,14 +202,17 @@
       "admin": "Antarctica"
      }
     ],
-    "icons": [
-     {
-      "emoji": "📜",
-      "at": "antarctica",
-      "word": "permission",
-      "dy": 110
-     }
-    ]
+    "view": {
+     "lat": -64,
+     "lon": -60,
+     "span_deg": 40
+    },
+    "photo": {
+     "query": "Neko Harbour",
+     "label": "NEKO HARBOUR",
+     "lat": -64.84,
+     "lon": -62.53
+    }
    },
    {
     "say": "Two days of rough sea for a few hours on the ice. Would you go? Tell me in the comments!",
@@ -146,7 +223,12 @@
       "lat": -58.5,
       "lon": -64.5
      }
-    ]
+    ],
+    "view": {
+     "lat": -59,
+     "lon": -64,
+     "span_deg": 30
+    }
    }
   ],
   "ask": "WOULD YOU GO?"
