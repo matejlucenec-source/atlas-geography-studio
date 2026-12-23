@@ -1,5 +1,157 @@
 [
  {
+  "topic": "Why Is It Almost Impossible to Get to Antarctica?",
+  "title": "WHY IS ANTARCTICA|SO HARD TO REACH?",
+  "teaser": "Wait for the 500-passenger rule",
+  "caption": "Over 100,000 people go every year, yet getting onto the ice is a fight. #antarctica #drakepassage #geography #maps #travel",
+  "scenes": [
+   {
+    "say": "Over one hundred thousand people visit Antarctica every year. So why is it so hard to get there?",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Antarctica"
+     }
+    ]
+   },
+   {
+    "say": "First you fly to Ushuaia, one of the southernmost cities on Earth.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Ushuaia",
+      "lat": -54.8,
+      "lon": -68.3
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "✈️",
+      "at": "ushuaia",
+      "word": "fly",
+      "dy": 110
+     }
+    ],
+    "view": {
+     "lat": -54.8,
+     "lon": -68.3,
+     "span_deg": 12
+    }
+   },
+   {
+    "say": "Then the Drake Passage: about nine hundred seventy kilometers of open sea, two days by ship.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Drake Passage",
+      "lat": -58.5,
+      "lon": -64.5
+     }
+    ],
+    "stat": {
+     "value": "970 km",
+     "unit": "of open sea, about 2 days"
+    },
+    "view": {
+     "lat": -58.5,
+     "lon": -64,
+     "span_deg": 22
+    }
+   },
+   {
+    "say": "The world's strongest current is squeezed here, and storm waves can reach fifteen meters.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Drake Passage",
+      "lat": -58.5,
+      "lon": -64.5
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🌊",
+      "at": "drake passage",
+      "word": "waves",
+      "dy": 110
+     }
+    ],
+    "stat": {
+     "value": "15 m",
+     "unit": "storm waves"
+    }
+   },
+   {
+    "say": "And ships with over five hundred passengers may not let anyone ashore.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Antarctic Peninsula",
+      "lat": -64.5,
+      "lon": -62.0
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "🚢",
+      "at": "antarctic peninsula",
+      "word": "ships",
+      "dx": 160
+     }
+    ],
+    "view": {
+     "lat": -64,
+     "lon": -61,
+     "span_deg": 14
+    }
+   },
+   {
+    "say": "On smaller ships, only one hundred people may stand on land at once.",
+    "show": [
+     {
+      "type": "point",
+      "name": "Antarctic Peninsula",
+      "lat": -64.5,
+      "lon": -62.0
+     }
+    ],
+    "stat": {
+     "value": "100",
+     "unit": "people ashore at once"
+    }
+   },
+   {
+    "say": "An international treaty protects the continent, and every trip needs official permission.",
+    "show": [
+     {
+      "type": "country",
+      "admin": "Antarctica"
+     }
+    ],
+    "icons": [
+     {
+      "emoji": "📜",
+      "at": "antarctica",
+      "word": "permission",
+      "dy": 110
+     }
+    ]
+   },
+   {
+    "say": "Two days of rough sea for a few hours on the ice. Would you go? Tell me in the comments!",
+    "show": [
+     {
+      "type": "point",
+      "name": "Drake Passage",
+      "lat": -58.5,
+      "lon": -64.5
+     }
+    ]
+   }
+  ],
+  "ask": "WOULD YOU GO?"
+ },
+ {
   "topic": "What If Switzerland Joined the EU Tomorrow?",
   "title": "SWITZERLAND|JOINS THE EU",
   "teaser": "Tomorrow morning",
