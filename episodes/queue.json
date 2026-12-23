@@ -17,13 +17,6 @@
      "lat": -61,
      "lon": -62,
      "span_deg": 46
-    },
-    "photo": {
-     "query": "Antarctica",
-     "query_2": "Antarctica iceberg",
-     "label": "ANTARCTICA",
-     "lat": -64.5,
-     "lon": -61
     }
    },
    {
@@ -192,6 +185,11 @@
     "stat": {
      "value": "100",
      "unit": "people ashore at once"
+    },
+    "view": {
+     "lat": -64.3,
+     "lon": -61.5,
+     "span_deg": 10
     }
    },
    {
@@ -208,10 +206,11 @@
      "span_deg": 40
     },
     "photo": {
-     "query": "Neko Harbour",
-     "label": "NEKO HARBOUR",
-     "lat": -64.84,
-     "lon": -62.53
+     "query": "Paradise Harbour",
+     "query_2": "Neko Harbour",
+     "label": "ANTARCTICA",
+     "lat": -64.85,
+     "lon": -62.9
     }
    },
    {
