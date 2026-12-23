@@ -43,3 +43,9 @@ Mapcast is MIT-licensed. Mapcast's own output prints required imagery attributio
 - Manual run: Actions -> ATLAS weekly long video -> `file` (optional), `send: no` for a silent test, `preview_seconds` (e.g. 40),
   `stills` (e.g. `2,s5,c1,sub,end`, pushed as JPGs to the `preview-long` branch).
 - Local layout test without internet: `DEMO=1 DEBUG_T=2,c1,sub,end python3 scripts/atlas_story.py long episodes/long/<file>.json`.
+
+## Hypothetical "What if...?" episodes: never copy (owner 2026-12-23)
+The owner's reference videos (e.g. the German channel Der Erklärer, "What If Switzerland Joined the EU Tomorrow?") show only the
+FORMAT: a hypothetical question, one or two invented everyday people, concrete sourced consequences. Never take a reference
+video's topic, people, places, numbers or order of scenes. Every hypothetical episode has its OWN topic (from today's trends),
+its own invented people and its own facts. The Switzerland/EU episode (made 2026-12-23) copied the reference and was rejected.
