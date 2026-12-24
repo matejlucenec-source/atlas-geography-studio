@@ -128,11 +128,13 @@ def textures(P, total):
         r = 5 if z < 13 else 4
         for a, b in G: x, y = int(a) - r, max(0, min(2 ** z - 2 * r - 1, int(b) - r)); jobs.append(('s', z, x, y, 2 * r + 1, 2 * r + 1)); (6 <= z <= 11) and jobs.append(('d', z, x, y, 2 * r + 1, 2 * r + 1))
     T, keep = [], []; print('maps', len(jobs), 'tiles', sum(j[4] * j[5] for j in jobs), flush=True)
-    with cf.ThreadPoolExecutor(24) as ex:
+    U = sorted({(SAT if j[0] == 's' else DEM).format(z=j[1], x=(j[2] + a) % 2 ** j[1], y=j[3] + b) for j in jobs for a in range(j[4]) for b in range(j[5])}); open(CACHE + '/list.txt', 'w').write('\n'.join(U))
+    if not os.environ.get('GEO_FAKE'): subprocess.run([sys.executable, os.path.abspath(__file__), '--fetch', CACHE + '/list.txt'], check=True)      # threads only in another process: a fork after threads can hang
+    if True:
         for kind, z, x0, y0, nx, ny in sorted(jobs, key=lambda j: j[1]):
-            im = np.zeros((ny * 256, nx * 256, 3), np.uint8); f = [(i, j, ex.submit(tile, (SAT if kind == 's' else DEM).format(z=z, x=(x0 + i) % 2 ** z, y=y0 + j))) for i in range(nx) for j in range(ny)]
+            im = np.zeros((ny * 256, nx * 256, 3), np.uint8); f = [(i, j, (SAT if kind == 's' else DEM).format(z=z, x=(x0 + i) % 2 ** z, y=y0 + j)) for i in range(nx) for j in range(ny)]
             for i, j, q in f:
-                b = q.result()
+                b = tile(q)
                 if b: im[j * 256:j * 256 + 256, i * 256:i * 256 + 256] = np.asarray(Image.open(io.BytesIO(b)).convert('RGB').resize((256, 256)) if True else 0)
                 elif kind == 'd': im[j * 256:j * 256 + 256, i * 256:i * 256 + 256] = (128, 0, 0)
             if kind == 'd': im = (im[..., 0].astype(np.float32) * 256 + im[..., 1] + im[..., 2] / 256 - 32768).astype(np.float32); im = cv2.GaussianBlur(im, (0, 0), .8)
@@ -261,4 +263,7 @@ def main():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', tmp + '/f%05d.jpg', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', a.out + '/mix.f32', '-af', 'loudnorm=I=-15:TP=-1.5', '-t', f'{total:.2f}', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', a.out + '/video.mp4'], check=True)
 
 
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    if sys.argv[1] == '--fetch':
+        with cf.ThreadPoolExecutor(24) as ex: print('tiles', sum(bool(b) for b in ex.map(tile, open(sys.argv[2]).read().split())), flush=True)
+    else: main()
