@@ -120,6 +120,7 @@ jobs:
           [ -f output/video_tg.mp4 ] || { echo "No video (nothing due)."; exit 0; }
           tg() { curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/$1" "${@:2}" > /dev/null; }
           # the thumbnail is the video's own map (thumbpro.py style 'map'), no AI picture over it (owner 2026-12-24)
+          curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" --data-urlencode "text=$(printf '━━━━━━━━━━━━━━\n📺 SIMPLY GEOGRAPHIC 🇬🇧\n%s\nNahraj iba na tento kanál.\n━━━━━━━━━━━━━━' "DLHÉ VIDEO")" > /dev/null || true   # channel name first (owner 2026-12-24)
           # 1) thumbnail (1280x720, upload it as the custom thumbnail)
           tg sendPhoto -F chat_id="$TG_CHAT" -F photo=@output/thumb.jpg --form-string caption="ATLAS – DLHÉ VIDEO: miniatúra (1280x720)"
           # 2) video
