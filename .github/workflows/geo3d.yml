@@ -17,23 +17,6 @@ jobs:
         with: {path: ~/.cache/geo3d, key: "geo3d-${{ github.run_id }}", restore-keys: geo3d-}
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libcairo2 fonts-montserrat gcc >/dev/null; pip -q install edge-tts pillow numpy opencv-python-headless cairocffi --break-system-packages
-          python3 - <<'PY'
-          import time, urllib.request, concurrent.futures as cf
-          def g(u, h):
-              t = time.time()
-              try: n = len(urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=20).read())
-              except Exception as e: n = str(e)[:60]
-              return round(time.time() - t, 2), n
-          A = {'User-Agent': 'simply-geographic/1.0'}; B = {'User-Agent': 'Mozilla/5.0'}
-          for host in ('tiles.maps.eox.at', 'a.tiles.maps.eox.at', 'b.tiles.maps.eox.at'):
-              for h in (A, B): print(host, h['User-Agent'][:8], [g(f'https://{host}/wmts/1.0.0/s2cloudless_3857/default/g/9/{y}/230.jpg', h) for y in (130, 131, 132)], flush=True)
-          print('dem', [g(f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/230/{y}.png', A) for y in (130, 131)], flush=True)
-          for k in (8, 24):
-              t = time.time()
-              with cf.ThreadPoolExecutor(k) as ex: r = list(ex.map(lambda y: g(f'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/9/{y}/{231 + k}.jpg', B), range(100, 160)))
-              print(k, 'threads: 60 tiles', round(time.time() - t, 1), 's', [x for x in r if isinstance(x[1], str)][:4], flush=True)
-          PY
-          [ "$MODE" = net ] && exit 0
           mkdir -p o r; [ "$MODE" = stills ] && A="--stills auto" || A=""
           time python3 geo3d/geo.py "$ITEM" o --size "$SIZE" $A 2>&1 | tee r/log.txt
           if [ "$MODE" = stills ]; then for f in o/s*.jpg; do ffmpeg -v error -i $f -vf scale=540:-2 r/$(basename $f); done; else ffmpeg -v error -i o/video.mp4 -vf "fps=2,scale=360:-2" r/s%03d.jpg; fi

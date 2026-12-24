@@ -128,7 +128,7 @@ def textures(P, total):
                 elif kind == 'd': im[j * 256:j * 256 + 256, i * 256:i * 256 + 256] = (128, 0, 0)
             if kind == 'd': im = (im[..., 0].astype(np.float32) * 256 + im[..., 1] + im[..., 2] / 256 - 32768).astype(np.float32); im = cv2.GaussianBlur(np.maximum(im, 0), (0, 0), .8)
             im = np.ascontiguousarray(im); keep.append(im); T.append((z, x0 % 2 ** z * 256, y0 * 256, nx * 256, ny * 256, im.ctypes.data if kind == 's' else None, im.ctypes.data if kind == 'd' else None))
-    A = (Tex * len(T))(*[Tex(*t) for t in T]); hm = max([float(k.max()) for k in keep if k.ndim == 2] or [0]); return A, keep, hm
+    A = (Tex * len(T))(*[Tex(*t) for t in T]); hm = 1.25 * max([float(k.max()) for k, q in zip(keep, T) if k.ndim == 2 and q[0] >= 8] or [0]); print('highest', hm, flush=True); return A, keep, hm
 
 
 # ---------------- pictures ----------------
