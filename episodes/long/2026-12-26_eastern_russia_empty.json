@@ -134,7 +134,11 @@
       "lon": 95,
       "span_deg": 115
      },
-     "fx": []
+     "fx": [],
+     "thumb_at": [
+      66,
+      142
+     ]
     },
     {
      "say": "Its territory covers approximately 17.1 million square kilometres.",
