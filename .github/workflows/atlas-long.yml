@@ -1,13 +1,13 @@
-name: ATLAS long video (every second day)
-# Every second day (even day number, Zurich): renders the next due long episode from
+name: ATLAS long video (Wed + Sat)
+# Wednesday + Saturday: renders the next due long episode from
 # episodes/long/ (16:9, 5-8 min) and sends thumbnail + video + texts to Telegram. Nothing is published.
 on:
   schedule:
-    # owner 2026-12-22: a long video EVERY SECOND DAY (even day number). GitHub starts crons hours late (the Monday-08:30-only gate
-    # skipped 21 Dec), so three tries a day; the gate makes at most one long video a day (git log "Long video sent").
-    - cron: "30 7 * * *"
-    - cron: "30 10 * * *"
-    - cron: "30 13 * * *"
+    # owner 2026-12-24: fewer videos, better ones: long on Wednesday and Saturday, its Short the day after (atlas-daily.yml).
+    # Early tries because GitHub starts crons 5-7 h late; the gate makes at most one a day (git log "Long video sent").
+    - cron: "30 4 * * 3,6"
+    - cron: "30 7 * * 3,6"
+    - cron: "30 10 * * 3,6"
   workflow_dispatch:
     inputs:
       file:
@@ -50,14 +50,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 80}
-      - name: Gate (scheduled runs only on even day numbers, once a day)
+      - name: Gate (scheduled runs only on Wed + Sat, once a day)
         id: gate
         run: |
           TODAY=$(TZ=Europe/Zurich date +%F)
-          EVEN=$(python3 -c "import datetime as d;print(d.date.fromisoformat('$TODAY').toordinal()%2==0)")
+          DUE=$(TZ=Europe/Zurich date +%u | grep -qE '^(3|6)$' && echo yes || echo no)
           MADE=$(git fetch -q --depth=80 origin main 2>/dev/null; git log origin/main --since="$TODAY 00:00 +0100" --grep="Long video sent" --format=%h | head -1)
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$EVEN" != "True" ] || [ -n "$MADE" ]; }; then
-            echo "run=no" >> "$GITHUB_OUTPUT"; echo "skip: even=$EVEN, already sent today: ${MADE:-no}"
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$DUE" != "yes" ] || [ -n "$MADE" ]; }; then
+            echo "run=no" >> "$GITHUB_OUTPUT"; echo "skip: due=$DUE, already sent today: ${MADE:-no}"
           else
             echo "run=yes" >> "$GITHUB_OUTPUT"
           fi
