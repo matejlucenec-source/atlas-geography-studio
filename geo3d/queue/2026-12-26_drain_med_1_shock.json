@@ -1,0 +1,322 @@
+{
+ "slug": "drain_med_shock",
+ "kind": "short",
+ "angle": "shock",
+ "pair": "2026-12-25_drain_the_mediterranean.json",
+ "pair_title": "He Tried to Drain the Mediterranean. It Had Happened Before.",
+ "mood": "mystery",
+ "geo": {
+  "dam": {
+   "line": [
+    [
+     -5.62,
+     36.03
+    ],
+    [
+     -5.619,
+     36.02
+    ],
+    [
+     -5.618,
+     36.01
+    ],
+    [
+     -5.617,
+     36.0
+    ],
+    [
+     -5.6160000000000005,
+     35.99
+    ],
+    [
+     -5.615,
+     35.980000000000004
+    ],
+    [
+     -5.614,
+     35.97
+    ],
+    [
+     -5.613,
+     35.96
+    ],
+    [
+     -5.612,
+     35.95
+    ],
+    [
+     -5.611,
+     35.94
+    ],
+    [
+     -5.61,
+     35.93
+    ],
+    [
+     -5.609,
+     35.92
+    ],
+    [
+     -5.6080000000000005,
+     35.910000000000004
+    ],
+    [
+     -5.607,
+     35.9
+    ],
+    [
+     -5.606,
+     35.89
+    ],
+    [
+     -5.605,
+     35.88
+    ],
+    [
+     -5.604,
+     35.870000000000005
+    ],
+    [
+     -5.603,
+     35.86
+    ],
+    [
+     -5.602,
+     35.85
+    ],
+    [
+     -5.601,
+     35.84
+    ],
+    [
+     -5.6000000000000005,
+     35.83
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 2.2,
+   "grow": true,
+   "draw": 1.0
+  }
+ },
+ "scenes": [
+  {
+   "say": "On Christmas Day, 1952, a man on a bicycle was hit by a car.",
+   "hold": 0.12,
+   "hot": [
+    "bicycle"
+   ],
+   "cam": [
+    {
+     "c": [
+      4,
+      42
+     ],
+     "z": 3.2,
+     "p": 0,
+     "b": 0
+    },
+    {
+     "c": [
+      11.57,
+      48.14
+     ],
+     "z": 12.2,
+     "p": 58,
+     "b": -20,
+     "dur": 3.8
+    }
+   ],
+   "labels": [
+    {
+     "text": "MUNICH",
+     "p": [
+      11.57,
+      48.14
+     ],
+     "at": "@car"
+    }
+   ],
+   "big": [
+    {
+     "text": "1952",
+     "at": "@1952"
+    }
+   ]
+  },
+  {
+   "say": "He was on his way to explain how to drain the Mediterranean Sea.",
+   "hold": 0.3,
+   "hot": [
+    "drain",
+    "mediterranean"
+   ],
+   "cam": [
+    {
+     "c": [
+      14,
+      39
+     ],
+     "z": 4.3,
+     "p": 20,
+     "b": 0,
+     "x": 6,
+     "dur": 3
+    }
+   ],
+   "sea": [
+    {
+     "to": -3000,
+     "at": "@drain",
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "say": "His plan? A dam at Gibraltar, thirty-five kilometers long.",
+   "hold": 0.12,
+   "hot": [
+    "dam"
+   ],
+   "cam": [
+    {
+     "c": [
+      -5.55,
+      35.98
+     ],
+     "z": 9.0,
+     "p": 55,
+     "b": 60,
+     "x": 2.4,
+     "dur": 2.8
+    }
+   ],
+   "sea": [
+    {
+     "to": 0,
+     "at": 0,
+     "dur": 1.5
+    }
+   ],
+   "big": [
+    {
+     "text": "35 km",
+     "at": "@thirtyfive"
+    }
+   ],
+   "geo": {
+    "dam": {
+     "at": "@dam"
+    }
+   }
+  },
+  {
+   "say": "No Atlantic water, and the sun does the rest. More than a meter gone, every year.",
+   "hold": 0.12,
+   "hot": [
+    "sun"
+   ],
+   "cam": [
+    {
+     "c": [
+      10,
+      38.5
+     ],
+     "z": 5.0,
+     "p": 40,
+     "b": 10,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -200,
+     "at": "@sun",
+     "dur": 4
+    }
+   ],
+   "big": [
+    {
+     "text": "−1 m / year",
+     "at": "@more"
+    }
+   ]
+  },
+  {
+   "say": "People called him insane. Then scientists found salt under the seabed. About three kilometers of it.",
+   "hold": 0.3,
+   "hot": [
+    "salt",
+    "three"
+   ],
+   "cam": [
+    {
+     "c": [
+      6,
+      38.6
+     ],
+     "z": 5.6,
+     "p": 48,
+     "b": 30,
+     "x": 12
+    }
+   ],
+   "sea": [
+    {
+     "to": -2800,
+     "at": "@salt",
+     "dur": 3
+    }
+   ],
+   "big": [
+    {
+     "text": "3 km",
+     "at": "@three",
+     "sub": "of salt"
+    }
+   ]
+  },
+  {
+   "say": "This sea had already been empty once. How it came back is in the full video.",
+   "hold": 0.8,
+   "hot": [
+    "empty",
+    "once"
+   ],
+   "cam": [
+    {
+     "c": [
+      15,
+      37
+     ],
+     "z": 4.6,
+     "p": 40,
+     "b": 50,
+     "x": 12
+    }
+   ],
+   "sea": [
+    {
+     "to": 0,
+     "at": "@back",
+     "dur": 2.6
+    }
+   ]
+  }
+ ],
+ "thumb": {
+  "t": "drain",
+  "plus": 3.0,
+  "words": [
+   "DRAIN",
+   "*THE SEA*"
+  ],
+  "y": 0.17
+ },
+ "post": {
+  "title": "He Died on Christmas Day With a Plan to Drain a Sea",
+  "description": "Herman Sörgel, Atlantropa, 1952.",
+  "hashtags": "#geography #mediterranean #maps #shorts",
+  "question": "Would you do it?"
+ }
+}

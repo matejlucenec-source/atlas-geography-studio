@@ -45,13 +45,15 @@ def at(v, words, t0, d=0.0):
     return t0 + (max(0, m[0] - .08) if m else 0)
 
 
+WT = []
 def build(it, out):
     t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6)); clips = []
     for i, s in enumerate(it['scenes']):
-        mp3 = f'{out}/v{i}.mp3'; w = say(s['say'], mp3, it.get('voice')); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split()
+        mp3 = f'{out}/v{i}.mp3'; w = say(s['say'], mp3, it.get('voice')); WT.append((w, t)); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split()
         cs = s['cam'] if isinstance(s['cam'], list) else [s['cam']]
         if i: P['cam'].append(dict(P['cam'][-1], t=t, hold=1))                      # stay (with a slow drift) until this sentence starts
         for k, c in enumerate(cs): P['cam'].append(dict(c, t=at(c['at'], w, t) if 'at' in c else t if i == 0 and k == 0 else t + min(d * .92, c.get('dur', 2.4))))
+        P.setdefault('sea', []).extend(dict(q, at=at(q.get('at'), w, t)) for q in s.get('sea', []))
         for key in ('labels', 'big', 'photos'):
             for q in s.get(key, []): q = dict(q); q['at'] = at(q.get('at'), w, t); q['out'] = at(q['out'], w, t) if 'out' in q else t + d - .1; P[key].append(q)
         for k, v in s.get('geo', {}).items(): P['geo'][k].update({a: (at(b, w, t) if a in ('at', 'out') else b) for a, b in v.items()})
@@ -75,7 +77,13 @@ def cam(P, t):
     hop = b.get('hop', max(0, min(a['z'], b['z']) - (7.2 - math.log2(max(far, .1)))) if far > .5 and min(a['z'], b['z']) > 3.5 else 0); z = a['z'] + dz * e - hop * math.sin(PI * e) ** 1.5
     m = 1 - (1 - e) ** 2.4 if dz > 1.5 else e ** 2.4 if dz < -1.5 else e                # travel while the camera is high
     drift = 1 - math.exp(-max(0, t - K[-1]['t']) / 4) if i >= len(K) - 2 else 0; db = ((b.get('b', 0) - a.get('b', 0) + 180) % 360) - 180
-    return dict(p=slerp(A, B, m), z=z + drift * .5 + .05 * math.sin(t * .4), pitch=a.get('p', 0) + (b.get('p', 0) - a.get('p', 0)) * e, bear=a.get('b', 0) + db * e + t * .55)
+    return dict(p=slerp(A, B, m), z=z + drift * .5 + .05 * math.sin(t * .4), pitch=a.get('p', 0) + (b.get('p', 0) - a.get('p', 0)) * e, bear=a.get('b', 0) + db * e + t * .55, x=a.get('x', P['exag']) + (b.get('x', P['exag']) - a.get('x', P['exag'])) * e)
+
+
+def sea(P, t):
+    v = 0
+    for q in P.get('sea', []): v += (q['to'] - v) * (lambda x: x * x * (3 - 2 * x))(C((t - q['at']) / q.get('dur', 3)))
+    return v
 PI = math.pi
 
 
@@ -195,7 +203,7 @@ def frame(P, t, W, H):
     c = cam(P, t); w, h = int(W * SS), int(H * SS); v = view(c, w, h); T, _, hm = G['tex']; lon_, lat_ = math.atan2(c['p'][1], c['p'][0]), math.asin(c['p'][2]); mu, mv = .5 + lon_ / 2 / PI, .5 - math.log(math.tan(PI / 4 + lat_ / 2)) / 2 / PI
     def use(q): n = 256 * 2 ** q.z; dx = abs(mu * n - q.x0 - q.w / 2); dx = min(dx, n - dx); return q.z < 6 or (q.z <= c['z'] + 3 and dx < q.w * 1.1 and abs(mv * n - q.y0 - q.h / 2) < q.h * 1.1)
     T = [q for q in T if use(q)]; T = (Tex * len(T))(*T); b = np.empty((h, w, 3), np.uint8); D = lambda a: (ctypes.c_double * 3)(*a); N = c['p'] / np.linalg.norm(c['p']); e = np.array([-N[1], N[0], 0]); e /= np.linalg.norm(e); sun = N * .62 - e * .62 + np.cross(N, e) * .48
-    G['lib'].render(b.ctypes.data_as(ctypes.c_void_p), w, h, D(v[0]), D(v[1]), D(v[2]), D(v[3]), ctypes.c_double(v[4]), T, len(T), ctypes.c_double(P['exag'] / 6371000), ctypes.c_double(hm if v[5] < .5 else 0), D(sun / np.linalg.norm(sun)), 0, w)
+    G['lib'].set_sea(ctypes.c_double(sea(P, t))); G['lib'].render(b.ctypes.data_as(ctypes.c_void_p), w, h, D(v[0]), D(v[1]), D(v[2]), D(v[3]), ctypes.c_double(v[4]), T, len(T), ctypes.c_double(c['x'] / 6371000), ctypes.c_double(hm if v[5] < .5 else 0), D(sun / np.linalg.norm(sun)), 0, w)
     f = cv2.resize(b, (W, H), interpolation=cv2.INTER_AREA); f = cv2.addWeighted(f, 1.35, cv2.GaussianBlur(f, (0, 0), 1.1), -.35, 0); v = view(c, W, H); lines(f, P, v, W, H, t); U = min(W, H) / 100
     pa = 0
     for q in P['photos']:
@@ -238,9 +246,19 @@ def main():
     else: ts = [(i, i / FPS) for i in range(int(total * FPS))]
     with ctx.Pool(k) as p: p.map(work, [(P, W, H, ts[j::k * 4], a.out if a.stills else tmp, 's' if a.stills else 'f') for j in range(k * 4)], chunksize=1)
     print('pictures', len(ts), round((time.time() - t0) / len(ts), 2), 's each', flush=True)
+    if it.get('thumb'):                                      # the thumbnail = one moment of the film without captions + 2-3 huge words
+        q = it['thumb']; t = P['cam'][0]['t'] + q['t'] if isinstance(q['t'], (int, float)) else at(q['t'], *next((w_, t_) for w_, t_ in WT if any(re.sub(r'\W', '', x[2]).lower() == re.sub(r'\W', '', q['t']).lower() for x in w_))) + q.get('plus', 0); P2 = dict(P, caps=[], big=[], labels=[]); f = frame(P2, t, W, H); y = H * q.get('y', .16)
+        for x in q['words']: hot = x.startswith('*'); z = H * (.2 if W > H else .1); x = x.strip('*'); z = min(z, z * W * .9 / font(int(z)).getlength(x)); im = text([(x, hot)], z, 900, 1.0); put(f, im, W * (.5 if H > W or q.get('mid') else 0) + (0 if H > W or q.get('mid') else im.shape[1] / 2), y, 1); y += z * 1.08
+        cv2.imwrite(a.out + '/thumb.jpg', cv2.resize(f, (1280, 720) if W > H else (1080, 1920), interpolation=cv2.INTER_AREA)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 93])
     if a.stills: return
-    inp = sum([['-i', c] for _, c in clips], []); f = ''.join(f'[{i + 1}]adelay={int(t * 1000)}:all=1[a{i}];' for i, (t, _) in enumerate(clips)) + ''.join(f'[a{i}]' for i in range(len(clips))) + f'amix={len(clips)}:normalize=0,loudnorm=I=-15:TP=-1.5[a]'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', tmp + '/f%05d.jpg', *inp, '-filter_complex', f, '-map', '0:v', '-map', '[a]', '-t', f'{total:.2f}', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', a.out + '/video.mp4'], check=True)
+    from music import music, SR
+    N = int(total * SR); vt = np.zeros(N + SR * 30, np.float32)
+    for t, c in clips: q = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', c, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.float32); vt[int(t * SR):int(t * SR) + len(q)] += q
+    vt = vt[:N]; env = np.convolve(np.abs(vt[::48]), np.ones(300) / 300, 'same'); env = np.repeat(np.clip(env / max(1e-6, env.max()) * 4, 0, 1), 48)[:N]; mu = music(total, it.get('mood', 'mystery'), sum(map(ord, it.get('slug', 'x'))))[:N]; vt[:len(mu)] += mu * (.32 - .2 * env[:len(mu)])
+    for a_, b_ in zip(P['cam'], P['cam'][1:]):
+        if abs(a_['z'] - b_['z']) > 2.5 and b_['t'] > a_['t']: m = int((b_['t'] - a_['t']) * SR); x = np.convolve(np.random.default_rng(3).standard_normal(m), np.ones(40) / 40, 'same') * np.sin(np.linspace(0, PI, m)) ** 2 * .5; k0 = int(a_['t'] * SR); m = max(0, min(m, N - k0)); vt[k0:k0 + m] += x[:m].astype(np.float32)      # wind while the camera flies
+    vt.astype(np.float32).tofile(a.out + '/mix.f32')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', tmp + '/f%05d.jpg', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', a.out + '/mix.f32', '-af', 'loudnorm=I=-15:TP=-1.5', '-t', f'{total:.2f}', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', a.out + '/video.mp4'], check=True)
 
 
 if __name__ == '__main__': main()

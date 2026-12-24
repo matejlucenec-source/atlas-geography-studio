@@ -1,0 +1,1408 @@
+{
+ "slug": "drain_med",
+ "kind": "long",
+ "date": "2026-12-25",
+ "mood": "mystery",
+ "exag": 1.6,
+ "geo": {
+  "dam": {
+   "line": [
+    [
+     -5.62,
+     36.03
+    ],
+    [
+     -5.619,
+     36.02
+    ],
+    [
+     -5.618,
+     36.01
+    ],
+    [
+     -5.617,
+     36.0
+    ],
+    [
+     -5.6160000000000005,
+     35.99
+    ],
+    [
+     -5.615,
+     35.980000000000004
+    ],
+    [
+     -5.614,
+     35.97
+    ],
+    [
+     -5.613,
+     35.96
+    ],
+    [
+     -5.612,
+     35.95
+    ],
+    [
+     -5.611,
+     35.94
+    ],
+    [
+     -5.61,
+     35.93
+    ],
+    [
+     -5.609,
+     35.92
+    ],
+    [
+     -5.6080000000000005,
+     35.910000000000004
+    ],
+    [
+     -5.607,
+     35.9
+    ],
+    [
+     -5.606,
+     35.89
+    ],
+    [
+     -5.605,
+     35.88
+    ],
+    [
+     -5.604,
+     35.870000000000005
+    ],
+    [
+     -5.603,
+     35.86
+    ],
+    [
+     -5.602,
+     35.85
+    ],
+    [
+     -5.601,
+     35.84
+    ],
+    [
+     -5.6000000000000005,
+     35.83
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 2.2,
+   "grow": true,
+   "draw": 1.0
+  }
+ },
+ "scenes": [
+  {
+   "say": "On Christmas Day, 1952, a man on a bicycle was hit by a car in Munich.",
+   "hold": 0.12,
+   "hot": [
+    "bicycle"
+   ],
+   "cam": [
+    {
+     "c": [
+      2,
+      40
+     ],
+     "z": 3.1,
+     "p": 0,
+     "b": 0
+    },
+    {
+     "c": [
+      11.57,
+      48.14
+     ],
+     "z": 12.4,
+     "p": 58,
+     "b": -20,
+     "dur": 4.4
+    }
+   ],
+   "labels": [
+    {
+     "text": "MUNICH",
+     "p": [
+      11.57,
+      48.14
+     ],
+     "at": "@munich"
+    }
+   ],
+   "big": [
+    {
+     "text": "25 DEC 1952",
+     "at": "@1952"
+    }
+   ],
+   "chapter": "Christmas Day, 1952"
+  },
+  {
+   "say": "The driver, they say, was never found.",
+   "hold": 0.12,
+   "hot": [
+    "never"
+   ],
+   "cam": [
+    {
+     "c": [
+      11.57,
+      48.14
+     ],
+     "z": 13.2,
+     "p": 66,
+     "b": 30
+    }
+   ]
+  },
+  {
+   "say": "The man was Herman Sörgel. He was on his way to explain, one more time, how to drain the Mediterranean Sea.",
+   "hold": 0.12,
+   "hot": [
+    "drain",
+    "mediterranean"
+   ],
+   "cam": [
+    {
+     "c": [
+      14,
+      40
+     ],
+     "z": 4.6,
+     "p": 22,
+     "b": 0,
+     "x": 4,
+     "dur": 3.8
+    }
+   ]
+  },
+  {
+   "say": "He had worked on it for twenty-five years. And everybody has the same first thought. That's insane.",
+   "hold": 0.12,
+   "hot": [
+    "insane"
+   ],
+   "cam": [
+    {
+     "c": [
+      12,
+      38.6
+     ],
+     "z": 5.1,
+     "p": 35,
+     "b": 12,
+     "x": 8
+    }
+   ],
+   "big": [
+    {
+     "text": "25 years",
+     "at": "@twentyfive"
+    }
+   ]
+  },
+  {
+   "say": "But the insane part isn't his plan. It's that this sea had already been empty once.",
+   "hold": 0.5,
+   "hot": [
+    "empty",
+    "once"
+   ],
+   "cam": [
+    {
+     "c": [
+      15,
+      37.5
+     ],
+     "z": 5.0,
+     "p": 40,
+     "b": -8,
+     "x": 14
+    }
+   ],
+   "sea": [
+    {
+     "to": -3200,
+     "at": "@already",
+     "dur": 2.6
+    }
+   ]
+  },
+  {
+   "say": "And the way it came back may be the biggest flood in the history of this planet.",
+   "hold": 0.12,
+   "hot": [
+    "biggest",
+    "flood"
+   ],
+   "cam": [
+    {
+     "c": [
+      4,
+      36.6
+     ],
+     "z": 5.6,
+     "p": 52,
+     "b": 60,
+     "x": 14
+    }
+   ],
+   "sea": [
+    {
+     "to": 0,
+     "at": "@came",
+     "dur": 3.6
+    }
+   ]
+  },
+  {
+   "say": "Look at what holds this whole sea together. One gap. Fourteen kilometers of water between Europe and Africa.",
+   "hold": 0.12,
+   "hot": [
+    "one",
+    "gap",
+    "fourteen"
+   ],
+   "cam": [
+    {
+     "c": [
+      -5.55,
+      35.98
+     ],
+     "z": 9.6,
+     "p": 48,
+     "b": 40,
+     "x": 2.2,
+     "dur": 3.4
+    }
+   ],
+   "labels": [
+    {
+     "text": "EUROPE",
+     "p": [
+      -5.6,
+      36.35
+     ],
+     "at": "@europe"
+    },
+    {
+     "text": "AFRICA",
+     "p": [
+      -5.5,
+      35.6
+     ],
+     "at": "@africa"
+    }
+   ],
+   "big": [
+    {
+     "text": "14 km",
+     "at": "@fourteen"
+    }
+   ],
+   "chapter": "The plug"
+  },
+  {
+   "say": "Now do something stupid. Plug it.",
+   "hold": 0.5,
+   "hot": [
+    "plug"
+   ],
+   "cam": [
+    {
+     "c": [
+      -5.55,
+      35.98
+     ],
+     "z": 10.6,
+     "p": 60,
+     "b": 70,
+     "x": 2.2
+    }
+   ],
+   "geo": {
+    "dam": {
+     "at": "@plug"
+    }
+   }
+  },
+  {
+   "say": "You'd think nothing happens. Rivers still run in. The Nile. The Rhône. The Po.",
+   "hold": 0.12,
+   "hot": [],
+   "cam": [
+    {
+     "c": [
+      15,
+      38.6
+     ],
+     "z": 4.7,
+     "p": 15,
+     "b": 0,
+     "x": 3,
+     "dur": 3.2
+    }
+   ],
+   "labels": [
+    {
+     "text": "NILE",
+     "p": [
+      31.1,
+      31.4
+     ],
+     "at": "@nile"
+    },
+    {
+     "text": "RHÔNE",
+     "p": [
+      4.8,
+      43.4
+     ],
+     "at": "@rhône"
+    },
+    {
+     "text": "PO",
+     "p": [
+      12.4,
+      44.95
+     ],
+     "at": "@po"
+    }
+   ]
+  },
+  {
+   "say": "But this sea is thirsty. The sun takes more than a meter of water every year. Rain and rivers can't replace it.",
+   "hold": 0.12,
+   "hot": [
+    "thirsty",
+    "meter"
+   ],
+   "cam": [
+    {
+     "c": [
+      18,
+      36.5
+     ],
+     "z": 5.3,
+     "p": 38,
+     "b": 18,
+     "x": 5
+    }
+   ],
+   "big": [
+    {
+     "text": "−1 m",
+     "at": "@meter",
+     "sub": "every year, straight into the sky"
+    }
+   ]
+  },
+  {
+   "say": "The missing water comes from the Atlantic. Through that one gap. Which you just closed.",
+   "hold": 0.4,
+   "hot": [
+    "closed"
+   ],
+   "cam": [
+    {
+     "c": [
+      -5.55,
+      35.98
+     ],
+     "z": 9.2,
+     "p": 55,
+     "b": 95,
+     "x": 2.2,
+     "dur": 2.8
+    }
+   ]
+  },
+  {
+   "say": "At first, you barely notice. A beach gets wider. A harbor gets shallow. Boats lie down on their sides.",
+   "hold": 0.12,
+   "hot": [],
+   "cam": [
+    {
+     "c": [
+      12.7,
+      45.2
+     ],
+     "z": 8.2,
+     "p": 45,
+     "b": -25,
+     "x": 3,
+     "dur": 4
+    }
+   ],
+   "sea": [
+    {
+     "to": -12,
+     "at": 0,
+     "dur": 5
+    }
+   ],
+   "chapter": "The first hundred years"
+  },
+  {
+   "say": "Venice goes first. The sea in front of it is less than fifty meters deep. In one lifetime, Venice stands in the middle of a plain.",
+   "hold": 0.12,
+   "hot": [
+    "venice",
+    "plain"
+   ],
+   "cam": [
+    {
+     "c": [
+      12.9,
+      45.1
+     ],
+     "z": 8.0,
+     "p": 58,
+     "b": -40,
+     "x": 6
+    }
+   ],
+   "sea": [
+    {
+     "to": -75,
+     "at": "@one",
+     "dur": 3.6
+    }
+   ],
+   "labels": [
+    {
+     "text": "VENICE",
+     "p": [
+      12.33,
+      45.44
+     ],
+     "at": "@venice"
+    }
+   ],
+   "big": [
+    {
+     "text": "{} m",
+     "from": 0,
+     "to": -75,
+     "at": "@one",
+     "dur": 3.4,
+     "sub": "one lifetime"
+    }
+   ]
+  },
+  {
+   "say": "Sörgel loved this part. He wanted the land. Five hundred and seventy-six thousand square kilometers. More than France and Belgium together.",
+   "hold": 0.12,
+   "hot": [
+    "land",
+    "france",
+    "belgium"
+   ],
+   "cam": [
+    {
+     "c": [
+      15.2,
+      41.6
+     ],
+     "z": 5.9,
+     "p": 45,
+     "b": -30,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -200,
+     "at": "@land",
+     "dur": 4
+    }
+   ],
+   "big": [
+    {
+     "text": "576,000 km²",
+     "at": "@five",
+     "sub": "of new land"
+    }
+   ]
+  },
+  {
+   "say": "He drew a dam thirty-five kilometers long, with a tower four hundred meters high. And power, he said, for all of Europe.",
+   "hold": 0.12,
+   "hot": [
+    "dam",
+    "tower"
+   ],
+   "cam": [
+    {
+     "c": [
+      -5.55,
+      35.98
+     ],
+     "z": 9.4,
+     "p": 62,
+     "b": 60,
+     "x": 2.6,
+     "dur": 3
+    }
+   ],
+   "big": [
+    {
+     "text": "35 km",
+     "at": "@thirtyfive"
+    },
+    {
+     "text": "400 m tower",
+     "at": "@tower"
+    }
+   ]
+  },
+  {
+   "say": "And then he would have stopped. Minus one hundred meters in the west. Minus two hundred in the east.",
+   "hold": 0.12,
+   "hot": [
+    "stopped"
+   ],
+   "cam": [
+    {
+     "c": [
+      17,
+      37.6
+     ],
+     "z": 4.9,
+     "p": 30,
+     "b": 0,
+     "x": 9,
+     "dur": 2.6
+    }
+   ],
+   "labels": [
+    {
+     "text": "−100 m",
+     "p": [
+      6,
+      39
+     ],
+     "at": "@one"
+    },
+    {
+     "text": "−200 m",
+     "p": [
+      24,
+      34.8
+     ],
+     "at": "@two"
+    }
+   ]
+  },
+  {
+   "say": "But what if nobody stops?",
+   "hold": 0.6,
+   "hot": [
+    "nobody"
+   ],
+   "cam": [
+    {
+     "c": [
+      12,
+      37.4
+     ],
+     "z": 5.4,
+     "p": 45,
+     "b": 15,
+     "x": 12
+    }
+   ],
+   "sea": [
+    {
+     "to": -450,
+     "at": "@nobody",
+     "dur": 2.8
+    }
+   ],
+   "chapter": "Nobody stops"
+  },
+  {
+   "say": "A few centuries later, you can walk from Tunisia to Sicily.",
+   "hold": 0.3,
+   "hot": [
+    "walk"
+   ],
+   "cam": [
+    {
+     "c": [
+      12.2,
+      37.0
+     ],
+     "z": 7.0,
+     "p": 55,
+     "b": 35,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -620,
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "labels": [
+    {
+     "text": "TUNISIA",
+     "p": [
+      10.9,
+      36.9
+     ],
+     "at": "@tunisia"
+    },
+    {
+     "text": "SICILY",
+     "p": [
+      13.6,
+      37.6
+     ],
+     "at": "@sicily"
+    }
+   ]
+  },
+  {
+   "say": "Majorca, Sardinia, Crete. Not islands anymore. Mountains.",
+   "hold": 0.3,
+   "hot": [
+    "mountains"
+   ],
+   "cam": [
+    {
+     "c": [
+      6,
+      39.6
+     ],
+     "z": 6.0,
+     "p": 55,
+     "b": -20,
+     "x": 12
+    }
+   ],
+   "sea": [
+    {
+     "to": -1500,
+     "at": "@not",
+     "dur": 3
+    }
+   ],
+   "labels": [
+    {
+     "text": "MAJORCA",
+     "p": [
+      2.95,
+      39.65
+     ],
+     "at": "@majorca"
+    },
+    {
+     "text": "SARDINIA",
+     "p": [
+      9.0,
+      40.1
+     ],
+     "at": "@sardinia"
+    }
+   ]
+  },
+  {
+   "say": "The sea breaks in two. Then into lakes. Each one saltier than the last.",
+   "hold": 0.12,
+   "hot": [
+    "two",
+    "lakes"
+   ],
+   "cam": [
+    {
+     "c": [
+      16,
+      37
+     ],
+     "z": 5.2,
+     "p": 42,
+     "b": 10,
+     "x": 14
+    }
+   ],
+   "sea": [
+    {
+     "to": -2700,
+     "at": "@breaks",
+     "dur": 5
+    }
+   ],
+   "big": [
+    {
+     "text": "{} m",
+     "from": -1500,
+     "to": -2700,
+     "at": "@breaks",
+     "dur": 4.5,
+     "sub": "below the old beach"
+    }
+   ]
+  },
+  {
+   "say": "And after about a thousand years, it's almost gone.",
+   "hold": 0.4,
+   "hot": [
+    "gone"
+   ],
+   "cam": [
+    {
+     "c": [
+      19.5,
+      35.8
+     ],
+     "z": 5.5,
+     "p": 48,
+     "b": 30,
+     "x": 14
+    }
+   ],
+   "sea": [
+    {
+     "to": -3700,
+     "at": "@almost",
+     "dur": 3
+    }
+   ],
+   "big": [
+    {
+     "text": "1,000 years",
+     "at": "@thousand"
+    }
+   ]
+  },
+  {
+   "say": "You're standing at the edge of a hole up to five kilometers deep. The floor is white. Salt, all the way to the horizon.",
+   "hold": 0.3,
+   "hot": [
+    "five",
+    "white",
+    "salt"
+   ],
+   "cam": [
+    {
+     "c": [
+      20.6,
+      36.4
+     ],
+     "z": 7.0,
+     "p": 68,
+     "b": 215,
+     "x": 9,
+     "dur": 3.4
+    }
+   ]
+  },
+  {
+   "say": "Would you go down? Seriously. Nobody has ever seen what's down there.",
+   "hold": 0.8,
+   "hot": [
+    "down"
+   ],
+   "cam": [
+    {
+     "c": [
+      19.6,
+      35.4
+     ],
+     "z": 7.5,
+     "p": 72,
+     "b": 240,
+     "x": 9
+    }
+   ]
+  },
+  {
+   "say": "By now you're probably thinking: nice fantasy.",
+   "hold": 0.12,
+   "hot": [],
+   "cam": [
+    {
+     "c": [
+      10,
+      39
+     ],
+     "z": 5.0,
+     "p": 30,
+     "b": 0,
+     "x": 10,
+     "dur": 2.4
+    }
+   ],
+   "sea": [
+    {
+     "to": 0,
+     "at": "@fantasy",
+     "dur": 2.4
+    }
+   ],
+   "chapter": "Nice fantasy"
+  },
+  {
+   "say": "In 1970, a research ship drilled into the bottom of the Mediterranean. And pulled up salt.",
+   "hold": 0.12,
+   "hot": [
+    "salt"
+   ],
+   "cam": [
+    {
+     "c": [
+      5.5,
+      39.4
+     ],
+     "z": 6.4,
+     "p": 40,
+     "b": 25,
+     "x": 6
+    }
+   ],
+   "labels": [
+    {
+     "text": "DRILL SHIP",
+     "p": [
+      5.6,
+      39.2
+     ],
+     "at": "@ship"
+    }
+   ],
+   "big": [
+    {
+     "text": "1970",
+     "at": "@1970"
+    }
+   ]
+  },
+  {
+   "say": "Not a little. In places, the layer is about three kilometers thick.",
+   "hold": 0.12,
+   "hot": [
+    "three"
+   ],
+   "cam": [
+    {
+     "c": [
+      5.5,
+      38.6
+     ],
+     "z": 6.9,
+     "p": 55,
+     "b": 45,
+     "x": 8
+    }
+   ],
+   "big": [
+    {
+     "text": "3 km",
+     "at": "@three",
+     "sub": "of salt under the seabed"
+    }
+   ]
+  },
+  {
+   "say": "The best explanation for that much salt? You evaporate a sea. Again and again.",
+   "hold": 0.12,
+   "hot": [
+    "evaporate",
+    "again"
+   ],
+   "cam": [
+    {
+     "c": [
+      14,
+      36.6
+     ],
+     "z": 5.3,
+     "p": 42,
+     "b": 15,
+     "x": 12
+    }
+   ],
+   "sea": [
+    {
+     "to": -3000,
+     "at": "@evaporate",
+     "dur": 2.6
+    }
+   ]
+  },
+  {
+   "say": "Almost six million years ago, the gap at Gibraltar really closed. Nobody needed a dam. The Earth did it on its own.",
+   "hold": 0.12,
+   "hot": [
+    "really",
+    "closed"
+   ],
+   "cam": [
+    {
+     "c": [
+      -5.55,
+      35.98
+     ],
+     "z": 8.0,
+     "p": 58,
+     "b": 75,
+     "x": 4,
+     "dur": 3.2
+    }
+   ],
+   "big": [
+    {
+     "text": "6 million years ago",
+     "at": "@six"
+    }
+   ],
+   "geo": {
+    "dam": {
+     "at": "@really"
+    }
+   }
+  },
+  {
+   "say": "The proof runs under Egypt. Deep below the Nile lies a buried canyon, bigger than the Grand Canyon.",
+   "hold": 0.12,
+   "hot": [
+    "canyon"
+   ],
+   "cam": [
+    {
+     "c": [
+      31.0,
+      30.6
+     ],
+     "z": 7.6,
+     "p": 55,
+     "b": 0,
+     "x": 5,
+     "dur": 3.2
+    }
+   ],
+   "labels": [
+    {
+     "text": "CAIRO",
+     "p": [
+      31.23,
+      30.05
+     ],
+     "at": "@egypt"
+    }
+   ]
+  },
+  {
+   "say": "Rivers don't dig below the sea. Unless the sea is gone.",
+   "hold": 0.4,
+   "hot": [
+    "gone"
+   ],
+   "cam": [
+    {
+     "c": [
+      31.0,
+      32.0
+     ],
+     "z": 7.0,
+     "p": 62,
+     "b": 185,
+     "x": 10
+    }
+   ]
+  },
+  {
+   "say": "Scientists still argue about how low the water fell. But the sea was missing. And then, it came back.",
+   "hold": 0.3,
+   "hot": [
+    "back"
+   ],
+   "cam": [
+    {
+     "c": [
+      4,
+      36.2
+     ],
+     "z": 5.6,
+     "p": 45,
+     "b": 60,
+     "x": 12,
+     "dur": 3.2
+    }
+   ]
+  },
+  {
+   "say": "Five point three million years ago, the Atlantic found a crack.",
+   "hold": 0.3,
+   "hot": [
+    "crack"
+   ],
+   "cam": [
+    {
+     "c": [
+      -5.55,
+      35.98
+     ],
+     "z": 8.8,
+     "p": 66,
+     "b": 88,
+     "x": 4
+    }
+   ],
+   "big": [
+    {
+     "text": "5.3 million years ago",
+     "at": "@five"
+    }
+   ],
+   "geo": {
+    "dam": {
+     "out": "@crack"
+    }
+   },
+   "chapter": "The flood"
+  },
+  {
+   "say": "At first, just a stream. Maybe for thousands of years.",
+   "hold": 0.12,
+   "hot": [
+    "stream"
+   ],
+   "cam": [
+    {
+     "c": [
+      -4.9,
+      36.0
+     ],
+     "z": 9.2,
+     "p": 70,
+     "b": 86,
+     "x": 4
+    }
+   ]
+  },
+  {
+   "say": "But water cuts rock. The deeper the cut, the more water. The more water, the deeper the cut.",
+   "hold": 0.12,
+   "hot": [
+    "deeper",
+    "more"
+   ],
+   "cam": [
+    {
+     "c": [
+      -4.2,
+      36.0
+     ],
+     "z": 8.2,
+     "p": 66,
+     "b": 84,
+     "x": 6
+    }
+   ],
+   "sea": [
+    {
+     "to": -2700,
+     "at": "@rock",
+     "dur": 5
+    }
+   ]
+  },
+  {
+   "say": "At its peak, one hundred million cubic meters. Every second. A thousand Amazon rivers through one gap.",
+   "hold": 0.3,
+   "hot": [
+    "thousand",
+    "amazon"
+   ],
+   "cam": [
+    {
+     "c": [
+      -2.5,
+      36.0
+     ],
+     "z": 7.2,
+     "p": 62,
+     "b": 82,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -2300,
+     "at": 0,
+     "dur": 6
+    }
+   ],
+   "big": [
+    {
+     "text": "1,000 × AMAZON",
+     "at": "@thousand"
+    }
+   ]
+  },
+  {
+   "say": "The sea rose by up to ten meters. Per day.",
+   "hold": 0.4,
+   "hot": [
+    "ten",
+    "day"
+   ],
+   "cam": [
+    {
+     "c": [
+      3,
+      37.8
+     ],
+     "z": 5.9,
+     "p": 48,
+     "b": 60,
+     "x": 12
+    }
+   ],
+   "sea": [
+    {
+     "to": -1500,
+     "at": 0,
+     "dur": 3.6
+    }
+   ],
+   "big": [
+    {
+     "text": "10 m / day",
+     "at": "@ten"
+    }
+   ]
+  },
+  {
+   "say": "At Sicily, it piled up against a ridge. And then it went over. More than three hundred scars in the rock still point the way.",
+   "hold": 0.12,
+   "hot": [
+    "over"
+   ],
+   "cam": [
+    {
+     "c": [
+      13.8,
+      36.7
+     ],
+     "z": 6.9,
+     "p": 60,
+     "b": 100,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -480,
+     "at": 0,
+     "dur": 4
+    }
+   ],
+   "labels": [
+    {
+     "text": "SICILY",
+     "p": [
+      14.3,
+      37.4
+     ],
+     "at": "@sicily"
+    }
+   ],
+   "big": [
+    {
+     "text": "300+ scars",
+     "at": "@three"
+    }
+   ]
+  },
+  {
+   "say": "Most of the Mediterranean may have filled in less than two years. A newer study says two to sixteen.",
+   "hold": 0.3,
+   "hot": [
+    "two",
+    "years"
+   ],
+   "cam": [
+    {
+     "c": [
+      17,
+      37.4
+     ],
+     "z": 5.0,
+     "p": 34,
+     "b": 10,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": 0,
+     "at": 0,
+     "dur": 6
+    }
+   ],
+   "big": [
+    {
+     "text": "< 2 years",
+     "at": "@less"
+    }
+   ]
+  },
+  {
+   "say": "Sörgel wanted to build in a century what the Earth had already done. But no dam can promise that it stays closed forever.",
+   "hold": 0.12,
+   "hot": [
+    "forever"
+   ],
+   "cam": [
+    {
+     "c": [
+      -5.55,
+      35.98
+     ],
+     "z": 9.0,
+     "p": 55,
+     "b": 60,
+     "x": 2.4,
+     "dur": 3.2
+    }
+   ],
+   "chapter": "One gap"
+  },
+  {
+   "say": "And the longer it holds, the deeper the hole behind it.",
+   "hold": 0.3,
+   "hot": [
+    "deeper"
+   ],
+   "cam": [
+    {
+     "c": [
+      -1,
+      36.2
+     ],
+     "z": 6.4,
+     "p": 60,
+     "b": 80,
+     "x": 10
+    }
+   ],
+   "sea": [
+    {
+     "to": -2600,
+     "at": "@longer",
+     "dur": 2.8
+    }
+   ]
+  },
+  {
+   "say": "Every beach you have ever loved in Italy, Spain or Greece is there because of fourteen kilometers of open water.",
+   "hold": 0.12,
+   "hot": [
+    "fourteen"
+   ],
+   "cam": [
+    {
+     "c": [
+      14,
+      39.4
+     ],
+     "z": 4.7,
+     "p": 20,
+     "b": 0,
+     "x": 3,
+     "dur": 2.8
+    }
+   ],
+   "sea": [
+    {
+     "to": 0,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "labels": [
+    {
+     "text": "SPAIN",
+     "p": [
+      -0.4,
+      39.4
+     ],
+     "at": "@spain"
+    },
+    {
+     "text": "ITALY",
+     "p": [
+      14.2,
+      40.8
+     ],
+     "at": "@italy"
+    },
+    {
+     "text": "GREECE",
+     "p": [
+      23.7,
+      37.9
+     ],
+     "at": "@greece"
+    }
+   ]
+  },
+  {
+   "say": "So if you could close it for a thousand years, just to see what's down there... would you?",
+   "hold": 1.6,
+   "hot": [
+    "would",
+    "you"
+   ],
+   "cam": [
+    {
+     "c": [
+      -5.55,
+      35.98
+     ],
+     "z": 8.4,
+     "p": 45,
+     "b": 30,
+     "x": 2.4,
+     "dur": 3.4
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "theneweuropean.co.uk (Sörgel killed on Christmas Day 1952 cycling to a lecture)",
+  "deutsche-biographie.de/117452629.html (35 km dam, -100 m / -200 m)",
+  "nature.com/articles/nature08555 (90 % of the water in a few months to two years)",
+  "nature.com/articles/s43247-024-01972-w (300 ridges in Sicily, 2024)",
+  "southampton.ac.uk 2025 (2 to 16 years)",
+  "nationalgeographic.com 2020 (salt up to two miles thick)",
+  "en.wikipedia.org/wiki/Messinian_salinity_crisis"
+ ],
+ "thumb": {
+  "t": "breaks",
+  "plus": 2.6,
+  "words": [
+   "IT WAS",
+   "*EMPTY*"
+  ],
+  "y": 0.2
+ },
+ "post": {
+  "title": "He Tried to Drain the Mediterranean. It Had Happened Before.",
+  "description": "Herman Sörgel spent 25 years on a plan to dam Gibraltar and lower the Mediterranean. He died on Christmas Day 1952. But the sea had already dried up once, almost six million years ago, and came back in what may be the biggest flood on Earth.\n\nWhat is certain and what is not: the salt, the canyons and the flood traces are real; how low the water fell and how fast it returned is still debated. The 'plug it today' part is a thought experiment.\n\nSources:\ntheneweuropean.co.uk (Sörgel killed on Christmas Day 1952 cycling to a lecture)\ndeutsche-biographie.de/117452629.html (35 km dam, -100 m / -200 m)\nnature.com/articles/nature08555 (90 % of the water in a few months to two years)\nnature.com/articles/s43247-024-01972-w (300 ridges in Sicily, 2024)\nsouthampton.ac.uk 2025 (2 to 16 years)\nnationalgeographic.com 2020 (salt up to two miles thick)\nen.wikipedia.org/wiki/Messinian_salinity_crisis",
+  "hashtags": "#geography #mediterranean #maps #atlantropa #history",
+  "question": "Would you close the gap for a thousand years, just to see the bottom?"
+ }
+}
