@@ -31,7 +31,7 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libcairo2 fonts-montserrat gcc >/dev/null; pip -q install edge-tts pillow numpy scipy opencv-python-headless cairocffi --break-system-packages
           mkdir -p o r; [ "$MODE" = stills ] && A="--stills auto" || A=""
           set -o pipefail; time python3 -X faulthandler geo3d/geo.py "$ITEM" o $A 2>&1 | tee r/log.txt
-          if [ "$MODE" = stills ]; then for f in o/s*.jpg; do ffmpeg -v error -i $f -vf scale=540:-2 r/$(basename $f); done; else ffmpeg -v error -i o/video.mp4 -vf "fps=1,scale=400:-2" r/s%04d.jpg; ffprobe -v error -show_entries format=duration,size -of csv=p=0 o/video.mp4 | tee -a r/log.txt; cp o/*.jpg r/ 2>/dev/null || true; fi
+          if [ "$MODE" = stills ]; then for f in o/s*.jpg; do ffmpeg -v error -i $f -vf scale=540:-2 r/$(basename $f); done; cp o/thumb.jpg r/; else ffmpeg -v error -i o/video.mp4 -vf "fps=1,scale=400:-2" r/s%04d.jpg; ffprobe -v error -show_entries format=duration,size -of csv=p=0 o/video.mp4 | tee -a r/log.txt; cp o/*.jpg r/ 2>/dev/null || true; fi
       - name: Send, then mark
         if: env.ITEM != '' && env.MODE == 'send'
         run: |

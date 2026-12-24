@@ -2,7 +2,7 @@
 import json, os
 Q = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'queue'); GIB = [-5.55, 35.98]; MUN = [11.57, 48.14]
 SRC = ['theneweuropean.co.uk (Sörgel killed on Christmas Day 1952 cycling to a lecture)', 'deutsche-biographie.de/117452629.html (35 km dam, -100 m / -200 m)', 'nature.com/articles/nature08555 (90 % of the water in a few months to two years)', 'nature.com/articles/s43247-024-01972-w (300 ridges in Sicily, 2024)', 'southampton.ac.uk 2025 (2 to 16 years)', 'nationalgeographic.com 2020 (salt up to two miles thick)', 'en.wikipedia.org/wiki/Messinian_salinity_crisis']
-GEO = dict(dam=dict(line=[[-5.62 + .02 * k / 20, 36.03 - .2 * k / 20] for k in range(21)], color='#ff4a2e', w=2.2, grow=True, draw=1.0))
+GEO = dict(dam=dict(line=[[-5.62 + .02 * k / 20, 36.03 - .2 * k / 20] for k in range(21)], color='#ff4a2e', w=4, grow=True, draw=1.0))
 S = []
 def s(say, cam=None, sea=None, lab=(), big=None, hot=(), hold=.12, geo=None, ch=None, dur=None):
     d = dict(say=say, hold=hold, hot=list(hot))
@@ -42,15 +42,15 @@ def film():
     s("Majorca, Sardinia, Crete. Not islands anymore. Mountains.", [([6, 39.6], 6.0, 55, -20, 12)], sea=(-1500, '@not', 3), lab=[('MAJORCA', [2.95, 39.65], '@majorca'), ('SARDINIA', [9.0, 40.1], '@sardinia')], hot=['mountains'], hold=.3)
     s("The sea breaks in two. Then into lakes. Each one saltier than the last.", ([16, 37], 5.2, 42, 10, 14), sea=(-2700, '@breaks', 5), big=dict(CNT(-1500, -2700, '@breaks', 'below the old beach', 4.5)), hot=['two', 'lakes'])
     s("And after about a thousand years, it's almost gone.", ([19.5, 35.8], 5.5, 48, 30, 14), sea=(-3700, '@almost', 3), big=B('1,000 years', '@thousand'), hot=['gone'], hold=.4)
-    s("You're standing at the edge of a hole up to five kilometers deep. The floor is white. Salt, all the way to the horizon.", ([20.6, 36.4], 7.0, 68, 215, 9), hot=['five', 'white', 'salt'], hold=.3, dur=3.4)
-    s("Would you go down? Seriously. Nobody has ever seen what's down there.", ([19.6, 35.4], 7.5, 72, 240, 9), hot=['down'], hold=.8)
+    s("You're standing at the edge of a hole up to five kilometers deep. The floor is white. Salt, all the way to the horizon.", ([20.6, 36.4], 7.0, 66, 38, 9), hot=['five', 'white', 'salt'], hold=.3, dur=3.4)
+    s("Would you go down? Seriously. Nobody has ever seen what's down there.", ([20.8, 36.9], 7.5, 70, 62, 9), hot=['down'], hold=.8)
     s("By now you're probably thinking: nice fantasy.", ([10, 39], 5.0, 30, 0, 10), sea=(0, '@fantasy', 2.4), ch='Nice fantasy', dur=2.4)
-    s("In 1970, a research ship drilled into the bottom of the Mediterranean. And pulled up salt.", ([5.5, 39.4], 6.4, 40, 25, 6), big=B('1970', '@1970'), lab=[('DRILL SHIP', [5.6, 39.2], '@ship')], hot=['salt'])
+    s("In 1970, a research ship drilled into the bottom of the Mediterranean. And pulled up salt.", ([5.5, 39.4], 6.4, 40, 25, 6), big=B('1970', '@research'), lab=[('DRILL SHIP', [5.6, 39.2], '@ship')], hot=['salt'])
     s("Not a little. In places, the layer is about three kilometers thick.", ([5.5, 38.6], 6.9, 55, 45, 8), big=B('3 km', '@three', 'of salt under the seabed'), hot=['three'])
     s("The best explanation for that much salt? You evaporate a sea. Again and again.", ([14, 36.6], 5.3, 42, 15, 12), sea=(-3000, '@evaporate', 2.6), hot=['evaporate', 'again'])
     s("Almost six million years ago, the gap at Gibraltar really closed. Nobody needed a dam. The Earth did it on its own.", (GIB, 8.0, 58, 75, 4), geo=dict(dam=dict(at='@really')), big=B('6 million years ago', '@six'), hot=['really', 'closed'], dur=3.2)
     s("The proof runs under Egypt. Deep below the Nile lies a buried canyon, bigger than the Grand Canyon.", ([31.0, 30.6], 7.6, 55, 0, 5), lab=[('CAIRO', [31.23, 30.05], '@egypt')], hot=['canyon'], dur=3.2)
-    s("Rivers don't dig below the sea. Unless the sea is gone.", ([31.0, 32.0], 7.0, 62, 185, 10), hot=['gone'], hold=.4)
+    s("Rivers don't dig below the sea. Unless the sea is gone.", ([31.0, 31.0], 6.6, 60, -25, 10), hot=['gone'], hold=.4)
     s("Scientists still argue about how low the water fell. But the sea was missing. And then, it came back.", ([4, 36.2], 5.6, 45, 60, 12), hot=['back'], hold=.3, dur=3.2)
     s("Five point three million years ago, the Atlantic found a crack.", (GIB, 8.8, 66, 88, 4), big=B('5.3 million years ago', '@five'), geo=dict(dam=dict(out='@crack')), hot=['crack'], hold=.3, ch='The flood')
     s("At first, just a stream. Maybe for thousands of years.", ([-4.9, 36.0], 9.2, 70, 86, 4), hot=['stream'])
@@ -83,8 +83,8 @@ def b():
     s("Someone plugs this gap tonight.", [([-9, 36], 5.2, 20, 60, 3), (GIB, 9.6, 58, 60, 2.4)], geo=dict(dam=dict(at='@plugs')), hot=['plugs'], hold=.3, dur=2.0)
     s("In one lifetime, Venice stands in the middle of a plain.", ([12.9, 45.0], 7.6, 55, -30, 6), sea=(-75, '@lifetime', 2.4), lab=[('VENICE', [12.33, 45.44], '@venice')], hot=['venice', 'plain'], dur=2.4)
     s("In a few centuries, you walk from Africa to Sicily.", ([12.1, 37.0], 6.6, 52, 30, 9), sea=(-620, '@few', 2.6), lab=[('AFRICA', [10.7, 36.8], '@africa'), ('SICILY', [13.6, 37.6], '@sicily')], hot=['walk'], dur=2.2)
-    s("In a thousand years, you stand at the edge of a hole up to five kilometers deep.", ([19.8, 36.2], 6.2, 60, 200, 11), sea=(-3700, '@thousand', 3), big=B('5 km deep', '@five'), hot=['five', 'deep'], hold=.3)
-    s("The floor is white salt. The air gets hotter with every step.", ([20.4, 35.6], 7.2, 68, 230, 9), hot=['salt', 'hotter'])
+    s("In a thousand years, you stand at the edge of a hole up to five kilometers deep.", ([19.8, 36.2], 6.2, 60, 30, 11), sea=(-3700, '@thousand', 3), big=B('5 km deep', '@five'), hot=['five', 'deep'], hold=.3)
+    s("The floor is white salt. The air gets hotter with every step.", ([20.4, 35.6], 7.2, 66, 55, 9), hot=['salt', 'hotter'])
     s("Do you go down, or do you break the dam and let the ocean back in?", ([-3.4, 36], 7.2, 62, 84, 9), big=[B('DOWN?', '@down'), B('BREAK IT?', '@break')], hot=['down', 'break'], hold=.4, dur=3)
     s("Careful. The last time that dam broke, something terrible happened.", ([2, 37.4], 5.0, 45, 60, 12), sea=(-900, '@broke', 3), geo=dict(dam=dict(out='@broke')), hot=['broke'], hold=.8)
 def c():

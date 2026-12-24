@@ -16,11 +16,12 @@ SAT = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{
 E5 = lambda x: (lambda x: x * x * x * (x * (6 * x - 15) + 10))(min(1, max(0, x))); C = lambda x: min(1, max(0, x)); L = lambda a, b, u: a + (b - a) * u
 
 
+RATE = '+6%'
 async def voice(text, out, v):
     import edge_tts
     W = []
     with open(out, 'wb') as f:
-        async for c in edge_tts.Communicate(text, v, rate='+6%', boundary='WordBoundary').stream():
+        async for c in edge_tts.Communicate(text, v, rate=RATE, boundary='WordBoundary').stream():
             if c['type'] == 'audio': f.write(c['data'])
             elif c['type'] == 'WordBoundary': W.append((c['offset'] / 1e7, (c['offset'] + c['duration']) / 1e7, c['text']))
     return W
@@ -49,13 +50,21 @@ WT = []
 def build(it, out):
     t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6)); clips = []
     for i, s in enumerate(it['scenes']):
-        mp3 = f'{out}/v{i}.mp3'; w = say(s['say'], mp3, it.get('voice')); WT.append((w, t)); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split()
+        mp3 = f'{out}/v{i}.mp3'; w = say(s['say'], mp3, it.get('voice')); WT.append((w, t)); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split(); n_ = lambda x: re.sub(r'\W', '', x).lower(); k_ = 0; w2 = []
+        for a_, b_, x_ in w:                                       # captions use the words of the script (the voice service drops commas)
+            m_ = next((j for j in range(k_, min(len(toks), k_ + 4)) if n_(toks[j]) == n_(x_)), None)
+            if m_ is not None: x_ = toks[m_]; k_ = m_ + 1
+            w2.append((a_, b_, x_))
+        w = w2; toks = [x[2] for x in w]
         cs = s['cam'] if isinstance(s['cam'], list) else [s['cam']]
         if i: P['cam'].append(dict(P['cam'][-1], t=t, hold=1))                      # stay (with a slow drift) until this sentence starts
         for k, c in enumerate(cs): P['cam'].append(dict(c, t=at(c['at'], w, t) if 'at' in c else t if i == 0 and k == 0 else t + min(d * .92, c.get('dur', 2.4))))
         P.setdefault('sea', []).extend(dict(q, at=at(q.get('at'), w, t)) for q in s.get('sea', []))
         for key in ('labels', 'big', 'photos'):
-            for q in s.get(key, []): q = dict(q); q['at'] = at(q.get('at'), w, t); q['out'] = at(q['out'], w, t) if 'out' in q else t + d - .1; P[key].append(q)
+            new = []
+            for q in s.get(key, []): q = dict(q); q['at'] = at(q.get('at'), w, t); q['out'] = at(q['out'], w, t) if 'out' in q else t + d - .1; new.append(q)
+            if key == 'big': [q.update(out=min(q['out'], z['at'] - .05)) for q, z in zip(new, new[1:])]
+            P[key] += new
         for k, v in s.get('geo', {}).items(): P['geo'][k].update({a: (at(b, w, t) if a in ('at', 'out') else b) for a, b in v.items()})
         cur = []; hot = {re.sub(r'\W', '', x).lower() for x in s.get('hot', [])}
         for j, (a, b, x) in enumerate(w):
@@ -74,7 +83,7 @@ def cam(P, t):
     K = P['cam']; i = 0
     while i < len(K) - 2 and t >= K[i + 1]['t']: i += 1
     a, b = K[i], K[min(i + 1, len(K) - 1)]; u = C((t - a['t']) / max(.01, b['t'] - a['t'])); e = E5(u); A, B = vec(*a['c']), vec(*b['c']); far = math.degrees(math.acos(max(-1, min(1, float(A @ B))))); dz = b['z'] - a['z']
-    hop = b.get('hop', max(0, min(a['z'], b['z']) - (7.2 - math.log2(max(far, .1)))) if far > .5 and min(a['z'], b['z']) > 3.5 else 0); z = a['z'] + dz * e - hop * math.sin(PI * e) ** 1.5
+    hop = b.get('hop', max(0, min(a['z'], b['z']) - (7.8 - math.log2(max(far, .1)))) if far > .5 and min(a['z'], b['z']) > 3.5 else 0); z = a['z'] + dz * e - hop * math.sin(PI * e) ** 1.5
     m = 1 - (1 - e) ** 2.4 if dz > 1.5 else e ** 2.4 if dz < -1.5 else e                # travel while the camera is high
     drift = 1 - math.exp(-max(0, t - K[-1]['t']) / 4) if i >= len(K) - 2 else 0; db = ((b.get('b', 0) - a.get('b', 0) + 180) % 360) - 180
     return dict(p=slerp(A, B, m), z=z + drift * .5 + .05 * math.sin(t * .4), pitch=a.get('p', 0) + (b.get('p', 0) - a.get('p', 0)) * e, bear=a.get('b', 0) + db * e + t * .55, x=a.get('x', P['exag']) + (b.get('x', P['exag']) - a.get('x', P['exag'])) * e)
@@ -221,7 +230,7 @@ def frame(P, t, W, H):
     for q in P['big']:
         a = E5((t - q['at']) / .22) * (1 - E5((t - q['out']) / .25))
         if a <= .01: continue
-        tx = q['text'].replace('{}', f"{q['from'] + (q['to'] - q['from']) * E5((t - q['at']) / q.get('dur', 1)):.{q.get('dec', 0)}f}") if 'to' in q else q['text']; y = H * (.17 if H > W else .2); k = .85 + .15 * E5((t - q['at']) / .3); put(f, text([(tx, 0)], int(U * 17 * k), 900), W / 2, y, a)
+        tx = q['text'].replace('{}', f"{q['from'] + (q['to'] - q['from']) * E5((t - q['at']) / q.get('dur', 1)):.{q.get('dec', 0)}f}") if 'to' in q else q['text']; y = H * (.17 if H > W else .2); k = .85 + .15 * E5((t - q['at']) / .3); z = min(U * 17, U * 17 * W * .9 / font(int(U * 17)).getlength(tx if 'to' not in q else q['text'].replace('{}', str(q['to'])))); put(f, text([(tx, 0)], int(z * k), 900), W / 2, y, a)
         if q.get('sub'): put(f, text([(q['sub'], 0)], U * 5, 600), W / 2, y + U * 11.5, a)
     q = next((q for q in P['caps'] if q[0] <= t < q[1]), None)
     if q:
@@ -241,7 +250,7 @@ def work(a):
 
 def main():
     A = argparse.ArgumentParser(); A.add_argument('item'); A.add_argument('out'); A.add_argument('--stills'); A.add_argument('--size', default=''); a = A.parse_args(); it = json.load(open(a.item)); a.size = a.size or ('1920x1080' if it.get('kind') == 'long' else '1080x1920')
-    global FPS; FPS = 30 if it.get('kind') == 'long' else 60
+    global FPS, RATE; RATE = it.get('rate', '-3%' if it.get('kind') == 'long' else '+4%'); FPS = 30 if it.get('kind') == 'long' else 60
     W, H = map(int, a.size.split('x')); tmp = a.out + '/f'; os.makedirs(tmp, exist_ok=True)
     P, total, clips = build(it, a.out); print('seconds', round(total, 1), flush=True); setup(P, W, H, total); k = os.cpu_count() or 2; import multiprocessing as mp; ctx = mp.get_context('fork'); t0 = time.time()
     if a.stills: ts = [(int(float(x) * 100), float(x)) for x in a.stills.split(',')] if a.stills != 'auto' else [(int(x * 100), x) for x in [.3 + i * 1.2 for i in range(int(total / 1.2))]]
