@@ -1582,6 +1582,9 @@ def write_post_long(ep, chaps, credit):
         keep = desc.rsplit("\n\n", 1); desc = keep[0][:3500 - len(keep[-1]) - 4].rsplit("\n", 1)[0] + "\n\n" + keep[-1]
     (OUT / "post_title.txt").write_text(ep["yt_title"].strip(), encoding="utf-8")
     (OUT / "post_desc.txt").write_text(desc, encoding="utf-8")
+    th = ep.get("thumb") or {}   # owner 2026-12-24 ("how is this thumbnail related to the video?"): the episode's own words + picture win
+    for k, fn in (("words", "thumb_words.txt"), ("ai_prompt", "thumb_prompt.txt")):
+        if th.get(k): (OUT / fn).write_text(th[k].strip(), encoding="utf-8")
     (OUT / "post_social.txt").write_text(ep["social"].strip() + "\n\n" + " ".join(ep["social_tags"]), encoding="utf-8")
     (OUT / "caption.txt").write_text(ep["yt_title"] + "\n\n" + desc, encoding="utf-8")
     print("chapters:\n" + chap_txt)

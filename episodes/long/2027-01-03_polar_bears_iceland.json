@@ -7,7 +7,8 @@
  "description": "In December 2026, two polar bears, probably a mother and her cub, came ashore near Skagaströnd in northern Iceland. Iceland has no bears of its own, so where do they come from? Follow the East Greenland Current on the map, see how sea ice drifts through the Denmark Strait, how many bears have reached Iceland over the centuries, and why Iceland's authorities usually do not send them back.",
  "hook_chapter": "Bears Where None Live",
  "thumb": {
-  "words": "300 KM|ON DRIFTING ICE"
+  "words": "300 KM|ON DRIFTING ICE",
+  "ai_prompt": "a polar bear standing on a small drifting ice floe on a dark sea, the snowy mountains of northern Iceland coast in the background"
  },
  "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
  "yt_hashtags": [

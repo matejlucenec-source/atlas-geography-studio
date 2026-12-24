@@ -1,0 +1,30 @@
+name: Atlas thumbnail redo -> Telegram (nothing published)
+# Makes one new 1280x720 AI thumbnail for a long episode from its episodes/long/<file>.json 'thumb' (words + ai_prompt) and sends it.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "episodes/long file name without .json", required: true}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip -q install pillow
+          mkdir -p o && python3 -c "from PIL import Image;Image.new('RGB',(1280,720)).save('o/thumb.jpg')"
+          python3 - "${{ inputs.episode }}" <<'PY'
+          import json, sys
+          ep = json.load(open(f'episodes/long/{sys.argv[1]}.json')); th = ep.get('thumb') or {}
+          open('o/title.txt', 'w').write(ep['yt_title']); open('o/desc.txt', 'w').write(ep.get('hook_line', ''))
+          if th.get('words'): open('o/thumb_words.txt', 'w').write(th['words'])
+          if th.get('ai_prompt'): open('o/thumb_prompt.txt', 'w').write(th['ai_prompt'])
+          PY
+          python3 scripts/thumbai.py one o/thumb.jpg o/title.txt en o/desc.txt | tee o/log.txt
+          grep -q "ai thumb o/thumb.jpg" o/log.txt || { curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --form-string chat_id="$TG_CHAT" --form-string text="❌ Atlas: novú miniatúru pre ${{ inputs.episode }} sa nepodarilo vyrobiť." >/dev/null; exit 1; }
+          curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/sendPhoto" -F chat_id="$TG_CHAT" -F photo=@o/thumb.jpg --form-string caption="ATLAS – DLHÉ VIDEO: NOVÁ miniatúra (1280x720) pre: $(cat o/title.txt). Použi túto namiesto predošlej." >/dev/null

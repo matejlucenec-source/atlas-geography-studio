@@ -7,7 +7,8 @@
  "description": "And why the balance is slowly shifting: the UN now ranks a city south of the equator as the biggest on Earth.",
  "hook_chapter": "Two different halves",
  "thumb": {
-  "words": "WHY UP|HERE?"
+  "words": "9 IN 10|LIVE UP HERE",
+  "ai_prompt": "planet Earth seen from space, the northern half glowing with millions of city lights, the southern half dark ocean, the equator shown as a thin glowing line"
  },
  "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
  "yt_hashtags": [

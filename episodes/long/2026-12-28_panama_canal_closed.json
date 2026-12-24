@@ -7,7 +7,8 @@
  "description": "This is a hypothetical: the Panama Canal is open today. We follow two invented people, a container ship captain and a banana exporter in Ecuador, to see what a closure would mean, using real data: the detour around South America, the canal's role for US container traffic, Ecuador's bananas, and the 2023-2024 drought that already cut traffic and gave the world a preview.",
  "hook_chapter": "The Canal Closes",
  "thumb": {
-  "words": "13,000 KM|DETOUR"
+  "words": "13,000 KM|DETOUR",
+  "ai_prompt": "a giant container ship stuck in front of closed Panama Canal lock gates, a long queue of ships behind it, dramatic sky"
  },
  "subscribe": "If you like thought experiments built on real maps, subscribe. There's a new map story every week.",
  "yt_hashtags": [

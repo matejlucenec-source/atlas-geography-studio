@@ -7,7 +7,8 @@
  "description": "Between the Indian Ocean and the Pacific lies one of the world's most important maritime routes. The Strait of Malacca connects major trading regions, carries enormous quantities of energy and goods, and creates a geographical bottleneck that affects global shipping.",
  "hook_chapter": "The Narrowest Gateway",
  "thumb": {
-  "words": "TRADE GATE"
+  "words": "TRADE GATE",
+  "ai_prompt": "a narrow sea strait between two tropical coasts packed with dozens of huge container ships and oil tankers, aerial view, golden light"
  },
  "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
  "yt_hashtags": [

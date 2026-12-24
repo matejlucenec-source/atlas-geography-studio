@@ -94,12 +94,12 @@ def plan(title, lang, context=''):
     ask = (f"YouTube thumbnail for a video titled: {title}\n{context[:1500]}\n"
            "Write the thumbnail TEXT the way top YouTube channels do. RULES: 2-4 words in total, split into two lines; it must make "
            "the viewer feel something at once (shock, danger, disbelief, 'that could be me', curiosity) and must NOT repeat or "
-           "answer the title. Use ONE of: a shocking concrete number with its unit ('3 MILLION KM CLOSER', '40 SECONDS'), a "
+           "answer the title. A viewer who sees ONLY the thumbnail must still know what the video is about: name or show its subject (owner 2026-12-24: 'IT MOVES' over a random village was rejected). Use ONE of: a shocking concrete number with its unit ('3 MILLION KM CLOSER', '40 SECONDS'), a "
            "warning or command to the viewer ('DON'T RUN', 'NEVER DO THIS'), a contradiction ('COLDER, BUT CLOSER'), a stake for "
            "the viewer ('YOUR PHONE KNOWS'), or a hidden-truth angle ('NOBODY TOLD YOU'). Short punchy words, present tense, no "
            "question words, no channel name, no topic label like 'EARTH FACTS' or a bare place name. It must be TRUE for this video. "
            "Write 6 candidates, score each 1-10 for punch + truth, and put the best one into l1/l2. "
-           f"Return JSON only: {{\"prompt\": \"English description of ONE dramatic picture with one clear main subject that shows the video's key moment, no text in it\", "
+           f"Return JSON only: {{\"prompt\": \"English description of ONE dramatic picture whose main subject is exactly the subject of the title (the named place, animal, person or object, recognisable at once), showing the video's key moment, no text in it\", "
            f"\"candidates\": [[\"text\", score], ...], \"l1\": \"line 1 (1-2 words)\", \"l2\": \"line 2 (1-2 words, the strongest word or the number)\"}}. "
            f"All text in {'Slovak (simple everyday words a normal person says, with diacritics; never a word-for-word English calque)' if lang == 'sk' else 'English'}, no emoji.")
     import time
@@ -118,13 +118,15 @@ def plan(title, lang, context=''):
     return {'prompt': title, 'l1': ' '.join(w[:2]), 'l2': ' '.join(w[2:4])}
 
 
-def auto(thumb, title, lang='en', context='', accent='#ffd400', cache=None, style='', words=''):
+def auto(thumb, title, lang='en', context='', accent='#ffd400', cache=None, style='', words='', prompt=''):
     """Replace an existing thumbnail/cover with an AI one of the same size. Keeps the old one on any failure."""
     try:
         old = Image.open(thumb); tall = old.height > old.width
         p = plan(title, lang, context)
-        if words.strip():                     # hand-written thumbnail words win over the AI ones
-            w = words.split(); p['l1'], p['l2'] = (' '.join(w[:-1]), w[-1]) if len(w) > 1 else (w[0], '')
+        if words.strip():                     # hand-written thumbnail words win over the AI ones ('|' = line break)
+            if '|' in words: p['l1'], p['l2'] = [x.strip() for x in words.split('|', 1)]
+            else: w = words.split(); p['l1'], p['l2'] = (' '.join(w[:-1]), w[-1]) if len(w) > 1 else (w[0], '')
+        if prompt.strip(): p['prompt'] = prompt.strip()   # hand-written picture: the video's own subject (owner 2026-12-24)
         if cache and os.path.exists(cache): bgp = json.load(open(cache))
         else: bgp = {'prompt': p['prompt'] + style}
         if cache: json.dump(bgp, open(cache, 'w'))
@@ -162,7 +164,8 @@ if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'ql':
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'one':
     # python3 thumbai.py one <thumb> <title file> <lang> [context file]
     ctx = open(sys.argv[5], encoding='utf-8').read() if len(sys.argv) > 5 and os.path.exists(sys.argv[5]) else ''
-    auto(sys.argv[2], open(sys.argv[3], encoding='utf-8').read().strip(), sys.argv[4], ctx); sys.exit(0)
+    d = os.path.dirname(os.path.abspath(sys.argv[2])); rd = lambda n: open(os.path.join(d, n), encoding='utf-8').read() if os.path.exists(os.path.join(d, n)) else ''
+    auto(sys.argv[2], open(sys.argv[3], encoding='utf-8').read().strip(), sys.argv[4], ctx, words=rd('thumb_words.txt'), prompt=rd('thumb_prompt.txt')); sys.exit(0)
 
 if __name__ == '__main__':
     samples, out = json.load(open(sys.argv[1], encoding='utf-8')), sys.argv[2]; os.makedirs(out, exist_ok=True)

@@ -7,7 +7,8 @@
  "description": "In December 2026, a magnitude 5.7 and a magnitude 5.4 earthquake shook Van province in eastern Turkey. They are part of a much bigger story: most of Turkey sits on the small Anatolian plate, squeezed between the Arabian and Eurasian plates and pushed west. Follow the North and East Anatolian faults on the map, see where the 1999 İzmit and 2023 Kahramanmaraş earthquakes struck, and find out what scientists say about the fault under the Sea of Marmara, right next to Istanbul.",
  "hook_chapter": "Two Quakes in Two Days",
  "thumb": {
-  "words": "LOCKED|SINCE 1766"
+  "words": "LOCKED|SINCE 1766",
+  "ai_prompt": "cracked ground split open across a Turkish town street with a mosque minaret behind, glowing red fault line running through the crack, dusk"
  },
  "subscribe": "If maps like this surprise you, subscribe. There's a new map story every week.",
  "yt_hashtags": [
