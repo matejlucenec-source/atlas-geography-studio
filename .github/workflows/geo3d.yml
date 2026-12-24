@@ -1,0 +1,23 @@
+name: Atlas 3D engine - test (nothing published)
+on:
+  workflow_dispatch:
+    inputs:
+      item: {required: false, default: "geo3d/sample.json"}
+      mode: {description: "stills | video | send", required: false, default: "stills"}
+      size: {required: false, default: "1080x1920"}
+permissions: {contents: write}
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env: {ITEM: "${{ inputs.item }}", MODE: "${{ inputs.mode }}", SIZE: "${{ inputs.size }}", TG_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}", TG_CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null; pip -q install playwright edge-tts pillow; playwright install --with-deps chromium >/dev/null
+          mkdir -p o r; [ "$MODE" = stills ] && A="--stills auto" || A=""
+          time python3 geo3d/geo.py "$ITEM" o --size "$SIZE" $A 2>&1 | tee r/log.txt
+          if [ "$MODE" = stills ]; then for f in o/s*.jpg; do ffmpeg -v error -i $f -vf scale=540:-2 r/$(basename $f); done; else ffmpeg -v error -i o/video.mp4 -vf "fps=2,scale=360:-2" r/s%03d.jpg; fi
+          if [ "$MODE" = send ]; then curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendVideo" -F chat_id="$TG_CHAT" -F width=${SIZE%x*} -F height=${SIZE#*x} -F supports_streaming=true -F caption="📺 SIMPLY GEOGRAPHIC 🇬🇧 – UKÁŽKA nového vzhľadu (nenahrávaj)" -F video=@o/video.mp4 > /dev/null; fi
+          cd r && git init -q && git checkout -q -b preview-geo && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-geo
