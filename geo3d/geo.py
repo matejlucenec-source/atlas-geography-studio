@@ -10,7 +10,7 @@ try: import cairo
 except ImportError: import cairocffi as cairo
 from PIL import Image, ImageDraw, ImageFont
 cv2.setNumThreads(1)          # before the fork, otherwise the workers hang
-HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30; SS = 1.4; CACHE = os.path.expanduser('~/.cache/geo3d')
+HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 60; SS = 1.25; CACHE = os.path.expanduser('~/.cache/geo3d')
 CREDIT = 'Satellite: EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. Elevation: Terrain Tiles (AWS open data).'
 SAT = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'; DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
 E5 = lambda x: (lambda x: x * x * x * (x * (6 * x - 15) + 10))(min(1, max(0, x))); C = lambda x: min(1, max(0, x)); L = lambda a, b, u: a + (b - a) * u
@@ -127,7 +127,7 @@ def textures(P, total):
                 b = q.result()
                 if b: im[j * 256:j * 256 + 256, i * 256:i * 256 + 256] = np.asarray(Image.open(io.BytesIO(b)).convert('RGB').resize((256, 256)) if True else 0)
                 elif kind == 'd': im[j * 256:j * 256 + 256, i * 256:i * 256 + 256] = (128, 0, 0)
-            if kind == 'd': im = (im[..., 0].astype(np.float32) * 256 + im[..., 1] + im[..., 2] / 256 - 32768).astype(np.float32); im = cv2.GaussianBlur(np.maximum(im, 0), (0, 0), .8)
+            if kind == 'd': im = (im[..., 0].astype(np.float32) * 256 + im[..., 1] + im[..., 2] / 256 - 32768).astype(np.float32); im = cv2.GaussianBlur(im, (0, 0), .8)
             im = np.ascontiguousarray(im); keep.append(im); T.append((z, x0 % 2 ** z * 256, y0 * 256, nx * 256, ny * 256, im.ctypes.data if kind == 's' else None, im.ctypes.data if kind == 'd' else None))
     print('maps ready', round(time.time() % 10000, 1), flush=True); A = (Tex * len(T))(*[Tex(*t) for t in T]); hm = 1.25 * max([float(k.max()) for k, q in zip(keep, T) if k.ndim == 2 and q[0] >= 8] or [0]); print('highest', hm, flush=True); return A, keep, hm
 
@@ -192,7 +192,9 @@ def photo(q, W, H, t):
 
 
 def frame(P, t, W, H):
-    c = cam(P, t); w, h = int(W * SS), int(H * SS); v = view(c, w, h); T, _, hm = G['tex']; b = np.empty((h, w, 3), np.uint8); D = lambda a: (ctypes.c_double * 3)(*a); N = c['p'] / np.linalg.norm(c['p']); e = np.array([-N[1], N[0], 0]); e /= np.linalg.norm(e); sun = N * .62 - e * .62 + np.cross(N, e) * .48
+    c = cam(P, t); w, h = int(W * SS), int(H * SS); v = view(c, w, h); T, _, hm = G['tex']; lon_, lat_ = math.atan2(c['p'][1], c['p'][0]), math.asin(c['p'][2]); mu, mv = .5 + lon_ / 2 / PI, .5 - math.log(math.tan(PI / 4 + lat_ / 2)) / 2 / PI
+    def use(q): n = 256 * 2 ** q.z; dx = abs(mu * n - q.x0 - q.w / 2); dx = min(dx, n - dx); return q.z < 6 or (q.z <= c['z'] + 3 and dx < q.w * 1.1 and abs(mv * n - q.y0 - q.h / 2) < q.h * 1.1)
+    T = [q for q in T if use(q)]; T = (Tex * len(T))(*T); b = np.empty((h, w, 3), np.uint8); D = lambda a: (ctypes.c_double * 3)(*a); N = c['p'] / np.linalg.norm(c['p']); e = np.array([-N[1], N[0], 0]); e /= np.linalg.norm(e); sun = N * .62 - e * .62 + np.cross(N, e) * .48
     G['lib'].render(b.ctypes.data_as(ctypes.c_void_p), w, h, D(v[0]), D(v[1]), D(v[2]), D(v[3]), ctypes.c_double(v[4]), T, len(T), ctypes.c_double(P['exag'] / 6371000), ctypes.c_double(hm if v[5] < .5 else 0), D(sun / np.linalg.norm(sun)), 0, w)
     f = cv2.resize(b, (W, H), interpolation=cv2.INTER_AREA); f = cv2.addWeighted(f, 1.35, cv2.GaussianBlur(f, (0, 0), 1.1), -.35, 0); v = view(c, W, H); lines(f, P, v, W, H, t); U = min(W, H) / 100
     pa = 0
