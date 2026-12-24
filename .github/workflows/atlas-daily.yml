@@ -1,10 +1,10 @@
-name: ATLAS Short (Thu + Sun)
+name: ATLAS Short (Thu, Fri, Sat)
 on:
   schedule:
-    # owner 2026-12-24: fewer videos: long Wed + Sat, its Short the day after (Thu + Sun). GitHub starts crons 5-7 h late.
-    - cron: "45 3 * * 4,0"
-    - cron: "45 5 * * 4,0"
-    - cron: "15 8 * * 4,0"
+    # owner 2026-12-24: fewer videos: 1 long on Wed + its 3 Shorts Thu, Fri, Sat. GitHub starts crons 5-7 h late.
+    - cron: "45 3 * * 4,5,6"
+    - cron: "45 5 * * 4,5,6"
+    - cron: "15 8 * * 4,5,6"
   workflow_dispatch:
     inputs:
       topic:
