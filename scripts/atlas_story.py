@@ -1591,6 +1591,15 @@ def write_post_long(ep, chaps, credit):
 
 def make_long_thumb(frame, focal, words, path):
     """1280x720 thumbnail: the map picture, a glow on the focal place, 2-4 huge words, a red arrow"""
+    try:                                                   # owner 2026-12-24: ATLAS look v3 (tall words, yellow bar, red marker circle), see thumbpro.py
+        sys.path.insert(0, str(Path(__file__).resolve().parent)); import thumbpro
+        fx, fy = focal[0] / W, focal[1] / H
+        if not (.05 < fx < .95 and .08 < fy < .92): fx, fy = .72, .45
+        ls = [l.strip() for l in words.split("|") if l.strip()]
+        if len(ls) == 1 and len(ls[0].split()) > 1: ls = ls[0].split()
+        ls[-1] = " ".join("*" + w.strip("*") + "*" for w in ls[-1].split())
+        thumbpro.compose(frame, "|".join(ls), "map", target=(fx, fy), left=fx > .5, r=.13).save(path, quality=93); return
+    except Exception as e: print("thumbpro failed, old look:", e)
     TW, TH = 1280, 720; k = TW / W
     im = frame.resize((TW, TH), Image.LANCZOS)
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.3)).enhance(1.12)

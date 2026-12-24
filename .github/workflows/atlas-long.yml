@@ -119,7 +119,7 @@ jobs:
         run: |
           [ -f output/video_tg.mp4 ] || { echo "No video (nothing due)."; exit 0; }
           tg() { curl -sS --fail-with-body "https://api.telegram.org/bot$TG_TOKEN/$1" "${@:2}" > /dev/null; }
-          python3 scripts/thumbai.py one output/thumb.jpg output/post_title.txt en output/post_desc.txt || true   # AI thumbnail (owner 2026-12-17)
+          # the thumbnail is the video's own map (thumbpro.py style 'map'), no AI picture over it (owner 2026-12-24)
           # 1) thumbnail (1280x720, upload it as the custom thumbnail)
           tg sendPhoto -F chat_id="$TG_CHAT" -F photo=@output/thumb.jpg --form-string caption="ATLAS – DLHÉ VIDEO: miniatúra (1280x720)"
           # 2) video
