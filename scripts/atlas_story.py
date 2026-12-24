@@ -1409,17 +1409,20 @@ def generate_episode():
         print("Today's episode already exists, nothing to do."); sys.exit(0)
     qp = ed / "queue.json"; queue = json.loads(qp.read_text(encoding="utf-8")) if qp.exists() else []
     done = {h.get("topic", "") for h in hist}; want = (os.environ.get("TOPIC") or "").strip().lower()
+    lp = ed / "long" / "done.json"; sent_long = {d["file"] for d in json.loads(lp.read_text(encoding="utf-8"))[-3:]} if lp.exists() else set()
     ep = None
     for cand in queue:
         t = cand.get("topic", "")
         if want and want not in t.lower(): continue
         if not want and t in done: continue
+        if not want and cand.get("pair") not in sent_long: continue      # owner 2026-12-24: a Short only after the long video it belongs to was sent
         try: ep = validate_story(cand); break
         except AssertionError as e:          # 2026-12-23: one bad queue item must not kill the day: skip it, tell the owner, take the next
             print(f"queue item skipped ({t}): {e}")
             if os.environ.get("TG_TOKEN") and os.environ.get("TG_CHAT"):
                 try: urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TG_TOKEN']}/sendMessage", urllib.parse.urlencode({"chat_id": os.environ["TG_CHAT"], "text": f"⚠️ Atlas: epizóda „{t}“ má chybu ({e}), dnes som ju preskočil a dal ďalšiu. Napíš Claudovi, nech ju opraví."}).encode(), timeout=30)
                 except Exception: pass
+    if ep is None and not want: print("No Short that belongs to a finished long video today."); sys.exit(0)
     if ep is None:
         if not os.environ.get("GEMINI_API_KEY"):
             raise SystemExit("The episode queue is empty. Add new episodes to episodes/queue.json.")
