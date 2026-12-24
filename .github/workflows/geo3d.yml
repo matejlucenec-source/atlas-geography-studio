@@ -10,7 +10,7 @@ on:
       item: {required: false, default: ""}
       mode: {description: "stills | video | send", required: false, default: "stills"}
 permissions: {contents: write}
-concurrency: geo3d-${{ github.event_name }}
+concurrency: "geo3d-${{ github.event_name }}-${{ inputs.item }}-${{ inputs.mode }}"
 jobs:
   r:
     runs-on: ubuntu-latest
