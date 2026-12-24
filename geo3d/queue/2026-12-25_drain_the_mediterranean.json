@@ -209,7 +209,7 @@
    ]
   },
   {
-   "say": "But the insane part isn't his plan. It's that this sea had already been empty once.",
+   "say": "But the insane part isn't his plan. It's that this sea had probably been almost empty once before.",
    "hold": 0.5,
    "hot": [
     "empty",
@@ -230,7 +230,7 @@
    "sea": [
     {
      "to": -3200,
-     "at": "@already",
+     "at": "@probably",
      "dur": 2.6
     }
    ]
@@ -1003,10 +1003,10 @@
    ]
   },
   {
-   "say": "Rivers don't dig below the sea. Unless the sea is gone.",
+   "say": "Rivers don't dig below the sea. Unless the sea has dropped.",
    "hold": 0.4,
    "hot": [
-    "gone"
+    "dropped"
    ],
    "cam": [
     {
@@ -1152,7 +1152,7 @@
    ]
   },
   {
-   "say": "The sea rose by up to ten meters. Per day.",
+   "say": "The sea may have risen up to ten meters. Per day.",
    "hold": 0.4,
    "hot": [
     "ten",
