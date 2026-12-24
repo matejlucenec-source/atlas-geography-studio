@@ -147,8 +147,3 @@ jobs:
               git commit -qm "Long video sent: $(cat output/long_file.txt)" || break
             done
           fi
-      - name: Report failure to Telegram
-        if: failure() && env.SEND == 'yes'
-        run: |
-          curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" \
-            --data-urlencode "text=Atlas long video failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null || true

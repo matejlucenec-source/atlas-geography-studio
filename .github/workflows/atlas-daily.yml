@@ -91,8 +91,3 @@ jobs:
             done
             [ -n "$ok" ] || { echo "::error::could not save the episode history"; exit 1; }
           fi
-      - name: Report failure to Telegram
-        if: failure()
-        run: |
-          curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendMessage" -d chat_id="$TG_CHAT" \
-            --data-urlencode "text=Daily video failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null || true
