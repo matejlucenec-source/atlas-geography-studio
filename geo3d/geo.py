@@ -19,6 +19,17 @@ async def voice(text, out, v):
     return W
 
 
+def say(text, mp3, v=None):
+    import time
+    for k in range(12):
+        try:
+            w = asyncio.run(voice(text, mp3, [v or 'en-US-AndrewMultilingualNeural', 'en-US-AndrewNeural', 'en-US-BrianNeural'][min(2, k // 4)]))
+            if w: return w
+        except Exception as e: print('voice again', k, str(e)[:80], flush=True)
+        time.sleep(4 + 4 * k)
+    raise SystemExit('no voice')
+
+
 def at(v, words, t0, d=0.0):
     if v is None: return t0 + d
     if isinstance(v, (int, float)): return t0 + v
@@ -28,7 +39,7 @@ def at(v, words, t0, d=0.0):
 def build(it, out):
     t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.5)); clips = []
     for i, s in enumerate(it['scenes']):
-        mp3 = f'{out}/v{i}.mp3'; w = asyncio.run(voice(s['say'], mp3, it.get('voice', 'en-US-AndrewMultilingualNeural'))); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split()
+        mp3 = f'{out}/v{i}.mp3'; w = say(s['say'], mp3, it.get('voice')); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split()
         for k, c in enumerate(s['cam'] if isinstance(s['cam'], list) else [s['cam']]): P['cam'].append(dict(c, t=at(c.get('at'), w, t, 0 if i == 0 and k == 0 else min(d * .8, c.get('dur', 2.6)))))
         for key in ('labels', 'big', 'photos'):
             for q in s.get(key, []):
