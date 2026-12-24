@@ -18,7 +18,7 @@ jobs:
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libcairo2 fonts-montserrat gcc >/dev/null; pip -q install edge-tts pillow numpy opencv-python-headless cairocffi --break-system-packages
           mkdir -p o r; [ "$MODE" = stills ] && A="--stills auto" || A=""
-          time python3 geo3d/geo.py "$ITEM" o --size "$SIZE" $A 2>&1 | tee r/log.txt
+          time timeout -s INT ${LIMIT:-6000} python3 -X faulthandler geo3d/geo.py "$ITEM" o --size "$SIZE" $A 2>&1 | tee r/log.txt
           if [ "$MODE" = stills ]; then for f in o/s*.jpg; do ffmpeg -v error -i $f -vf scale=540:-2 r/$(basename $f); done; else ffmpeg -v error -i o/video.mp4 -vf "fps=2,scale=360:-2" r/s%03d.jpg; fi
           if [ "$MODE" = send ]; then curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendVideo" -F chat_id="$TG_CHAT" -F width=${SIZE%x*} -F height=${SIZE#*x} -F supports_streaming=true -F caption="📺 SIMPLY GEOGRAPHIC 🇬🇧 – UKÁŽKA nového vzhľadu (nenahrávaj)" -F video=@o/video.mp4 > /dev/null; fi
           cd r && git init -q && git checkout -q -b preview-geo && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r

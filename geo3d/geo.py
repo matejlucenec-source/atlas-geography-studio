@@ -9,6 +9,7 @@ import numpy as np, cv2
 try: import cairo
 except ImportError: import cairocffi as cairo
 from PIL import Image, ImageDraw, ImageFont
+cv2.setNumThreads(1)          # before the fork, otherwise the workers hang
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30; SS = 1.4; CACHE = os.path.expanduser('~/.cache/geo3d')
 CREDIT = 'Satellite: EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. Elevation: Terrain Tiles (AWS open data).'
 SAT = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'; DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
@@ -128,7 +129,7 @@ def textures(P, total):
                 elif kind == 'd': im[j * 256:j * 256 + 256, i * 256:i * 256 + 256] = (128, 0, 0)
             if kind == 'd': im = (im[..., 0].astype(np.float32) * 256 + im[..., 1] + im[..., 2] / 256 - 32768).astype(np.float32); im = cv2.GaussianBlur(np.maximum(im, 0), (0, 0), .8)
             im = np.ascontiguousarray(im); keep.append(im); T.append((z, x0 % 2 ** z * 256, y0 * 256, nx * 256, ny * 256, im.ctypes.data if kind == 's' else None, im.ctypes.data if kind == 'd' else None))
-    A = (Tex * len(T))(*[Tex(*t) for t in T]); hm = 1.25 * max([float(k.max()) for k, q in zip(keep, T) if k.ndim == 2 and q[0] >= 8] or [0]); print('highest', hm, flush=True); return A, keep, hm
+    print('maps ready', round(time.time() % 10000, 1), flush=True); A = (Tex * len(T))(*[Tex(*t) for t in T]); hm = 1.25 * max([float(k.max()) for k, q in zip(keep, T) if k.ndim == 2 and q[0] >= 8] or [0]); print('highest', hm, flush=True); return A, keep, hm
 
 
 # ---------------- pictures ----------------
@@ -221,7 +222,9 @@ def frame(P, t, W, H):
 def work(a):
     P, W, H, ts, d, tag = a
     cv2.setNumThreads(1)
-    for n, t in ts: cv2.imwrite(f'{d}/{tag}{n:05d}.jpg', frame(P, t, W, H)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
+    for n, t in ts:
+        if n % 60 == 0 or tag == 's': print('pic', n, round(time.time() % 10000, 1), flush=True)
+        cv2.imwrite(f'{d}/{tag}{n:05d}.jpg', frame(P, t, W, H)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
 
 
 def main():
