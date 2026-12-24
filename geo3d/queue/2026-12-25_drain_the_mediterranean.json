@@ -100,7 +100,7 @@
  },
  "scenes": [
   {
-   "say": "On Christmas Day, 1952, a man on a bicycle was hit by a car in Munich.",
+   "say": "On Christmas Day, 1952, a man died in Munich. A car had hit his bicycle.",
    "hold": 0.12,
    "hot": [
     "bicycle"
@@ -123,7 +123,7 @@
      "z": 12.4,
      "p": 58,
      "b": -20,
-     "dur": 4.4
+     "dur": 3.6
     }
    ],
    "labels": [
@@ -163,7 +163,7 @@
    ]
   },
   {
-   "say": "The man was Herman Sörgel. He was on his way to explain, one more time, how to drain the Mediterranean Sea.",
+   "say": "His name was Herman Sörgel. He had been on his way to explain, one more time, how to drain the Mediterranean Sea.",
    "hold": 0.12,
    "hot": [
     "drain",
@@ -498,7 +498,7 @@
    ]
   },
   {
-   "say": "Sörgel loved this part. He wanted the land. Five hundred and seventy-six thousand square kilometers. More than France and Belgium together.",
+   "say": "Sörgel loved this part. He wanted the land. Five hundred and seventy-six thousand square kilometers. About as much as France and Belgium together.",
    "hold": 0.12,
    "hot": [
     "land",
@@ -808,7 +808,7 @@
    ]
   },
   {
-   "say": "Would you go down? Seriously. Nobody has ever seen what's down there.",
+   "say": "Would you go down? Seriously. Almost nobody has ever seen what's down there.",
    "hold": 0.8,
    "hot": [
     "down"
@@ -941,7 +941,7 @@
    ]
   },
   {
-   "say": "Almost six million years ago, the gap at Gibraltar really closed. Nobody needed a dam. The Earth did it on its own.",
+   "say": "Almost six million years ago, the links to the Atlantic really closed. Nobody needed a dam. The Earth did it on its own.",
    "hold": 0.12,
    "hot": [
     "really",
@@ -973,7 +973,7 @@
    }
   },
   {
-   "say": "The proof runs under Egypt. Deep below the Nile lies a buried canyon, bigger than the Grand Canyon.",
+   "say": "Another clue runs under Egypt. Deep below the Nile lies a buried canyon, bigger than the Grand Canyon.",
    "hold": 0.12,
    "hot": [
     "canyon"
@@ -1022,7 +1022,7 @@
    ]
   },
   {
-   "say": "Scientists still argue about how low the water fell. But the sea was missing. And then, it came back.",
+   "say": "Scientists still argue about how low the water fell. But much of the sea was probably missing. And then, it came back.",
    "hold": 0.3,
    "hot": [
     "back"
@@ -1119,10 +1119,10 @@
    ]
   },
   {
-   "say": "At its peak, one hundred million cubic meters. Every second. A thousand Amazon rivers through one gap.",
+   "say": "At its peak, maybe one hundred million cubic meters. Every second. About five hundred Amazon rivers through one gap.",
    "hold": 0.3,
    "hot": [
-    "thousand",
+    "five",
     "amazon"
    ],
    "cam": [
@@ -1146,8 +1146,8 @@
    ],
    "big": [
     {
-     "text": "1,000 × AMAZON",
-     "at": "@thousand"
+     "text": "500 × AMAZON",
+     "at": "@five"
     }
    ]
   },

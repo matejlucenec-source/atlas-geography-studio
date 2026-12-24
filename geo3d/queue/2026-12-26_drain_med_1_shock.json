@@ -101,7 +101,7 @@
  },
  "scenes": [
   {
-   "say": "On Christmas Day, 1952, a man on a bicycle was hit by a car.",
+   "say": "On Christmas Day, 1952, a man died in Munich. A car had hit his bicycle.",
    "hold": 0.12,
    "hot": [
     "bicycle"
@@ -134,7 +134,7 @@
       11.57,
       48.14
      ],
-     "at": "@car"
+     "at": "@munich"
     }
    ],
    "big": [
@@ -145,7 +145,7 @@
    ]
   },
   {
-   "say": "He was on his way to explain how to drain the Mediterranean Sea.",
+   "say": "He had been on his way to explain how to drain the Mediterranean Sea.",
    "hold": 0.3,
    "hot": [
     "drain",

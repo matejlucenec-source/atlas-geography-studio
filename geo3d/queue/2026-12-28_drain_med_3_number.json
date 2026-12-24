@@ -101,7 +101,7 @@
  },
  "scenes": [
   {
-   "say": "This sea once rose ten meters. Per day.",
+   "say": "This sea may once have risen ten meters. Per day.",
    "hold": 0.3,
    "hot": [
     "ten",
@@ -145,7 +145,7 @@
    ]
   },
   {
-   "say": "Almost six million years ago, the gap at Gibraltar closed, and the Mediterranean dried up.",
+   "say": "Almost six million years ago, the gate to the Atlantic closed, and the Mediterranean dried up.",
    "hold": 0.12,
    "hot": [
     "closed"
@@ -172,7 +172,7 @@
    ],
    "geo": {
     "dam": {
-     "at": "@gibraltar"
+     "at": "@gate"
     }
    }
   },
@@ -201,10 +201,10 @@
    }
   },
   {
-   "say": "At its peak, one hundred million cubic meters a second. A thousand Amazon rivers at once.",
+   "say": "At its peak, maybe one hundred million cubic meters a second. About five hundred Amazon rivers at once.",
    "hold": 0.12,
    "hot": [
-    "thousand",
+    "five",
     "amazon"
    ],
    "cam": [
@@ -228,8 +228,8 @@
    ],
    "big": [
     {
-     "text": "1,000 × AMAZON",
-     "at": "@thousand"
+     "text": "500 × AMAZON",
+     "at": "@five"
     }
    ]
   },
