@@ -67,7 +67,12 @@
     "lon": 95,
     "span_deg": 115
    },
-   "fx": []
+   "fx": [],
+   "thumb_at": [
+    66,
+    142
+   ],
+   "thumb": 1
   },
   {
    "say": "The western part contains huge population centres, while much of Siberia has very few people.",
@@ -134,11 +139,7 @@
       "lon": 95,
       "span_deg": 115
      },
-     "fx": [],
-     "thumb_at": [
-      66,
-      142
-     ]
+     "fx": []
     },
     {
      "say": "Its territory covers approximately 17.1 million square kilometres.",
