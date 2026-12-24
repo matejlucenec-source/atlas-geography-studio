@@ -1,25 +1,45 @@
-name: Atlas 3D engine - test (nothing published)
+name: SIMPLY GEOGRAPHIC - globe engine (Shorts + longs)
+# own globe renderer geo3d/geo.py (owner 2026-12-24: world class look). Scheduled: next item of geo3d/queue. By hand: any item.
 on:
+  schedule:
+    - cron: "13 3 * * *"
+    - cron: "13 6 * * *"
+    - cron: "13 10 * * *"
   workflow_dispatch:
     inputs:
-      item: {required: false, default: "geo3d/sample.json"}
+      item: {required: false, default: ""}
       mode: {description: "stills | video | send", required: false, default: "stills"}
-      size: {required: false, default: "1080x1920"}
 permissions: {contents: write}
+concurrency: geo3d-${{ github.event_name }}
 jobs:
   r:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
-    env: {ITEM: "${{ inputs.item }}", MODE: "${{ inputs.mode }}", SIZE: "${{ inputs.size }}", TG_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}", TG_CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}"}
+    timeout-minutes: 350
+    env: {ITEM: "${{ inputs.item }}", MODE: "${{ inputs.mode || 'send' }}", TG_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}", TG_CHAT: "${{ secrets.TELEGRAM_CHAT_ID }}"}
     steps:
       - uses: actions/checkout@v4
+      - name: Pick
+        run: |
+          git fetch -q origin main && git reset -q --hard origin/main
+          [ -n "$ITEM" ] || ITEM=$(python3 geo3d/next.py); echo "ITEM=$ITEM" >> $GITHUB_ENV; echo "item: ${ITEM:-nothing today}"
       - uses: actions/cache@v4
+        if: env.ITEM != ''
         with: {path: ~/.cache/geo3d, key: "geo3d-${{ github.run_id }}", restore-keys: geo3d-}
-      - run: |
+      - name: Make
+        if: env.ITEM != ''
+        run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg libcairo2 fonts-montserrat gcc >/dev/null; pip -q install edge-tts pillow numpy opencv-python-headless cairocffi --break-system-packages
           mkdir -p o r; [ "$MODE" = stills ] && A="--stills auto" || A=""
-          time timeout -s INT ${LIMIT:-6000} python3 -X faulthandler geo3d/geo.py "$ITEM" o --size "$SIZE" $A 2>&1 | tee r/log.txt
-          if [ "$MODE" = stills ]; then for f in o/s*.jpg; do ffmpeg -v error -i $f -vf scale=540:-2 r/$(basename $f); done; else ffmpeg -v error -i o/video.mp4 -vf "fps=2,scale=360:-2" r/s%03d.jpg; fi
-          if [ "$MODE" = send ]; then curl -sS "https://api.telegram.org/bot$TG_TOKEN/sendVideo" -F chat_id="$TG_CHAT" -F width=${SIZE%x*} -F height=${SIZE#*x} -F supports_streaming=true -F caption="📺 SIMPLY GEOGRAPHIC 🇬🇧 – UKÁŽKA nového vzhľadu (nenahrávaj)" -F video=@o/video.mp4 > /dev/null; fi
+          set -o pipefail; time python3 -X faulthandler geo3d/geo.py "$ITEM" o $A 2>&1 | tee r/log.txt
+          if [ "$MODE" = stills ]; then for f in o/s*.jpg; do ffmpeg -v error -i $f -vf scale=540:-2 r/$(basename $f); done; else ffmpeg -v error -i o/video.mp4 -vf "fps=1,scale=400:-2" r/s%04d.jpg; ffprobe -v error -show_entries format=duration,size -of csv=p=0 o/video.mp4 | tee -a r/log.txt; cp o/*.jpg r/ 2>/dev/null || true; fi
+      - name: Send, then mark
+        if: env.ITEM != '' && env.MODE == 'send'
+        run: |
+          python3 geo3d/send.py "$ITEM" o/video.mp4
+          git config user.name atlas-bot; git config user.email bot@users.noreply.github.com
+          for i in 1 2 3; do git fetch -q origin main && git reset -q --hard origin/main; echo "$(TZ=Europe/Zurich date +%F) $(basename $ITEM)" >> geo3d/done.txt; git add geo3d/done.txt; git commit -qm "geo3d: $(basename $ITEM) sent"; git push -q origin HEAD:main && break; sleep 5; done
+      - name: Review pictures (no video stored)
+        if: env.ITEM != ''
+        run: |
           cd r && git init -q && git checkout -q -b preview-geo && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-geo

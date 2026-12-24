@@ -230,7 +230,9 @@ def work(a):
 
 
 def main():
-    A = argparse.ArgumentParser(); A.add_argument('item'); A.add_argument('out'); A.add_argument('--stills'); A.add_argument('--size', default='1080x1920'); a = A.parse_args(); it = json.load(open(a.item)); W, H = map(int, a.size.split('x')); tmp = a.out + '/f'; os.makedirs(tmp, exist_ok=True)
+    A = argparse.ArgumentParser(); A.add_argument('item'); A.add_argument('out'); A.add_argument('--stills'); A.add_argument('--size', default=''); a = A.parse_args(); it = json.load(open(a.item)); a.size = a.size or ('1920x1080' if it.get('kind') == 'long' else '1080x1920')
+    global FPS; FPS = 30 if it.get('kind') == 'long' else 60
+    W, H = map(int, a.size.split('x')); tmp = a.out + '/f'; os.makedirs(tmp, exist_ok=True)
     P, total, clips = build(it, a.out); print('seconds', round(total, 1), flush=True); setup(P, W, H, total); k = os.cpu_count() or 2; import multiprocessing as mp; ctx = mp.get_context('fork'); t0 = time.time()
     if a.stills: ts = [(int(float(x) * 100), float(x)) for x in a.stills.split(',')] if a.stills != 'auto' else [(int(x * 100), x) for x in [.3 + i * 1.2 for i in range(int(total / 1.2))]]
     else: ts = [(i, i / FPS) for i in range(int(total * FPS))]
