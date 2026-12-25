@@ -17,3 +17,4 @@ Správy 4 – 7 sú kopírovacie okná bez nadpisov. Neúplný balík (chýba n�
 - `week/log.txt`: čo sa vyrába, čo odišlo. `python3 week/week.py stock` ukáže, komu chýba sada.
 - tgpack.py, week.py a copyblocks.py sú rovnaké vo všetkých troch repozitároch. Zmeniť vždy vo všetkých.
 - Iné časovače, ktoré posielajú videá, neexistujú a nepridávajú sa.
+- **Témy na najbližšie dni v poradí: what-if-stickman-studio/week/TEMY.md.** Kresby pre koláž bez licencií: nowmation/collage/props.py.
