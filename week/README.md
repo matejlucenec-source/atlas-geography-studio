@@ -18,3 +18,11 @@ Správy 4 – 7 sú kopírovacie okná bez nadpisov. Neúplný balík (chýba n�
 - tgpack.py, week.py a copyblocks.py sú rovnaké vo všetkých troch repozitároch. Zmeniť vždy vo všetkých.
 - Iné časovače, ktoré posielajú videá, neexistujú a nepridávajú sa.
 - **Témy na najbližšie dni v poradí: what-if-stickman-studio/week/TEMY.md.** Kresby pre koláž bez licencií: nowmation/collage/props.py.
+
+## Náhľadovky (majiteľ, 25. 12. 2026: „text je prekrytý údajom o dĺžke videa“, „náhľadovka, ktorá nikoho v živote nepriláka“)
+Pred zápisom do sets.json každá náhľadovka sady (LONG aj 3 Shorts) musí prejsť: `python3 week/thumbguard.py obrazok.jpg ...` (treba `tesseract-ocr`). WRONG = sada nie je hotová.
+1. 16:9: pravý dolný roh (x nad 66 %, y nad 74 %) patrí YouTube, je tam dĺžka videa. Žiadne slovo ani tvár. Slová hore alebo vľavo.
+2. 9:16: slová len medzi 6 % a 72 % výšky. Pod tým YouTube kreslí názov a zhliadnutia.
+3. Jeden obrovský hlavný predmet alebo tvár, aspoň polovica výšky. Žiadna fotka, kde sú ľudia maličkí a zvyšok je obloha. 2 až 4 slová, ktoré vyvolajú otázku a sú pravdivé.
+4. Pozri si ju zmenšenú na 160 px. Ak nevieš hneď povedať, čo na nej je, urob inú.
+5. Quietly Legendary: `ql/poster.py` (vystrihnutá čiernobiela postava, červené pozadie z tej istej udalosti, krémové a zlaté slová). Kľúče v "thumb": img, bg, keep, l1, l2, kicker, mode photo + focus + zoom. Skús: `python3 ql/poster.py ql/queue/x.json out.jpg`.
