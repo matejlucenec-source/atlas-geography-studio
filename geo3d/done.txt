@@ -3,3 +3,4 @@
 2026-12-25 2026-12-25_arctic_circle_ball.json
 2026-12-25 2026-12-25_drain_the_mediterranean.json
 2026-12-25 2026-12-26_drain_med_1_shock.json
+2026-12-25 2026-12-27_drain_med_2_choice.json
