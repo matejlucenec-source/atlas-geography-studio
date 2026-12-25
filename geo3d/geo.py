@@ -267,7 +267,7 @@ def main():
     for t, c in clips: q = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', c, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.float32); vt[int(t * SR):int(t * SR) + len(q)] += q
     vt = vt[:N]; env = np.convolve(np.abs(vt[::48]), np.ones(300) / 300, 'same'); env = np.repeat(np.clip(env / max(1e-6, env.max()) * 4, 0, 1), 48)[:N]; mu = music(total, it.get('mood', 'mystery'), sum(map(ord, it.get('slug', 'x'))))[:N]; vt[:len(mu)] += mu * (.32 - .2 * env[:len(mu)])
     for a_, b_ in zip(P['cam'], P['cam'][1:]):
-        if abs(a_['z'] - b_['z']) > 2.5 and b_['t'] > a_['t']: m = int((b_['t'] - a_['t']) * SR); x = np.convolve(np.random.default_rng(3).standard_normal(m), np.ones(40) / 40, 'same') * np.sin(np.linspace(0, PI, m)) ** 2 * .5; k0 = int(a_['t'] * SR); m = max(0, min(m, N - k0)); vt[k0:k0 + m] += x[:m].astype(np.float32)      # wind while the camera flies
+        if abs(a_['z'] - b_['z']) > 2.5 and b_['t'] > a_['t']: m = int((b_['t'] - a_['t']) * SR); x = np.convolve(np.random.default_rng(3).standard_normal(m), np.ones(160) / 160, 'same') * np.sin(np.linspace(0, PI, m)) ** 2 * .035; k0 = int(a_['t'] * SR); m = max(0, min(m, N - k0)); vt[k0:k0 + m] += x[:m].astype(np.float32)      # barely audible air while the camera flies (owner 2026-12-25: the old one was too loud)
     vt.astype(np.float32).tofile(a.out + '/mix.f32')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', tmp + '/f%05d.jpg', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', a.out + '/mix.f32', '-af', 'loudnorm=I=-15:TP=-1.5', '-t', f'{total:.2f}', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', a.out + '/video.mp4'], check=True)
 
@@ -275,4 +275,8 @@ def main():
 if __name__ == '__main__':
     if sys.argv[1] == '--fetch':
         with cf.ThreadPoolExecutor(24) as ex: print('tiles', sum(bool(b) for b in ex.map(tile, open(sys.argv[2]).read().split())), flush=True)
+    elif sys.argv[1] == '--bases':          # clean pictures for thumbnails: --bases bases.json out ; [{"name","c","z","p","b","x","sea"}]
+        B = json.load(open(sys.argv[2])); out = sys.argv[3]; os.makedirs(out, exist_ok=True); W, H = 1920, 1080; K = [dict(q, t=i * 10 + d) for i, q in enumerate(B) for d in (0, 9)]
+        P = dict(cam=K, labels=[], big=[], photos=[], caps=[], geo={}, exag=1.6, sea=[]); setup(P, W, H, len(B) * 10); G['vig'][:] = 256
+        for i, q in enumerate(B): P['sea'] = [dict(to=q.get('sea', 0), at=-9, dur=1)]; cv2.imwrite(f"{out}/base_{q['name']}.jpg", frame(P, i * 10 + 2, W, H)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
     else: main()
