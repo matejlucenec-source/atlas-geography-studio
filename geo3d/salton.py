@@ -1,11 +1,11 @@
 """Writes the long "This sea is a mistake. It keeps coming back." (Salton Sea / Lake Cahuilla) and its 3 Shorts. python3 geo3d/salton.py
 The water lives in a closed basin (item "basin": box + lake floor, see globe.c set_basin): "sea" is the absolute water level in metres there.
 DRY = the lake bed is a salt flat (before 1905), NOW = today's sea, Y1907 = the flood lake, CAH = Lake Cahuilla at +12 m."""
-import json, os
+import json, math, os
 Q = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'queue')
 SS = [-115.83, 33.30]; BAS = [-115.55, 33.02]; INT = [-114.77, 32.67]; PK = [-114.75, 32.73]; MXL = [-115.47, 32.63]; PS = [-116.54, 33.83]; SALTON = [-115.88, 33.38]
 TRAV = [-116.09, 33.47]; IND = [-116.22, 33.72]; BOMB = [-115.73, 33.35]; GULF = [-114.80, 31.72]
-DRY, NOW, Y1907, CAH = -95, -70.5, -63, 12
+DRY, NOW, Y1907, CAH = -95, -66.5, -63, 12      # the lake bed in the elevation data lies at about -69 m
 BASIN = dict(box=[-116.75, -114.9, 32.3, 34.05], floor=-67.5)
 SRC = ['en.wikipedia.org/wiki/Salton_Sea (1905-1907 flood, town of Salton, half of the Torres-Martinez reservation, closed 11 Feb 1907, salinity about double the ocean)',
        'en.wikipedia.org/wiki/Alamo_Canal (1904 intake in Mexico without headgates, about 4 miles south of the old gate)',
@@ -28,7 +28,7 @@ GEO['fault0'] = dict(GEO['fault'])
 S = []
 def s(say, cam=None, sea=None, lab=(), big=None, hot=(), hold=.12, geo=None, ch=None, dur=None):
     d = dict(say=say, hold=hold, hot=list(hot))
-    cam = [cam] if isinstance(cam, tuple) else cam; d['cam'] = [dict(c=list(q[0]), z=q[1], p=q[2], b=q[3], **(dict(x=q[4]) if len(q) > 4 else {}), **(dict(at=q[5]) if len(q) > 5 else {})) for q in cam]
+    cam = [cam] if isinstance(cam, tuple) else cam; d['cam'] = [dict(c=list(q[0]), z=q[1], p=q[2], b=round(22 * math.sin(len(S) * .9 + k * .5)), **(dict(x=min(6, q[4])) if len(q) > 4 else {}), **(dict(at=q[5]) if len(q) > 5 else {})) for k, q in enumerate(cam)]
     if dur: d['cam'][-1]['dur'] = dur
     if sea: d['sea'] = [dict(to=q[0], at=q[1], dur=q[2]) for q in (sea if isinstance(sea, list) else [sea])]
     if lab: d['labels'] = [dict(text=q[0], p=q[1], at=q[2]) for q in lab]
@@ -88,7 +88,7 @@ def film():
     s("Digs along the fault had already hinted at it. The last six big earthquakes all seem to have struck while the lake was high.", ([-115.9, 33.35], 9.0, 45, 360, 9), sea=[(CAH, '@high', 3), (DRY, '@seem', 2.6)], big=B('6 of 6', '@six'), hot=['six', 'high'], hold=.4)
     s("Their idea: water pressing into the rock helps unlock the fault. It's a strong hypothesis, not a proof.", ([-116.1, 33.65], 10.4, 60, 380, 12), hot=['unlock', 'hypothesis'])
     s("The last big lake was gone by the 1770s. And this part of the fault hasn't had a major earthquake in about three hundred years.", ([-116.2, 33.75], 10.0, 58, 395, 12), big=B('~300 years', '@three', 'without a major earthquake'), hot=['three'], dur=3.2)
-    s("Today's sea is far too small to load the fault much. And it's shrinking. Twice as salty as the ocean, with dust blowing off its new beaches.", (SS, 10.2, 55, 410, 10), sea=(-73, 0, 6), big=B('2 ×', '@twice', 'saltier than the ocean'), hot=['shrinking', 'twice'])
+    s("Today's sea is far too small to load the fault much. And it's shrinking. Twice as salty as the ocean, with dust blowing off its new beaches.", (SS, 10.2, 55, 410, 10), sea=(-68, 0, 6), big=B('2 ×', '@twice', 'saltier than the ocean'), hot=['shrinking', 'twice'])
     s("And here's the strangest part. Researchers think the drying may even help, a little, to keep the fault clamped shut.", ([-116.1, 33.7], 10.2, 60, 420, 12), hot=['help', 'clamped'], hold=.4, ch='The missing weight')
     s("But the strain doesn't go away. It keeps building, every year. Sooner or later, it will slip.", ([-116.3, 33.8], 9.6, 55, 440, 10), hot=['building', 'go'], hold=.4)
     s("And the river? Dams hold it now. Most years it never reaches the sea.", ([-114.85, 32.3], 8.8, 45, 455, 8), geo=dict(gulf3=dict(at='@river', out='@never')), hot=['dams', 'never'], hold=.4)

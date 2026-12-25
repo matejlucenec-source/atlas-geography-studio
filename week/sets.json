@@ -1,1 +1,13 @@
-{"geo": []}
+{
+ "geo": [
+  {
+   "id": "salton_sea",
+   "long": "geo3d/queue/2026-12-27_salton_sea.json",
+   "shorts": [
+    "geo3d/queue/2026-12-28_salton_1_shock.json",
+    "geo3d/queue/2026-12-29_salton_2_choice.json",
+    "geo3d/queue/2026-12-30_salton_3_number.json"
+   ]
+  }
+ ]
+}
