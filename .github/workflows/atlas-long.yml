@@ -2,12 +2,7 @@ name: ATLAS long video (Wed)
 # Wednesday: renders the next due long episode from
 # episodes/long/ (16:9, 5-8 min) and sends thumbnail + video + texts to Telegram. Nothing is published.
 on:
-  schedule:
-    # owner 2026-12-24: fewer videos, better ones: long on Wednesday and Saturday, its Short the day after (atlas-daily.yml).
-    # Early tries because GitHub starts crons 5-7 h late; the gate makes at most one a day (git log "Long video sent").
-    - cron: "30 4 * * 3"
-    - cron: "30 7 * * 3"
-    - cron: "30 10 * * 3"
+  # schedule removed 2026-12-25: owner rejected the old map look; longs now come from geo3d.yml (this one only by hand)
   workflow_dispatch:
     inputs:
       file:
