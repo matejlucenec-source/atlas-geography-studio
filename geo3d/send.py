@@ -14,5 +14,5 @@ if os.path.getsize(v) > 48e6:
 W, H = (1920, 1080) if long_ else (1080, 1920)
 if not api('sendVideo', '-F', f'width={W}', '-F', f'height={H}', '-F', 'supports_streaming=true', '-F', f'video=@{v}'): sys.exit(1)
 if os.path.exists('o/thumb.jpg'): api('sendDocument', '-F', 'document=@o/thumb.jpg')
-desc = p['description'] + (('\n\n' + p['question']) if p.get('question') else '') + '\n\n' + geo.CREDIT + '\nMusic and voice: generated.' * 0 + '\n\n' + p['hashtags']
+desc = p['description'] + (('\n\n' + p['question']) if p.get('question') else '') + '\n\n' + geo.CREDIT + (('\n' + open('/tmp/music_credit.txt').read().strip()) if os.path.exists('/tmp/music_credit.txt') else '') + '\n\n' + p['hashtags']
 text('Názov:'); text(p['title'], True); text('Popis:'); text(desc, True)
