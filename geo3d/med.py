@@ -68,7 +68,7 @@ def out(name, **q):
     json.dump(q, open(os.path.join(Q, name), 'w'), ensure_ascii=False, indent=1); print(name, sum(len(x['say'].split()) for x in q['scenes']))
 LONG = '2026-12-25_drain_the_mediterranean.json'; T = 'He Tried to Drain the Mediterranean. It Had Happened Before.'
 F = film()
-out(LONG, slug='drain_med', kind='long', date='2026-12-25', mood='mystery', exag=1.6, geo=GEO, scenes=F, sources=SRC, thumb=dict(t='breaks', plus=2.6, words=['IT WAS', '*EMPTY*'], y=.2),
+out(LONG, slug='drain_med', kind='long', date='2026-12-25', mood='mystery', exag=1.6, geo=GEO, scenes=F, sources=SRC, thumb_file='thumbs/drain_med.jpg', note='OPRAVENÁ VERZIA: tichší zvuk pri pohybe kamery a nová náhľadovka. Staršiu z noci nepoužívaj.',
     post=dict(title=T, description="Herman Sörgel spent 25 years on a plan to dam Gibraltar and lower the Mediterranean. He died on Christmas Day 1952. But the sea had already dried up once, almost six million years ago, and came back in what may be the biggest flood on Earth.\n\nWhat is certain and what is not: the salt, the canyons and the flood traces are real; how low the water fell and how fast it returned is still debated. The 'plug it today' part is a thought experiment.\n\nSources:\n" + '\n'.join(SRC), hashtags='#geography #mediterranean #maps #atlantropa #history', question='Would you close the gap for a thousand years, just to see the bottom?'))
 def short(name, slug, angle, title, desc, words, t, f):
     S.clear(); f(); out(name, slug=slug, kind='short', angle=angle, pair=LONG, pair_title=T, mood='mystery', geo=GEO, scenes=list(S), thumb=dict(t=t[0], plus=t[1], words=words, y=.17), post=dict(title=title, description=desc, hashtags='#geography #mediterranean #maps #shorts', question='Would you do it?'))

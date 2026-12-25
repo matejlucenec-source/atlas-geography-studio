@@ -6,7 +6,7 @@ it, v = json.load(open(sys.argv[1])), sys.argv[2]; T, CH = os.environ['TG_TOKEN'
 def api(m, *a):
     r = subprocess.run(['curl', '-sS', '--max-time', '900', f'https://api.telegram.org/bot{T}/{m}', '--form-string', f'chat_id={CH}', *a], capture_output=True, text=True); ok = '"ok":true' in r.stdout; print(m, ok, '' if ok else r.stdout[:200].replace(T, '***')); return ok
 def text(x, code=False): return api('sendMessage', '--form-string', 'parse_mode=HTML', '--form-string', 'text=' + (f'<code>{html.escape(x)}</code>' if code else x))
-text('━━━━━━━━━━━━━━\n📺 <b>SIMPLY GEOGRAPHIC</b> 🇬🇧\n' + ('DLHÉ VIDEO' if long_ else 'SHORT') + '\nNahraj iba na tento kanál.' + ('' if long_ else '\nV Štúdiu nastav „Súvisiace video“ na dlhé: ' + html.escape(it.get('pair_title', it.get('pair', ''))) if it.get('pair') else '') + '\n━━━━━━━━━━━━━━')
+text('━━━━━━━━━━━━━━\n📺 <b>SIMPLY GEOGRAPHIC</b> 🇬🇧\n' + ('DLHÉ VIDEO' if long_ else 'SHORT') + '\nNahraj iba na tento kanál.' + ('' if long_ else '\nV Štúdiu nastav „Súvisiace video“ na dlhé: ' + html.escape(it.get('pair_title', it.get('pair', ''))) if it.get('pair') else '') + (('\n⚠️ ' + html.escape(it['note'])) if it.get('note') else '') + '\n━━━━━━━━━━━━━━')
 if os.path.getsize(v) > 48e6:
     d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], capture_output=True, text=True).stdout); kb = int(47e6 * 8 / d / 1000 - 140); w = v + '.s.mp4'
     for q in (1, 2): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, *(['-vf', 'scale=1280:-2'] if long_ else []), '-c:v', 'libx264', '-preset', 'slow', '-b:v', f'{kb}k', '-pass', str(q), *(['-an', '-f', 'null', '/dev/null'] if q == 1 else ['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', w])], check=True)

@@ -257,7 +257,8 @@ def main():
     else: ts = [(i, i / FPS) for i in range(int(total * FPS))]
     with ctx.Pool(k) as p: p.map(work, [(P, W, H, ts[j::k * 4], a.out if a.stills else tmp, 's' if a.stills else 'f') for j in range(k * 4)], chunksize=1)
     print('pictures', len(ts), round((time.time() - t0) / len(ts), 2), 's each', flush=True)
-    if it.get('thumb'):                                      # the thumbnail = one moment of the film without captions + 2-3 huge words
+    if it.get('thumb_file'): import shutil; shutil.copy(os.path.join(HERE, it['thumb_file']), a.out + '/thumb.jpg')      # composed picture (see thumb_med.py): one idea, never just a frame
+    elif it.get('thumb'):                                      # the thumbnail = one moment of the film without captions + 2-3 huge words
         q = it['thumb']; t = P['cam'][0]['t'] + q['t'] if isinstance(q['t'], (int, float)) else at(q['t'], *next((w_, t_) for w_, t_ in WT if any(re.sub(r'\W', '', x[2]).lower() == re.sub(r'\W', '', q['t']).lower() for x in w_))) + q.get('plus', 0); P2 = dict(P, caps=[], big=[], labels=[]); f = frame(P2, t, W, H); y = H * q.get('y', .16)
         for x in q['words']: hot = x.startswith('*'); z = H * (.2 if W > H else .1); x = x.strip('*'); z = min(z, z * W * .9 / font(int(z)).getlength(x)); im = text([(x, hot)], z, 900, 1.0); put(f, im, W * (.5 if H > W or q.get('mid') else 0) + (0 if H > W or q.get('mid') else im.shape[1] / 2), y, 1); y += z * 1.08
         cv2.imwrite(a.out + '/thumb.jpg', cv2.resize(f, (1280, 720) if W > H else (1080, 1920), interpolation=cv2.INTER_AREA)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 93])
