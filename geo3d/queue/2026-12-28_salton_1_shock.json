@@ -289,10 +289,10 @@
    ],
    "geo": {
     "flood": {
-     "at": "@broke"
+     "at": 0.05
     },
     "alamo": {
-     "at": "@north"
+     "at": "@broke"
     }
    }
   },

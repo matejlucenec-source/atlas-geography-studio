@@ -118,7 +118,7 @@ def short(name, slug, angle, title, desc, words, t, f, cap):
                         post=dict(title=title, description=desc + '\n\nThe full story: "' + T + '" on our channel.', hashtags='#geography #saltonsea #california #maps #shorts', question='Would you stay?' if angle == 'choice' else 'Did you know this?',
                                   tags='salton sea, lake cahuilla, colorado river, california, geography, maps', caption=cap))
 def a():
-    s("In 1905, the Colorado River broke through a canal cut and turned north. Into a desert.", [([-114.9, 32.7], 10.6, 55, 120), ([-115.2, 32.75], 9.8, 50, 150)], sea=(DRY, 0, .1), geo=dict(flood=dict(at='@broke'), alamo=dict(at='@north')), big=B('1905', '@1905'), hot=['north', 'desert'], dur=3.2)
+    s("In 1905, the Colorado River broke through a canal cut and turned north. Into a desert.", [([-114.9, 32.7], 10.6, 55, 120), ([-115.2, 32.75], 9.8, 50, 150)], sea=(DRY, 0, .1), geo=dict(flood=dict(at=0.05), alamo=dict(at='@broke')), big=B('1905', '@1905'), hot=['north', 'desert'], dur=3.2)
     s("A valley more than seventy meters below sea level. Bone dry.", ([-115.85, 33.25], 9.8, 58, 190, 10), big=B('−70 m', '@seventy'), hot=['dry'], dur=2.4)
     s("The water cut gorges up to twenty-five meters deep. Then it hit the bottom and started to rise.", ([-115.56, 32.85], 10.8, 64, 210, 12), sea=(-78, '@rise', 2.6), hot=['gorges', 'rise'], dur=2.6)
     s("A town went under. The railroad tracks went under. Rock trains fought it for weeks.", ([-115.85, 33.38], 10.8, 60, 240, 10), sea=(-68, '@town', 3), lab=[('SALTON', SALTON, '@town')], hot=['under', 'trains'], dur=2.4)
