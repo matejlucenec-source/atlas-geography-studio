@@ -1,0 +1,512 @@
+{
+ "slug": "salton_number",
+ "kind": "short",
+ "angle": "number",
+ "pair": "2026-12-27_salton_sea.json",
+ "pair_title": "This Sea Is a Mistake. It Keeps Coming Back.",
+ "mood": "mystery",
+ "basin": {
+  "box": [
+   -116.75,
+   -114.9,
+   32.3,
+   34.05
+  ],
+  "floor": -67.5
+ },
+ "geo": {
+  "canal": {
+   "line": [
+    [
+     -114.75,
+     32.73
+    ],
+    [
+     -114.77,
+     32.66
+    ],
+    [
+     -114.95,
+     32.62
+    ],
+    [
+     -115.2,
+     32.62
+    ],
+    [
+     -115.3,
+     32.68
+    ],
+    [
+     -115.4,
+     32.8
+    ]
+   ],
+   "color": "#ffd23c",
+   "w": 3,
+   "grow": true,
+   "draw": 2.2
+  },
+  "flood": {
+   "line": [
+    [
+     -114.77,
+     32.67
+    ],
+    [
+     -115.0,
+     32.62
+    ],
+    [
+     -115.3,
+     32.66
+    ],
+    [
+     -115.47,
+     32.64
+    ],
+    [
+     -115.55,
+     32.78
+    ],
+    [
+     -115.6,
+     32.95
+    ],
+    [
+     -115.72,
+     33.1
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 5,
+   "grow": true,
+   "draw": 2.6
+  },
+  "alamo": {
+   "line": [
+    [
+     -115.3,
+     32.66
+    ],
+    [
+     -115.4,
+     32.82
+    ],
+    [
+     -115.5,
+     33.0
+    ],
+    [
+     -115.59,
+     33.19
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 5,
+   "grow": true,
+   "draw": 2.2
+  },
+  "gulf": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "fault": {
+   "line": [
+    [
+     -115.73,
+     33.35
+    ],
+    [
+     -115.93,
+     33.52
+    ],
+    [
+     -116.05,
+     33.62
+    ],
+    [
+     -116.18,
+     33.72
+    ],
+    [
+     -116.39,
+     33.82
+    ],
+    [
+     -116.62,
+     33.93
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  },
+  "gulf2": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "gulf3": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "fault0": {
+   "line": [
+    [
+     -115.73,
+     33.35
+    ],
+    [
+     -115.93,
+     33.52
+    ],
+    [
+     -116.05,
+     33.62
+    ],
+    [
+     -116.18,
+     33.72
+    ],
+    [
+     -116.39,
+     33.82
+    ],
+    [
+     -116.62,
+     33.93
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  }
+ },
+ "scenes": [
+  {
+   "say": "This desert was once a lake a hundred and sixty kilometers long.",
+   "hold": 0.12,
+   "hot": [
+    "lake",
+    "hundred"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.8,
+      33.1
+     ],
+     "z": 8.6,
+     "p": 40,
+     "b": 0,
+     "x": 8
+    },
+    {
+     "c": [
+      -115.75,
+      33.1
+     ],
+     "z": 8.2,
+     "p": 35,
+     "b": 15,
+     "x": 8,
+     "dur": 2.6
+    }
+   ],
+   "sea": [
+    {
+     "to": -95,
+     "at": 0,
+     "dur": 0.1
+    },
+    {
+     "to": 12,
+     "at": "@lake",
+     "dur": 3
+    }
+   ],
+   "big": [
+    {
+     "text": "160 km",
+     "at": "@hundred"
+    }
+   ]
+  },
+  {
+   "say": "Its shore sat twelve meters above sea level. Today's sea sits about seventy below.",
+   "hold": 0.12,
+   "hot": [
+    "twelve",
+    "seventy"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.85,
+      33.3
+     ],
+     "z": 9.2,
+     "p": 50,
+     "b": 15,
+     "x": 9
+    }
+   ],
+   "big": [
+    {
+     "text": "+12 m",
+     "at": "@twelve"
+    }
+   ]
+  },
+  {
+   "say": "From Indio to just past Mexicali. About six times bigger than today's Salton Sea.",
+   "hold": 0.12,
+   "hot": [
+    "six"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.8,
+      33.15
+     ],
+     "z": 8.0,
+     "p": 35,
+     "b": 30,
+     "x": 8
+    }
+   ],
+   "labels": [
+    {
+     "text": "INDIO",
+     "p": [
+      -116.22,
+      33.72
+     ],
+     "at": "@indio"
+    },
+    {
+     "text": "MEXICALI",
+     "p": [
+      -115.47,
+      32.63
+     ],
+     "at": "@mexicali"
+    }
+   ],
+   "big": [
+    {
+     "text": "6 ×",
+     "at": "@six"
+    }
+   ]
+  },
+  {
+   "say": "The Colorado River filled it in maybe twelve to twenty years. Then turned away, and the sun drank it dry.",
+   "hold": 0.12,
+   "hot": [
+    "twelve",
+    "dry"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.6,
+      33.0
+     ],
+     "z": 8.4,
+     "p": 42,
+     "b": 50,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": -95,
+     "at": "@turned",
+     "dur": 4
+    }
+   ]
+  },
+  {
+   "say": "Then it filled again. Six times in about eleven hundred years, by one count.",
+   "hold": 0.12,
+   "hot": [
+    "six"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.7,
+      33.05
+     ],
+     "z": 8.3,
+     "p": 40,
+     "b": 70,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": 12,
+     "at": "@again",
+     "dur": 2
+    },
+    {
+     "to": -95,
+     "at": "@six",
+     "dur": 2.2
+    }
+   ],
+   "big": [
+    {
+     "text": "6 times",
+     "at": "@six"
+    }
+   ]
+  },
+  {
+   "say": "The last time was only about three hundred years ago. Fish traps still sit on dry hillsides.",
+   "hold": 0.12,
+   "hot": [
+    "three",
+    "fish"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.05,
+      33.45
+     ],
+     "z": 10.8,
+     "p": 60,
+     "b": 90,
+     "x": 12
+    }
+   ],
+   "sea": [
+    {
+     "to": 12,
+     "at": "@last",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "say": "And in 1905, a canal cut let it start again. The long video shows how, and why the San Andreas Fault cares.",
+   "hold": 0.8,
+   "hot": [
+    "again"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.3,
+      32.8
+     ],
+     "z": 9.2,
+     "p": 48,
+     "b": 120,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": -63,
+     "at": "@1905",
+     "dur": 3
+    }
+   ],
+   "big": [
+    {
+     "text": "1905",
+     "at": "@1905"
+    }
+   ],
+   "geo": {
+    "flood": {
+     "at": "@canal"
+    }
+   }
+  }
+ ],
+ "thumb": {
+  "t": "six",
+  "plus": 0,
+  "words": [
+   "160 KM",
+   "*OF WATER*"
+  ],
+  "y": 0.17
+ },
+ "post": {
+  "title": "This Desert Was a Lake 160 km Long",
+  "description": "Lake Cahuilla: about +12 m, about six times today's Salton Sea (Wikipedia, KPBS 2022).\n\nThe full story: \"This Sea Is a Mistake. It Keeps Coming Back.\" on our channel.",
+  "hashtags": "#geography #saltonsea #california #maps #shorts",
+  "question": "Did you know this?",
+  "tags": "salton sea, lake cahuilla, colorado river, california, geography, maps",
+  "caption": "This desert was a lake 160 km long. The last time only about 300 years ago. 🏜️"
+ }
+}

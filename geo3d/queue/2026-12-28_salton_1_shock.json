@@ -1,0 +1,473 @@
+{
+ "slug": "salton_shock",
+ "kind": "short",
+ "angle": "shock",
+ "pair": "2026-12-27_salton_sea.json",
+ "pair_title": "This Sea Is a Mistake. It Keeps Coming Back.",
+ "mood": "mystery",
+ "basin": {
+  "box": [
+   -116.75,
+   -114.9,
+   32.3,
+   34.05
+  ],
+  "floor": -67.5
+ },
+ "geo": {
+  "canal": {
+   "line": [
+    [
+     -114.75,
+     32.73
+    ],
+    [
+     -114.77,
+     32.66
+    ],
+    [
+     -114.95,
+     32.62
+    ],
+    [
+     -115.2,
+     32.62
+    ],
+    [
+     -115.3,
+     32.68
+    ],
+    [
+     -115.4,
+     32.8
+    ]
+   ],
+   "color": "#ffd23c",
+   "w": 3,
+   "grow": true,
+   "draw": 2.2
+  },
+  "flood": {
+   "line": [
+    [
+     -114.77,
+     32.67
+    ],
+    [
+     -115.0,
+     32.62
+    ],
+    [
+     -115.3,
+     32.66
+    ],
+    [
+     -115.47,
+     32.64
+    ],
+    [
+     -115.55,
+     32.78
+    ],
+    [
+     -115.6,
+     32.95
+    ],
+    [
+     -115.72,
+     33.1
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 5,
+   "grow": true,
+   "draw": 2.6
+  },
+  "alamo": {
+   "line": [
+    [
+     -115.3,
+     32.66
+    ],
+    [
+     -115.4,
+     32.82
+    ],
+    [
+     -115.5,
+     33.0
+    ],
+    [
+     -115.59,
+     33.19
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 5,
+   "grow": true,
+   "draw": 2.2
+  },
+  "gulf": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "fault": {
+   "line": [
+    [
+     -115.73,
+     33.35
+    ],
+    [
+     -115.93,
+     33.52
+    ],
+    [
+     -116.05,
+     33.62
+    ],
+    [
+     -116.18,
+     33.72
+    ],
+    [
+     -116.39,
+     33.82
+    ],
+    [
+     -116.62,
+     33.93
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  },
+  "gulf2": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "gulf3": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "fault0": {
+   "line": [
+    [
+     -115.73,
+     33.35
+    ],
+    [
+     -115.93,
+     33.52
+    ],
+    [
+     -116.05,
+     33.62
+    ],
+    [
+     -116.18,
+     33.72
+    ],
+    [
+     -116.39,
+     33.82
+    ],
+    [
+     -116.62,
+     33.93
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  }
+ },
+ "scenes": [
+  {
+   "say": "In 1905, the Colorado River broke through a canal cut and turned north. Into a desert.",
+   "hold": 0.12,
+   "hot": [
+    "north",
+    "desert"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.9,
+      32.7
+     ],
+     "z": 10.6,
+     "p": 55,
+     "b": 120
+    },
+    {
+     "c": [
+      -115.2,
+      32.75
+     ],
+     "z": 9.8,
+     "p": 50,
+     "b": 150,
+     "dur": 3.2
+    }
+   ],
+   "sea": [
+    {
+     "to": -95,
+     "at": 0,
+     "dur": 0.1
+    }
+   ],
+   "big": [
+    {
+     "text": "1905",
+     "at": "@1905"
+    }
+   ],
+   "geo": {
+    "flood": {
+     "at": "@broke"
+    },
+    "alamo": {
+     "at": "@north"
+    }
+   }
+  },
+  {
+   "say": "A valley more than seventy meters below sea level. Bone dry.",
+   "hold": 0.12,
+   "hot": [
+    "dry"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.85,
+      33.25
+     ],
+     "z": 9.8,
+     "p": 58,
+     "b": 190,
+     "x": 10,
+     "dur": 2.4
+    }
+   ],
+   "big": [
+    {
+     "text": "−70 m",
+     "at": "@seventy"
+    }
+   ]
+  },
+  {
+   "say": "The water cut gorges up to twenty-five meters deep. Then it hit the bottom and started to rise.",
+   "hold": 0.12,
+   "hot": [
+    "gorges",
+    "rise"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.56,
+      32.85
+     ],
+     "z": 10.8,
+     "p": 64,
+     "b": 210,
+     "x": 12,
+     "dur": 2.6
+    }
+   ],
+   "sea": [
+    {
+     "to": -78,
+     "at": "@rise",
+     "dur": 2.6
+    }
+   ]
+  },
+  {
+   "say": "A town went under. The railroad tracks went under. Rock trains fought it for weeks.",
+   "hold": 0.12,
+   "hot": [
+    "under",
+    "trains"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.85,
+      33.38
+     ],
+     "z": 10.8,
+     "p": 60,
+     "b": 240,
+     "x": 10,
+     "dur": 2.4
+    }
+   ],
+   "sea": [
+    {
+     "to": -68,
+     "at": "@town",
+     "dur": 3
+    }
+   ],
+   "labels": [
+    {
+     "text": "SALTON",
+     "p": [
+      -115.88,
+      33.38
+     ],
+     "at": "@town"
+    }
+   ]
+  },
+  {
+   "say": "In less than two years, California had its largest lake. Everyone calls it an accident.",
+   "hold": 0.12,
+   "hot": [
+    "largest",
+    "accident"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.83,
+      33.3
+     ],
+     "z": 9.4,
+     "p": 45,
+     "b": 270,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -63,
+     "at": 0,
+     "dur": 2.4
+    }
+   ],
+   "big": [
+    {
+     "text": "< 2 years",
+     "at": "@less"
+    }
+   ]
+  },
+  {
+   "say": "Except the river had done this before. Many times. And back then, the San Andreas Fault seems to have noticed. The full story is in the long video.",
+   "hold": 0.8,
+   "hot": [
+    "before",
+    "andreas"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.7,
+      33.05
+     ],
+     "z": 8.4,
+     "p": 40,
+     "b": 300,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": 12,
+     "at": "@before",
+     "dur": 4
+    }
+   ],
+   "geo": {
+    "fault": {
+     "at": "@andreas"
+    }
+   }
+  }
+ ],
+ "thumb": {
+  "t": "largest",
+  "plus": 0,
+  "words": [
+   "RIVER",
+   "*GOT LOST*"
+  ],
+  "y": 0.17
+ },
+ "post": {
+  "title": "A River Turned Around and Made a Sea in 2 Years",
+  "description": "The Colorado River, the Salton Sink and the flood of 1905-1907.\n\nThe full story: \"This Sea Is a Mistake. It Keeps Coming Back.\" on our channel.",
+  "hashtags": "#geography #saltonsea #california #maps #shorts",
+  "question": "Did you know this?",
+  "tags": "salton sea, lake cahuilla, colorado river, california, geography, maps",
+  "caption": "In 1905 the Colorado River poured into a desert. Two years later: California's largest lake. 🌊"
+ }
+}

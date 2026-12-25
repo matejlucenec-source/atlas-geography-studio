@@ -48,7 +48,7 @@ def at(v, words, t0, d=0.0):
 
 WT = []
 def build(it, out):
-    t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6)); clips = []
+    t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6), basin=it.get('basin')); clips = []
     for i, s in enumerate(it['scenes']):
         mp3 = f'{out}/v{i}.mp3'; w = say(s['say'], mp3, it.get('voice')); WT.append((w, t)); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split(); n_ = lambda x: re.sub(r'\W', '', x).lower(); k_ = 0; w2 = []
         for a_, b_, x_ in w:                                       # captions use the words of the script (the voice service drops commas)
@@ -90,7 +90,7 @@ def cam(P, t):
 
 
 def sea(P, t):
-    v = 0
+    v = P['sea'][0]['to'] if P.get('basin') and P.get('sea') else 0             # a closed basin starts at its first level (no flash at frame 0)
     for q in P.get('sea', []): v += (q['to'] - v) * (lambda x: x * x * (3 - 2 * x))(C((t - q['at']) / q.get('dur', 3)))
     return v
 PI = math.pi
@@ -202,6 +202,7 @@ def lines(f, P, v, W, H, t):
 G = {}
 def setup(P, W, H, total):
     so = os.path.join(CACHE, 'globe.so'); os.makedirs(CACHE, exist_ok=True); subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', HERE + '/globe.c', '-o', so, '-lm'], check=True); G.update(lib=ctypes.CDLL(so), tex=textures(P, total)); G['ph'] = {}
+    if P.get('basin'): b = P['basin']; G['lib'].set_basin(*[ctypes.c_double(x) for x in b['box']], ctypes.c_double(b['floor']))      # Salton-type closed basin (globe.c)
     yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / (W * .75), (yy - H * .47) / (H * .66)); m = 1 - .5 * np.clip(r - .45, 0, 1) ** 1.3 - .38 * np.clip((yy / H - .6) / .4, 0, 1) ** 1.2; G['vig'] = (256 * m).astype(np.uint16)[..., None]
 
 

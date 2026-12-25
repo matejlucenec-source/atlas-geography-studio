@@ -1,0 +1,463 @@
+{
+ "slug": "salton_choice",
+ "kind": "short",
+ "angle": "choice",
+ "pair": "2026-12-27_salton_sea.json",
+ "pair_title": "This Sea Is a Mistake. It Keeps Coming Back.",
+ "mood": "mystery",
+ "basin": {
+  "box": [
+   -116.75,
+   -114.9,
+   32.3,
+   34.05
+  ],
+  "floor": -67.5
+ },
+ "geo": {
+  "canal": {
+   "line": [
+    [
+     -114.75,
+     32.73
+    ],
+    [
+     -114.77,
+     32.66
+    ],
+    [
+     -114.95,
+     32.62
+    ],
+    [
+     -115.2,
+     32.62
+    ],
+    [
+     -115.3,
+     32.68
+    ],
+    [
+     -115.4,
+     32.8
+    ]
+   ],
+   "color": "#ffd23c",
+   "w": 3,
+   "grow": true,
+   "draw": 2.2
+  },
+  "flood": {
+   "line": [
+    [
+     -114.77,
+     32.67
+    ],
+    [
+     -115.0,
+     32.62
+    ],
+    [
+     -115.3,
+     32.66
+    ],
+    [
+     -115.47,
+     32.64
+    ],
+    [
+     -115.55,
+     32.78
+    ],
+    [
+     -115.6,
+     32.95
+    ],
+    [
+     -115.72,
+     33.1
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 5,
+   "grow": true,
+   "draw": 2.6
+  },
+  "alamo": {
+   "line": [
+    [
+     -115.3,
+     32.66
+    ],
+    [
+     -115.4,
+     32.82
+    ],
+    [
+     -115.5,
+     33.0
+    ],
+    [
+     -115.59,
+     33.19
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 5,
+   "grow": true,
+   "draw": 2.2
+  },
+  "gulf": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "fault": {
+   "line": [
+    [
+     -115.73,
+     33.35
+    ],
+    [
+     -115.93,
+     33.52
+    ],
+    [
+     -116.05,
+     33.62
+    ],
+    [
+     -116.18,
+     33.72
+    ],
+    [
+     -116.39,
+     33.82
+    ],
+    [
+     -116.62,
+     33.93
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  },
+  "gulf2": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "gulf3": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "fault0": {
+   "line": [
+    [
+     -115.73,
+     33.35
+    ],
+    [
+     -115.93,
+     33.52
+    ],
+    [
+     -116.05,
+     33.62
+    ],
+    [
+     -116.18,
+     33.72
+    ],
+    [
+     -116.39,
+     33.82
+    ],
+    [
+     -116.62,
+     33.93
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  }
+ },
+ "scenes": [
+  {
+   "say": "Salton, California, 1905. A railway town in a dry valley below sea level. And the water is coming.",
+   "hold": 0.12,
+   "hot": [
+    "water"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.88,
+      33.38
+     ],
+     "z": 11.4,
+     "p": 62,
+     "b": 230,
+     "x": 10
+    },
+    {
+     "c": [
+      -115.85,
+      33.4
+     ],
+     "z": 11.0,
+     "p": 58,
+     "b": 245,
+     "x": 10,
+     "dur": 2.4
+    }
+   ],
+   "sea": [
+    {
+     "to": -80,
+     "at": 0,
+     "dur": 0.1
+    },
+    {
+     "to": -74,
+     "at": "@water",
+     "dur": 2
+    }
+   ],
+   "labels": [
+    {
+     "text": "SALTON",
+     "p": [
+      -115.88,
+      33.38
+     ],
+     "at": "@salton"
+    }
+   ],
+   "big": [
+    {
+     "text": "1905",
+     "at": "@1905"
+    }
+   ]
+  },
+  {
+   "say": "The Colorado River has broken through a canal cut. At times, the whole river pours north. Toward you.",
+   "hold": 0.12,
+   "hot": [
+    "whole",
+    "north"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.3,
+      32.8
+     ],
+     "z": 9.4,
+     "p": 50,
+     "b": 160,
+     "x": 8
+    }
+   ],
+   "geo": {
+    "flood": {
+     "at": "@broken"
+    },
+    "alamo": {
+     "at": "@north"
+    }
+   }
+  },
+  {
+   "say": "Every week the lake creeps closer. The railroad moves its tracks higher. The water follows.",
+   "hold": 0.12,
+   "hot": [
+    "closer",
+    "follows"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.8,
+      33.4
+     ],
+     "z": 10.6,
+     "p": 58,
+     "b": 260,
+     "x": 10
+    }
+   ],
+   "sea": [
+    {
+     "to": -70,
+     "at": "@creeps",
+     "dur": 4
+    }
+   ]
+  },
+  {
+   "say": "Earlier dams have failed. Nobody knows when it will stop. Do you stay and fight, or pack up today?",
+   "hold": 0.5,
+   "hot": [
+    "stay",
+    "pack"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.9,
+      33.45
+     ],
+     "z": 11.0,
+     "p": 66,
+     "b": 280,
+     "x": 10
+    }
+   ],
+   "big": [
+    {
+     "text": "STAY?",
+     "at": "@stay"
+    },
+    {
+     "text": "LEAVE?",
+     "at": "@pack"
+    }
+   ]
+  },
+  {
+   "say": "If you stayed, the water won. Salton went under.",
+   "hold": 0.12,
+   "hot": [
+    "won",
+    "under"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.83,
+      33.3
+     ],
+     "z": 10.2,
+     "p": 52,
+     "b": 300,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -63,
+     "at": "@won",
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "say": "But the water wasn't new here. It had filled this valley many times before. The long video shows when, and why the San Andreas Fault may care.",
+   "hold": 0.8,
+   "hot": [
+    "before",
+    "andreas"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.7,
+      33.05
+     ],
+     "z": 8.4,
+     "p": 40,
+     "b": 320,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": 12,
+     "at": "@many",
+     "dur": 4
+    }
+   ]
+  }
+ ],
+ "thumb": {
+  "t": "stay",
+  "plus": 0.3,
+  "words": [
+   "STAY OR",
+   "*LEAVE?*"
+  ],
+  "y": 0.17
+ },
+ "post": {
+  "title": "The Water Is Coming. Do You Stay or Leave?",
+  "description": "Salton, California, 1905-1907: a real town under a rising lake.\n\nThe full story: \"This Sea Is a Mistake. It Keeps Coming Back.\" on our channel.",
+  "hashtags": "#geography #saltonsea #california #maps #shorts",
+  "question": "Would you stay?",
+  "tags": "salton sea, lake cahuilla, colorado river, california, geography, maps",
+  "caption": "A town in the desert, and a lake that keeps creeping closer. Would you stay? 🏚️"
+ }
+}

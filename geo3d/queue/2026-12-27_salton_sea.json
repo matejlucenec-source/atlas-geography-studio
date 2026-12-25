@@ -1,0 +1,1811 @@
+{
+ "slug": "salton_sea",
+ "kind": "long",
+ "date": "2026-12-27",
+ "mood": "mystery",
+ "exag": 1.6,
+ "basin": {
+  "box": [
+   -116.75,
+   -114.9,
+   32.3,
+   34.05
+  ],
+  "floor": -67.5
+ },
+ "geo": {
+  "canal": {
+   "line": [
+    [
+     -114.75,
+     32.73
+    ],
+    [
+     -114.77,
+     32.66
+    ],
+    [
+     -114.95,
+     32.62
+    ],
+    [
+     -115.2,
+     32.62
+    ],
+    [
+     -115.3,
+     32.68
+    ],
+    [
+     -115.4,
+     32.8
+    ]
+   ],
+   "color": "#ffd23c",
+   "w": 3,
+   "grow": true,
+   "draw": 2.2
+  },
+  "flood": {
+   "line": [
+    [
+     -114.77,
+     32.67
+    ],
+    [
+     -115.0,
+     32.62
+    ],
+    [
+     -115.3,
+     32.66
+    ],
+    [
+     -115.47,
+     32.64
+    ],
+    [
+     -115.55,
+     32.78
+    ],
+    [
+     -115.6,
+     32.95
+    ],
+    [
+     -115.72,
+     33.1
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 5,
+   "grow": true,
+   "draw": 2.6
+  },
+  "alamo": {
+   "line": [
+    [
+     -115.3,
+     32.66
+    ],
+    [
+     -115.4,
+     32.82
+    ],
+    [
+     -115.5,
+     33.0
+    ],
+    [
+     -115.59,
+     33.19
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 5,
+   "grow": true,
+   "draw": 2.2
+  },
+  "gulf": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "fault": {
+   "line": [
+    [
+     -115.73,
+     33.35
+    ],
+    [
+     -115.93,
+     33.52
+    ],
+    [
+     -116.05,
+     33.62
+    ],
+    [
+     -116.18,
+     33.72
+    ],
+    [
+     -116.39,
+     33.82
+    ],
+    [
+     -116.62,
+     33.93
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  },
+  "gulf2": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "gulf3": {
+   "line": [
+    [
+     -114.7,
+     32.74
+    ],
+    [
+     -114.78,
+     32.45
+    ],
+    [
+     -114.9,
+     32.12
+    ],
+    [
+     -114.84,
+     31.82
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.0
+  },
+  "fault0": {
+   "line": [
+    [
+     -115.73,
+     33.35
+    ],
+    [
+     -115.93,
+     33.52
+    ],
+    [
+     -116.05,
+     33.62
+    ],
+    [
+     -116.18,
+     33.72
+    ],
+    [
+     -116.39,
+     33.82
+    ],
+    [
+     -116.62,
+     33.93
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  }
+ },
+ "scenes": [
+  {
+   "say": "In 1905, a river got lost. Two years later, California had a new sea.",
+   "hold": 0.12,
+   "hot": [
+    "lost",
+    "sea"
+   ],
+   "cam": [
+    {
+     "c": [
+      -100,
+      36
+     ],
+     "z": 3.0,
+     "p": 0,
+     "b": 0
+    },
+    {
+     "c": [
+      -115.55,
+      33.02
+     ],
+     "z": 8.8,
+     "p": 35,
+     "b": -20,
+     "x": 8,
+     "dur": 4.2
+    }
+   ],
+   "sea": [
+    {
+     "to": -95,
+     "at": 0,
+     "dur": 0.1
+    },
+    {
+     "to": -63,
+     "at": "@new",
+     "dur": 3.2
+    }
+   ],
+   "big": [
+    {
+     "text": "1905",
+     "at": "@1905"
+    }
+   ],
+   "chapter": "1905"
+  },
+  {
+   "say": "Ask anyone here, and they'll tell you it was an accident. A mistake that should never have happened.",
+   "hold": 0.12,
+   "hot": [
+    "accident",
+    "mistake"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.83,
+      33.3
+     ],
+     "z": 10.0,
+     "p": 55,
+     "b": -35,
+     "x": 9
+    }
+   ]
+  },
+  {
+   "say": "But this sea isn't just a mistake. It's a repeat.",
+   "hold": 0.4,
+   "hot": [
+    "repeat"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.9,
+      33.35
+     ],
+     "z": 9.6,
+     "p": 40,
+     "b": 20,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": -95,
+     "at": "@repeat",
+     "dur": 2.4
+    }
+   ]
+  },
+  {
+   "say": "And the last times this valley filled, America's most famous fault seems to have noticed. By the end, you'll see why.",
+   "hold": 0.12,
+   "hot": [
+    "famous",
+    "fault"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.9,
+      33.2
+     ],
+     "z": 8.6,
+     "p": 45,
+     "b": 40,
+     "x": 8,
+     "dur": 3.4
+    }
+   ],
+   "sea": [
+    {
+     "to": 12,
+     "at": "@valley",
+     "dur": 4
+    }
+   ],
+   "geo": {
+    "fault0": {
+     "at": "@famous",
+     "out": "@end"
+    }
+   }
+  },
+  {
+   "say": "This is the Salton Sink. A desert valley, lower than the ocean.",
+   "hold": 0.12,
+   "hot": [
+    "lower"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.8,
+      33.15
+     ],
+     "z": 9.4,
+     "p": 50,
+     "b": -10,
+     "x": 10
+    }
+   ],
+   "sea": [
+    {
+     "to": -95,
+     "at": 0,
+     "dur": 2.5
+    }
+   ],
+   "labels": [
+    {
+     "text": "SALTON SINK",
+     "p": [
+      -115.85,
+      33.25
+     ],
+     "at": "@salton"
+    }
+   ],
+   "chapter": "The sink"
+  },
+  {
+   "say": "Its lowest point lies about eighty-five meters below sea level.",
+   "hold": 0.12,
+   "hot": [
+    "eightyfive"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.85,
+      33.25
+     ],
+     "z": 10.2,
+     "p": 62,
+     "b": 15,
+     "x": 12
+    }
+   ],
+   "big": [
+    {
+     "text": "−85 m",
+     "at": "@eightyfive",
+     "sub": "below sea level"
+    }
+   ]
+  },
+  {
+   "say": "Only one thing keeps the ocean out. A low ridge of mud, dropped by the Colorado River.",
+   "hold": 0.12,
+   "hot": [
+    "ridge",
+    "mud"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.95,
+      32.2
+     ],
+     "z": 8.4,
+     "p": 45,
+     "b": 160,
+     "x": 8,
+     "dur": 3.4
+    }
+   ],
+   "labels": [
+    {
+     "text": "GULF OF CALIFORNIA",
+     "p": [
+      -114.6,
+      31.5
+     ],
+     "at": "@ocean"
+    },
+    {
+     "text": "COLORADO RIVER",
+     "p": [
+      -114.8,
+      32.3
+     ],
+     "at": "@colorado"
+    }
+   ],
+   "geo": {
+    "gulf": {
+     "at": "@colorado"
+    }
+   }
+  },
+  {
+   "say": "Around 1900, men looked at this valley and saw farmland. Sun all year. All it needed was water.",
+   "hold": 0.12,
+   "hot": [
+    "farmland",
+    "water"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.4,
+      32.85
+     ],
+     "z": 9.6,
+     "p": 50,
+     "b": 0,
+     "x": 8
+    }
+   ],
+   "labels": [
+    {
+     "text": "IMPERIAL VALLEY",
+     "p": [
+      -115.5,
+      32.85
+     ],
+     "at": "@farmland"
+    }
+   ],
+   "big": [
+    {
+     "text": "1900",
+     "at": "@1900"
+    }
+   ]
+  },
+  {
+   "say": "So they dug a canal from the river. In 1901, the first water arrived.",
+   "hold": 0.12,
+   "hot": [
+    "canal"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.05,
+      32.7
+     ],
+     "z": 10.0,
+     "p": 48,
+     "b": 20,
+     "x": 8
+    }
+   ],
+   "big": [
+    {
+     "text": "1901",
+     "at": "@1901"
+    }
+   ],
+   "geo": {
+    "canal": {
+     "at": "@canal"
+    }
+   }
+  },
+  {
+   "say": "The farms boomed. But river mud kept choking the canal.",
+   "hold": 0.12,
+   "hot": [
+    "mud",
+    "choking"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.9,
+      32.66
+     ],
+     "z": 11.0,
+     "p": 58,
+     "b": 40,
+     "x": 8
+    }
+   ]
+  },
+  {
+   "say": "So in 1904, they cut a new opening into the riverbank, just across the border in Mexico. With no gates to close it.",
+   "hold": 0.4,
+   "hot": [
+    "no",
+    "gates"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.77,
+      32.67
+     ],
+     "z": 12.2,
+     "p": 62,
+     "b": 70,
+     "x": 6,
+     "dur": 3
+    }
+   ],
+   "labels": [
+    {
+     "text": "MEXICO",
+     "p": [
+      -114.85,
+      32.6
+     ],
+     "at": "@mexico"
+    }
+   ],
+   "big": [
+    {
+     "text": "1904",
+     "at": "@1904"
+    }
+   ]
+  },
+  {
+   "say": "Then the floods came. One after another.",
+   "hold": 0.12,
+   "hot": [
+    "floods"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.77,
+      32.67
+     ],
+     "z": 12.6,
+     "p": 66,
+     "b": 100,
+     "x": 6
+    }
+   ],
+   "chapter": "The river turns"
+  },
+  {
+   "say": "The river tore the new cut wider. And then it simply turned.",
+   "hold": 0.3,
+   "hot": [
+    "turned"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.9,
+      32.65
+     ],
+     "z": 11.2,
+     "p": 60,
+     "b": 120,
+     "x": 7
+    }
+   ],
+   "geo": {
+    "flood": {
+     "at": "@turned"
+    },
+    "canal": {
+     "out": "@turned"
+    }
+   }
+  },
+  {
+   "say": "At times, the whole Colorado River now poured north. Downhill. Into the sink.",
+   "hold": 0.12,
+   "hot": [
+    "whole",
+    "north"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.3,
+      32.8
+     ],
+     "z": 9.4,
+     "p": 50,
+     "b": 160,
+     "x": 8
+    }
+   ],
+   "geo": {
+    "alamo": {
+     "at": "@north"
+    },
+    "gulf": {
+     "out": "@whole"
+    }
+   }
+  },
+  {
+   "say": "It ran down two dry riverbeds and turned them into real rivers. The New River. The Alamo.",
+   "hold": 0.12,
+   "hot": [
+    "real"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.5,
+      32.85
+     ],
+     "z": 10.0,
+     "p": 55,
+     "b": 180,
+     "x": 9,
+     "dur": 3.2
+    }
+   ],
+   "labels": [
+    {
+     "text": "NEW RIVER",
+     "p": [
+      -115.58,
+      32.9
+     ],
+     "at": "@new"
+    },
+    {
+     "text": "ALAMO RIVER",
+     "p": [
+      -115.46,
+      32.95
+     ],
+     "at": "@alamo"
+    }
+   ]
+  },
+  {
+   "say": "Water cuts loose ground fast. Gorges up to twenty-five meters deep opened across the valley.",
+   "hold": 0.12,
+   "hot": [
+    "gorges",
+    "twentyfive"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.56,
+      32.8
+     ],
+     "z": 11.6,
+     "p": 68,
+     "b": 200,
+     "x": 12
+    }
+   ],
+   "big": [
+    {
+     "text": "25 m",
+     "at": "@twentyfive",
+     "sub": "deep gorges"
+    }
+   ]
+  },
+  {
+   "say": "And at the bottom of the sink, a lake began to rise.",
+   "hold": 0.3,
+   "hot": [
+    "rise"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.83,
+      33.3
+     ],
+     "z": 9.8,
+     "p": 55,
+     "b": 220,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -80,
+     "at": "@rise",
+     "dur": 4
+    }
+   ]
+  },
+  {
+   "say": "There was a town down there. Salton. A railway stop and a salt works.",
+   "hold": 0.12,
+   "hot": [
+    "town"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.88,
+      33.38
+     ],
+     "z": 11.4,
+     "p": 62,
+     "b": 230,
+     "x": 10
+    }
+   ],
+   "labels": [
+    {
+     "text": "SALTON",
+     "p": [
+      -115.88,
+      33.38
+     ],
+     "at": "@salton"
+    }
+   ],
+   "chapter": "The town"
+  },
+  {
+   "say": "The water reached the tracks. The railroad moved them higher. The water followed.",
+   "hold": 0.12,
+   "hot": [
+    "followed"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.8,
+      33.4
+     ],
+     "z": 10.8,
+     "p": 58,
+     "b": 250,
+     "x": 10
+    }
+   ],
+   "sea": [
+    {
+     "to": -72,
+     "at": "@followed",
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "say": "Salton went under. Over time, so did nearly half of the Torres Martinez reservation.",
+   "hold": 0.3,
+   "hot": [
+    "under",
+    "half"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.83,
+      33.3
+     ],
+     "z": 10.2,
+     "p": 52,
+     "b": 270,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -67,
+     "at": "@under",
+     "dur": 3
+    }
+   ]
+  },
+  {
+   "say": "If this were your town, would you stay and fight, or pack up today?",
+   "hold": 0.9,
+   "hot": [
+    "stay",
+    "pack"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.9,
+      33.45
+     ],
+     "z": 11.0,
+     "p": 66,
+     "b": 290,
+     "x": 10
+    }
+   ]
+  },
+  {
+   "say": "Only one company had the trains, the rock and a reason to fight. The railroad. Its main line was going under.",
+   "hold": 0.12,
+   "hot": [
+    "railroad"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.77,
+      32.67
+     ],
+     "z": 11.4,
+     "p": 55,
+     "b": 320,
+     "x": 6,
+     "dur": 3.2
+    }
+   ],
+   "labels": [
+    {
+     "text": "THE BREAK",
+     "p": [
+      -114.77,
+      32.67
+     ],
+     "at": "@company"
+    }
+   ],
+   "chapter": "Trains of rock"
+  },
+  {
+   "say": "Earlier dams had failed. The river tore them out.",
+   "hold": 0.12,
+   "hot": [
+    "failed"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.77,
+      32.67
+     ],
+     "z": 12.4,
+     "p": 64,
+     "b": 340,
+     "x": 6
+    }
+   ]
+  },
+  {
+   "say": "So they dumped rock straight from the trains. Day and night, for about three weeks, from quarries up to a hundred and eighty kilometers away.",
+   "hold": 0.12,
+   "hot": [
+    "rock",
+    "trains"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.77,
+      32.67
+     ],
+     "z": 12.0,
+     "p": 60,
+     "b": 360,
+     "x": 6
+    }
+   ],
+   "big": [
+    {
+     "text": "3 weeks",
+     "at": "@three"
+    },
+    {
+     "text": "180 km",
+     "at": "@hundred",
+     "sub": "to the quarries"
+    }
+   ]
+  },
+  {
+   "say": "In February 1907, the river was finally forced back toward the Gulf.",
+   "hold": 0.3,
+   "hot": [
+    "back"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.85,
+      32.4
+     ],
+     "z": 9.4,
+     "p": 45,
+     "b": 380,
+     "x": 7
+    }
+   ],
+   "big": [
+    {
+     "text": "FEB 1907",
+     "at": "@february"
+    }
+   ],
+   "geo": {
+    "flood": {
+     "out": "@forced"
+    },
+    "alamo": {
+     "out": "@forced"
+    },
+    "gulf2": {
+     "at": "@back"
+    }
+   }
+  },
+  {
+   "say": "Behind it lay California's largest lake. Born in less than two years.",
+   "hold": 0.4,
+   "hot": [
+    "largest",
+    "two"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.83,
+      33.3
+     ],
+     "z": 9.6,
+     "p": 48,
+     "b": 400,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": -63,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "big": [
+    {
+     "text": "< 2 years",
+     "at": "@less"
+    }
+   ]
+  },
+  {
+   "say": "Case closed, you'd think. A bad canal, a lost river, a mess people made.",
+   "hold": 0.12,
+   "hot": [
+    "closed"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.7,
+      33.1
+     ],
+     "z": 9.2,
+     "p": 40,
+     "b": 410,
+     "x": 8
+    }
+   ],
+   "chapter": "The lost lake"
+  },
+  {
+   "say": "But in 1853, half a century before the flood, a geologist walked through this dry valley and noticed something odd.",
+   "hold": 0.12,
+   "hot": [
+    "odd"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.0,
+      33.4
+     ],
+     "z": 10.4,
+     "p": 55,
+     "b": 440,
+     "x": 10
+    }
+   ],
+   "sea": [
+    {
+     "to": -95,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "big": [
+    {
+     "text": "1853",
+     "at": "@1853"
+    }
+   ]
+  },
+  {
+   "say": "Old beaches on the mountainsides. Pale rock crusts, high above the desert floor.",
+   "hold": 0.12,
+   "hot": [
+    "beaches"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.09,
+      33.47
+     ],
+     "z": 12.0,
+     "p": 66,
+     "b": 470,
+     "x": 12,
+     "dur": 3
+    }
+   ],
+   "labels": [
+    {
+     "text": "TRAVERTINE POINT",
+     "p": [
+      -116.09,
+      33.47
+     ],
+     "at": "@old"
+    }
+   ]
+  },
+  {
+   "say": "A lake had been here. A big one. Later it was named after the Cahuilla people, whose stories remembered it.",
+   "hold": 0.12,
+   "hot": [
+    "lake",
+    "cahuilla"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.1,
+      33.5
+     ],
+     "z": 10.8,
+     "p": 58,
+     "b": 490,
+     "x": 10
+    }
+   ]
+  },
+  {
+   "say": "Here's what the river really does. Usually it runs south, into the sea.",
+   "hold": 0.12,
+   "hot": [
+    "south"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.85,
+      32.2
+     ],
+     "z": 8.8,
+     "p": 45,
+     "b": 520,
+     "x": 8
+    }
+   ],
+   "chapter": "Again and again"
+  },
+  {
+   "say": "But in a big flood, it can swing north. Into the sink. And then it doesn't stop where today's sea sits.",
+   "hold": 0.12,
+   "hot": [
+    "north",
+    "stop"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.4,
+      32.9
+     ],
+     "z": 8.6,
+     "p": 45,
+     "b": 545,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": -40,
+     "at": "@north",
+     "dur": 4
+    }
+   ],
+   "geo": {
+    "gulf2": {
+     "out": "@north"
+    }
+   }
+  },
+  {
+   "say": "It fills the whole valley. Up to about twelve meters above sea level.",
+   "hold": 0.12,
+   "hot": [
+    "whole",
+    "twelve"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.6,
+      33.05
+     ],
+     "z": 8.3,
+     "p": 40,
+     "b": 560,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": 12,
+     "at": "@fills",
+     "dur": 5
+    }
+   ],
+   "big": [
+    {
+     "text": "+12 m",
+     "at": "@twelve",
+     "sub": "above sea level"
+    }
+   ]
+  },
+  {
+   "say": "From where Indio is today to just past Mexicali. A hundred and sixty kilometers of water.",
+   "hold": 0.12,
+   "hot": [
+    "hundred"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.8,
+      33.15
+     ],
+     "z": 8.1,
+     "p": 35,
+     "b": 570,
+     "x": 8,
+     "dur": 3.2
+    }
+   ],
+   "labels": [
+    {
+     "text": "INDIO",
+     "p": [
+      -116.22,
+      33.72
+     ],
+     "at": "@indio"
+    },
+    {
+     "text": "MEXICALI",
+     "p": [
+      -115.47,
+      32.63
+     ],
+     "at": "@mexicali"
+    }
+   ],
+   "big": [
+    {
+     "text": "160 km",
+     "at": "@hundred"
+    }
+   ]
+  },
+  {
+   "say": "Scientists call it Lake Cahuilla. About six times the size of today's sea.",
+   "hold": 0.12,
+   "hot": [
+    "six"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.8,
+      33.1
+     ],
+     "z": 8.4,
+     "p": 42,
+     "b": 585,
+     "x": 8
+    }
+   ],
+   "big": [
+    {
+     "text": "6 ×",
+     "at": "@six",
+     "sub": "today's sea"
+    }
+   ]
+  },
+  {
+   "say": "Filling it took maybe twelve to twenty years. Then the river swung back south, and the sun drank the lake in about fifty.",
+   "hold": 0.12,
+   "hot": [
+    "twelve",
+    "fifty"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.7,
+      33.0
+     ],
+     "z": 8.6,
+     "p": 45,
+     "b": 600,
+     "x": 8,
+     "dur": 3.4
+    }
+   ],
+   "sea": [
+    {
+     "to": -95,
+     "at": "@swung",
+     "dur": 6
+    }
+   ]
+  },
+  {
+   "say": "Then it happened again. And again. Six times in about eleven hundred years, by one count.",
+   "hold": 0.12,
+   "hot": [
+    "again",
+    "six"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.7,
+      33.05
+     ],
+     "z": 8.4,
+     "p": 40,
+     "b": 620,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": 12,
+     "at": "@again",
+     "dur": 2.2
+    },
+    {
+     "to": -95,
+     "at": "@six",
+     "dur": 2.4
+    }
+   ],
+   "big": [
+    {
+     "text": "6 times",
+     "at": "@six",
+     "sub": "in 1,100 years"
+    }
+   ]
+  },
+  {
+   "say": "People built stone fish traps along its shores. Hundreds of them have been found. On dry hillsides.",
+   "hold": 0.12,
+   "hot": [
+    "fish",
+    "dry"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.05,
+      33.45
+     ],
+     "z": 11.2,
+     "p": 64,
+     "b": 640,
+     "x": 12
+    }
+   ]
+  },
+  {
+   "say": "The last big lake was here about three hundred years ago.",
+   "hold": 0.3,
+   "hot": [
+    "three"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.85,
+      33.3
+     ],
+     "z": 9.2,
+     "p": 50,
+     "b": 660,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": 12,
+     "at": "@last",
+     "dur": 3
+    }
+   ],
+   "big": [
+    {
+     "text": "~1730",
+     "at": "@three"
+    }
+   ]
+  },
+  {
+   "say": "So in 1905, the river didn't just get lost. It took a road it had taken many times before.",
+   "hold": 0.6,
+   "hot": [
+    "many",
+    "before"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.85,
+      33.3
+     ],
+     "z": 9.0,
+     "p": 42,
+     "b": 670,
+     "x": 8
+    }
+   ],
+   "sea": [
+    {
+     "to": -63,
+     "at": "@road",
+     "dur": 3.4
+    }
+   ]
+  },
+  {
+   "say": "One newer study even argues this sea was coming anyway. Canal or no canal. Not everyone agrees.",
+   "hold": 0.12,
+   "hot": [
+    "anyway"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.83,
+      33.3
+     ],
+     "z": 9.8,
+     "p": 50,
+     "b": 680,
+     "x": 9
+    }
+   ]
+  },
+  {
+   "say": "And there's one more thing along that shore.",
+   "hold": 0.12,
+   "hot": [
+    "one"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.73,
+      33.35
+     ],
+     "z": 11.0,
+     "p": 62,
+     "b": 300,
+     "x": 10
+    }
+   ],
+   "sea": [
+    {
+     "to": -70.5,
+     "at": 0,
+     "dur": 3
+    }
+   ],
+   "chapter": "The fault"
+  },
+  {
+   "say": "The San Andreas Fault. Its southern end runs right here.",
+   "hold": 0.12,
+   "hot": [
+    "andreas"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.0,
+      33.6
+     ],
+     "z": 9.8,
+     "p": 55,
+     "b": 320,
+     "x": 10,
+     "dur": 3
+    }
+   ],
+   "labels": [
+    {
+     "text": "SAN ANDREAS FAULT",
+     "p": [
+      -116.18,
+      33.72
+     ],
+     "at": "@andreas"
+    }
+   ],
+   "geo": {
+    "fault": {
+     "at": "@san"
+    }
+   }
+  },
+  {
+   "say": "In 2023, scientists modelled what the old lake's weight did to the fault.",
+   "hold": 0.12,
+   "hot": [
+    "earthquakes"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.0,
+      33.5
+     ],
+     "z": 9.4,
+     "p": 50,
+     "b": 340,
+     "x": 10
+    }
+   ],
+   "big": [
+    {
+     "text": "2023",
+     "at": "@2023"
+    }
+   ]
+  },
+  {
+   "say": "Digs along the fault had already hinted at it. The last six big earthquakes all seem to have struck while the lake was high.",
+   "hold": 0.4,
+   "hot": [
+    "six",
+    "high"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.9,
+      33.35
+     ],
+     "z": 9.0,
+     "p": 45,
+     "b": 360,
+     "x": 9
+    }
+   ],
+   "sea": [
+    {
+     "to": 12,
+     "at": "@high",
+     "dur": 3
+    },
+    {
+     "to": -95,
+     "at": "@seem",
+     "dur": 2.6
+    }
+   ],
+   "big": [
+    {
+     "text": "6 of 6",
+     "at": "@six"
+    }
+   ]
+  },
+  {
+   "say": "Their idea: water pressing into the rock helps unlock the fault. It's a strong hypothesis, not a proof.",
+   "hold": 0.12,
+   "hot": [
+    "unlock",
+    "hypothesis"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.1,
+      33.65
+     ],
+     "z": 10.4,
+     "p": 60,
+     "b": 380,
+     "x": 12
+    }
+   ]
+  },
+  {
+   "say": "The last big lake was gone by the 1770s. And this part of the fault hasn't had a major earthquake in about three hundred years.",
+   "hold": 0.12,
+   "hot": [
+    "three"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.2,
+      33.75
+     ],
+     "z": 10.0,
+     "p": 58,
+     "b": 395,
+     "x": 12,
+     "dur": 3.2
+    }
+   ],
+   "big": [
+    {
+     "text": "~300 years",
+     "at": "@three",
+     "sub": "without a major earthquake"
+    }
+   ]
+  },
+  {
+   "say": "Today's sea is far too small to load the fault much. And it's shrinking. Twice as salty as the ocean, with dust blowing off its new beaches.",
+   "hold": 0.12,
+   "hot": [
+    "shrinking",
+    "twice"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.83,
+      33.3
+     ],
+     "z": 10.2,
+     "p": 55,
+     "b": 410,
+     "x": 10
+    }
+   ],
+   "sea": [
+    {
+     "to": -73,
+     "at": 0,
+     "dur": 6
+    }
+   ],
+   "big": [
+    {
+     "text": "2 ×",
+     "at": "@twice",
+     "sub": "saltier than the ocean"
+    }
+   ]
+  },
+  {
+   "say": "And here's the strangest part. Researchers think the drying may even help, a little, to keep the fault clamped shut.",
+   "hold": 0.4,
+   "hot": [
+    "help",
+    "clamped"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.1,
+      33.7
+     ],
+     "z": 10.2,
+     "p": 60,
+     "b": 420,
+     "x": 12
+    }
+   ],
+   "chapter": "The missing weight"
+  },
+  {
+   "say": "But the strain doesn't go away. It keeps building, every year. Sooner or later, it will slip.",
+   "hold": 0.4,
+   "hot": [
+    "building",
+    "go"
+   ],
+   "cam": [
+    {
+     "c": [
+      -116.3,
+      33.8
+     ],
+     "z": 9.6,
+     "p": 55,
+     "b": 440,
+     "x": 10
+    }
+   ]
+  },
+  {
+   "say": "And the river? Dams hold it now. Most years it never reaches the sea.",
+   "hold": 0.4,
+   "hot": [
+    "dams",
+    "never"
+   ],
+   "cam": [
+    {
+     "c": [
+      -114.85,
+      32.3
+     ],
+     "z": 8.8,
+     "p": 45,
+     "b": 455,
+     "x": 8
+    }
+   ],
+   "geo": {
+    "gulf3": {
+     "at": "@river",
+     "out": "@never"
+    }
+   }
+  },
+  {
+   "say": "So the sea everyone calls a mistake is dying. And the fault the old lake seemed to wake is still waiting.",
+   "hold": 0.3,
+   "hot": [
+    "mistake",
+    "waiting"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.8,
+      33.2
+     ],
+     "z": 8.6,
+     "p": 40,
+     "b": 450,
+     "x": 8
+    }
+   ]
+  },
+  {
+   "say": "If you lived on this shore, would you want the lake back, knowing what it might do to the fault?",
+   "hold": 1.6,
+   "hot": [
+    "lake",
+    "fault"
+   ],
+   "cam": [
+    {
+     "c": [
+      -115.85,
+      33.3
+     ],
+     "z": 9.4,
+     "p": 48,
+     "b": 470,
+     "x": 9,
+     "dur": 3.4
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "en.wikipedia.org/wiki/Salton_Sea (1905-1907 flood, town of Salton, half of the Torres-Martinez reservation, closed 11 Feb 1907, salinity about double the ocean)",
+  "en.wikipedia.org/wiki/Alamo_Canal (1904 intake in Mexico without headgates, about 4 miles south of the old gate)",
+  "earthmagazine.org: Benchmarks, July 26, 1905 (about 70 m below sea level, gorges 15-25 m deep, rock trains for three weeks from quarries up to 180 km away)",
+  "en.wikipedia.org/wiki/Lake_Cahuilla (about +12 m, 160 km long, filling 12-20 years, drying about 53 years, about 650 fish traps)",
+  "kpbs.org 2022-08-09 (six fillings in 1,100 years, from Palm Springs to beyond Mexicali, last around 1733)",
+  "nature.com/articles/s41586-023-06058-9 (Hill et al. 2023: major southern San Andreas earthquakes and lake filling)",
+  "eos.org: On-again, off-again Lake Cahuilla likely enhanced earthquakes (last five earthquakes match the high water)",
+  "sdsu.edu/news/2023/07 (no major earthquake on this part of the fault in more than 300 years)",
+  "watereducation.org 2020-06-22 (new research: the sea was inevitable regardless of the 1905 breach)"
+ ],
+ "thumb_file": "thumbs/salton_sea.jpg",
+ "title5": [
+  "This Sea Is a Mistake. It Keeps Coming Back.",
+  "A River Got Lost and Made a Sea in Two Years",
+  "They Call This Sea an Accident. The Map Disagrees.",
+  "The Desert That Keeps Turning Into a Sea",
+  "California Made a Sea by Mistake. Or Did It?"
+ ],
+ "review": [
+  {
+   "who": "fakty",
+   "round": 1,
+   "hook": 7,
+   "twist": 5,
+   "tension": 7,
+   "truth": 6,
+   "weakest": "Thesis lines overstated ('isn't a mistake, it's a return'); floor -70 m was the water surface; Palm Springs too high; 'last five' should be six."
+  },
+  {
+   "who": "fakty",
+   "round": 2,
+   "hook": 8,
+   "twist": 7,
+   "tension": 7,
+   "truth": 9,
+   "weakest": "Final question stepped away from the fault payoff; 'Case closed' lines were filler before the reveal (both fixed after this review)."
+  }
+ ],
+ "twist": "The famous \"accidental\" sea is a return: the Colorado filled this basin as Lake Cahuilla again and again; the last time about 300 years ago.",
+ "post": {
+  "title": "This Sea Is a Mistake. It Keeps Coming Back.",
+  "description": "In 1905 the Colorado River broke through an irrigation cut in Mexico and poured into the Salton Sink, a desert valley about 70 meters below sea level. In less than two years California had its largest lake. Everyone calls it an accident. But the river had filled this valley many times before, as Lake Cahuilla, about six times the size of today's sea, the last time about 300 years ago. And a 2023 study links those old lake levels to big earthquakes on the San Andreas Fault.\n\nWhat is certain and what is not: the 1905-1907 flood, the closure by rock trains and Lake Cahuilla are well documented; the number of old fillings and their dates differ between studies; the earthquake link is a hypothesis. Water levels on the map are simplified.\n\nSources:\nen.wikipedia.org/wiki/Salton_Sea (1905-1907 flood, town of Salton, half of the Torres-Martinez reservation, closed 11 Feb 1907, salinity about double the ocean)\nen.wikipedia.org/wiki/Alamo_Canal (1904 intake in Mexico without headgates, about 4 miles south of the old gate)\nearthmagazine.org: Benchmarks, July 26, 1905 (about 70 m below sea level, gorges 15-25 m deep, rock trains for three weeks from quarries up to 180 km away)\nen.wikipedia.org/wiki/Lake_Cahuilla (about +12 m, 160 km long, filling 12-20 years, drying about 53 years, about 650 fish traps)\nkpbs.org 2022-08-09 (six fillings in 1,100 years, from Palm Springs to beyond Mexicali, last around 1733)\nnature.com/articles/s41586-023-06058-9 (Hill et al. 2023: major southern San Andreas earthquakes and lake filling)\neos.org: On-again, off-again Lake Cahuilla likely enhanced earthquakes (last five earthquakes match the high water)\nsdsu.edu/news/2023/07 (no major earthquake on this part of the fault in more than 300 years)\nwatereducation.org 2020-06-22 (new research: the sea was inevitable regardless of the 1905 breach)",
+  "hashtags": "#geography #saltonsea #california #maps #history",
+  "question": "If you lived on this shore, would you want the lake back, knowing what it might do to the fault?",
+  "tags": "salton sea, salton sea history, lake cahuilla, colorado river, imperial valley, san andreas fault, california geography, geography, maps, accidental lake, 1905 flood",
+  "caption": "In 1905 a river got lost and made a sea in two years. Except it wasn't lost. 🌊"
+ }
+}
