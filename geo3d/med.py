@@ -96,4 +96,4 @@ def c():
     s("And in 1928, a man wanted to close that gap again. On purpose.", (GIB, 8.8, 55, 40, 2.6), geo=dict(dam=dict(at='@close', out=99)), big=B('1928', '@1928'), hot=['again', 'purpose'], hold=.8, dur=2.8)
 short('2026-12-26_drain_med_1_shock.json', 'drain_med_shock', 'shock', 'He Died on Christmas Day With a Plan to Drain a Sea', 'Herman Sörgel, Atlantropa, 1952.', ['DRAIN', '*THE SEA*'], ('drain', 3.0), a)
 short('2026-12-27_drain_med_2_choice.json', 'drain_med_choice', 'choice', 'Go Down, or Let the Ocean Back In?', 'A thought experiment on real depth data.', ['GO', '*DOWN?*'], ('thousand', 3.2), b)
-short('2026-12-28_drain_med_3_number.json', 'drain_med_number', 'number', 'This Sea Once Rose 10 Meters a Day', 'The Zanclean flood, 5.3 million years ago (peak estimate, Nature 2009).', ['10 METERS', '*A DAY*'], ('ten', .6), c)
+short('2026-12-28_drain_med_3_number.json', 'drain_med_number', 'number', 'This Sea May Have Risen 10 Meters a Day', 'The Zanclean flood, 5.3 million years ago (peak estimate, Nature 2009).', ['10 METERS', '*A DAY*'], ('ten', .6), c)

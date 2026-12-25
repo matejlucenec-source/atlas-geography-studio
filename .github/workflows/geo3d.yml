@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       item: {required: false, default: ""}
-      mode: {description: "stills | video | send | bases", required: false, default: "stills"}
+      mode: {description: "stills | video | send | bases | extras (only tags + caption)", required: false, default: "stills"}
 permissions: {contents: write}
 concurrency: "geo3d-${{ github.event_name }}-${{ inputs.item }}-${{ inputs.mode }}"
 jobs:
@@ -22,6 +22,11 @@ jobs:
         run: |
           git fetch -q origin main && git reset -q --hard origin/main
           [ -n "$ITEM" ] || ITEM=$(python3 geo3d/next.py); echo "ITEM=$ITEM" >> $GITHUB_ENV; echo "item: ${ITEM:-nothing today}"
+      - name: Only tags and caption
+        if: env.MODE == 'extras'
+        run: |
+          pip -q install numpy scipy pillow opencv-python-headless cairocffi --break-system-packages; sudo apt-get install -y -qq libcairo2 >/dev/null
+          python3 geo3d/send.py "$ITEM" extras; echo "ITEM=" >> $GITHUB_ENV
       - uses: actions/cache@v4
         if: env.ITEM != ''
         with: {path: ~/.cache/geo3d, key: "geo3d-${{ github.run_id }}", restore-keys: geo3d-}
