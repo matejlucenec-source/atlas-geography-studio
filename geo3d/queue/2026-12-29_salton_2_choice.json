@@ -1,6 +1,7 @@
 {
  "slug": "salton_choice",
  "kind": "short",
+ "spin": 0.15,
  "angle": "choice",
  "pair": "2026-12-27_salton_sea.json",
  "pair_title": "This Sea Is a Mistake. It Keeps Coming Back.",

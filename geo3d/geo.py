@@ -48,7 +48,7 @@ def at(v, words, t0, d=0.0):
 
 WT = []
 def build(it, out):
-    t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6), basin=it.get('basin')); clips = []
+    t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6), basin=it.get('basin'), spin=it.get('spin', .55)); clips = []
     for i, s in enumerate(it['scenes']):
         mp3 = f'{out}/v{i}.mp3'; w = say(s['say'], mp3, it.get('voice')); WT.append((w, t)); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split(); n_ = lambda x: re.sub(r'\W', '', x).lower(); k_ = 0; w2 = []
         for a_, b_, x_ in w:                                       # captions use the words of the script (the voice service drops commas)
@@ -86,7 +86,7 @@ def cam(P, t):
     hop = b.get('hop', max(0, min(a['z'], b['z']) - (7.8 - math.log2(max(far, .1)))) if far > .5 and min(a['z'], b['z']) > 3.5 else 0); z = a['z'] + dz * e - hop * math.sin(PI * e) ** 1.5
     m = 1 - (1 - e) ** 2.4 if dz > 1.5 else e ** 2.4 if dz < -1.5 else e                # travel while the camera is high
     drift = 1 - math.exp(-max(0, t - K[-1]['t']) / 4) if i >= len(K) - 2 else 0; db = ((b.get('b', 0) - a.get('b', 0) + 180) % 360) - 180
-    return dict(p=slerp(A, B, m), z=z + drift * .5 + .05 * math.sin(t * .4), pitch=a.get('p', 0) + (b.get('p', 0) - a.get('p', 0)) * e, bear=a.get('b', 0) + db * e + t * .55, x=a.get('x', P['exag']) + (b.get('x', P['exag']) - a.get('x', P['exag'])) * e)
+    return dict(p=slerp(A, B, m), z=z + drift * .5 + .05 * math.sin(t * .4), pitch=a.get('p', 0) + (b.get('p', 0) - a.get('p', 0)) * e, bear=a.get('b', 0) + db * e + t * P.get('spin', .55), x=a.get('x', P['exag']) + (b.get('x', P['exag']) - a.get('x', P['exag'])) * e)
 
 
 def sea(P, t):

@@ -103,7 +103,7 @@ LONG = '2026-12-27_salton_sea.json'; T = 'This Sea Is a Mistake. It Keeps Coming
 T5 = [T, 'A River Got Lost and Made a Sea in Two Years', 'They Call This Sea an Accident. The Map Disagrees.', 'The Desert That Keeps Turning Into a Sea', 'California Made a Sea by Mistake. Or Did It?']
 if __name__ == '__main__':
     F = film()
-    out(LONG, slug='salton_sea', kind='long', date='2026-12-27', mood='mystery', exag=1.6, basin=BASIN, geo=GEO, scenes=F, sources=SRC, thumb_file='thumbs/salton_sea.jpg', title5=T5,
+    out(LONG, slug='salton_sea', kind='long', spin=.03, date='2026-12-27', mood='mystery', exag=1.6, basin=BASIN, geo=GEO, scenes=F, sources=SRC, thumb_file='thumbs/salton_sea.jpg', title5=T5,
         review=[dict(who='fakty', round=1, hook=7, twist=5, tension=7, truth=6, weakest="Thesis lines overstated ('isn't a mistake, it's a return'); floor -70 m was the water surface; Palm Springs too high; 'last five' should be six."),
                 dict(who='fakty', round=2, hook=8, twist=7, tension=7, truth=9, weakest="Final question stepped away from the fault payoff; 'Case closed' lines were filler before the reveal (both fixed after this review).")],
         twist='The famous "accidental" sea is a return: the Colorado filled this basin as Lake Cahuilla again and again; the last time about 300 years ago.',
@@ -114,7 +114,7 @@ if __name__ == '__main__':
 
 
 def short(name, slug, angle, title, desc, words, t, f, cap):
-    S.clear(); f(); out(name, slug=slug, kind='short', angle=angle, pair=LONG, pair_title=T, mood='mystery', basin=BASIN, geo=GEO, scenes=list(S), thumb=dict(t=t[0], plus=t[1], words=words, y=.17),
+    S.clear(); f(); out(name, slug=slug, kind='short', spin=.15, angle=angle, pair=LONG, pair_title=T, mood='mystery', basin=BASIN, geo=GEO, scenes=list(S), thumb=dict(t=t[0], plus=t[1], words=words, y=.17),
                         post=dict(title=title, description=desc + '\n\nThe full story: "' + T + '" on our channel.', hashtags='#geography #saltonsea #california #maps #shorts', question='Would you stay?' if angle == 'choice' else 'Did you know this?',
                                   tags='salton sea, lake cahuilla, colorado river, california, geography, maps', caption=cap))
 def a():

@@ -1,6 +1,7 @@
 {
  "slug": "salton_sea",
  "kind": "long",
+ "spin": 0.03,
  "date": "2026-12-27",
  "mood": "mystery",
  "exag": 1.6,
