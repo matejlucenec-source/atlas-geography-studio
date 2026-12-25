@@ -1,16 +1,19 @@
 name: SIMPLY GEOGRAPHIC - globe engine (Shorts + longs)
 # own globe renderer geo3d/geo.py (owner 2026-12-24: world class look). Scheduled: next item of geo3d/queue. By hand: any item.
 on:
-  schedule:
-    - cron: "13 3 * * *"
-    - cron: "13 6 * * *"
-    - cron: "13 10 * * *"
+  schedule:      # the one calendar (owner 2026-12-25, week/week.py): Sun LONG + SHORT 1, Mon SHORT 2, Tue SHORT 3; one package per run
+    - cron: "7 0 * * *"
+    - cron: "7 3 * * *"
+    - cron: "7 6 * * *"
+    - cron: "7 9 * * *"
+    - cron: "7 14 * * *"
   workflow_dispatch:
     inputs:
       item: {required: false, default: ""}
-      mode: {description: "stills | video | send | bases | extras (only tags + caption)", required: false, default: "stills"}
-permissions: {contents: write}
-concurrency: "geo3d-${{ github.event_name }}-${{ inputs.item }}-${{ inputs.mode }}"
+      mode: {description: "stills | video | send | bases", required: false, default: "stills"}
+      calendar: {description: "yes = next package of week/sets.json", required: false, default: "no"}
+permissions: {contents: write, actions: write}
+concurrency: "geo3d-${{ inputs.item || 'calendar' }}-${{ inputs.mode }}"
 jobs:
   r:
     runs-on: ubuntu-latest
@@ -21,12 +24,10 @@ jobs:
       - name: Pick
         run: |
           git fetch -q origin main && git reset -q --hard origin/main
-          [ -n "$ITEM" ] || ITEM=$(python3 geo3d/next.py); echo "ITEM=$ITEM" >> $GITHUB_ENV; echo "item: ${ITEM:-nothing today}"
-      - name: Only tags and caption
-        if: env.MODE == 'extras'
-        run: |
-          pip -q install numpy scipy pillow opencv-python-headless cairocffi --break-system-packages; sudo apt-get install -y -qq libcairo2 >/dev/null
-          python3 geo3d/send.py "$ITEM" extras; echo "ITEM=" >> $GITHUB_ENV
+          if [ -z "$ITEM" ]; then
+            read -r KEY TG_SLOT ITEM <<< "$(python3 week/week.py next)" || true; [ -z "$KEY" ] || python3 week/week.py mark "$KEY" "$TG_SLOT" "$ITEM" start
+            for v in KEY TG_SLOT; do echo "$v=${!v}" >> $GITHUB_ENV; done; echo "MODE=send" >> $GITHUB_ENV
+          fi; echo "ITEM=$ITEM" >> $GITHUB_ENV; echo "item: ${ITEM:-nothing today} $TG_SLOT"
       - uses: actions/cache@v4
         if: env.ITEM != ''
         with: {path: ~/.cache/geo3d, key: "geo3d-${{ github.run_id }}", restore-keys: geo3d-}
@@ -38,14 +39,17 @@ jobs:
           if [ "$MODE" = bases ]; then python3 geo3d/geo.py --bases "$ITEM" r; exit 0; fi
           set -o pipefail; time python3 -X faulthandler geo3d/geo.py "$ITEM" o $A 2>&1 | tee r/log.txt
           if [ "$MODE" = stills ]; then for f in o/s*.jpg; do ffmpeg -v error -i $f -vf scale=540:-2 r/$(basename $f); done; cp o/thumb.jpg r/; else ffmpeg -v error -i o/video.mp4 -vf "fps=1,scale=400:-2" r/s%04d.jpg; ffprobe -v error -show_entries format=duration,size -of csv=p=0 o/video.mp4 | tee -a r/log.txt; cp o/*.jpg r/ 2>/dev/null || true; fi
-      - name: Send, then mark
+      - name: Send
         if: env.ITEM != '' && env.MODE == 'send'
-        run: |
-          python3 geo3d/send.py "$ITEM" o/video.mp4
-          git config user.name atlas-bot; git config user.email bot@users.noreply.github.com
-          for i in 1 2 3; do git fetch -q origin main && git reset -q --hard origin/main; echo "$(TZ=Europe/Zurich date +%F) $(basename $ITEM)" >> geo3d/done.txt; git add geo3d/done.txt; git commit -qm "geo3d: $(basename $ITEM) sent"; git push -q origin HEAD:main && break; sleep 5; done
+        run: python3 geo3d/send.py "$ITEM" o/video.mp4
       - name: Review pictures (no video stored)
         if: env.ITEM != ''
         run: |
           cd r && git init -q && git checkout -q -b preview-geo && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-geo
+      - name: Tell the calendar and start the next package
+        if: always() && env.KEY != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 week/week.py mark "$KEY" "$TG_SLOT" "$ITEM" "$([ "${{ job.status }}" = success ] && echo sent || echo fail)"
+          gh workflow run geo3d.yml --ref main -f calendar=yes

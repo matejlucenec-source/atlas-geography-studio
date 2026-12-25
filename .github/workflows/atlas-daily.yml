@@ -1,10 +1,6 @@
 name: ATLAS Short (Thu, Fri, Sat)
 on:
-  schedule:
-    # owner 2026-12-24: fewer videos: 1 long on Wed + its 3 Shorts Thu, Fri, Sat. GitHub starts crons 5-7 h late.
-    - cron: "45 3 * * 4,5,6"
-    - cron: "45 5 * * 4,5,6"
-    - cron: "15 8 * * 4,5,6"
+  # schedule removed 2026-12-25: only geo3d.yml (week/week.py) sends videos
   workflow_dispatch:
     inputs:
       topic:
