@@ -5,6 +5,40 @@
  "date": "2027-01-03",
  "exag": 1.6,
  "geo_scene_out": true,
+ "carve": {
+  "line": [
+   [
+    9.16,
+    45.19
+   ],
+   [
+    9.03,
+    45.26
+   ],
+   [
+    8.86,
+    45.33
+   ],
+   [
+    8.74,
+    45.53
+   ],
+   [
+    8.68,
+    45.64
+   ],
+   [
+    8.636,
+    45.727
+   ],
+   [
+    8.62,
+    45.78
+   ]
+  ],
+  "w": 0.009,
+  "floor": 186
+ },
  "rise": true,
  "lakepoly": [
   [
@@ -144,16 +178,36 @@
      45.1
     ],
     [
-     9.15,
-     45.15
+     9.16,
+     45.19
     ],
     [
-     8.72,
-     45.7
+     9.03,
+     45.26
     ],
     [
-     8.62,
-     45.95
+     8.86,
+     45.33
+    ],
+    [
+     8.74,
+     45.53
+    ],
+    [
+     8.68,
+     45.64
+    ],
+    [
+     8.636,
+     45.727
+    ],
+    [
+     8.6,
+     45.85
+    ],
+    [
+     8.68,
+     46.02
     ],
     [
      8.79,
@@ -672,7 +726,7 @@
    ],
    "sea": [
     {
-     "to": 204,
+     "to": 196,
      "at": "@sea",
      "dur": 4.5
     }
@@ -719,7 +773,7 @@
    ]
   },
   {
-   "say": "And yet Switzerland has been sending its own ships across the oceans since 1941.",
+   "say": "Strange, because Switzerland has had its own ocean ships since 1941.",
    "hold": 0.12,
    "hot": [
     "ships",
@@ -740,7 +794,7 @@
    "sea": [
     {
      "to": 0,
-     "at": "@yet",
+     "at": "@strange",
      "dur": 2.4
     }
    ],
@@ -1486,7 +1540,7 @@
    ],
    "sea": [
     {
-     "to": 204,
+     "to": 196,
      "at": "@plus",
      "dur": 3.5
     }
@@ -1751,8 +1805,8 @@
       47.56
      ],
      "z": 10.6,
-     "p": 52,
-     "b": -24,
+     "p": 50,
+     "b": 10,
      "x": 2.2
     }
    ],
@@ -1766,47 +1820,22 @@
    "chapter": "The home port"
   },
   {
-   "say": "Look at the back of a Swiss ocean ship. Under its name, it says Basel.",
+   "say": "Swiss ocean ships carry its name on the back. Yet swissinfo says no ocean ship has ever sailed up the Rhine.",
    "hold": 0.12,
    "hot": [
-    "basel"
-   ],
-   "cam": [
-    {
-     "c": [
-      7.59,
-      47.56
-     ],
-     "z": 11.6,
-     "p": 52,
-     "b": -22,
-     "x": 2.2
-    }
-   ],
-   "big": [
-    {
-     "text": "BASEL",
-     "at": "@basel",
-     "sub": "home port"
-    }
-   ]
-  },
-  {
-   "say": "And swissinfo says these ships never even sail within sight of Swiss soil. So why would a country with no sea buy ocean ships?",
-   "hold": 0.4,
-   "hot": [
+    "basel",
     "never",
-    "why"
+    "ever"
    ],
    "cam": [
     {
      "c": [
-      5.5,
-      51.2
+      6.6,
+      50.2
      ],
-     "z": 7.4,
-     "p": 50,
-     "b": 26,
+     "z": 7.2,
+     "p": 45,
+     "b": 10,
      "x": 3,
      "dur": 3.4
     }
@@ -1818,21 +1847,27 @@
       4.1,
       51.95
      ],
-     "at": "@sight"
+     "at": "@sailed"
+    }
+   ],
+   "big": [
+    {
+     "text": "BASEL",
+     "at": "@name",
+     "sub": "home port"
     }
    ],
    "geo": {
     "rhine_3": {
-     "at": "@ships",
-     "out": "@buy"
+     "at": "@yet"
     }
    }
   },
   {
-   "say": "Because in 1939, war closed the Rhine. Switzerland lost about a third of its foreign trade.",
-   "hold": 0.12,
+   "say": "So why would a country with no sea pay for ocean ships? Because in 1939, war closed the Rhine, and a third of its trade was gone.",
+   "hold": 0.3,
    "hot": [
-    "war",
+    "why",
     "third"
    ],
    "cam": [
@@ -1860,65 +1895,29 @@
    ]
   },
   {
-   "say": "Food and coal had to come by sea, on someone else's ships. So in April 1941, Switzerland became a seafaring nation.",
+   "say": "In April 1941, Switzerland went to sea. Its first ships had mountain names. Calanda. Maloja.",
    "hold": 0.12,
    "hot": [
-    "seafaring"
+    "sea",
+    "mountain"
    ],
    "cam": [
     {
      "c": [
-      7.45,
-      46.95
+      3,
+      41
      ],
-     "z": 10.2,
-     "p": 52,
-     "b": 30,
-     "x": 2.2
-    }
-   ],
-   "labels": [
-    {
-     "text": "BERN",
-     "p": [
-      7.45,
-      46.95
-     ],
-     "at": "@switzerland"
+     "z": 6.0,
+     "p": 40,
+     "b": 20,
+     "x": 3,
+     "dur": 3.2
     }
    ],
    "big": [
     {
      "text": "APRIL 1941",
      "at": "@april"
-    }
-   ]
-  },
-  {
-   "say": "A 1921 agreement let it fly its own flag at sea. The first four ships: Calanda. Maloja. Saint Gotthard. Generoso.",
-   "hold": 0.12,
-   "hot": [
-    "flag",
-    "four"
-   ],
-   "cam": [
-    {
-     "c": [
-      1,
-      39
-     ],
-     "z": 6.0,
-     "p": 40,
-     "b": 30,
-     "x": 3,
-     "dur": 3.4
-    }
-   ],
-   "big": [
-    {
-     "text": "1921",
-     "at": "@1921",
-     "sub": "Barcelona"
     },
     {
      "text": "CALANDA",
@@ -1927,19 +1926,11 @@
     {
      "text": "MALOJA",
      "at": "@maloja"
-    },
-    {
-     "text": "ST GOTTHARD",
-     "at": "@saint"
-    },
-    {
-     "text": "GENEROSO",
-     "at": "@generoso"
     }
    ]
   },
   {
-   "say": "On the seventh of September 1943, off Corsica, planes sank the Maloja. Most accounts say British, by mistake. Three sailors died.",
+   "say": "In 1943, off Corsica, planes sank the Maloja. Most accounts say British, by mistake. Three sailors died.",
    "hold": 0.3,
    "hot": [
     "mistake",
@@ -1952,8 +1943,8 @@
       42.4
      ],
      "z": 8.2,
-     "p": 52,
-     "b": 30,
+     "p": 50,
+     "b": 20,
      "x": 3,
      "dur": 3.2
     }
@@ -1970,91 +1961,36 @@
    ],
    "big": [
     {
-     "text": "7 SEP 1943",
-     "at": "@seventh"
+     "text": "1943",
+     "at": "@1943"
     }
    ]
   },
   {
-   "say": "Four Swiss ships were lost in that war. Generoso among them. The rest kept sailing.",
+   "say": "Four Swiss ships never came home from that war. The fleet still exists, kept for a crisis.",
    "hold": 0.12,
    "hot": [
     "four",
-    "generoso"
+    "crisis"
    ],
    "cam": [
     {
      "c": [
       4,
-      41
+      44
      ],
-     "z": 5.8,
-     "p": 40,
-     "b": 30,
+     "z": 5.6,
+     "p": 35,
+     "b": 15,
      "x": 3
     }
    ]
   },
   {
-   "say": "Then the fleet shrank. Forty-nine ships in 2016. Fourteen in 2022.",
-   "hold": 0.12,
+   "say": "But in 2016, of eight hundred sixty-eight sailors on Swiss ships, only six were Swiss.",
+   "hold": 0.4,
    "hot": [
-    "fortynine",
-    "fourteen"
-   ],
-   "cam": [
-    {
-     "c": [
-      2,
-      45
-     ],
-     "z": 5.2,
-     "p": 30,
-     "b": 20,
-     "x": 3
-    }
-   ],
-   "big": [
-    {
-     "text": "49 → 14",
-     "at": "@fourteen",
-     "sub": "ships under the Swiss flag"
-    }
-   ]
-  },
-  {
-   "say": "In 2017, a Swiss shipowner collapsed, and taxpayers lost two hundred and fifteen million francs on state guarantees.",
-   "hold": 0.12,
-   "hot": [
-    "collapsed",
-    "fifteen"
-   ],
-   "cam": [
-    {
-     "c": [
-      7.45,
-      46.95
-     ],
-     "z": 9.0,
-     "p": 50,
-     "b": 0,
-     "x": 2.2
-    }
-   ],
-   "big": [
-    {
-     "text": "CHF 215 million",
-     "at": "@two",
-     "sub": "2017"
-    }
-   ]
-  },
-  {
-   "say": "So Switzerland has ocean ships, a flag at sea and a home port. Everything except a sea.",
-   "hold": 0.5,
-   "hot": [
-    "except",
-    "sea"
+    "six"
    ],
    "cam": [
     {
@@ -2062,18 +1998,45 @@
       7.59,
       47.56
      ],
-     "z": 9.2,
-     "p": 50,
-     "b": 15,
+     "z": 9.0,
+     "p": 45,
+     "b": 0,
      "x": 2.2
+    }
+   ],
+   "big": [
+    {
+     "text": "6 of 868",
+     "at": "@six",
+     "sub": "sailors were Swiss"
     }
    ]
   },
   {
-   "say": "But it hasn't always been missing. Switzerland's real sea floor is twenty million years old.",
+   "say": "Ships with mountain names, sailed mostly by foreigners, for a country without a sea.",
+   "hold": 0.4,
+   "hot": [
+    "without",
+    "sea"
+   ],
+   "cam": [
+    {
+     "c": [
+      8.2,
+      46.8
+     ],
+     "z": 7.2,
+     "p": 35,
+     "b": 10,
+     "x": 3
+    }
+   ]
+  },
+  {
+   "say": "But it wasn't always without one. Switzerland's real sea floor is twenty million years old.",
    "hold": 0.3,
    "hot": [
-    "missing",
+    "always",
     "twenty"
    ],
    "cam": [
@@ -2277,11 +2240,11 @@
    ]
   },
   {
-   "say": "Melting ice will never bring that sea back. Twenty million years ago, the land itself went down to meet it.",
+   "say": "That sea didn't come from melting ice. The land sank to meet it.",
    "hold": 0.12,
    "hot": [
-    "never",
-    "down"
+    "ice",
+    "sank"
    ],
    "cam": [
     {
@@ -2298,7 +2261,7 @@
    "lake": [
     {
      "to": 700,
-     "at": "@twenty",
+     "at": "@sea",
      "dur": 4
     }
    ]
@@ -2356,8 +2319,8 @@
   "usgs.gov FAQ: How would sea level change if all glaciers melted? (about 70 m)",
   "en.wikipedia.org/wiki/Møllehøj (Denmark's highest natural point, 170.86 m)",
   "blog.nationalmuseum.ch 2020-04 Swiss maritime shipping (April 1941 decision, Calanda, Maloja, St Gotthard, Generoso; Rhine blockade; Maloja sunk 7 Sep 1943 off Corsica by British planes in error, three dead; Barcelona 1921; home port Basel)",
-  "swissinfo.ch: Flying the Swiss flag on the high seas (home port Basel, the ships \"never sail within sight of Swiss soil\")",
-  "swissinfo.ch: Switzerland rescues its merchant fleet (2017 bankruptcy cost the government CHF 215 million)",
+  "swissinfo.ch: Flying the Swiss flag on the high seas (home port Basel)",
+  "swissinfo.ch: Swiss merchant navy celebrates 75th anniversary (virtual home port Basel; \"no ocean-going vessel has ever gone up the Rhine\"; 49 vessels, 868 seamen, six of them Swiss)",
   "en.wikipedia.org/wiki/Merchant_Marine_of_Switzerland (founded 1941; 14 ships in 2022)",
   "media.uzh.ch 2022 press release: dolphin ear bones from the Upper Marine Molasse, about 20 million years ago (Aguirre-Fernández, Jost, Hilfiker, PeerJ 2022, doi 10.7717/peerj.13251)"
  ],
@@ -2412,7 +2375,7 @@
  "better_than": "Sea-level-rise map videos stop at 'all ice melted'; ours goes past it to the exact level where a landlocked country gets a coast, and ties it to real ships and a real fossil sea.",
  "post": {
   "title": "We Raised the Sea Until Switzerland Got a Beach",
-  "description": "How high would the sea have to rise before Switzerland gets a beach? 193 meters, and the first Swiss beach would be Locarno, reached by the Adriatic through Italy, long before the North Sea climbs the Rhine to Basel at about 245 m. All the ice on Earth gives only about 70 m. Yet Switzerland has had its own ocean ships since 1941, all registered in Basel. And about 20 million years ago, the Swiss Plateau really was a sea, with dolphins.\n\nWhat is certain and what is not: the heights, the 70 m figure and the history of the Swiss merchant fleet are documented. The rising-sea map is a simple bathtub model (everything lower than the line floods); real coasts would differ. The old sea on the Swiss Plateau is drawn on today's land as a sketch, not an exact reconstruction.\n\nSources:\nen.wikipedia.org/wiki/List_of_extreme_points_of_Switzerland (lowest point: Lake Maggiore, 193 m; highest: Monte Rosa, 4,634 m)\nhydrodaten.admin.ch station 2289 Rhein - Basel, Rheinhalle (water level about 245 m above sea level)\nusgs.gov FAQ: How would sea level change if all glaciers melted? (about 70 m)\nen.wikipedia.org/wiki/Møllehøj (Denmark's highest natural point, 170.86 m)\nblog.nationalmuseum.ch 2020-04 Swiss maritime shipping (April 1941 decision, Calanda, Maloja, St Gotthard, Generoso; Rhine blockade; Maloja sunk 7 Sep 1943 off Corsica by British planes in error, three dead; Barcelona 1921; home port Basel)\nswissinfo.ch: Flying the Swiss flag on the high seas (home port Basel, the ships \"never sail within sight of Swiss soil\")\nswissinfo.ch: Switzerland rescues its merchant fleet (2017 bankruptcy cost the government CHF 215 million)\nen.wikipedia.org/wiki/Merchant_Marine_of_Switzerland (founded 1941; 14 ships in 2022)\nmedia.uzh.ch 2022 press release: dolphin ear bones from the Upper Marine Molasse, about 20 million years ago (Aguirre-Fernández, Jost, Hilfiker, PeerJ 2022, doi 10.7717/peerj.13251)",
+  "description": "How high would the sea have to rise before Switzerland gets a beach? 193 meters, and the first Swiss beach would be Locarno, reached by the Adriatic through Italy, long before the North Sea climbs the Rhine to Basel at about 245 m. All the ice on Earth gives only about 70 m. Yet Switzerland has had its own ocean ships since 1941, all registered in Basel. And about 20 million years ago, the Swiss Plateau really was a sea, with dolphins.\n\nWhat is certain and what is not: the heights, the 70 m figure and the history of the Swiss merchant fleet are documented. The rising-sea map is a simple bathtub model (everything lower than the line floods); real coasts would differ. The old sea on the Swiss Plateau is drawn on today's land as a sketch, not an exact reconstruction.\n\nSources:\nen.wikipedia.org/wiki/List_of_extreme_points_of_Switzerland (lowest point: Lake Maggiore, 193 m; highest: Monte Rosa, 4,634 m)\nhydrodaten.admin.ch station 2289 Rhein - Basel, Rheinhalle (water level about 245 m above sea level)\nusgs.gov FAQ: How would sea level change if all glaciers melted? (about 70 m)\nen.wikipedia.org/wiki/Møllehøj (Denmark's highest natural point, 170.86 m)\nblog.nationalmuseum.ch 2020-04 Swiss maritime shipping (April 1941 decision, Calanda, Maloja, St Gotthard, Generoso; Rhine blockade; Maloja sunk 7 Sep 1943 off Corsica by British planes in error, three dead; Barcelona 1921; home port Basel)\nswissinfo.ch: Flying the Swiss flag on the high seas (home port Basel)\nswissinfo.ch: Swiss merchant navy celebrates 75th anniversary (virtual home port Basel; \"no ocean-going vessel has ever gone up the Rhine\"; 49 vessels, 868 seamen, six of them Swiss)\nen.wikipedia.org/wiki/Merchant_Marine_of_Switzerland (founded 1941; 14 ships in 2022)\nmedia.uzh.ch 2022 press release: dolphin ear bones from the Upper Marine Molasse, about 20 million years ago (Aguirre-Fernández, Jost, Hilfiker, PeerJ 2022, doi 10.7717/peerj.13251)",
   "hashtags": "#geography #switzerland #sealevel #maps #history",
   "question": "If Switzerland got one beach tomorrow, Locarno on the Mediterranean or Basel on the North Sea?",
   "tags": "switzerland beach, switzerland coastline, sea level rise map, what if sea level rose, landlocked country, swiss merchant navy, lake maggiore, basel rhine, geography, maps, denmark under water",

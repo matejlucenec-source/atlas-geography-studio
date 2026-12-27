@@ -31,7 +31,16 @@ static inline int inlake(float lon, float lat) { int c = 0; for (int i = 0, j = 
 static inline float level(double u, double v) { float s = 0, lon = u * 360 - 180, lat = atan(sinh(M_PI * (1 - 2 * v))) * 57.29578f;
     if (SEA != 0) { if (BM) s = inbasin(u, v) ? SEA : 0; else if (RM) s = SEA; else if (!(lon < -5.6f || lon > 36.4f || lat < 30 || lat > 46 || (lon > 26.1f && lat > 40.05f) || (lat < 31.02f && lon > 32.35f) || (lon < 1 && lat > 42.6f))) s = SEA; }
     if (LK > 0 && LN > 2 && LK > s && inlake(lon, lat)) s = LK; return s; }
-static float raw_(const Tex *T, int n, double u, double v, float L) {
+static int CN = 0; static float CU[32], CV[32], CW = 0, CL = 0, CU0, CU1, CV0, CV1;   // a narrow river valley the coarse elevation data smooths away (the Ticino below Lake Maggiore): heights along it go down to CL
+void set_carve(const double *lonlat, int n, double width_deg, double floor_m) { CN = n < 32 ? n : 32; CW = width_deg / 360; CL = floor_m; CU0 = CV0 = 9; CU1 = CV1 = -9;
+    for (int i = 0; i < CN; i++) { double lat = lonlat[2 * i + 1] * M_PI / 180; CU[i] = .5 + lonlat[2 * i] / 360; CV[i] = .5 - log(tan(M_PI / 4 + lat / 2)) / (2 * M_PI); if (CU[i] < CU0) CU0 = CU[i]; if (CU[i] > CU1) CU1 = CU[i]; if (CV[i] < CV0) CV0 = CV[i]; if (CV[i] > CV1) CV1 = CV[i]; } }
+static inline float carve(double u, double v, float h) {
+    if (!CN || h <= CL || u < CU0 - 3 * CW || u > CU1 + 3 * CW || v < CV0 - 4 * CW || v > CV1 + 4 * CW) return h; float k = 1.42f, best = 1e9f;    // v is stretched by 1/cos(lat) ~ 1.42 at 45 N
+    for (int i = 0; i + 1 < CN; i++) { float ax = CU[i], ay = CV[i] / k, bx = CU[i + 1], by = CV[i + 1] / k, px = u, py = v / k, dx = bx - ax, dy = by - ay, t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy + 1e-20f); t = t < 0 ? 0 : t > 1 ? 1 : t; float ex = px - ax - t * dx, ey = py - ay - t * dy, d = sqrtf(ex * ex + ey * ey); if (d < best) best = d; }
+    float w = ss(CW * 1.6f, CW * .6f, best); return h + (CL - h) * w; }
+static float raw0_(const Tex *T, int n, double u, double v, float L);
+static float raw_(const Tex *T, int n, double u, double v, float L) { return carve(u, v, raw0_(T, n, u, v, L)); }
+static float raw0_(const Tex *T, int n, double u, double v, float L) {
     float h = 0, rem = 1; int last = 0; while (last < n && !T[last].dem) last++;
     for (int i = n - 1; i >= last && rem > .01f; i--) { const Tex *t = T + i; if (!t->dem) continue; float w = i == last ? 1 : cl(0, 1, L - t->z + 1); if (w <= 0) continue; float px, py; if (!loc(t, u, v, &px, &py)) continue; if (i != last) w *= cl(0, 1, edge(t, px, py) / 100.f); if (w <= 0) continue;
         int x = px, y = py; float fx = px - x, fy = py - y; fx = fx * fx * (3 - 2 * fx) * .5f + fx * .5f; fy = fy * fy * (3 - 2 * fy) * .5f + fy * .5f; const float *a = t->dem + (size_t)y * t->w + x, *b = a + t->w; h += w * rem * ((a[0] * (1 - fx) + a[1] * fx) * (1 - fy) + (b[0] * (1 - fx) + b[1] * fx) * fy); rem *= 1 - w; }
@@ -41,7 +50,7 @@ static inline float height(const Tex *T, int n, double u, double v, float L) { f
 static inline void uv(const double *p, double r, double *u, double *v) { double s = p[2] / r; if (s > .9962) s = .9962; if (s < -.9962) s = -.9962; *u = .5 + atan2(p[1], p[0]) / (2 * M_PI); *v = .5 - log((1 + s) / (1 - s)) / (4 * M_PI); }
 // cam = position (earth radii), F R U = forward/right/up; foc = focal length in pixels; ex = exaggeration / earth radius in metres; hmax in metres
 void render(uint8_t *out, int W, int H, const double *cam, const double *F, const double *R, const double *U, double foc, const Tex *T, int n, double ex, double hmax, const double *sun, int x0, int x1) {
-    HM = hmax * .999f; double c2 = cam[0] * cam[0] + cam[1] * cam[1] + cam[2] * cam[2], cr = sqrt(c2), alt = cr - 1, base = 1 + (SEA < 0 ? SEA * ex : 0), shell = 1 + hmax * ex, down = -(F[0] * cam[0] + F[1] * cam[1] + F[2] * cam[2]) / cr, pa = 1 / foc; int coh = down < .93 && alt < .1; float space = ss(.004f, .12f, alt);
+    HM = hmax >= 1 ? hmax * .999f : 1e9f; /* far away the terrain is not ray-marched, but heights must stay real (a risen sea would cover every continent) */ double c2 = cam[0] * cam[0] + cam[1] * cam[1] + cam[2] * cam[2], cr = sqrt(c2), alt = cr - 1, base = 1 + (SEA < 0 ? SEA * ex : 0), shell = 1 + hmax * ex, down = -(F[0] * cam[0] + F[1] * cam[1] + F[2] * cam[2]) / cr, pa = 1 / foc; int coh = down < .93 && alt < .1; float space = ss(.004f, .12f, alt);
     for (int x = x0; x < x1; x++) { double prev = 0; int sky_ = 0;
         for (int y = H - 1; y >= 0; y--) { double a = (x + .5 - W * .5) * pa, b = -(y + .5 - H * .46) * pa, d[3], l = 0; for (int k = 0; k < 3; k++) { d[k] = F[k] + R[k] * a + U[k] * b; l += d[k] * d[k]; } l = 1 / sqrt(l); for (int k = 0; k < 3; k++) d[k] *= l;
             double B = cam[0] * d[0] + cam[1] * d[1] + cam[2] * d[2], D = B * B - (c2 - shell * shell), near = sqrt(fmax(0, c2 - B * B)); int hit = 0; double t = 0; float col[3];

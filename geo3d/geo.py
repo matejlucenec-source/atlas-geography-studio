@@ -48,7 +48,7 @@ def at(v, words, t0, d=0.0):
 
 WT = []
 def build(it, out):
-    t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6), basin=it.get('basin'), rise=it.get('rise'), lakepoly=it.get('lakepoly'), spin=it.get('spin', .55)); clips = []
+    t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6), basin=it.get('basin'), rise=it.get('rise'), lakepoly=it.get('lakepoly'), carve=it.get('carve'), spin=it.get('spin', .55)); clips = []
     for i, s in enumerate(it['scenes']):
         mp3 = f'{out}/v{i}.mp3'; w = say(s['say'], mp3, it.get('voice')); WT.append((w, t)); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split(); n_ = lambda x: re.sub(r'\W', '', x).lower(); k_ = 0; w2 = []
         for a_, b_, x_ in w:                                       # captions use the words of the script (the voice service drops commas)
@@ -209,6 +209,7 @@ def setup(P, W, H, total):
     so = os.path.join(CACHE, 'globe.so'); os.makedirs(CACHE, exist_ok=True); subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', HERE + '/globe.c', '-o', so, '-lm'], check=True); G.update(lib=ctypes.CDLL(so), tex=textures(P, total)); G['ph'] = {}
     if P.get('basin'): b = P['basin']; G['lib'].set_basin(*[ctypes.c_double(x) for x in b['box']], ctypes.c_double(b['floor']))      # Salton-type closed basin (globe.c)
     if P.get('rise'): G['lib'].set_rise(1)                      # the whole ocean can rise (Switzerland gets a coast, globe.c set_rise)
+    if P.get('carve'): q = [c for xy in P['carve']['line'] for c in xy]; G['lib'].set_carve((ctypes.c_double * len(q))(*q), len(P['carve']['line']), ctypes.c_double(P['carve'].get('w', .008)), ctypes.c_double(P['carve']['floor']))      # a narrow valley the coarse elevation data misses (globe.c set_carve)
     if P.get('lakepoly'): q = [c for xy in P['lakepoly'] for c in xy]; G['lib'].set_lakepoly((ctypes.c_double * len(q))(*q), len(P['lakepoly']))      # an old inland sea (globe.c set_lakepoly)
     yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / (W * .75), (yy - H * .47) / (H * .66)); m = 1 - .5 * np.clip(r - .45, 0, 1) ** 1.3 - .38 * np.clip((yy / H - .6) / .4, 0, 1) ** 1.2; G['vig'] = (256 * m).astype(np.uint16)[..., None]
 
@@ -287,6 +288,6 @@ if __name__ == '__main__':
         with cf.ThreadPoolExecutor(24) as ex: print('tiles', sum(bool(b) for b in ex.map(tile, open(sys.argv[2]).read().split())), flush=True)
     elif sys.argv[1] == '--bases':          # clean pictures for thumbnails: --bases bases.json out ; [{"name","c","z","p","b","x","sea"}]
         B = json.load(open(sys.argv[2])); out = sys.argv[3]; os.makedirs(out, exist_ok=True); W, H = 1920, 1080; K = [dict(q, t=i * 10 + d) for i, q in enumerate(B) for d in (0, 9)]
-        P = dict(cam=K, labels=[], big=[], photos=[], caps=[], geo={}, exag=1.6, sea=[], rise=any(q.get('rise') for q in B), lakepoly=next((q['lakepoly'] for q in B if q.get('lakepoly')), None)); setup(P, W, H, len(B) * 10); G['vig'][:] = 256
+        P = dict(cam=K, labels=[], big=[], photos=[], caps=[], geo={}, exag=1.6, sea=[], rise=any(q.get('rise') for q in B), carve=next((q['carve'] for q in B if q.get('carve')), None), lakepoly=next((q['lakepoly'] for q in B if q.get('lakepoly')), None)); setup(P, W, H, len(B) * 10); G['vig'][:] = 256
         for i, q in enumerate(B): P['sea'] = [dict(to=q.get('sea', 0), at=-9, dur=1)]; P['lake'] = [dict(to=q.get('lake', 0), at=-9, dur=1)]; cv2.imwrite(f"{out}/base_{q['name']}.jpg", frame(P, i * 10 + 2, W, H)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
     else: main()

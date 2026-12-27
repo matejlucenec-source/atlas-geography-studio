@@ -6,6 +6,40 @@
  "pair": "2027-01-03_swiss_beach.json",
  "pair_title": "We Raised the Sea Until Switzerland Got a Beach",
  "geo_scene_out": true,
+ "carve": {
+  "line": [
+   [
+    9.16,
+    45.19
+   ],
+   [
+    9.03,
+    45.26
+   ],
+   [
+    8.86,
+    45.33
+   ],
+   [
+    8.74,
+    45.53
+   ],
+   [
+    8.68,
+    45.64
+   ],
+   [
+    8.636,
+    45.727
+   ],
+   [
+    8.62,
+    45.78
+   ]
+  ],
+  "w": 0.009,
+  "floor": 186
+ },
  "rise": true,
  "lakepoly": [
   [
@@ -145,16 +179,36 @@
      45.1
     ],
     [
-     9.15,
-     45.15
+     9.16,
+     45.19
     ],
     [
-     8.72,
-     45.7
+     9.03,
+     45.26
     ],
     [
-     8.62,
-     45.95
+     8.86,
+     45.33
+    ],
+    [
+     8.74,
+     45.53
+    ],
+    [
+     8.68,
+     45.64
+    ],
+    [
+     8.636,
+     45.727
+    ],
+    [
+     8.6,
+     45.85
+    ],
+    [
+     8.68,
+     46.02
     ],
     [
      8.79,
@@ -709,16 +763,36 @@
      45.1
     ],
     [
-     9.15,
-     45.15
+     9.16,
+     45.19
     ],
     [
-     8.72,
-     45.7
+     9.03,
+     45.26
     ],
     [
-     8.62,
-     45.95
+     8.86,
+     45.33
+    ],
+    [
+     8.74,
+     45.53
+    ],
+    [
+     8.68,
+     45.64
+    ],
+    [
+     8.636,
+     45.727
+    ],
+    [
+     8.6,
+     45.85
+    ],
+    [
+     8.68,
+     46.02
     ],
     [
      8.79,
@@ -873,16 +947,36 @@
      45.1
     ],
     [
-     9.15,
-     45.15
+     9.16,
+     45.19
     ],
     [
-     8.72,
-     45.7
+     9.03,
+     45.26
     ],
     [
-     8.62,
-     45.95
+     8.86,
+     45.33
+    ],
+    [
+     8.74,
+     45.53
+    ],
+    [
+     8.68,
+     45.64
+    ],
+    [
+     8.636,
+     45.727
+    ],
+    [
+     8.6,
+     45.85
+    ],
+    [
+     8.68,
+     46.02
     ],
     [
      8.79,
@@ -954,10 +1048,10 @@
  "mood": "mystery",
  "scenes": [
   {
-   "say": "Every ocean ship flying the Swiss flag has the same home port. Basel.",
+   "say": "Switzerland has no coast. Its ocean ships still say: Basel.",
    "hold": 0.12,
    "hot": [
-    "same",
+    "coast",
     "basel"
    ],
    "cam": [
@@ -992,11 +1086,11 @@
    ]
   },
   {
-   "say": "Far from any sea. The ships never even sail within sight of Swiss soil.",
+   "say": "And no ocean ship has ever sailed up the Rhine to get there.",
    "hold": 0.12,
    "hot": [
-    "hundreds",
-    "never"
+    "never",
+    "rhine"
    ],
    "cam": [
     {
@@ -1013,7 +1107,7 @@
    ],
    "geo": {
     "rhine_6": {
-     "at": "@sea"
+     "at": "@ocean"
     }
    }
   },
@@ -1080,27 +1174,28 @@
    ]
   },
   {
-   "say": "In 2017, one shipping collapse cost Swiss taxpayers two hundred fifteen million francs.",
+   "say": "In 2016, the fleet had eight hundred sixty-eight sailors. Only six of them were Swiss.",
    "hold": 0.12,
    "hot": [
-    "fifteen"
+    "six"
    ],
    "cam": [
     {
      "c": [
-      7.45,
-      46.95
+      7.59,
+      47.56
      ],
-     "z": 8.8,
+     "z": 9.2,
      "p": 45,
-     "b": 10,
-     "x": 3
+     "b": 0,
+     "x": 2.2
     }
    ],
    "big": [
     {
-     "text": "CHF 215 million",
-     "at": "@two"
+     "text": "6 of 868",
+     "at": "@six",
+     "sub": "sailors were Swiss"
     }
    ]
   },
@@ -1125,7 +1220,7 @@
    ],
    "sea": [
     {
-     "to": 204,
+     "to": 196,
      "at": "@high",
      "dur": 4
     }
@@ -1135,7 +1230,7 @@
  "thumb_file": "thumbs/swiss_3.jpg",
  "post": {
   "title": "This Landlocked Country Has Ocean Ships",
-  "description": "The Swiss merchant fleet since 1941 (Swiss National Museum blog, swissinfo.ch).\n\nThe full story: \"We Raised the Sea Until Switzerland Got a Beach\" on our channel.",
+  "description": "The Swiss merchant fleet since 1941 (Swiss National Museum blog; swissinfo.ch 2016: 868 seamen, six Swiss).\n\nThe full story: \"We Raised the Sea Until Switzerland Got a Beach\" on our channel.",
   "hashtags": "#geography #switzerland #maps #shorts",
   "question": "Did you know this?",
   "tags": "switzerland, sea level, landlocked, geography, maps",
