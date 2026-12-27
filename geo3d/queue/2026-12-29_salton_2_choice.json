@@ -247,7 +247,7 @@
  },
  "scenes": [
   {
-   "say": "Salton, California, 1905. A railway town in a dry valley below sea level. And the water is coming.",
+   "say": "Salton, California, 1905. A railway town in a dry valley below sea level. The water is coming.",
    "hold": 0.12,
    "hot": [
     "water"
@@ -305,7 +305,7 @@
    ]
   },
   {
-   "say": "The Colorado River has broken through a canal cut. At times, the whole river pours north. Toward you.",
+   "say": "The Colorado River has broken through a canal cut. Sometimes the whole river pours north. Toward you.",
    "hold": 0.12,
    "hot": [
     "whole",
@@ -360,7 +360,7 @@
    ]
   },
   {
-   "say": "Earlier dams have failed. Nobody knows when it will stop. Do you stay and fight, or pack up today?",
+   "say": "Earlier dams failed. Nobody knows when it will stop. Stay and fight, or pack up today?",
    "hold": 0.5,
    "hot": [
     "stay",
@@ -417,7 +417,7 @@
    ]
   },
   {
-   "say": "But the water wasn't new here. It had filled this valley many times before. The long video shows when, and why the San Andreas Fault may care.",
+   "say": "But the water wasn't new here. It had filled this valley many times. The long video shows when, and why the San Andreas Fault may care.",
    "hold": 0.8,
    "hot": [
     "before",

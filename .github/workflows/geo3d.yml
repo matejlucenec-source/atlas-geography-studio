@@ -49,6 +49,9 @@ jobs:
         run: |
           cd r && git init -q && git checkout -q -b preview-geo && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm r
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview-geo
+      - name: Stock (job summary only, nothing to Telegram)
+        if: always()
+        run: python3 week/week.py stock >> $GITHUB_STEP_SUMMARY || true
       - name: Tell the calendar and start the next package
         if: always() && env.KEY != ''
         env: {GH_TOKEN: "${{ github.token }}"}

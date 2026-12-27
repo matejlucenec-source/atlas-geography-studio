@@ -10,7 +10,7 @@ week/log.txt    "date time key slot file start|sent|fail"
 One package at a time, in the order long, 1, 2, 3; after a failure up to 3 tries a day. A long that was not ready on its day may still go out in the 2 days after."""
 import datetime as D, json, os, subprocess, sys, time
 from zoneinfo import ZoneInfo
-H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H); Z = ZoneInfo('Europe/Zurich')
+H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H); sys.path.insert(0, H); Z = ZoneInfo('Europe/Zurich')
 DAY = {'pribehobox': 0, 'gni': 1, '3d': 2, 'nowmation': 3, 'naucime': 4, 'ql': 5, 'geo': 6}; START = '2026-12-26'
 sets = lambda: json.load(open(os.path.join(H, 'sets.json'), encoding='utf-8'))
 def log(): p = os.path.join(H, 'log.txt'); return [l.split() for l in open(p, encoding='utf-8') if len(l.split()) == 6] if os.path.exists(p) else []
@@ -60,4 +60,11 @@ if __name__ == '__main__':
         for key, ss in sorted(sets().items(), key=lambda x: (DAY[x[0]] - t.weekday()) % 7):
             n = (DAY[key] - t.weekday()) % 7; ok = [s['id'] for s in ss if (key, s['long']) not in sent and full(key, s)]; part = [s['id'] for s in ss if (key, s['long']) not in sent and not full(key, s)]
             gone = n == 0 and any(l[0] == str(t) and l[2] == key and l[3] == 'LONG' and l[5] == 'sent' for l in log()); print(f'{t + D.timedelta(days=n)} {key}: ' + (f'READY {ok}' if ok else 'sent today' if gone else 'MISSING') + (f' unfinished {part}' if part else '')); bad |= n <= 3 and not ok and not gone
+            try:                                     # owner 2026-12-27: too long Shorts are shown here (week/gate.py), never in Telegram
+                import gate
+                for s_ in ss:
+                    if (key, s_['long']) in sent: continue
+                    for f in s_.get('shorts', []):
+                        for x in gate.faults(f): print(f'   ! {s_["id"]}: {f}: {x}')
+            except Exception as e: print('   (gate not run:', str(e)[:80], ')')
         sys.exit(bad)

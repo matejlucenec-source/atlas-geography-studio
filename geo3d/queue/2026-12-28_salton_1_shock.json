@@ -323,7 +323,7 @@
    ]
   },
   {
-   "say": "The water cut gorges up to twenty-five meters deep. Then it hit the bottom and started to rise.",
+   "say": "The water cut gorges up to twenty-five meters deep. Then it hit bottom and began to rise.",
    "hold": 0.12,
    "hot": [
     "gorges",
@@ -351,7 +351,7 @@
    ]
   },
   {
-   "say": "A town went under. The railroad tracks went under. Rock trains fought it for weeks.",
+   "say": "A town went under. Then the railroad. Rock trains fought it for weeks.",
    "hold": 0.12,
    "hot": [
     "under",
@@ -422,7 +422,7 @@
    ]
   },
   {
-   "say": "Except the river had done this before. Many times. And back then, the San Andreas Fault seems to have noticed. The full story is in the long video.",
+   "say": "Except the river had done this before. Many times. And back then, the San Andreas Fault seems to have noticed. Full story in the long video.",
    "hold": 0.8,
    "hot": [
     "before",

@@ -296,7 +296,7 @@
    ]
   },
   {
-   "say": "Its shore sat twelve meters above sea level. Today's sea sits about seventy below.",
+   "say": "Its shore sat twelve meters above sea level. Today's sea: about seventy below.",
    "hold": 0.12,
    "hot": [
     "twelve",
@@ -322,7 +322,7 @@
    ]
   },
   {
-   "say": "From Indio to just past Mexicali. About six times bigger than today's Salton Sea.",
+   "say": "From Indio to past Mexicali. About six times today's Salton Sea.",
    "hold": 0.12,
    "hot": [
     "six"
@@ -365,7 +365,7 @@
    ]
   },
   {
-   "say": "The Colorado River filled it in maybe twelve to twenty years. Then turned away, and the sun drank it dry.",
+   "say": "The Colorado filled it in maybe twelve to twenty years. Then it turned away, and the sun dried it.",
    "hold": 0.12,
    "hot": [
     "twelve",
@@ -392,7 +392,7 @@
    ]
   },
   {
-   "say": "Then it filled again. Six times in about eleven hundred years, by one count.",
+   "say": "It filled again. Six times in eleven hundred years, by one count.",
    "hold": 0.12,
    "hot": [
     "six"
@@ -429,7 +429,7 @@
    ]
   },
   {
-   "say": "The last time was only about three hundred years ago. Fish traps still sit on dry hillsides.",
+   "say": "Last time: about three hundred years ago. Fish traps still sit on dry hillsides.",
    "hold": 0.12,
    "hot": [
     "three",
@@ -456,7 +456,7 @@
    ]
   },
   {
-   "say": "And in 1905, a canal cut let it start again. The long video shows how, and why the San Andreas Fault cares.",
+   "say": "In 1905, a canal cut restarted it. The long video shows how, and why the San Andreas Fault cares.",
    "hold": 0.8,
    "hot": [
     "again"
