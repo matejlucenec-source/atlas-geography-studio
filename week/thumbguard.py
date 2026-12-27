@@ -34,7 +34,7 @@ def words_seen(im):
     for inv in (0, 1):
         g = ImageOps.grayscale(im); (ImageOps.invert(g) if inv else g).save(f)
         try: t = subprocess.run(['tesseract', f, '-', '--psm', '11', 'tsv'], capture_output=True, text=True).stdout
-        except FileNotFoundError: print('words not checked: apt-get install -y tesseract-ocr'); return []
+        except FileNotFoundError: return None          # owner 2026-12-27: a missing tesseract may never let a thumbnail pass unchecked
         for l in t.split('\n')[1:]:
             c = l.split('\t')
             if len(c) == 12 and float(c[10]) > 70 and sum(q.isalnum() for q in c[11]) >= 2 and int(c[9]) > .04 * H * (1 if W > H else .56): x, y, w, h = map(int, c[6:10]); res.append((c[11], (x, y, x + w, y + h)))
@@ -44,7 +44,9 @@ def words_seen(im):
 def faults(path):
     from PIL import Image
     im = Image.open(path).convert('RGB'); W, H = im.size; out = picture_faults(im)
-    for w, b in words_seen(im):
+    seen = words_seen(im)
+    if seen is None: return sorted(set(out + ['words not checked: install tesseract-ocr']))
+    for w, b in seen:
         if H > W and b[3] <= LOW * H and b[1] >= .03 * H: continue
         if not free(W, H, b): out.append(f'word "{w}" in the zone YouTube covers')
     return sorted(set(out))

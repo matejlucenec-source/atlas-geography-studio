@@ -24,7 +24,7 @@ import html, re
 
 BAN = {'#fyp', '#foryou', '#foryoupage', '#fy', '#viral', '#trending', '#explore', '#xyzbca', '#viralvideo', '#reels', '#short'}
 YT_DESC_MAX, TG_MAX, YT_TAGS_MAX, IG_MAX, TT_MAX = 5000, 3900, 500, 2200, 4000
-FOLLOW = {'en': 'Follow for more 🔔', 'sk': 'Sleduj nás, nech ti nič neujde 🔔'}
+FOLLOW = {'en': 'Follow for more 🔔', 'sk': 'Sleduj nás, nech ti nič neujde 🔔', 'de': 'Folge uns, damit du nichts verpasst 🔔'}
 
 
 def clean_tags(tags, n=5, allow_shorts=False):

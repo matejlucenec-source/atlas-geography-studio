@@ -43,6 +43,36 @@ def shrink(v, limit=47.5e6):
     sys.exit('video stays over 50 MB')
 
 
+def loud(v, target=-14.0):
+    """owner 2026-12-27: every channel at the same loudness. Measures the finished file (EBU R128); when it is off by more than 1 LU or the
+    true peak is above -1 dBTP, the audio is normalised (two passes, the picture is copied untouched). Never stops a package."""
+    try:
+        m = subprocess.run(['ffmpeg', '-hide_banner', '-i', v, '-af', f'loudnorm=I={target}:TP=-1.5:LRA=11:print_format=json', '-vn', '-f', 'null', '-'], capture_output=True, text=True, timeout=900).stderr
+        j = json.loads(m[m.rindex('{'):m.rindex('}') + 1]); i, tp = float(j['input_i']), float(j['input_tp'])
+        if abs(i - target) <= 1 and tp <= -1: print(f'loudness ok {i:.1f} LUFS, peak {tp:.1f}'); return v
+        out = v[:-4] + '_ln.mp4'; af = f"loudnorm=I={target}:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-map', '0:v:0', '-map', '0:a:0', '-c:v', 'copy', '-af', af, '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True, timeout=900)
+        print(f'loudness {i:.1f} LUFS, peak {tp:.1f} -> {target}'); return out
+    except Exception as e: print('loudness not checked:', str(e)[:120]); return v
+
+
+LANG = {'pribehobox': 'sk', 'naucime': 'sk', '3d': 'de'}
+PIN = {'sk': 'Celý príbeh je v dlhom videu na kanáli: „{}“', 'en': 'The full story is in the long video on the channel: "{}"', 'de': 'Die ganze Geschichte im langen Video auf dem Kanal: „{}“'}
+RELATED = {'sk': 'Súvisiace video (YouTube Studio)', 'en': 'Related video (YouTube Studio)', 'de': 'Ähnliches Video (YouTube Studio)'}
+
+
+def related(key):
+    """title of the long this channel sent last (week/log.txt + 'title' in week/sets.json), for the Short's Related video and pinned comment"""
+    try:
+        H = os.path.dirname(os.path.abspath(__file__)); L = [l.split() for l in open(os.path.join(H, 'log.txt'), encoding='utf-8') if len(l.split()) == 6]
+        last = [l[4] for l in L if l[2] == key and l[3] == 'LONG' and l[5] == 'sent']
+        if not last: return ''
+        for st in json.load(open(os.path.join(H, 'sets.json'), encoding='utf-8')).get(key, []):
+            if st.get('long') == last[-1]: return st.get('title', '')
+    except Exception: pass
+    return ''
+
+
 def picture(t):
     """thumbnail as a jpg Telegram shows directly (under 10 MB) + a small one for the player"""
     d = tempfile.mkdtemp(); big, small = d + '/thumbnail.jpg', d + '/s.jpg'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', t, '-frames:v', '1', '-q:v', '2', big], check=True); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', t, '-frames:v', '1', '-vf', 'scale=320:320:force_original_aspect_ratio=decrease', '-q:v', '5', small], check=True); return big, small
@@ -64,9 +94,11 @@ def package(key, slot, video, thumb, title, desc, tags, social):
     """slot: 'LONG' or 1, 2, 3"""
     slot = str(slot).upper(); head = f'{NAMES[key]} – ' + ('LONG' if slot == 'LONG' else f'SHORT {slot}'); empty = [n for n, x in (('title', title), ('description', desc), ('tags', tags), ('caption', social)) if not (x or '').strip()]
     if empty or not os.path.exists(thumb): sys.exit(f'{head}: missing {empty or "thumbnail"}')      # an incomplete package is never sent
-    v = shrink(video); w, h, d = (1080, 1920, 1) if TEST else probe(v); big, small = (thumb, thumb) if TEST else picture(thumb); size = {'width': w, 'height': h, 'duration': int(round(d)), 'supports_streaming': 'true'}
+    v = shrink(video if TEST else loud(video)); w, h, d = (1080, 1920, 1) if TEST else probe(v); big, small = (thumb, thumb) if TEST else picture(thumb); size = {'width': w, 'height': h, 'duration': int(round(d)), 'supports_streaming': 'true'}
     up = call('sendVideo', {**size, 'disable_notification': 'true'}, {'video': v, 'thumbnail': small}); call('deleteMessage', {'message_id': up['message_id']}, must=False)
-    call('sendMessage', {'text': f'<b>{head}</b>', 'parse_mode': 'HTML'}); q = {'disable_notification': 'true'}
+    rt = related(key) if slot != 'LONG' else ''; lg = LANG.get(key, 'en')
+    extra = f'\n{RELATED[lg]}: {html.escape(rt)}\n📌 <code>{html.escape(PIN[lg].format(rt))}</code>' if rt else ''      # owner: every Short points to its long (CLAUDE.md H d)
+    call('sendMessage', {'text': f'<b>{head}</b>{extra}', 'parse_mode': 'HTML'}); q = {'disable_notification': 'true'}
     call('sendVideo', {**size, **q, 'video': up['video']['file_id']}); call('sendPhoto', q, {'photo': big})
     for t in (title, desc, tags, social): call('sendMessage', {'text': box(t), 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', **q})
     print('telegram: sent', head)

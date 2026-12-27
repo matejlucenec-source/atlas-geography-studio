@@ -26,3 +26,10 @@ Pred zápisom do sets.json každá náhľadovka sady (LONG aj 3 Shorts) musí pr
 3. Jeden obrovský hlavný predmet alebo tvár, aspoň polovica výšky. Žiadna fotka, kde sú ľudia maličkí a zvyšok je obloha. 2 až 4 slová, ktoré vyvolajú otázku a sú pravdivé.
 4. Pozri si ju zmenšenú na 160 px. Ak nevieš hneď povedať, čo na nej je, urob inú.
 5. Quietly Legendary: `ql/poster.py` (vystrihnutá čiernobiela postava, červené pozadie z tej istej udalosti, krémové a zlaté slová). Kľúče v "thumb": img, bg, keep, l1, l2, kicker, mode photo + focus + zoom. Skús: `python3 ql/poster.py ql/queue/x.json out.jpg`.
+
+## Zmeny 27. 12. 2026 (majiteľ: „chyby a problémy všetky oprav“)
+- `sets.json`: každá sada môže mať `"title"` = názov dlhého videa. Správa 1 každého Shortu potom obsahuje „Súvisiace video“ a text pripnutého komentára (kópia jedným ťuknutím). Počet správ ostáva 7.
+- `tgpack.py` zmeria hlasitosť hotového videa (EBU R128). Keď je mimo -14 ±1 LUFS alebo špička nad -1 dBTP, zvuk vyrovná (obraz sa nemení). Balík pre to nikdy nezastaví.
+- `thumbguard.py`: bez programu tesseract už náhľadovka neprejde bez kontroly slov. studio.yml ho inštaluje pred qc.py.
+- studio.yml bez súboru nič nevyrobí (jediný plánovač je week.yml). Staré plánovače (long, nowmation, gni, watchdog, make-short) a staré ATLAS a cartoon workflowy sú zmazané.
+- `copyblocks.py` je teraz vo všetkých repozitároch rovnaký (aj nemecký riadok).

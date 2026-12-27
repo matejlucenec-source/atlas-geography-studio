@@ -13,7 +13,7 @@ on:
       mode: {description: "stills | video | send | bases", required: false, default: "stills"}
       calendar: {description: "yes = next package of week/sets.json", required: false, default: "no"}
 permissions: {contents: write, actions: write}
-concurrency: "geo3d-${{ inputs.item || 'calendar' }}-${{ inputs.mode }}"
+concurrency: "geo3d-${{ inputs.item != '' && format('{0}-{1}', inputs.item, inputs.mode) || 'calendar' }}"      # one group for scheduled AND self-started calendar runs (2026-12-27: no double packages)
 jobs:
   r:
     runs-on: ubuntu-latest
@@ -28,6 +28,8 @@ jobs:
             read -r KEY TG_SLOT ITEM <<< "$(python3 week/week.py next)" || true; [ -z "$KEY" ] || python3 week/week.py mark "$KEY" "$TG_SLOT" "$ITEM" start
             for v in KEY TG_SLOT; do echo "$v=${!v}" >> $GITHUB_ENV; done; echo "MODE=send" >> $GITHUB_ENV
           fi; echo "ITEM=$ITEM" >> $GITHUB_ENV; echo "item: ${ITEM:-nothing today} $TG_SLOT"
+          # pre-flight (2026-12-27): a missing thumbnail or picture stops the run now, not after hours of rendering
+          [ -z "$ITEM" ] || python3 -c "import json,os,sys;d=json.load(open(sys.argv[1]));m=[v for k,v in d.items() if k.endswith('_file') and isinstance(v,str) and not os.path.exists(os.path.join('geo3d',v))];sys.exit('missing: '+', '.join(m) if m else 0)" "$ITEM"
       - uses: actions/cache@v4
         if: env.ITEM != ''
         with: {path: ~/.cache/geo3d, key: "geo3d-${{ github.run_id }}", restore-keys: geo3d-}
