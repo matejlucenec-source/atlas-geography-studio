@@ -604,7 +604,7 @@
    }
   },
   {
-   "say": "Basel has to wait another fifty meters. Even though Basel is already a home port. The long video explains.",
+   "say": "Basel has to wait fifty more meters, even though it's already a sea port on paper. The long video explains.",
    "hold": 0.8,
    "hot": [
     "fifty",
