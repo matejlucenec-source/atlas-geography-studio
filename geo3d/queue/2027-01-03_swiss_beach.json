@@ -579,6 +579,62 @@
    "grow": true,
    "draw": 2.2
   },
+  "ticino_2": {
+   "line": [
+    [
+     12.35,
+     44.97
+    ],
+    [
+     11.2,
+     45.05
+    ],
+    [
+     10.0,
+     45.1
+    ],
+    [
+     9.16,
+     45.19
+    ],
+    [
+     9.03,
+     45.26
+    ],
+    [
+     8.86,
+     45.33
+    ],
+    [
+     8.74,
+     45.53
+    ],
+    [
+     8.68,
+     45.64
+    ],
+    [
+     8.636,
+     45.727
+    ],
+    [
+     8.6,
+     45.85
+    ],
+    [
+     8.68,
+     46.02
+    ],
+    [
+     8.79,
+     46.17
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  },
   "rhine_2": {
    "line": [
     [
@@ -695,11 +751,11 @@
  "mood": "mystery",
  "scenes": [
   {
-   "say": "To give Switzerland a beach, the sea must rise almost two hundred meters.",
+   "say": "To give Switzerland a beach, the sea must rise higher than Denmark's highest hill.",
    "hold": 0.12,
    "hot": [
     "beach",
-    "two"
+    "highest"
    ],
    "cam": [
     {
@@ -733,29 +789,26 @@
    ],
    "big": [
     {
-     "text": "+{} m",
-     "from": 0,
-     "to": 194,
+     "text": "+ ??? m",
      "at": "@sea",
-     "dur": 4.2,
      "sub": "above today's sea"
     }
    ],
-   "chapter": "+193 m"
+   "chapter": "The question"
   },
   {
-   "say": "By then, mainland Denmark is gone.",
+   "say": "By the time it gets there, Amsterdam, Milan and Copenhagen are long gone.",
    "hold": 0.4,
    "hot": [
-    "denmark"
+    "gone"
    ],
    "cam": [
     {
      "c": [
-      9.6,
-      56.0
+      8,
+      51
      ],
-     "z": 6.6,
+     "z": 5.4,
      "p": 30,
      "b": 10,
      "x": 3
@@ -763,21 +816,37 @@
    ],
    "labels": [
     {
-     "text": "DENMARK",
+     "text": "AMSTERDAM",
      "p": [
-      9.6,
-      56.0
+      4.9,
+      52.37
      ],
-     "at": "@denmark"
+     "at": "@amsterdam"
+    },
+    {
+     "text": "MILAN",
+     "p": [
+      9.19,
+      45.46
+     ],
+     "at": "@milan"
+    },
+    {
+     "text": "COPENHAGEN",
+     "p": [
+      12.57,
+      55.68
+     ],
+     "at": "@copenhagen"
     }
    ]
   },
   {
-   "say": "Strange, because Switzerland has had its own ocean ships since 1941.",
+   "say": "And yet Swiss ocean ships already have a home port: Basel.",
    "hold": 0.12,
    "hot": [
-    "ships",
-    "oceans"
+    "home",
+    "basel"
    ],
    "cam": [
     {
@@ -794,19 +863,23 @@
    "sea": [
     {
      "to": 0,
-     "at": "@strange",
+     "at": "@yet",
      "dur": 2.4
     }
    ],
-   "big": [
+   "labels": [
     {
-     "text": "1941",
-     "at": "@1941"
+     "text": "BASEL",
+     "p": [
+      7.59,
+      47.56
+     ],
+     "at": "@basel"
     }
    ]
   },
   {
-   "say": "Let's raise the sea, meter by meter. Where it first touches Switzerland isn't where you'd guess.",
+   "say": "Let's raise the sea, meter by meter, on a simple bathtub map: everything lower than the line floods. Where it first touches Switzerland isn't where you'd guess.",
    "hold": 0.4,
    "hot": [
     "first",
@@ -830,26 +903,6 @@
      "out": "@guess"
     }
    }
-  },
-  {
-   "say": "Simple rule on this map: everything lower than the line floods.",
-   "hold": 0.12,
-   "hot": [
-    "lower"
-   ],
-   "cam": [
-    {
-     "c": [
-      3,
-      50
-     ],
-     "z": 5.4,
-     "p": 30,
-     "b": 0,
-     "x": 3
-    }
-   ],
-   "chapter": "+10 m"
   },
   {
    "say": "Plus ten meters. Europe's first big loser is the country that fought the sea for a thousand years.",
@@ -887,7 +940,8 @@
      "dur": 3,
      "sub": "sea level"
     }
-   ]
+   ],
+   "chapter": "+10 m"
   },
   {
    "say": "Amsterdam, Rotterdam, the farmland behind the dikes. Under water.",
@@ -1163,34 +1217,7 @@
    ]
   },
   {
-   "say": "For a Swiss beach you'd need almost three times that. Water that doesn't exist.",
-   "hold": 0.4,
-   "hot": [
-    "three",
-    "exist"
-   ],
-   "cam": [
-    {
-     "c": [
-      8.2,
-      46.8
-     ],
-     "z": 6.8,
-     "p": 35,
-     "b": 0,
-     "x": 3
-    }
-   ],
-   "big": [
-    {
-     "text": "≈ 3 ×",
-     "at": "@three",
-     "sub": "all the ice on Earth"
-    }
-   ]
-  },
-  {
-   "say": "So we cheat. We keep pouring.",
+   "say": "For a Swiss beach, that isn't even close. So we cheat. We keep pouring.",
    "hold": 0.3,
    "hot": [
     "cheat",
@@ -1353,7 +1380,7 @@
    "chapter": "Which sea?"
   },
   {
-   "say": "The north feels obvious. Basel sits right on the Rhine.",
+   "say": "The north feels obvious. Basel sits right on the Rhine. Watch the water.",
    "hold": 0.12,
    "hot": [
     "obvious",
@@ -1379,70 +1406,6 @@
       47.56
      ],
      "at": "@basel"
-    }
-   ]
-  },
-  {
-   "say": "But the Rhine at Basel flows at about two hundred and forty-five meters.",
-   "hold": 0.12,
-   "hot": [
-    "two"
-   ],
-   "cam": [
-    {
-     "c": [
-      7.59,
-      47.56
-     ],
-     "z": 11.0,
-     "p": 52,
-     "b": 30,
-     "x": 2.2
-    }
-   ],
-   "big": [
-    {
-     "text": "245 m",
-     "at": "@two",
-     "sub": "the Rhine at Basel"
-    }
-   ]
-  },
-  {
-   "say": "Switzerland's lowest point is in the south. Lake Maggiore, at a hundred and ninety-three.",
-   "hold": 0.12,
-   "hot": [
-    "south",
-    "maggiore"
-   ],
-   "cam": [
-    {
-     "c": [
-      8.62,
-      45.95
-     ],
-     "z": 9.4,
-     "p": 52,
-     "b": 24,
-     "x": 2.2,
-     "dur": 3.2
-    }
-   ],
-   "labels": [
-    {
-     "text": "LAKE MAGGIORE",
-     "p": [
-      8.62,
-      45.95
-     ],
-     "at": "@maggiore"
-    }
-   ],
-   "big": [
-    {
-     "text": "193 m",
-     "at": "@ninetythree",
-     "sub": "Switzerland's lowest point"
     }
    ]
   },
@@ -1521,7 +1484,7 @@
    }
   },
   {
-   "say": "Plus one hundred ninety-four. The Adriatic pours into the lake.",
+   "say": "Plus one hundred ninety-four. The Adriatic pours into Lake Maggiore, Switzerland's lowest point.",
    "hold": 0.12,
    "hot": [
     "pours"
@@ -1545,6 +1508,16 @@
      "dur": 3.5
     }
    ],
+   "labels": [
+    {
+     "text": "LAKE MAGGIORE",
+     "p": [
+      8.62,
+      45.95
+     ],
+     "at": "@maggiore"
+    }
+   ],
    "big": [
     {
      "text": "+{} m",
@@ -1558,12 +1531,12 @@
    "chapter": "+194 m"
   },
   {
-   "say": "And this is Switzerland's first beach. Locarno. In the Italian-speaking south, where palm trees already grow along the lake.",
+   "say": "And this is Switzerland's first beach. Locarno. Its lake beach barely moves. It just turns salty. Same palm trees, now on the Mediterranean.",
    "hold": 0.12,
    "hot": [
     "first",
-    "locarno",
-    "palm"
+    "salty",
+    "mediterranean"
    ],
    "cam": [
     {
@@ -1571,9 +1544,9 @@
       8.79,
       46.17
      ],
-     "z": 11.4,
-     "p": 52,
-     "b": -24,
+     "z": 10.4,
+     "p": 50,
+     "b": 10,
      "x": 2.2,
      "dur": 3.4
     }
@@ -1590,10 +1563,10 @@
    ]
   },
   {
-   "say": "In this flooded world, a ship from Venice could sail all the way to Locarno.",
+   "say": "In this flooded world, a ship from the Adriatic could sail all the way to Locarno.",
    "hold": 0.12,
    "hot": [
-    "venice",
+    "adriatic",
     "locarno"
    ],
    "cam": [
@@ -1604,33 +1577,21 @@
      ],
      "z": 7.0,
      "p": 45,
-     "b": -25,
+     "b": 10,
      "x": 3
     }
    ],
-   "labels": [
-    {
-     "text": "VENICE",
-     "p": [
-      12.33,
-      45.44
-     ],
-     "at": "@venice"
-    },
-    {
-     "text": "LOCARNO",
-     "p": [
-      8.79,
-      46.17
-     ],
-     "at": "@locarno"
+   "geo": {
+    "ticino_2": {
+     "at": "@ship"
     }
-   ]
+   }
   },
   {
-   "say": "Switzerland's first sea isn't the North Sea. It's the Mediterranean.",
+   "say": "So the north was wrong. Switzerland's first sea is the Mediterranean.",
    "hold": 0.5,
    "hot": [
+    "wrong",
     "mediterranean"
    ],
    "cam": [
@@ -1641,7 +1602,7 @@
      ],
      "z": 9.8,
      "p": 50,
-     "b": -22,
+     "b": 10,
      "x": 2.2
     },
     {
@@ -1651,7 +1612,7 @@
      ],
      "z": 6.2,
      "p": 30,
-     "b": -26,
+     "b": 0,
      "x": 3,
      "at": "@mediterranean"
     }
@@ -1671,7 +1632,7 @@
      ],
      "z": 7.6,
      "p": 45,
-     "b": 26,
+     "b": 0,
      "x": 3
     }
    ],
@@ -1695,11 +1656,11 @@
    "chapter": "+245 m"
   },
   {
-   "say": "Now the North Sea reaches Basel too. Up the whole length of the Rhine.",
+   "say": "Only now does the North Sea reach Basel, up the whole length of the Rhine. The river there flows at about two hundred forty-five meters.",
    "hold": 0.12,
    "hot": [
     "basel",
-    "whole"
+    "now"
    ],
    "cam": [
     {
@@ -1707,9 +1668,9 @@
       7.59,
       47.56
      ],
-     "z": 9.8,
-     "p": 52,
-     "b": -26,
+     "z": 9.6,
+     "p": 50,
+     "b": 10,
      "x": 2.2,
      "dur": 3.2
     }
@@ -1724,6 +1685,13 @@
      "at": "@basel"
     }
    ],
+   "big": [
+    {
+     "text": "245 m",
+     "at": "@two",
+     "sub": "the Rhine at Basel"
+    }
+   ],
    "geo": {
     "rhine_2": {
      "at": "@north"
@@ -1731,72 +1699,11 @@
    }
   },
   {
-   "say": "A landlocked country with two coasts, on two different seas. Bellinzona, Ticino's capital, is on the water too. Geneva, Zurich and Bern stay high and dry.",
-   "hold": 0.12,
-   "hot": [
-    "two",
-    "coasts"
-   ],
-   "cam": [
-    {
-     "c": [
-      8.2,
-      46.8
-     ],
-     "z": 7.2,
-     "p": 40,
-     "b": 24,
-     "x": 3,
-     "dur": 3.4
-    }
-   ],
-   "labels": [
-    {
-     "text": "BELLINZONA",
-     "p": [
-      9.02,
-      46.19
-     ],
-     "at": "@bellinzona"
-    },
-    {
-     "text": "GENEVA",
-     "p": [
-      6.14,
-      46.2
-     ],
-     "at": "@geneva"
-    },
-    {
-     "text": "ZURICH",
-     "p": [
-      8.54,
-      47.37
-     ],
-     "at": "@zurich"
-    },
-    {
-     "text": "BERN",
-     "p": [
-      7.45,
-      46.95
-     ],
-     "at": "@bern"
-    }
-   ],
-   "geo": {
-    "border2": {
-     "at": "@landlocked",
-     "out": "@dry"
-    }
-   }
-  },
-  {
-   "say": "And here's the strange part. Basel already is a sea port. On paper.",
+   "say": "And Basel finally becomes what Swiss ships have claimed since 1941. A sea port.",
    "hold": 0.4,
    "hot": [
-    "already",
-    "paper"
+    "claimed",
+    "port"
    ],
    "cam": [
     {
@@ -1806,25 +1713,17 @@
      ],
      "z": 10.6,
      "p": 50,
-     "b": 10,
+     "b": 0,
      "x": 2.2
-    }
-   ],
-   "sea": [
-    {
-     "to": 0,
-     "at": "@strange",
-     "dur": 9
     }
    ],
    "chapter": "The home port"
   },
   {
-   "say": "Swiss ocean ships carry its name on the back. Yet swissinfo says no ocean ship has ever sailed up the Rhine.",
+   "say": "Their sterns already say Basel. Yet swissinfo says no ocean ship has ever sailed up the Rhine.",
    "hold": 0.12,
    "hot": [
     "basel",
-    "never",
     "ever"
    ],
    "cam": [
@@ -1837,7 +1736,7 @@
      "p": 45,
      "b": 10,
      "x": 3,
-     "dur": 3.4
+     "dur": 3.2
     }
    ],
    "labels": [
@@ -1853,7 +1752,7 @@
    "big": [
     {
      "text": "BASEL",
-     "at": "@name",
+     "at": "@sterns",
      "sub": "home port"
     }
    ],
@@ -1864,11 +1763,11 @@
    }
   },
   {
-   "say": "So why would a country with no sea pay for ocean ships? Because in 1939, war closed the Rhine, and a third of its trade was gone.",
-   "hold": 0.3,
+   "say": "Switzerland bought them when the war blockaded the Rhine, and a third of its foreign trade vanished. In April 1941, it went to sea.",
+   "hold": 0.12,
    "hot": [
-    "why",
-    "third"
+    "third",
+    "sea"
    ],
    "cam": [
     {
@@ -1878,59 +1777,24 @@
      ],
      "z": 6.4,
      "p": 35,
-     "b": 20,
+     "b": 15,
      "x": 3
     }
    ],
    "big": [
     {
-     "text": "1939",
-     "at": "@1939"
-    },
-    {
      "text": "−1/3",
      "at": "@third",
      "sub": "of its foreign trade"
-    }
-   ]
-  },
-  {
-   "say": "In April 1941, Switzerland went to sea. Its first ships had mountain names. Calanda. Maloja.",
-   "hold": 0.12,
-   "hot": [
-    "sea",
-    "mountain"
-   ],
-   "cam": [
-    {
-     "c": [
-      3,
-      41
-     ],
-     "z": 6.0,
-     "p": 40,
-     "b": 20,
-     "x": 3,
-     "dur": 3.2
-    }
-   ],
-   "big": [
+    },
     {
      "text": "APRIL 1941",
      "at": "@april"
-    },
-    {
-     "text": "CALANDA",
-     "at": "@calanda"
-    },
-    {
-     "text": "MALOJA",
-     "at": "@maloja"
     }
    ]
   },
   {
-   "say": "In 1943, off Corsica, planes sank the Maloja. Most accounts say British, by mistake. Three sailors died.",
+   "say": "One of the first, the Maloja, was sunk off Corsica in 1943. Most accounts say by British planes, by mistake. Three sailors died.",
    "hold": 0.3,
    "hot": [
     "mistake",
@@ -1967,27 +1831,7 @@
    ]
   },
   {
-   "say": "Four Swiss ships never came home from that war. The fleet still exists, kept for a crisis.",
-   "hold": 0.12,
-   "hot": [
-    "four",
-    "crisis"
-   ],
-   "cam": [
-    {
-     "c": [
-      4,
-      44
-     ],
-     "z": 5.6,
-     "p": 35,
-     "b": 15,
-     "x": 3
-    }
-   ]
-  },
-  {
-   "say": "But in 2016, of eight hundred sixty-eight sailors on Swiss ships, only six were Swiss.",
+   "say": "And in 2016, of eight hundred sixty-eight sailors on Swiss ships, only six were Swiss.",
    "hold": 0.4,
    "hot": [
     "six"
@@ -2013,11 +1857,11 @@
    ]
   },
   {
-   "say": "Ships with mountain names, sailed mostly by foreigners, for a country without a sea.",
-   "hold": 0.4,
+   "say": "Now look at the map. A landlocked country with two coasts, on two different seas. Bellinzona, Ticino's capital, is on the water too.",
+   "hold": 0.12,
    "hot": [
-    "without",
-    "sea"
+    "two",
+    "coasts"
    ],
    "cam": [
     {
@@ -2026,18 +1870,50 @@
       46.8
      ],
      "z": 7.2,
-     "p": 35,
+     "p": 40,
      "b": 10,
-     "x": 3
+     "x": 3,
+     "dur": 3.4
     }
-   ]
+   ],
+   "labels": [
+    {
+     "text": "BELLINZONA",
+     "p": [
+      9.02,
+      46.19
+     ],
+     "at": "@bellinzona"
+    },
+    {
+     "text": "BASEL",
+     "p": [
+      7.59,
+      47.56
+     ],
+     "at": "@coasts"
+    },
+    {
+     "text": "LOCARNO",
+     "p": [
+      8.79,
+      46.17
+     ],
+     "at": "@coasts"
+    }
+   ],
+   "geo": {
+    "border2": {
+     "at": "@landlocked"
+    }
+   }
   },
   {
-   "say": "But it wasn't always without one. Switzerland's real sea floor is twenty million years old.",
-   "hold": 0.3,
+   "say": "Geneva, Zurich and Bern stay high and dry. Or so you'd think.",
+   "hold": 0.4,
    "hot": [
-    "always",
-    "twenty"
+    "dry",
+    "think"
    ],
    "cam": [
     {
@@ -2051,13 +1927,39 @@
      "x": 3
     }
    ],
-   "chapter": "20 million years ago"
+   "labels": [
+    {
+     "text": "GENEVA",
+     "p": [
+      6.14,
+      46.2
+     ],
+     "at": "@geneva"
+    },
+    {
+     "text": "ZURICH",
+     "p": [
+      8.54,
+      47.37
+     ],
+     "at": "@zurich"
+    },
+    {
+     "text": "BERN",
+     "p": [
+      7.45,
+      46.95
+     ],
+     "at": "@bern"
+    }
+   ]
   },
   {
-   "say": "Around twenty million years ago, the young Alps were so heavy they pressed the land in front of them down. A warmer climate raised the sea, and it flooded in.",
+   "say": "Twenty million years ago, the sea was right there. The young Alps pressed the land in front of them down, a warmer climate raised the sea, and it flooded in.",
    "hold": 0.12,
    "hot": [
-    "sea"
+    "right",
+    "flooded"
    ],
    "cam": [
     {
@@ -2072,10 +1974,17 @@
      "dur": 3.6
     }
    ],
+   "sea": [
+    {
+     "to": 0,
+     "at": "@twenty",
+     "dur": 4
+    }
+   ],
    "lake": [
     {
      "to": 700,
-     "at": "@sea",
+     "at": "@flooded",
      "dur": 5
     }
    ],
@@ -2084,7 +1993,8 @@
      "text": "20 million years ago",
      "at": "@twenty"
     }
-   ]
+   ],
+   "chapter": "20 million years ago"
   },
   {
    "say": "Right where Bern and Zurich are now, dolphins swam. Sharks too. Switzerland was part of an island landscape.",
@@ -2111,7 +2021,7 @@
      ],
      "z": 9.2,
      "p": 50,
-     "b": 30,
+     "b": 15,
      "x": 2.2,
      "at": "@zurich"
     }
@@ -2149,8 +2059,8 @@
       47.2
      ],
      "z": 9.4,
-     "p": 52,
-     "b": 30,
+     "p": 50,
+     "b": 10,
      "x": 2.2
     }
    ],
@@ -2158,26 +2068,6 @@
     {
      "text": "2022",
      "at": "@2022"
-    }
-   ]
-  },
-  {
-   "say": "The map is a sketch. The bones are real.",
-   "hold": 0.12,
-   "hot": [
-    "sketch",
-    "real"
-   ],
-   "cam": [
-    {
-     "c": [
-      8.2,
-      46.8
-     ],
-     "z": 7.2,
-     "p": 40,
-     "b": 30,
-     "x": 3
     }
    ]
   },
@@ -2195,8 +2085,8 @@
       45.94
      ],
      "z": 9.0,
-     "p": 52,
-     "b": 30,
+     "p": 50,
+     "b": 10,
      "x": 2.2
     }
    ],
@@ -2233,36 +2123,9 @@
       46.95
      ],
      "z": 10.6,
-     "p": 52,
-     "b": 30,
+     "p": 50,
+     "b": 10,
      "x": 2.2
-    }
-   ]
-  },
-  {
-   "say": "That sea didn't come from melting ice. The land sank to meet it.",
-   "hold": 0.12,
-   "hot": [
-    "ice",
-    "sank"
-   ],
-   "cam": [
-    {
-     "c": [
-      8.2,
-      46.8
-     ],
-     "z": 6.8,
-     "p": 30,
-     "b": 30,
-     "x": 3
-    }
-   ],
-   "lake": [
-    {
-     "to": 700,
-     "at": "@sea",
-     "dur": 4
     }
    ]
   },
@@ -2368,10 +2231,37 @@
    "tension": 6,
    "truth": 8,
    "weakest": "Scenes 39-41 become a list of falling numbers while the sea drains; the swissinfo line 'never sail within sight of Swiss soil' could not be found by the reviewer (swissinfo elsewhere: no ocean-going vessel has ever gone up the Rhine)."
+  },
+  {
+   "who": "fakty",
+   "round": 5,
+   "hook": 7,
+   "twist": 6,
+   "tension": 6,
+   "truth": 8,
+   "weakest": "Scenes 19-22: the viewer's choice is answered with numbers before any water moves; scene 0 gave the height away."
+  },
+  {
+   "who": "fakty",
+   "round": 6,
+   "hook": 7,
+   "twist": 7,
+   "tension": 6,
+   "truth": 8,
+   "weakest": "After Locarno wins (~57 %), Basel is a foregone conclusion and the ships and Molasse chapters feel like another video."
+  },
+  {
+   "who": "fakty",
+   "round": 7,
+   "hook": 6,
+   "twist": 7,
+   "tension": 5,
+   "truth": 8,
+   "weakest": "Scenes 27-31: the question is answered at 24, then five lines of fleet facts while the picture stops; viewers leave before the Molasse twist."
   }
  ],
  "twist": "All the ice on Earth gives only about 70 m; Switzerland needs 193 m, and the first beach is in the Italian-speaking south, not on the Rhine. Yet Switzerland has had ocean ships with home port Basel since 1941, and 20 million years ago the Swiss Plateau itself was sea.",
- "status": "NOT READY: tension stayed 6/10 in 4 independent reviews (gate: 7). Per PRAVIDLA_DLHE.md the topic is dropped; not in week/sets.json.",
+ "status": "NOT READY: tension stayed 5-6/10 in 7 independent reviews (gate: 7). Per PRAVIDLA_DLHE.md the topic is dropped; not in week/sets.json.",
  "better_than": "Sea-level-rise map videos stop at 'all ice melted'; ours goes past it to the exact level where a landlocked country gets a coast, and ties it to real ships and a real fossil sea.",
  "post": {
   "title": "We Raised the Sea Until Switzerland Got a Beach",

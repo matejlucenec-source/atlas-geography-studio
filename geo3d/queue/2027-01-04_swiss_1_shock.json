@@ -580,6 +580,62 @@
    "grow": true,
    "draw": 2.2
   },
+  "ticino_2": {
+   "line": [
+    [
+     12.35,
+     44.97
+    ],
+    [
+     11.2,
+     45.05
+    ],
+    [
+     10.0,
+     45.1
+    ],
+    [
+     9.16,
+     45.19
+    ],
+    [
+     9.03,
+     45.26
+    ],
+    [
+     8.86,
+     45.33
+    ],
+    [
+     8.74,
+     45.53
+    ],
+    [
+     8.68,
+     45.64
+    ],
+    [
+     8.636,
+     45.727
+    ],
+    [
+     8.6,
+     45.85
+    ],
+    [
+     8.68,
+     46.02
+    ],
+    [
+     8.79,
+     46.17
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  },
   "rhine_2": {
    "line": [
     [
@@ -748,7 +804,7 @@
    "grow": true,
    "draw": 2.6
   },
-  "ticino_2": {
+  "ticino_3": {
    "line": [
     [
      12.35,
@@ -911,7 +967,7 @@
    }
   },
   {
-   "say": "The Adriatic climbs the river Ticino and pours into Lake Maggiore. Locarno is a seaside town. With palm trees. A ship from Venice could sail right up to it.",
+   "say": "The Adriatic climbs the river Ticino and pours into Lake Maggiore. Locarno is a seaside town. With palm trees. A ship from the Adriatic could sail right up to it.",
    "hold": 0.12,
    "hot": [
     "adriatic",
@@ -941,7 +997,7 @@
     }
    ],
    "geo": {
-    "ticino_2": {
+    "ticino_3": {
      "at": "@adriatic"
     }
    }
@@ -980,10 +1036,10 @@
    ]
   },
   {
-   "say": "And the strangest part: Switzerland already has a sea port. Basel. Why is in the long video.",
+   "say": "And Swiss ocean ships already say Basel on the back. The full story is the long video on our channel.",
    "hold": 0.8,
    "hot": [
-    "port",
+    "ships",
     "basel"
    ],
    "cam": [
@@ -1001,7 +1057,7 @@
    "sea": [
     {
      "to": 196,
-     "at": "@strangest",
+     "at": "@already",
      "dur": 3
     }
    ],
