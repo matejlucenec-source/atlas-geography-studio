@@ -1,0 +1,575 @@
+{
+ "slug": "swiss_number",
+ "kind": "short",
+ "spin": 0.15,
+ "angle": "number",
+ "pair": "2027-01-03_swiss_beach.json",
+ "pair_title": "We Raised the Sea Until Switzerland Got a Beach",
+ "rise": true,
+ "lakepoly": [
+  [
+   5.95,
+   46.12
+  ],
+  [
+   6.45,
+   46.6
+  ],
+  [
+   6.95,
+   46.95
+  ],
+  [
+   7.45,
+   47.22
+  ],
+  [
+   7.95,
+   47.42
+  ],
+  [
+   8.5,
+   47.62
+  ],
+  [
+   9.1,
+   47.72
+  ],
+  [
+   9.75,
+   47.6
+  ],
+  [
+   9.62,
+   47.38
+  ],
+  [
+   9.2,
+   47.25
+  ],
+  [
+   8.6,
+   47.02
+  ],
+  [
+   8.0,
+   46.88
+  ],
+  [
+   7.4,
+   46.72
+  ],
+  [
+   6.95,
+   46.52
+  ],
+  [
+   6.6,
+   46.38
+  ],
+  [
+   6.25,
+   46.22
+  ]
+ ],
+ "geo": {
+  "rhine": {
+   "line": [
+    [
+     4.1,
+     51.95
+    ],
+    [
+     5.9,
+     51.85
+    ],
+    [
+     6.77,
+     51.23
+    ],
+    [
+     7.1,
+     50.73
+    ],
+    [
+     7.6,
+     50.35
+    ],
+    [
+     7.85,
+     49.95
+    ],
+    [
+     8.27,
+     50.0
+    ],
+    [
+     8.45,
+     49.48
+    ],
+    [
+     8.2,
+     48.98
+    ],
+    [
+     7.8,
+     48.6
+    ],
+    [
+     7.58,
+     48.1
+    ],
+    [
+     7.59,
+     47.56
+    ]
+   ],
+   "color": "#ffd23c",
+   "w": 4,
+   "grow": true,
+   "draw": 2.6
+  },
+  "ticino": {
+   "line": [
+    [
+     12.35,
+     44.97
+    ],
+    [
+     11.2,
+     45.05
+    ],
+    [
+     10.0,
+     45.1
+    ],
+    [
+     9.15,
+     45.15
+    ],
+    [
+     8.72,
+     45.7
+    ],
+    [
+     8.62,
+     45.95
+    ],
+    [
+     8.79,
+     46.17
+    ]
+   ],
+   "color": "#4fd2ff",
+   "w": 4,
+   "grow": true,
+   "draw": 2.4
+  },
+  "border": {
+   "line": [
+    [
+     6.14,
+     46.2
+    ],
+    [
+     6.8,
+     46.4
+    ],
+    [
+     6.95,
+     46.85
+    ],
+    [
+     7.0,
+     47.45
+    ],
+    [
+     7.59,
+     47.58
+    ],
+    [
+     8.6,
+     47.8
+    ],
+    [
+     9.55,
+     47.55
+    ],
+    [
+     9.6,
+     47.06
+    ],
+    [
+     10.45,
+     46.95
+    ],
+    [
+     10.1,
+     46.4
+    ],
+    [
+     9.05,
+     45.84
+    ],
+    [
+     8.82,
+     46.1
+    ],
+    [
+     8.45,
+     46.25
+    ],
+    [
+     7.87,
+     45.92
+    ],
+    [
+     7.04,
+     45.92
+    ],
+    [
+     6.14,
+     46.2
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 3,
+   "grow": true,
+   "draw": 2.2
+  },
+  "border2": {
+   "line": [
+    [
+     6.14,
+     46.2
+    ],
+    [
+     6.8,
+     46.4
+    ],
+    [
+     6.95,
+     46.85
+    ],
+    [
+     7.0,
+     47.45
+    ],
+    [
+     7.59,
+     47.58
+    ],
+    [
+     8.6,
+     47.8
+    ],
+    [
+     9.55,
+     47.55
+    ],
+    [
+     9.6,
+     47.06
+    ],
+    [
+     10.45,
+     46.95
+    ],
+    [
+     10.1,
+     46.4
+    ],
+    [
+     9.05,
+     45.84
+    ],
+    [
+     8.82,
+     46.1
+    ],
+    [
+     8.45,
+     46.25
+    ],
+    [
+     7.87,
+     45.92
+    ],
+    [
+     7.04,
+     45.92
+    ],
+    [
+     6.14,
+     46.2
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 3,
+   "grow": true,
+   "draw": 2.2
+  },
+  "border3": {
+   "line": [
+    [
+     6.14,
+     46.2
+    ],
+    [
+     6.8,
+     46.4
+    ],
+    [
+     6.95,
+     46.85
+    ],
+    [
+     7.0,
+     47.45
+    ],
+    [
+     7.59,
+     47.58
+    ],
+    [
+     8.6,
+     47.8
+    ],
+    [
+     9.55,
+     47.55
+    ],
+    [
+     9.6,
+     47.06
+    ],
+    [
+     10.45,
+     46.95
+    ],
+    [
+     10.1,
+     46.4
+    ],
+    [
+     9.05,
+     45.84
+    ],
+    [
+     8.82,
+     46.1
+    ],
+    [
+     8.45,
+     46.25
+    ],
+    [
+     7.87,
+     45.92
+    ],
+    [
+     7.04,
+     45.92
+    ],
+    [
+     6.14,
+     46.2
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 3,
+   "grow": true,
+   "draw": 2.2
+  }
+ },
+ "mood": "mystery",
+ "scenes": [
+  {
+   "say": "Every ocean ship flying the Swiss flag has the same home port. Basel.",
+   "hold": 0.12,
+   "hot": [
+    "same",
+    "basel"
+   ],
+   "cam": [
+    {
+     "c": [
+      7.59,
+      47.56
+     ],
+     "z": 8.4,
+     "p": 45,
+     "b": 180,
+     "x": 4
+    },
+    {
+     "c": [
+      7.59,
+      47.56
+     ],
+     "z": 10.6,
+     "p": 60,
+     "b": 200,
+     "x": 5,
+     "dur": 3
+    }
+   ],
+   "big": [
+    {
+     "text": "BASEL",
+     "at": "@basel",
+     "sub": "home port"
+    }
+   ]
+  },
+  {
+   "say": "Hundreds of kilometers from the sea. The ships never even sail within sight of Swiss soil.",
+   "hold": 0.12,
+   "hot": [
+    "hundreds",
+    "never"
+   ],
+   "cam": [
+    {
+     "c": [
+      6.5,
+      50.6
+     ],
+     "z": 6.8,
+     "p": 40,
+     "b": 175,
+     "x": 4,
+     "dur": 2.2
+    }
+   ],
+   "geo": {
+    "rhine": {
+     "at": "@rhine"
+    }
+   }
+  },
+  {
+   "say": "It started in April 1941. The war had cut Switzerland's trade on the Rhine. So it bought ships of its own.",
+   "hold": 0.12,
+   "hot": [
+    "war",
+    "own"
+   ],
+   "cam": [
+    {
+     "c": [
+      7.45,
+      46.95
+     ],
+     "z": 9.4,
+     "p": 50,
+     "b": 20,
+     "x": 4
+    }
+   ],
+   "big": [
+    {
+     "text": "APRIL 1941",
+     "at": "@april"
+    }
+   ]
+  },
+  {
+   "say": "In 1943, British planes sank the Maloja off Corsica. By mistake. Three sailors died.",
+   "hold": 0.12,
+   "hot": [
+    "mistake",
+    "three"
+   ],
+   "cam": [
+    {
+     "c": [
+      9.1,
+      42.4
+     ],
+     "z": 8.0,
+     "p": 55,
+     "b": 30,
+     "x": 4
+    }
+   ],
+   "labels": [
+    {
+     "text": "CORSICA",
+     "p": [
+      9.05,
+      42.15
+     ],
+     "at": "@corsica"
+    }
+   ],
+   "big": [
+    {
+     "text": "1943",
+     "at": "@1943"
+    }
+   ]
+  },
+  {
+   "say": "In 2017, one bankruptcy cost the government two hundred fifteen million francs.",
+   "hold": 0.12,
+   "hot": [
+    "fifteen"
+   ],
+   "cam": [
+    {
+     "c": [
+      7.45,
+      46.95
+     ],
+     "z": 8.8,
+     "p": 45,
+     "b": 10,
+     "x": 4
+    }
+   ],
+   "big": [
+    {
+     "text": "CHF 215 million",
+     "at": "@two"
+    }
+   ]
+  },
+  {
+   "say": "All this for a country without a coast. How high the sea must rise to give it one is in the long video.",
+   "hold": 0.8,
+   "hot": [
+    "coast",
+    "rise"
+   ],
+   "cam": [
+    {
+     "c": [
+      8.2,
+      46.8
+     ],
+     "z": 6.8,
+     "p": 35,
+     "b": 0,
+     "x": 3
+    }
+   ],
+   "sea": [
+    {
+     "to": 194,
+     "at": "@high",
+     "dur": 4
+    }
+   ]
+  }
+ ],
+ "thumb_file": "thumbs/swiss_3.jpg",
+ "post": {
+  "title": "This Landlocked Country Has Ocean Ships",
+  "description": "The Swiss merchant fleet since 1941 (Swiss National Museum blog, swissinfo.ch).\n\nThe full story: \"We Raised the Sea Until Switzerland Got a Beach\" on our channel.",
+  "hashtags": "#geography #switzerland #maps #shorts",
+  "question": "Did you know this?",
+  "tags": "switzerland, sea level, landlocked, geography, maps",
+  "caption": "No coast, but ocean ships since 1941. All registered in Basel. 🚢"
+ }
+}

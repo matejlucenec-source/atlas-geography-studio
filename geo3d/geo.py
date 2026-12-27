@@ -48,7 +48,7 @@ def at(v, words, t0, d=0.0):
 
 WT = []
 def build(it, out):
-    t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6), basin=it.get('basin'), spin=it.get('spin', .55)); clips = []
+    t = .15; P = dict(cam=[], labels=[], big=[], photos=[], caps=[], geo=json.loads(json.dumps(it.get('geo', {}))), exag=it.get('exag', 1.6), basin=it.get('basin'), rise=it.get('rise'), lakepoly=it.get('lakepoly'), spin=it.get('spin', .55)); clips = []
     for i, s in enumerate(it['scenes']):
         mp3 = f'{out}/v{i}.mp3'; w = say(s['say'], mp3, it.get('voice')); WT.append((w, t)); d = w[-1][1] + s.get('hold', .12); clips.append((t, mp3)); toks = s['say'].split(); n_ = lambda x: re.sub(r'\W', '', x).lower(); k_ = 0; w2 = []
         for a_, b_, x_ in w:                                       # captions use the words of the script (the voice service drops commas)
@@ -60,6 +60,7 @@ def build(it, out):
         if i: P['cam'].append(dict(P['cam'][-1], t=t, hold=1))                      # stay (with a slow drift) until this sentence starts
         for k, c in enumerate(cs): P['cam'].append(dict(c, t=at(c['at'], w, t) if 'at' in c else t if i == 0 and k == 0 else t + min(d * .92, c.get('dur', 2.4))))
         P.setdefault('sea', []).extend(dict(q, at=at(q.get('at'), w, t)) for q in s.get('sea', []))
+        P.setdefault('lake', []).extend(dict(q, at=at(q.get('at'), w, t)) for q in s.get('lake', []))
         for key in ('labels', 'big', 'photos'):
             new = []
             for q in s.get(key, []): q = dict(q); q['at'] = at(q.get('at'), w, t); q['out'] = at(q['out'], w, t) if 'out' in q else t + d - .1; new.append(q)
@@ -94,6 +95,10 @@ def sea(P, t):
     for q in P.get('sea', []): v += (q['to'] - v) * (lambda x: x * x * (3 - 2 * x))(C((t - q['at']) / q.get('dur', 3)))
     return v
 PI = math.pi
+def lake(P, t):
+    v = 0
+    for q in P.get('lake', []): v += (q['to'] - v) * (lambda x: x * x * (3 - 2 * x))(C((t - q['at']) / q.get('dur', 3)))
+    return v
 
 
 def view(c, W, H):
@@ -203,6 +208,8 @@ G = {}
 def setup(P, W, H, total):
     so = os.path.join(CACHE, 'globe.so'); os.makedirs(CACHE, exist_ok=True); subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', HERE + '/globe.c', '-o', so, '-lm'], check=True); G.update(lib=ctypes.CDLL(so), tex=textures(P, total)); G['ph'] = {}
     if P.get('basin'): b = P['basin']; G['lib'].set_basin(*[ctypes.c_double(x) for x in b['box']], ctypes.c_double(b['floor']))      # Salton-type closed basin (globe.c)
+    if P.get('rise'): G['lib'].set_rise(1)                      # the whole ocean can rise (Switzerland gets a coast, globe.c set_rise)
+    if P.get('lakepoly'): q = [c for xy in P['lakepoly'] for c in xy]; G['lib'].set_lakepoly((ctypes.c_double * len(q))(*q), len(P['lakepoly']))      # an old inland sea (globe.c set_lakepoly)
     yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / (W * .75), (yy - H * .47) / (H * .66)); m = 1 - .5 * np.clip(r - .45, 0, 1) ** 1.3 - .38 * np.clip((yy / H - .6) / .4, 0, 1) ** 1.2; G['vig'] = (256 * m).astype(np.uint16)[..., None]
 
 
@@ -215,7 +222,7 @@ def frame(P, t, W, H):
     c = cam(P, t); w, h = int(W * SS), int(H * SS); v = view(c, w, h); T, _, hm = G['tex']; lon_, lat_ = math.atan2(c['p'][1], c['p'][0]), math.asin(c['p'][2]); mu, mv = .5 + lon_ / 2 / PI, .5 - math.log(math.tan(PI / 4 + lat_ / 2)) / 2 / PI
     def use(q): n = 256 * 2 ** q.z; dx = abs(mu * n - q.x0 - q.w / 2); dx = min(dx, n - dx); return q.z < 6 or (q.z <= c['z'] + 3 and dx < q.w * 1.1 and abs(mv * n - q.y0 - q.h / 2) < q.h * 1.1)
     T = [q for q in T if use(q)]; T = (Tex * len(T))(*T); b = np.empty((h, w, 3), np.uint8); D = lambda a: (ctypes.c_double * 3)(*a); N = c['p'] / np.linalg.norm(c['p']); e = np.array([-N[1], N[0], 0]); e /= np.linalg.norm(e); sun = N * .62 - e * .62 + np.cross(N, e) * .48
-    G['lib'].set_sea(ctypes.c_double(sea(P, t))); G['lib'].render(b.ctypes.data_as(ctypes.c_void_p), w, h, D(v[0]), D(v[1]), D(v[2]), D(v[3]), ctypes.c_double(v[4]), T, len(T), ctypes.c_double(c['x'] / 6371000), ctypes.c_double(hm if v[5] < .5 else 0), D(sun / np.linalg.norm(sun)), 0, w)
+    G['lib'].set_sea(ctypes.c_double(sea(P, t))); G['lib'].set_lake(ctypes.c_double(lake(P, t))); G['lib'].render(b.ctypes.data_as(ctypes.c_void_p), w, h, D(v[0]), D(v[1]), D(v[2]), D(v[3]), ctypes.c_double(v[4]), T, len(T), ctypes.c_double(c['x'] / 6371000), ctypes.c_double(hm if v[5] < .5 else 0), D(sun / np.linalg.norm(sun)), 0, w)
     f = cv2.resize(b, (W, H), interpolation=cv2.INTER_AREA); f = cv2.addWeighted(f, 1.35, cv2.GaussianBlur(f, (0, 0), 1.1), -.35, 0); v = view(c, W, H); lines(f, P, v, W, H, t); U = min(W, H) / 100
     pa = 0
     for q in P['photos']:
@@ -280,6 +287,6 @@ if __name__ == '__main__':
         with cf.ThreadPoolExecutor(24) as ex: print('tiles', sum(bool(b) for b in ex.map(tile, open(sys.argv[2]).read().split())), flush=True)
     elif sys.argv[1] == '--bases':          # clean pictures for thumbnails: --bases bases.json out ; [{"name","c","z","p","b","x","sea"}]
         B = json.load(open(sys.argv[2])); out = sys.argv[3]; os.makedirs(out, exist_ok=True); W, H = 1920, 1080; K = [dict(q, t=i * 10 + d) for i, q in enumerate(B) for d in (0, 9)]
-        P = dict(cam=K, labels=[], big=[], photos=[], caps=[], geo={}, exag=1.6, sea=[]); setup(P, W, H, len(B) * 10); G['vig'][:] = 256
-        for i, q in enumerate(B): P['sea'] = [dict(to=q.get('sea', 0), at=-9, dur=1)]; cv2.imwrite(f"{out}/base_{q['name']}.jpg", frame(P, i * 10 + 2, W, H)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
+        P = dict(cam=K, labels=[], big=[], photos=[], caps=[], geo={}, exag=1.6, sea=[], rise=any(q.get('rise') for q in B), lakepoly=next((q['lakepoly'] for q in B if q.get('lakepoly')), None)); setup(P, W, H, len(B) * 10); G['vig'][:] = 256
+        for i, q in enumerate(B): P['sea'] = [dict(to=q.get('sea', 0), at=-9, dur=1)]; P['lake'] = [dict(to=q.get('lake', 0), at=-9, dur=1)]; cv2.imwrite(f"{out}/base_{q['name']}.jpg", frame(P, i * 10 + 2, W, H)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
     else: main()
