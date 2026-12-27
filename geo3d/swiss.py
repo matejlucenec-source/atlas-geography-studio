@@ -8,6 +8,7 @@ CPH = [12.57, 55.68]; DK = [9.6, 56.0]; AMS = [4.9, 52.37]; LON = [-0.12, 51.5];
 RTM = [4.1, 51.95]; COR = [9.1, 42.4]; STR = [7.75, 48.58]; EU = [8, 49]
 PLATEAU = [[5.95, 46.12], [6.45, 46.6], [6.95, 46.95], [7.45, 47.22], [7.95, 47.42], [8.5, 47.62], [9.1, 47.72], [9.75, 47.6], [9.62, 47.38], [9.2, 47.25],
            [8.6, 47.02], [8.0, 46.88], [7.4, 46.72], [6.95, 46.52], [6.6, 46.38], [6.25, 46.22]]
+BEACH = 204        # the picture at the Swiss beach moment: the real threshold is 194 m (Lake Maggiore 193 m), but the coarse elevation data smooths the narrow Ticino valley, so the water is drawn 10 m higher (the counters say 194)
 OLD = 700          # the plateau sea on today's land: water up to about 700 m inside the polygon (an illustration, said aloud)
 SRC = ['en.wikipedia.org/wiki/List_of_extreme_points_of_Switzerland (lowest point: Lake Maggiore, 193 m; highest: Monte Rosa, 4,634 m)',
        'hydrodaten.admin.ch station 2289 Rhein - Basel, Rheinhalle (water level about 245 m above sea level)',
@@ -22,11 +23,19 @@ GEO = dict(rhine=dict(line=[[4.1, 51.95], [5.9, 51.85], [6.77, 51.23], [7.1, 50.
            ticino=dict(line=[[12.35, 44.97], [11.2, 45.05], [10.0, 45.1], [9.15, 45.15], [8.72, 45.7], [8.62, 45.95], [8.79, 46.17]], color='#4fd2ff', w=4, grow=True, draw=2.4),
            border=dict(line=[[6.14, 46.2], [6.8, 46.4], [6.95, 46.85], [7.0, 47.45], [7.59, 47.58], [8.6, 47.8], [9.55, 47.55], [9.6, 47.06], [10.45, 46.95], [10.1, 46.4], [9.05, 45.84], [8.82, 46.1], [8.45, 46.25], [7.87, 45.92], [7.04, 45.92], [6.14, 46.2]], color='#ff4a2e', w=3, grow=True, draw=2.2))
 for k_ in ('border2', 'border3'): GEO[k_] = dict(GEO['border'])
-S = []
+S = []; USED = {}
 def s(say, cam=None, sea=None, lab=(), big=None, hot=(), hold=.12, geo=None, ch=None, dur=None, lake=None):
     d = dict(say=say, hold=hold, hot=list(hot))
     cam = [cam] if isinstance(cam, tuple) else cam
-    d['cam'] = [dict(c=list(q[0]), z=q[1], p=q[2], b=q[3] if len(q) > 3 and q[3] is not None else round(18 * math.sin(len(S) * .9 + k * .5)), **(dict(x=q[4]) if len(q) > 4 else {}), **(dict(at=q[5]) if len(q) > 5 else {})) for k, q in enumerate(cam)]
+    nb = lambda b: max(-30, min(30, ((b + 180) % 360) - 180 if abs(((b + 180) % 360) - 180) <= 90 else (((b + 180) % 360) - 180) * .15))     # north stays up (a map seen upside down confuses)
+    d['cam'] = [dict(c=list(q[0]), z=q[1], p=min(q[2], 52), b=round(nb(q[3])) if len(q) > 3 and q[3] is not None else round(18 * math.sin(len(S) * .9 + k * .5)), x=min(q[4] if len(q) > 4 else 2.5, 3 if q[1] < 9 else 2.2), **(dict(at=q[5]) if len(q) > 5 else {})) for k, q in enumerate(cam)]
+    if geo:                                          # every use of a line is its own copy that ends with the sentence (geo.py "geo_scene_out")
+        g2 = {}
+        for k, v in geo.items():
+            USED[k] = USED.get(k, 0) + 1; nk = k if USED[k] == 1 else f'{k}_{USED[k]}'
+            if nk not in GEO: GEO[nk] = dict(GEO[k])
+            g2[nk] = v
+        geo = g2
     if dur: d['cam'][-1]['dur'] = dur
     if sea is not None: d['sea'] = [dict(to=q[0], at=q[1], dur=q[2]) for q in (sea if isinstance(sea, list) else [sea])]
     if lake is not None: d['lake'] = [dict(to=q[0], at=q[1], dur=q[2]) for q in (lake if isinstance(lake, list) else [lake])]
@@ -41,13 +50,13 @@ UP = lambda a, b, at, sub, dur=3.0: {'text': '+{} m', 'from': a, 'to': b, 'at': 
 
 def film():
     S.clear()
-    s("To give Switzerland a beach, the sea must rise almost two hundred meters.", [([2, 44], 3.2, 0, 0), (CH, 7.4, 40, -15, 3)], sea=(194, '@sea', 4.5), big=dict(UP(0, 194, '@sea', 'above today\'s sea', 4.2)), hot=['beach', 'two'], dur=4.0, ch='+193 m')
+    s("To give Switzerland a beach, the sea must rise almost two hundred meters.", [([2, 44], 3.2, 0, 0), (CH, 7.4, 40, -15, 3)], sea=(BEACH, '@sea', 4.5), big=dict(UP(0, 194, '@sea', 'above today\'s sea', 4.2)), hot=['beach', 'two'], dur=4.0, ch='+193 m')
     s("By then, mainland Denmark is gone.", (DK, 6.6, 30, 10, 3), lab=[('DENMARK', DK, '@denmark')], hot=['denmark'], hold=.4)
     s("And yet Switzerland has been sending its own ships across the oceans since 1941.", ([4, 47], 5.2, 35, 20, 3), sea=(0, '@yet', 2.4), big=B('1941', '@1941'), hot=['ships', 'oceans'])
-    s("Let's raise the sea, meter by meter. Where it first touches Switzerland isn't where you'd guess. And Switzerland's real sea floor? It's twenty million years old.", (CH, 7.4, 40, 20, 3), geo=dict(border=dict(at='@touches', out='@floor')), hot=['floor', 'twenty'], hold=.4)
+    s("Let's raise the sea, meter by meter. Where it first touches Switzerland isn't where you'd guess.", (CH, 7.4, 40, 20, 3), geo=dict(border=dict(at='@touches', out='@guess')), hot=['first', 'guess'], hold=.4)
     # ---- +10 m
     s("Simple rule on this map: everything lower than the line floods.", ([3, 50], 5.4, 30, 0, 3), hot=['lower'], ch='+10 m')
-    s("Plus ten meters. The first big loser is the country that fought the sea for a thousand years.", ([5.2, 52.3], 7.2, 45, -20, 4), sea=(10, '@plus', 4), big=dict(UP(0, 10, '@plus', 'sea level', 3)), hot=['ten', 'loser'], dur=3.4)
+    s("Plus ten meters. Europe's first big loser is the country that fought the sea for a thousand years.", ([5.2, 52.3], 7.2, 45, -20, 4), sea=(10, '@plus', 4), big=dict(UP(0, 10, '@plus', 'sea level', 3)), hot=['ten', 'loser'], dur=3.4)
     s("Amsterdam, Rotterdam, the farmland behind the dikes. Under water.", (AMS, 8.6, 55, 10, 4), lab=[('AMSTERDAM', AMS, '@amsterdam'), ('ROTTERDAM', RTM, '@rotterdam')], hot=['under'])
     s("Venice sinks into its own lagoon. And Switzerland? Not a drop.", [(VEN, 9.4, 55, 30, 4), (CH, 7.6, 35, 0, 3, '@switzerland')], lab=[('VENICE', VEN, '@venice')], geo=dict(border=dict(at='@switzerland', out='@drop')), hot=['venice', 'drop'], hold=.3)
     # ---- +70 m
@@ -70,31 +79,29 @@ def film():
     # ---- +171 m
     s("Plus one hundred seventy-one. Denmark's highest natural hill goes under. Mainland Denmark is gone.", (MOLLE, 7.8, 45, -10, 4), sea=(171, '@plus', 4), big=dict(UP(150, 171, '@plus', 'sea level', 3.5)), lab=[('MØLLEHØJ', MOLLE, '@highest')], hot=['highest', 'gone'], ch='+171 m', dur=3.4)
     s("In Italy, the water climbs up the river Ticino. Toward Lake Maggiore.", ([8.75, 45.45], 8.6, 55, 175, 4), geo=dict(ticino=dict(at='@ticino')), hot=['ticino', 'maggiore'])
-    s("Plus one hundred ninety-four. The Adriatic pours into the lake.", (MAG, 9.2, 55, 185, 4), sea=(194, '@plus', 3.5), big=dict(UP(171, 194, '@plus', 'sea level', 3)), hot=['pours'], ch='+194 m')
+    s("Plus one hundred ninety-four. The Adriatic pours into the lake.", (MAG, 9.2, 55, 185, 4), sea=(BEACH, '@plus', 3.5), big=dict(UP(171, 194, '@plus', 'sea level', 3)), hot=['pours'], ch='+194 m')
     s("And this is Switzerland's first beach. Locarno. In the Italian-speaking south, where palm trees already grow along the lake.", (LOC, 11.4, 62, 200, 6), lab=[('LOCARNO', LOC, '@locarno')], hot=['first', 'locarno', 'palm'], dur=3.4)
     s("In this flooded world, a ship from Venice could sail all the way to Locarno.", ([10.6, 45.3], 7.0, 45, 195, 4), lab=[('VENICE', VEN, '@venice'), ('LOCARNO', LOC, '@locarno')], hot=['venice', 'locarno'])
     s("Switzerland's first sea isn't the North Sea. It's the Mediterranean.", [(LOC, 9.8, 50, 210, 4), ([10, 44.5], 6.2, 30, 190, 3, '@mediterranean')], hot=['mediterranean'], hold=.5)
     # ---- +245 m
     s("Keep pouring. Plus two hundred and forty-five.", ([7.6, 48.4], 7.6, 45, 175, 4), sea=(245, '@pouring', 5), big=dict(UP(194, 245, '@pouring', 'sea level', 4)), hot=['pouring'], ch='+245 m')
     s("Now the North Sea reaches Basel too. Up the whole length of the Rhine.", (BSL, 9.8, 58, 190, 5), geo=dict(rhine=dict(at='@north')), lab=[('BASEL', BSL, '@basel')], hot=['basel', 'whole'], dur=3.2)
-    s("A landlocked country with two coasts, on two different seas. Geneva, Zurich and Bern stay high and dry.", (CH, 7.2, 40, 160, 4), geo=dict(border2=dict(at='@landlocked', out='@dry')), lab=[('GENEVA', GVA, '@geneva'), ('ZURICH', ZRH, '@zurich'), ('BERN', BERN, '@bern')], hot=['two', 'coasts'], dur=3.4)
-    s("And here's the strange part. Basel already is a sea port. On paper. Why would a country with no sea pay for ocean ships?", (BSL, 10.6, 60, 200, 5), hot=['already', 'paper'], hold=.5, ch='The home port')
-    s("Look at the back of a Swiss ocean ship. Under its name, it says Basel.", (BSL, 11.6, 64, 215, 5), sea=(0, '@look', 3), big=B('BASEL', '@basel', 'home port'), hot=['basel'])
-    s("And the Swiss news site swissinfo says these ships never even sail within sight of Swiss soil.", ([6.5, 50.6], 7.8, 50, 175, 4), geo=dict(rhine=dict(at='@news', out='@soil')), hot=['never', 'sight'], dur=3.2)
-    s("It started with a war. When it began in 1939, Switzerland's trade on the Rhine was blocked.", ([7, 48], 6.4, 35, 20, 3), big=B('1939', '@1939'), hot=['war', 'blocked'])
-    s("It lost about a third of its foreign trade. Food and coal had to come by sea, on someone else's ships.", ([4, 46], 5.6, 35, 30, 3), big=B('1 / 3', '@third', 'of its foreign trade'), hot=['third', 'sea'])
-    s("So in April 1941, the government decided: Switzerland becomes a seafaring nation.", (BERN, 10.4, 55, 40, 4), lab=[('BERN', BERN, '@government')], big=B('APRIL 1941', '@april'), hot=['seafaring'])
-    s("A 1921 agreement lets countries without a coast fly their own flag at sea.", ([2, 42], 5.4, 30, 10, 3), big=B('1921', '@1921', 'Barcelona'), hot=['flag'])
-    s("The first four ships were bought. Calanda. Maloja. Saint Gotthard. Generoso.", ([1, 39], 6.0, 40, 30, 3), big=[B('CALANDA', '@calanda'), B('MALOJA', '@maloja'), B('ST GOTTHARD', '@saint'), B('GENEROSO', '@generoso')], hot=['four'])
-    s("On the seventh of September 1943, off Corsica, planes sank the Maloja. Most accounts say British, by mistake. Three sailors died.", (COR, 8.2, 55, 30, 4), lab=[('CORSICA', [9.05, 42.15], '@corsica')], big=B('7 SEP 1943', '@seventh'), hot=['mistake', 'three'], hold=.4, dur=3.2)
-    s("Most of the fleet survived the war. In a crisis, the country can still call on its ships. But in 2016 there were forty-nine. In 2022, fourteen.", ([0, 45], 5.2, 30, 20, 3), big=B('49 → 14', '@fourteen', 'ships under the Swiss flag'), hot=['fortynine', 'fourteen'])
-    s("Because in 2017, a ship owner went bankrupt, and the government had to pay two hundred and fifteen million francs. After that, it stopped backing new ships.", (BERN, 9.0, 50, 0, 4), big=B('CHF 215 million', '@two', '2017'), hot=['bankrupt', 'fifteen'])
+    s("A landlocked country with two coasts, on two different seas. Bellinzona, Ticino's capital, is on the water too. Geneva, Zurich and Bern stay high and dry.", (CH, 7.2, 40, 160, 4), geo=dict(border2=dict(at='@landlocked', out='@dry')), lab=[('BELLINZONA', [9.02, 46.19], '@bellinzona'), ('GENEVA', GVA, '@geneva'), ('ZURICH', ZRH, '@zurich'), ('BERN', BERN, '@bern')], hot=['two', 'coasts'], dur=3.4)
+    s("And here's the strange part. Basel already is a sea port. On paper.", (BSL, 10.6, 60, 200, 5), sea=(0, '@strange', 9), hot=['already', 'paper'], hold=.4, ch='The home port')
+    s("Look at the back of a Swiss ocean ship. Under its name, it says Basel.", (BSL, 11.6, 64, 215, 5), big=B('BASEL', '@basel', 'home port'), hot=['basel'])
+    s("And swissinfo says these ships never even sail within sight of Swiss soil. So why would a country with no sea buy ocean ships?", ([5.5, 51.2], 7.4, 50, 175, 4), geo=dict(rhine=dict(at='@ships', out='@buy')), lab=[('ROTTERDAM', RTM, '@sight')], hot=['never', 'why'], hold=.4, dur=3.4)
+    s("Because in 1939, war closed the Rhine. Switzerland lost about a third of its foreign trade.", ([7, 48], 6.4, 35, 20, 3), big=[B('1939', '@1939'), B('−1/3', '@third', 'of its foreign trade')], hot=['war', 'third'])
+    s("Food and coal had to come by sea, on someone else's ships. So in April 1941, Switzerland became a seafaring nation.", (BERN, 10.2, 55, 40, 4), lab=[('BERN', BERN, '@switzerland')], big=B('APRIL 1941', '@april'), hot=['seafaring'])
+    s("A 1921 agreement let it fly its own flag at sea. The first four ships: Calanda. Maloja. Saint Gotthard. Generoso.", ([1, 39], 6.0, 40, 30, 3), big=[B('1921', '@1921', 'Barcelona'), B('CALANDA', '@calanda'), B('MALOJA', '@maloja'), B('ST GOTTHARD', '@saint'), B('GENEROSO', '@generoso')], hot=['flag', 'four'], dur=3.4)
+    s("On the seventh of September 1943, off Corsica, planes sank the Maloja. Most accounts say British, by mistake. Three sailors died.", (COR, 8.2, 55, 30, 4), lab=[('CORSICA', [9.05, 42.15], '@corsica')], big=B('7 SEP 1943', '@seventh'), hot=['mistake', 'three'], hold=.3, dur=3.2)
+    s("Four Swiss ships were lost in that war. Generoso among them. The rest kept sailing.", ([4, 41], 5.8, 40, 45, 3), hot=['four', 'generoso'])
+    s("Then the fleet shrank. Forty-nine ships in 2016. Fourteen in 2022.", ([2, 45], 5.2, 30, 20, 3), big=B('49 → 14', '@fourteen', 'ships under the Swiss flag'), hot=['fortynine', 'fourteen'])
+    s("In 2017, a Swiss shipowner collapsed, and taxpayers lost two hundred and fifteen million francs on state guarantees.", (BERN, 9.0, 50, 0, 4), big=B('CHF 215 million', '@two', '2017'), hot=['collapsed', 'fifteen'])
     s("So Switzerland has ocean ships, a flag at sea and a home port. Everything except a sea.", (BSL, 9.2, 50, 15, 4), hot=['except', 'sea'], hold=.5)
-    # ---- 20 million years
-    s("But that wasn't always true.", (CH, 7.4, 40, 0, 3), hot=['always'], hold=.3, ch='20 million years ago')
+    s("But it hasn't always been missing. Switzerland's real sea floor is twenty million years old.", (CH, 7.4, 40, 0, 3), hot=['missing', 'twenty'], hold=.3, ch='20 million years ago')
     s("Around twenty million years ago, the young Alps were so heavy they pressed the land in front of them down. A warmer climate raised the sea, and it flooded in.", (CH, 7.6, 40, 20, 3), lake=(OLD, '@sea', 5), big=B('20 million years ago', '@twenty'), hot=['sea'], dur=3.6)
     s("Right where Bern and Zurich are now, dolphins swam. Sharks too. Switzerland was part of an island landscape.", [(BERN, 9.0, 50, 25, 4), (ZRH, 9.2, 50, 40, 4, '@zurich')], lab=[('BERN', BERN, '@bern'), ('ZURICH', ZRH, '@zurich')], hot=['dolphins', 'sharks'])
-    s("We know because their ear bones turn up in Swiss rock. In 2022, Zurich researchers found two dolphin families new to Switzerland.", ([8.0, 47.2], 9.4, 55, 60, 4), big=B('2022', '@2022'), hot=['ear', 'bones'])
+    s("We know because their ear bones turn up in Swiss rock. In 2022, Zurich researchers identified two dolphin families new to Switzerland.", ([8.0, 47.2], 9.4, 55, 60, 4), big=B('2022', '@2022'), hot=['ear', 'bones'])
     s("The map is a sketch. The bones are real.", (CH, 7.2, 40, 70, 3), hot=['sketch', 'real'])
     s("Then the land rose, and the sea drained away.", (ROSA, 9.0, 60, 80, 4), lake=(0, '@drained', 5), lab=[('MONTE ROSA', ROSA, '@land')], hot=['rose', 'drained'], ch='The real sea floor')
     s("So Switzerland's real sea floor isn't on the map. It's the sandstone of Bern's old town.", (BERN, 10.6, 60, 90, 4), hot=['sandstone', 'bern'], hold=.4)
@@ -107,7 +114,7 @@ def out(name, **q):
     json.dump(q, open(os.path.join(Q, name), 'w'), ensure_ascii=False, indent=1); print(name, sum(len(x['say'].split()) for x in q['scenes']), 'words', len(q['scenes']), 'scenes')
 LONG = '2027-01-03_swiss_beach.json'; T = 'We Raised the Sea Until Switzerland Got a Beach'
 T5 = [T, 'How High Must the Sea Rise for a Swiss Beach?', 'Switzerland Has Ocean Ships. It Has No Sea.', 'Switzerland Gets a Coast. Denmark Is Gone.', "Switzerland's Real Coastline Is 20 Million Years Old"]
-COMMON = dict(rise=True, lakepoly=PLATEAU, geo=GEO, mood='mystery')
+COMMON = dict(geo_scene_out=True, rise=True, lakepoly=PLATEAU, geo=GEO, mood='mystery')
 if __name__ == '__main__':
     import sys
     F = film()
@@ -126,27 +133,27 @@ def short(name, slug, angle, title, desc, thumb, f, cap, question='Did you know 
                         post=dict(title=title, description=desc + '\n\nThe full story: "' + T + '" on our channel.', hashtags='#geography #switzerland #maps #shorts', question=question,
                                   tags='switzerland, sea level, landlocked, geography, maps', caption=cap))
 def a():      # SHORT 1: the shock, the sea rises until Switzerland gets a beach
-    s("Switzerland gets its first beach when the sea rises a hundred and ninety-four meters.", [(CH, 6.8, 30, 0, 3), (MAG, 8.6, 50, 175, 4)], sea=(194, 0, 7), big=dict(UP(0, 194, 0, 'sea level', 6.5)), hot=['first', 'ninetyfour'], dur=6.5)
+    s("Switzerland gets its first beach when the sea rises a hundred and ninety-four meters.", [(CH, 6.8, 30, 0, 3), (MAG, 8.6, 50, 175, 4)], sea=(BEACH, 0, 7), big=dict(UP(0, 194, 0, 'sea level', 6.5)), hot=['first', 'ninetyfour'], dur=6.5)
     s("Denmark, gone. Milan, gone.", (MIL, 7.8, 45, 180, 4), lab=[('MILAN', MIL, '@milan')], hot=['gone'], dur=2)
     s("And the beach isn't in the north, on the Rhine. It's in the south.", ([7.6, 48.5], 7.4, 40, 175, 4), geo=dict(rhine=dict(at='@rhine')), hot=['south'], dur=2.2)
     s("The Adriatic climbs the river Ticino and pours into Lake Maggiore. Locarno is a seaside town. With palm trees. A ship from Venice could sail right up to it.", (LOC, 10.6, 60, 200, 6), geo=dict(ticino=dict(at='@adriatic')), lab=[('LOCARNO', LOC, '@locarno')], hot=['adriatic', 'locarno'], dur=2.6)
     s("The catch? Melt all the ice on Earth, and you only get about seventy meters.", ([8, 47], 5.8, 30, 160, 3), sea=(70, '@catch', 2.5), big=B('~70 m', '@seventy', 'all the ice on Earth'), hot=['seventy'])
-    s("Yet Switzerland has had its own ocean ships since 1941. Why Basel is already a sea port is in the long video.", (CH, 6.8, 35, 150, 3), sea=(194, '@yet', 3), big=B('1941', '@1941'), hot=['ships', '1941'], hold=.8)
+    s("And the strangest part: Switzerland already has a sea port. Basel. Why is in the long video.", (CH, 6.8, 35, 150, 3), sea=(BEACH, '@strangest', 3), lab=[('BASEL', BSL, '@basel')], hot=['port', 'basel'], hold=.8)
 def b():      # SHORT 2: the choice, which sea gets there first
     s("Raise the sea until it touches Switzerland. Which sea gets there first?", [(CH, 6.6, 30, 0, 3), (CH, 6.2, 30, 10, 3)], sea=(150, 0, 6), geo=dict(border=dict(at=0.1)), big=B('WHICH SEA?', '@which'), hot=['first'], dur=3)
     s("The North Sea, up the Rhine to Basel?", (BSL, 8.6, 50, 175, 4), geo=dict(rhine=dict(at='@rhine')), lab=[('BASEL', BSL, '@basel')], big=B('NORTH?', '@north'), hot=['north', 'basel'], dur=2.2)
     s("Or the Mediterranean, all the way up through Italy?", (MAG, 8.2, 45, 180, 4), big=B('SOUTH?', '@mediterranean'), hot=['mediterranean'], dur=2.0)
     s("Pick one now, before I tell you. The north feels obvious.", (CH, 6.6, 30, 160, 3), hot=["obvious"], hold=.6)
     s("But the Rhine at Basel flows at about two hundred forty-five meters. Lake Maggiore lies at one hundred ninety-three.", [(BSL, 10.4, 60, 190, 5), (MAG, 9.2, 55, 170, 4, '@lake')], big=[B('245 m', '@two'), B('193 m', '@ninetythree')], hot=['two', 'ninetythree'], dur=2.4)
-    s("So the south wins. At plus one ninety-four, the Adriatic pours in, and Locarno has a beach.", (LOC, 10.4, 60, 200, 6), sea=(194, '@south', 4), geo=dict(ticino=dict(at='@adriatic')), lab=[('LOCARNO', LOC, '@locarno')], hot=['south', 'locarno'])
+    s("So the south wins. At plus one ninety-four, the Adriatic pours in, and Locarno has a beach.", (LOC, 10.4, 60, 200, 6), sea=(BEACH, '@south', 4), geo=dict(ticino=dict(at='@adriatic')), lab=[('LOCARNO', LOC, '@locarno')], hot=['south', 'locarno'])
     s("Basel has to wait fifty more meters. And why Basel is already a sea port is in the long video.", (BSL, 9.8, 55, 200, 5), sea=(245, '@wait', 4), hot=['fifty', 'home'], hold=.8)
 def c():      # SHORT 3: the number nobody believes, a landlocked country's ships
     s("Every ocean ship flying the Swiss flag has the same home port. Basel.", [(BSL, 8.4, 45, 180, 4), (BSL, 10.6, 60, 200, 5)], big=B('BASEL', '@basel', 'home port'), hot=['same', 'basel'], dur=3)
-    s("Hundreds of kilometers from the sea. The ships never even sail within sight of Swiss soil.", ([6.5, 50.6], 6.8, 40, 175, 4), geo=dict(rhine=dict(at='@rhine')), hot=['hundreds', 'never'], dur=2.2)
-    s("It started in April 1941. The war had cut Switzerland's trade on the Rhine. So it bought ships of its own.", (BERN, 9.4, 50, 20, 4), big=B('APRIL 1941', '@april'), hot=['war', 'own'])
+    s("Far from any sea. The ships never even sail within sight of Swiss soil.", ([6.5, 50.6], 6.8, 40, 175, 4), geo=dict(rhine=dict(at='@sea')), hot=['hundreds', 'never'], dur=2.2)
+    s("In 1941, war had cut Switzerland's trade on the Rhine. So it bought its own ships.", (BERN, 9.4, 50, 20, 4), big=B('1941', '@1941'), hot=['war', 'own'])
     s("In 1943, planes sank the Maloja off Corsica. Most accounts say British, by mistake. Three sailors died.", (COR, 8.0, 55, 30, 4), lab=[('CORSICA', [9.05, 42.15], '@corsica')], big=B('1943', '@1943'), hot=['mistake', 'three'])
-    s("In 2017, one bankruptcy cost the government two hundred fifteen million francs.", (BERN, 8.8, 45, 10, 4), big=B('CHF 215 million', '@two'), hot=['fifteen'])
-    s("All this for a country without a coast. How high the sea must rise to give it one is in the long video.", (CH, 6.8, 35, 0, 3), sea=(194, '@high', 4), hot=['coast', 'rise'], hold=.8)
+    s("In 2017, one shipping collapse cost Swiss taxpayers two hundred fifteen million francs.", (BERN, 8.8, 45, 10, 4), big=B('CHF 215 million', '@two'), hot=['fifteen'])
+    s("All this for a country without a coast. How high the sea must rise to give it one is in the long video.", (CH, 6.8, 35, 0, 3), sea=(BEACH, '@high', 4), hot=['coast', 'rise'], hold=.8)
 if __name__ == '__main__':
     short('2027-01-04_swiss_1_shock.json', 'swiss_shock', 'shock', "Switzerland's First Beach Isn't Where You Think", 'A simple bathtub map: the sea rises until a landlocked country touches it.', 'thumbs/swiss_1.jpg', a,
           'Raise the sea 194 m and Switzerland finally gets a beach. Not on the Rhine. 🏖️')

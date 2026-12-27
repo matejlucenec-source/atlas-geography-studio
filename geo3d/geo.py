@@ -66,7 +66,7 @@ def build(it, out):
             for q in s.get(key, []): q = dict(q); q['at'] = at(q.get('at'), w, t); q['out'] = at(q['out'], w, t) if 'out' in q else t + d - .1; new.append(q)
             if key == 'big': [q.update(out=min(q['out'], z['at'] - .05)) for q, z in zip(new, new[1:])]
             P[key] += new
-        for k, v in s.get('geo', {}).items(): P['geo'][k].update({a: (at(b, w, t) if a in ('at', 'out') else b) for a, b in v.items()})
+        for k, v in s.get('geo', {}).items(): P['geo'][k].update({a: (at(b, w, t) if a in ('at', 'out') else b) for a, b in v.items()}, **({'out': t + d + .2} if it.get('geo_scene_out') and 'out' not in v else {}))      # geo_scene_out: a line ends with its sentence
         cur = []; hot = {re.sub(r'\W', '', x).lower() for x in s.get('hot', [])}
         for j, (a, b, x) in enumerate(w):
             tok = toks[j] if len(toks) == len(w) else x; cur.append((a, b, tok))

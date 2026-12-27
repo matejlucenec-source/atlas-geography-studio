@@ -4,6 +4,7 @@
  "spin": 0.03,
  "date": "2027-01-03",
  "exag": 1.6,
+ "geo_scene_out": true,
  "rise": true,
  "lakepoly": [
   [
@@ -379,6 +380,262 @@
    "w": 3,
    "grow": true,
    "draw": 2.2
+  },
+  "border_2": {
+   "line": [
+    [
+     6.14,
+     46.2
+    ],
+    [
+     6.8,
+     46.4
+    ],
+    [
+     6.95,
+     46.85
+    ],
+    [
+     7.0,
+     47.45
+    ],
+    [
+     7.59,
+     47.58
+    ],
+    [
+     8.6,
+     47.8
+    ],
+    [
+     9.55,
+     47.55
+    ],
+    [
+     9.6,
+     47.06
+    ],
+    [
+     10.45,
+     46.95
+    ],
+    [
+     10.1,
+     46.4
+    ],
+    [
+     9.05,
+     45.84
+    ],
+    [
+     8.82,
+     46.1
+    ],
+    [
+     8.45,
+     46.25
+    ],
+    [
+     7.87,
+     45.92
+    ],
+    [
+     7.04,
+     45.92
+    ],
+    [
+     6.14,
+     46.2
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 3,
+   "grow": true,
+   "draw": 2.2
+  },
+  "border_3": {
+   "line": [
+    [
+     6.14,
+     46.2
+    ],
+    [
+     6.8,
+     46.4
+    ],
+    [
+     6.95,
+     46.85
+    ],
+    [
+     7.0,
+     47.45
+    ],
+    [
+     7.59,
+     47.58
+    ],
+    [
+     8.6,
+     47.8
+    ],
+    [
+     9.55,
+     47.55
+    ],
+    [
+     9.6,
+     47.06
+    ],
+    [
+     10.45,
+     46.95
+    ],
+    [
+     10.1,
+     46.4
+    ],
+    [
+     9.05,
+     45.84
+    ],
+    [
+     8.82,
+     46.1
+    ],
+    [
+     8.45,
+     46.25
+    ],
+    [
+     7.87,
+     45.92
+    ],
+    [
+     7.04,
+     45.92
+    ],
+    [
+     6.14,
+     46.2
+    ]
+   ],
+   "color": "#ff4a2e",
+   "w": 3,
+   "grow": true,
+   "draw": 2.2
+  },
+  "rhine_2": {
+   "line": [
+    [
+     4.1,
+     51.95
+    ],
+    [
+     5.9,
+     51.85
+    ],
+    [
+     6.77,
+     51.23
+    ],
+    [
+     7.1,
+     50.73
+    ],
+    [
+     7.6,
+     50.35
+    ],
+    [
+     7.85,
+     49.95
+    ],
+    [
+     8.27,
+     50.0
+    ],
+    [
+     8.45,
+     49.48
+    ],
+    [
+     8.2,
+     48.98
+    ],
+    [
+     7.8,
+     48.6
+    ],
+    [
+     7.58,
+     48.1
+    ],
+    [
+     7.59,
+     47.56
+    ]
+   ],
+   "color": "#ffd23c",
+   "w": 4,
+   "grow": true,
+   "draw": 2.6
+  },
+  "rhine_3": {
+   "line": [
+    [
+     4.1,
+     51.95
+    ],
+    [
+     5.9,
+     51.85
+    ],
+    [
+     6.77,
+     51.23
+    ],
+    [
+     7.1,
+     50.73
+    ],
+    [
+     7.6,
+     50.35
+    ],
+    [
+     7.85,
+     49.95
+    ],
+    [
+     8.27,
+     50.0
+    ],
+    [
+     8.45,
+     49.48
+    ],
+    [
+     8.2,
+     48.98
+    ],
+    [
+     7.8,
+     48.6
+    ],
+    [
+     7.58,
+     48.1
+    ],
+    [
+     7.59,
+     47.56
+    ]
+   ],
+   "color": "#ffd23c",
+   "w": 4,
+   "grow": true,
+   "draw": 2.6
   }
  },
  "mood": "mystery",
@@ -398,7 +655,8 @@
      ],
      "z": 3.2,
      "p": 0,
-     "b": 0
+     "b": 0,
+     "x": 2.5
     },
     {
      "c": [
@@ -414,7 +672,7 @@
    ],
    "sea": [
     {
-     "to": 194,
+     "to": 204,
      "at": "@sea",
      "dur": 4.5
     }
@@ -494,11 +752,11 @@
    ]
   },
   {
-   "say": "Let's raise the sea, meter by meter. Where it first touches Switzerland isn't where you'd guess. And Switzerland's real sea floor? It's twenty million years old.",
+   "say": "Let's raise the sea, meter by meter. Where it first touches Switzerland isn't where you'd guess.",
    "hold": 0.4,
    "hot": [
-    "floor",
-    "twenty"
+    "first",
+    "guess"
    ],
    "cam": [
     {
@@ -515,7 +773,7 @@
    "geo": {
     "border": {
      "at": "@touches",
-     "out": "@floor"
+     "out": "@guess"
     }
    }
   },
@@ -540,7 +798,7 @@
    "chapter": "+10 m"
   },
   {
-   "say": "Plus ten meters. The first big loser is the country that fought the sea for a thousand years.",
+   "say": "Plus ten meters. Europe's first big loser is the country that fought the sea for a thousand years.",
    "hold": 0.12,
    "hot": [
     "ten",
@@ -555,7 +813,7 @@
      "z": 7.2,
      "p": 45,
      "b": -20,
-     "x": 4,
+     "x": 3,
      "dur": 3.4
     }
    ],
@@ -590,9 +848,9 @@
       52.37
      ],
      "z": 8.6,
-     "p": 55,
+     "p": 52,
      "b": 10,
-     "x": 4
+     "x": 3
     }
    ],
    "labels": [
@@ -628,9 +886,9 @@
       45.44
      ],
      "z": 9.4,
-     "p": 55,
+     "p": 52,
      "b": 30,
-     "x": 4
+     "x": 2.2
     },
     {
      "c": [
@@ -655,7 +913,7 @@
     }
    ],
    "geo": {
-    "border": {
+    "border_2": {
      "at": "@switzerland",
      "out": "@drop"
     }
@@ -716,7 +974,7 @@
      "z": 7.6,
      "p": 45,
      "b": 20,
-     "x": 4
+     "x": 3
     },
     {
      "c": [
@@ -726,7 +984,7 @@
      "z": 8.4,
      "p": 50,
      "b": -10,
-     "x": 4,
+     "x": 3,
      "at": "@paris"
     }
    ],
@@ -764,7 +1022,7 @@
      "z": 8.4,
      "p": 50,
      "b": 15,
-     "x": 4
+     "x": 3
     }
    ],
    "labels": [
@@ -797,7 +1055,7 @@
     }
    ],
    "geo": {
-    "border": {
+    "border_3": {
      "at": "@switzerland",
      "out": "@close"
     }
@@ -919,7 +1177,7 @@
      "z": 8.4,
      "p": 50,
      "b": 10,
-     "x": 4
+     "x": 3
     }
    ],
    "labels": [
@@ -960,7 +1218,7 @@
      "z": 7.2,
      "p": 45,
      "b": -15,
-     "x": 4
+     "x": 3
     }
    ],
    "labels": [
@@ -989,8 +1247,8 @@
      ],
      "z": 7.0,
      "p": 45,
-     "b": 170,
-     "x": 4
+     "b": 26,
+     "x": 3
     }
    ],
    "labels": [
@@ -1054,9 +1312,9 @@
       47.56
      ],
      "z": 9.6,
-     "p": 55,
+     "p": 52,
      "b": 20,
-     "x": 4
+     "x": 2.2
     }
    ],
    "labels": [
@@ -1083,9 +1341,9 @@
       47.56
      ],
      "z": 11.0,
-     "p": 62,
-     "b": 40,
-     "x": 4
+     "p": 52,
+     "b": 30,
+     "x": 2.2
     }
    ],
    "big": [
@@ -1110,9 +1368,9 @@
       45.95
      ],
      "z": 9.4,
-     "p": 55,
-     "b": 160,
-     "x": 4,
+     "p": 52,
+     "b": 24,
+     "x": 2.2,
      "dur": 3.2
     }
    ],
@@ -1150,7 +1408,7 @@
      "z": 7.8,
      "p": 45,
      "b": -10,
-     "x": 4,
+     "x": 3,
      "dur": 3.4
     }
    ],
@@ -1197,9 +1455,9 @@
       45.45
      ],
      "z": 8.6,
-     "p": 55,
-     "b": 175,
-     "x": 4
+     "p": 52,
+     "b": 26,
+     "x": 3
     }
    ],
    "geo": {
@@ -1221,14 +1479,14 @@
       45.95
      ],
      "z": 9.2,
-     "p": 55,
-     "b": 185,
-     "x": 4
+     "p": 52,
+     "b": -26,
+     "x": 2.2
     }
    ],
    "sea": [
     {
-     "to": 194,
+     "to": 204,
      "at": "@plus",
      "dur": 3.5
     }
@@ -1260,9 +1518,9 @@
       46.17
      ],
      "z": 11.4,
-     "p": 62,
-     "b": 200,
-     "x": 6,
+     "p": 52,
+     "b": -24,
+     "x": 2.2,
      "dur": 3.4
     }
    ],
@@ -1292,8 +1550,8 @@
      ],
      "z": 7.0,
      "p": 45,
-     "b": 195,
-     "x": 4
+     "b": -25,
+     "x": 3
     }
    ],
    "labels": [
@@ -1329,8 +1587,8 @@
      ],
      "z": 9.8,
      "p": 50,
-     "b": 210,
-     "x": 4
+     "b": -22,
+     "x": 2.2
     },
     {
      "c": [
@@ -1339,7 +1597,7 @@
      ],
      "z": 6.2,
      "p": 30,
-     "b": 190,
+     "b": -26,
      "x": 3,
      "at": "@mediterranean"
     }
@@ -1359,8 +1617,8 @@
      ],
      "z": 7.6,
      "p": 45,
-     "b": 175,
-     "x": 4
+     "b": 26,
+     "x": 3
     }
    ],
    "sea": [
@@ -1396,9 +1654,9 @@
       47.56
      ],
      "z": 9.8,
-     "p": 58,
-     "b": 190,
-     "x": 5,
+     "p": 52,
+     "b": -26,
+     "x": 2.2,
      "dur": 3.2
     }
    ],
@@ -1413,13 +1671,13 @@
     }
    ],
    "geo": {
-    "rhine": {
+    "rhine_2": {
      "at": "@north"
     }
    }
   },
   {
-   "say": "A landlocked country with two coasts, on two different seas. Geneva, Zurich and Bern stay high and dry.",
+   "say": "A landlocked country with two coasts, on two different seas. Bellinzona, Ticino's capital, is on the water too. Geneva, Zurich and Bern stay high and dry.",
    "hold": 0.12,
    "hot": [
     "two",
@@ -1433,12 +1691,20 @@
      ],
      "z": 7.2,
      "p": 40,
-     "b": 160,
-     "x": 4,
+     "b": 24,
+     "x": 3,
      "dur": 3.4
     }
    ],
    "labels": [
+    {
+     "text": "BELLINZONA",
+     "p": [
+      9.02,
+      46.19
+     ],
+     "at": "@bellinzona"
+    },
     {
      "text": "GENEVA",
      "p": [
@@ -1472,8 +1738,8 @@
    }
   },
   {
-   "say": "And here's the strange part. Basel already is a sea port. On paper. Why would a country with no sea pay for ocean ships?",
-   "hold": 0.5,
+   "say": "And here's the strange part. Basel already is a sea port. On paper.",
+   "hold": 0.4,
    "hot": [
     "already",
     "paper"
@@ -1485,9 +1751,16 @@
       47.56
      ],
      "z": 10.6,
-     "p": 60,
-     "b": 200,
-     "x": 5
+     "p": 52,
+     "b": -24,
+     "x": 2.2
+    }
+   ],
+   "sea": [
+    {
+     "to": 0,
+     "at": "@strange",
+     "dur": 9
     }
    ],
    "chapter": "The home port"
@@ -1505,16 +1778,9 @@
       47.56
      ],
      "z": 11.6,
-     "p": 64,
-     "b": 215,
-     "x": 5
-    }
-   ],
-   "sea": [
-    {
-     "to": 0,
-     "at": "@look",
-     "dur": 3
+     "p": 52,
+     "b": -22,
+     "x": 2.2
     }
    ],
    "big": [
@@ -1526,38 +1792,48 @@
    ]
   },
   {
-   "say": "And the Swiss news site swissinfo says these ships never even sail within sight of Swiss soil.",
-   "hold": 0.12,
+   "say": "And swissinfo says these ships never even sail within sight of Swiss soil. So why would a country with no sea buy ocean ships?",
+   "hold": 0.4,
    "hot": [
     "never",
-    "sight"
+    "why"
    ],
    "cam": [
     {
      "c": [
-      6.5,
-      50.6
+      5.5,
+      51.2
      ],
-     "z": 7.8,
+     "z": 7.4,
      "p": 50,
-     "b": 175,
-     "x": 4,
-     "dur": 3.2
+     "b": 26,
+     "x": 3,
+     "dur": 3.4
+    }
+   ],
+   "labels": [
+    {
+     "text": "ROTTERDAM",
+     "p": [
+      4.1,
+      51.95
+     ],
+     "at": "@sight"
     }
    ],
    "geo": {
-    "rhine": {
-     "at": "@news",
-     "out": "@soil"
+    "rhine_3": {
+     "at": "@ships",
+     "out": "@buy"
     }
    }
   },
   {
-   "say": "It started with a war. When it began in 1939, Switzerland's trade on the Rhine was blocked.",
+   "say": "Because in 1939, war closed the Rhine. Switzerland lost about a third of its foreign trade.",
    "hold": 0.12,
    "hot": [
     "war",
-    "blocked"
+    "third"
    ],
    "cam": [
     {
@@ -1575,38 +1851,16 @@
     {
      "text": "1939",
      "at": "@1939"
-    }
-   ]
-  },
-  {
-   "say": "It lost about a third of its foreign trade. Food and coal had to come by sea, on someone else's ships.",
-   "hold": 0.12,
-   "hot": [
-    "third",
-    "sea"
-   ],
-   "cam": [
+    },
     {
-     "c": [
-      4,
-      46
-     ],
-     "z": 5.6,
-     "p": 35,
-     "b": 30,
-     "x": 3
-    }
-   ],
-   "big": [
-    {
-     "text": "1 / 3",
+     "text": "−1/3",
      "at": "@third",
      "sub": "of its foreign trade"
     }
    ]
   },
   {
-   "say": "So in April 1941, the government decided: Switzerland becomes a seafaring nation.",
+   "say": "Food and coal had to come by sea, on someone else's ships. So in April 1941, Switzerland became a seafaring nation.",
    "hold": 0.12,
    "hot": [
     "seafaring"
@@ -1617,10 +1871,10 @@
       7.45,
       46.95
      ],
-     "z": 10.4,
-     "p": 55,
-     "b": 40,
-     "x": 4
+     "z": 10.2,
+     "p": 52,
+     "b": 30,
+     "x": 2.2
     }
    ],
    "labels": [
@@ -1630,7 +1884,7 @@
       7.45,
       46.95
      ],
-     "at": "@government"
+     "at": "@switzerland"
     }
    ],
    "big": [
@@ -1641,35 +1895,10 @@
    ]
   },
   {
-   "say": "A 1921 agreement lets countries without a coast fly their own flag at sea.",
+   "say": "A 1921 agreement let it fly its own flag at sea. The first four ships: Calanda. Maloja. Saint Gotthard. Generoso.",
    "hold": 0.12,
    "hot": [
-    "flag"
-   ],
-   "cam": [
-    {
-     "c": [
-      2,
-      42
-     ],
-     "z": 5.4,
-     "p": 30,
-     "b": 10,
-     "x": 3
-    }
-   ],
-   "big": [
-    {
-     "text": "1921",
-     "at": "@1921",
-     "sub": "Barcelona"
-    }
-   ]
-  },
-  {
-   "say": "The first four ships were bought. Calanda. Maloja. Saint Gotthard. Generoso.",
-   "hold": 0.12,
-   "hot": [
+    "flag",
     "four"
    ],
    "cam": [
@@ -1681,10 +1910,16 @@
      "z": 6.0,
      "p": 40,
      "b": 30,
-     "x": 3
+     "x": 3,
+     "dur": 3.4
     }
    ],
    "big": [
+    {
+     "text": "1921",
+     "at": "@1921",
+     "sub": "Barcelona"
+    },
     {
      "text": "CALANDA",
      "at": "@calanda"
@@ -1705,7 +1940,7 @@
   },
   {
    "say": "On the seventh of September 1943, off Corsica, planes sank the Maloja. Most accounts say British, by mistake. Three sailors died.",
-   "hold": 0.4,
+   "hold": 0.3,
    "hot": [
     "mistake",
     "three"
@@ -1717,9 +1952,9 @@
       42.4
      ],
      "z": 8.2,
-     "p": 55,
+     "p": 52,
      "b": 30,
-     "x": 4,
+     "x": 3,
      "dur": 3.2
     }
    ],
@@ -1741,7 +1976,27 @@
    ]
   },
   {
-   "say": "Most of the fleet survived the war. In a crisis, the country can still call on its ships. But in 2016 there were forty-nine. In 2022, fourteen.",
+   "say": "Four Swiss ships were lost in that war. Generoso among them. The rest kept sailing.",
+   "hold": 0.12,
+   "hot": [
+    "four",
+    "generoso"
+   ],
+   "cam": [
+    {
+     "c": [
+      4,
+      41
+     ],
+     "z": 5.8,
+     "p": 40,
+     "b": 30,
+     "x": 3
+    }
+   ]
+  },
+  {
+   "say": "Then the fleet shrank. Forty-nine ships in 2016. Fourteen in 2022.",
    "hold": 0.12,
    "hot": [
     "fortynine",
@@ -1750,7 +2005,7 @@
    "cam": [
     {
      "c": [
-      0,
+      2,
       45
      ],
      "z": 5.2,
@@ -1768,10 +2023,10 @@
    ]
   },
   {
-   "say": "Because in 2017, a ship owner went bankrupt, and the government had to pay two hundred and fifteen million francs. After that, it stopped backing new ships.",
+   "say": "In 2017, a Swiss shipowner collapsed, and taxpayers lost two hundred and fifteen million francs on state guarantees.",
    "hold": 0.12,
    "hot": [
-    "bankrupt",
+    "collapsed",
     "fifteen"
    ],
    "cam": [
@@ -1783,7 +2038,7 @@
      "z": 9.0,
      "p": 50,
      "b": 0,
-     "x": 4
+     "x": 2.2
     }
    ],
    "big": [
@@ -1810,15 +2065,16 @@
      "z": 9.2,
      "p": 50,
      "b": 15,
-     "x": 4
+     "x": 2.2
     }
    ]
   },
   {
-   "say": "But that wasn't always true.",
+   "say": "But it hasn't always been missing. Switzerland's real sea floor is twenty million years old.",
    "hold": 0.3,
    "hot": [
-    "always"
+    "missing",
+    "twenty"
    ],
    "cam": [
     {
@@ -1883,7 +2139,7 @@
      "z": 9.0,
      "p": 50,
      "b": 25,
-     "x": 4
+     "x": 2.2
     },
     {
      "c": [
@@ -1892,8 +2148,8 @@
      ],
      "z": 9.2,
      "p": 50,
-     "b": 40,
-     "x": 4,
+     "b": 30,
+     "x": 2.2,
      "at": "@zurich"
     }
    ],
@@ -1917,7 +2173,7 @@
    ]
   },
   {
-   "say": "We know because their ear bones turn up in Swiss rock. In 2022, Zurich researchers found two dolphin families new to Switzerland.",
+   "say": "We know because their ear bones turn up in Swiss rock. In 2022, Zurich researchers identified two dolphin families new to Switzerland.",
    "hold": 0.12,
    "hot": [
     "ear",
@@ -1930,9 +2186,9 @@
       47.2
      ],
      "z": 9.4,
-     "p": 55,
-     "b": 60,
-     "x": 4
+     "p": 52,
+     "b": 30,
+     "x": 2.2
     }
    ],
    "big": [
@@ -1957,7 +2213,7 @@
      ],
      "z": 7.2,
      "p": 40,
-     "b": 70,
+     "b": 30,
      "x": 3
     }
    ]
@@ -1976,9 +2232,9 @@
       45.94
      ],
      "z": 9.0,
-     "p": 60,
-     "b": 80,
-     "x": 4
+     "p": 52,
+     "b": 30,
+     "x": 2.2
     }
    ],
    "lake": [
@@ -2014,9 +2270,9 @@
       46.95
      ],
      "z": 10.6,
-     "p": 60,
-     "b": 90,
-     "x": 4
+     "p": 52,
+     "b": 30,
+     "x": 2.2
     }
    ]
   },
@@ -2035,7 +2291,7 @@
      ],
      "z": 6.8,
      "p": 30,
-     "b": 60,
+     "b": 30,
      "x": 3
     }
    ],
@@ -2062,7 +2318,7 @@
      ],
      "z": 6.4,
      "p": 30,
-     "b": 40,
+     "b": 30,
      "x": 3,
      "dur": 3.4
     }
