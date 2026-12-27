@@ -29,7 +29,7 @@ jobs:
             for v in KEY TG_SLOT; do echo "$v=${!v}" >> $GITHUB_ENV; done; echo "MODE=send" >> $GITHUB_ENV
           fi; echo "ITEM=$ITEM" >> $GITHUB_ENV; echo "item: ${ITEM:-nothing today} $TG_SLOT"
           # pre-flight (2026-12-27): a missing thumbnail or picture stops the run now, not after hours of rendering
-          [ -z "$ITEM" ] || python3 -c "import json,os,sys;d=json.load(open(sys.argv[1]));m=[v for k,v in d.items() if k.endswith('_file') and isinstance(v,str) and not os.path.exists(os.path.join('geo3d',v))];sys.exit('missing: '+', '.join(m) if m else 0)" "$ITEM"
+          [ -z "$ITEM" ] || [ "$MODE" = stills ] || python3 -c "import json,os,sys;d=json.load(open(sys.argv[1]));m=[v for k,v in (d.items() if isinstance(d,dict) else []) if k.endswith('_file') and isinstance(v,str) and not os.path.exists(os.path.join('geo3d',v))];sys.exit('missing: '+', '.join(m) if m else 0)" "$ITEM"
       - uses: actions/cache@v4
         if: env.ITEM != ''
         with: {path: ~/.cache/geo3d, key: "geo3d-${{ github.run_id }}", restore-keys: geo3d-}

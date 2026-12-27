@@ -494,33 +494,7 @@
    ]
   },
   {
-   "say": "So let's raise the sea, meter by meter, and watch where it first touches Switzerland.",
-   "hold": 0.12,
-   "hot": [
-    "raise",
-    "first"
-   ],
-   "cam": [
-    {
-     "c": [
-      8.2,
-      46.8
-     ],
-     "z": 7.0,
-     "p": 30,
-     "b": 0,
-     "x": 3
-    }
-   ],
-   "geo": {
-    "border": {
-     "at": "@switzerland",
-     "out": "@touches"
-    }
-   }
-  },
-  {
-   "say": "It isn't where you'd guess. And at the end, you'll see where Switzerland's real sea floor is. It's twenty million years old.",
+   "say": "Let's raise the sea, meter by meter. Where it first touches Switzerland isn't where you'd guess. And Switzerland's real sea floor? It's twenty million years old.",
    "hold": 0.4,
    "hot": [
     "floor",
@@ -532,12 +506,38 @@
       8.2,
       46.8
      ],
-     "z": 7.6,
-     "p": 45,
-     "b": 25,
+     "z": 7.4,
+     "p": 40,
+     "b": 20,
      "x": 3
     }
-   ]
+   ],
+   "geo": {
+    "border": {
+     "at": "@touches",
+     "out": "@floor"
+    }
+   }
+  },
+  {
+   "say": "Simple rule on this map: everything lower than the line floods.",
+   "hold": 0.12,
+   "hot": [
+    "lower"
+   ],
+   "cam": [
+    {
+     "c": [
+      3,
+      50
+     ],
+     "z": 5.4,
+     "p": 30,
+     "b": 0,
+     "x": 3
+    }
+   ],
+   "chapter": "+10 m"
   },
   {
    "say": "Plus ten meters. The first big loser is the country that fought the sea for a thousand years.",
@@ -575,8 +575,7 @@
      "dur": 3,
      "sub": "sea level"
     }
-   ],
-   "chapter": "+10 m"
+   ]
   },
   {
    "say": "Amsterdam, Rotterdam, the farmland behind the dikes. Under water.",
@@ -661,25 +660,6 @@
      "out": "@drop"
     }
    }
-  },
-  {
-   "say": "Simple rule on this map: everything lower than the line floods.",
-   "hold": 0.12,
-   "hot": [
-    "lower"
-   ],
-   "cam": [
-    {
-     "c": [
-      3,
-      50
-     ],
-     "z": 5.4,
-     "p": 30,
-     "b": 0,
-     "x": 3
-    }
-   ]
   },
   {
    "say": "Now melt all the ice on Earth. Every glacier, Greenland, Antarctica. The US Geological Survey says that gives you about seventy meters.",
@@ -1030,7 +1010,7 @@
    }
   },
   {
-   "say": "So here's your choice. Which sea reaches Switzerland first? The North Sea, through the Rhine? Or the Mediterranean, through Italy?",
+   "say": "So here's your choice. Which sea reaches Switzerland first? The North Sea, through the Rhine? Or the Mediterranean, through Italy? Pick one.",
    "hold": 2.2,
    "hot": [
     "north",
@@ -1546,7 +1526,7 @@
    ]
   },
   {
-   "say": "Yet the Swiss news site swissinfo says these ships never even sail within sight of Swiss soil.",
+   "say": "And the Swiss news site swissinfo says these ships never even sail within sight of Swiss soil.",
    "hold": 0.12,
    "hot": [
     "never",
@@ -1661,7 +1641,7 @@
    ]
   },
   {
-   "say": "A right from 1921 made it possible. Countries without a coast may still sail ships under their own flag.",
+   "say": "A 1921 agreement lets countries without a coast fly their own flag at sea.",
    "hold": 0.12,
    "hot": [
     "flag"
@@ -1724,26 +1704,6 @@
    ]
   },
   {
-   "say": "Neutral ships, sailing through a world war.",
-   "hold": 0.12,
-   "hot": [
-    "neutral",
-    "war"
-   ],
-   "cam": [
-    {
-     "c": [
-      3,
-      40
-     ],
-     "z": 6.4,
-     "p": 45,
-     "b": 40,
-     "x": 3
-    }
-   ]
-  },
-  {
    "say": "On the seventh of September 1943, off Corsica, planes sank the Maloja. Most accounts say British, by mistake. Three sailors died.",
    "hold": 0.4,
    "hot": [
@@ -1781,7 +1741,7 @@
    ]
   },
   {
-   "say": "The fleet survived the war. In a crisis, the country can still call on its ships. In 2016 there were forty-nine. In 2022, fourteen.",
+   "say": "Most of the fleet survived the war. In a crisis, the country can still call on its ships. But in 2016 there were forty-nine. In 2022, fourteen.",
    "hold": 0.12,
    "hot": [
     "fortynine",
@@ -1808,7 +1768,7 @@
    ]
   },
   {
-   "say": "It has cost money too. In 2017, a ship owner went bankrupt, and the government had to pay two hundred and fifteen million francs.",
+   "say": "Because in 2017, a ship owner went bankrupt, and the government had to pay two hundred and fifteen million francs. After that, it stopped backing new ships.",
    "hold": 0.12,
    "hot": [
     "bankrupt",
@@ -1875,7 +1835,7 @@
    "chapter": "20 million years ago"
   },
   {
-   "say": "Around twenty million years ago, this land in front of the young Alps lay low. A warmer climate raised the sea, and it flooded in.",
+   "say": "Around twenty million years ago, the young Alps were so heavy they pressed the land in front of them down. A warmer climate raised the sea, and it flooded in.",
    "hold": 0.12,
    "hot": [
     "sea"
@@ -1983,7 +1943,7 @@
    ]
   },
   {
-   "say": "This map is only a sketch of that sea. The land itself has changed since. But the shells and the bones are real.",
+   "say": "The map is a sketch. The bones are real.",
    "hold": 0.12,
    "hot": [
     "sketch",
@@ -2035,7 +1995,7 @@
       7.87,
       45.94
      ],
-     "at": "@alps"
+     "at": "@land"
     }
    ],
    "chapter": "The real sea floor"

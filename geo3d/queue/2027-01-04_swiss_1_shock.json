@@ -433,7 +433,7 @@
    ]
   },
   {
-   "say": "Denmark is gone. Amsterdam, Copenhagen, Milan: all under water.",
+   "say": "Denmark, gone. Milan, gone.",
    "hold": 0.12,
    "hot": [
     "gone"
@@ -488,7 +488,7 @@
    }
   },
   {
-   "say": "The Adriatic climbs the river Ticino and pours into Lake Maggiore. Locarno is a seaside town. With palm trees.",
+   "say": "The Adriatic climbs the river Ticino and pours into Lake Maggiore. Locarno is a seaside town. With palm trees. A ship from Venice could sail right up to it.",
    "hold": 0.12,
    "hot": [
     "adriatic",
