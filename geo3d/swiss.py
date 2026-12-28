@@ -75,7 +75,7 @@ def film():
     # ---- +171 m
     s("Plus one hundred seventy-one. Denmark's highest natural hill goes under. Mainland Denmark is gone.", (MOLLE, 7.8, 45, -10, 4), sea=(171, '@plus', 4), big=dict(UP(150, 171, '@plus', 'sea level', 3.5)), lab=[('MØLLEHØJ', MOLLE, '@highest')], hot=['highest', 'gone'], ch='+171 m', dur=3.4)
     s("In Italy, the water climbs up the river Ticino. Toward Lake Maggiore.", ([8.75, 45.45], 8.6, 55, 175, 4), geo=dict(ticino=dict(at='@ticino')), hot=['ticino', 'maggiore'])
-    s("Plus one hundred ninety-four. The Adriatic pours into Lake Maggiore, Switzerland's lowest point.", (MAG, 9.2, 55, 185, 4), lab=[('LAKE MAGGIORE', MAG, '@maggiore')], sea=(BEACH, '@plus', 3.5), big=dict(UP(171, 194, '@plus', 'sea level', 3)), hot=['pours'], ch='+194 m')
+    s("Plus one hundred ninety-four. The Adriatic pours into Lake Maggiore, Switzerland's lowest point.", (MAG, 9.2, 55, 185, 4), sea=(BEACH, '@plus', 3.5), big=dict(UP(171, 194, '@plus', 'sea level', 3)), hot=['pours'], ch='+194 m')
     s("And this is Switzerland's first beach. Locarno. Its lake beach barely moves. It just turns salty. Same palm trees, now on the Adriatic.", (LOC, 10.4, 50, 10, 2.2), lab=[('LOCARNO', LOC, '@locarno')], hot=['first', 'salty', 'adriatic'], dur=3.4)
     s("In this flooded world, a ship from the Adriatic could sail all the way to Locarno.", ([10.6, 45.3], 7.0, 45, 10, 3), geo=dict(ticino=dict(at='@ship')), hot=['adriatic', 'locarno'])
     s("So the north was wrong. Switzerland's first sea is the Mediterranean.", [(LOC, 9.8, 50, 10, 2.2), ([10, 44.5], 6.2, 30, 0, 3, '@mediterranean')], hot=['wrong', 'mediterranean'], hold=.5)

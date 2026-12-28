@@ -1508,16 +1508,6 @@
      "dur": 3.5
     }
    ],
-   "labels": [
-    {
-     "text": "LAKE MAGGIORE",
-     "p": [
-      8.62,
-      45.95
-     ],
-     "at": "@maggiore"
-    }
-   ],
    "big": [
     {
      "text": "+{} m",
