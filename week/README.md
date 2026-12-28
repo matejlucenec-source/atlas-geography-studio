@@ -33,3 +33,6 @@ Pred zápisom do sets.json každá náhľadovka sady (LONG aj 3 Shorts) musí pr
 - `thumbguard.py`: bez programu tesseract už náhľadovka neprejde bez kontroly slov. studio.yml ho inštaluje pred qc.py.
 - studio.yml bez súboru nič nevyrobí (jediný plánovač je week.yml). Staré plánovače (long, nowmation, gni, watchdog, make-short) a staré ATLAS a cartoon workflowy sú zmazané.
 - `copyblocks.py` je teraz vo všetkých repozitároch rovnaký (aj nemecký riadok).
+
+## Zmena 28. 12. 2026 (majiteľ: „musí sa spúšťať sám, nie s tvojou pomocou“)
+- GitHub v noci plánované behy vynecháva a ostatné spúšťa o 3 – 4 hodiny neskôr (28. 12. ráno nebežalo nič). Preto week.yml, geo3d.yml a make-ql.yml teraz štartujú **každú hodinu**. Beh bez ničoho na rade skončí za pár sekúnd, rozrobený balík blokuje ďalší (week.py), tri pokusy za deň na balík. Repozitáre sú verejné, minúty sa neplatia.

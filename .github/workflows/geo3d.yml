@@ -2,11 +2,7 @@ name: SIMPLY GEOGRAPHIC - globe engine (Shorts + longs)
 # own globe renderer geo3d/geo.py (owner 2026-12-24: world class look). Scheduled: next item of geo3d/queue. By hand: any item.
 on:
   schedule:      # the one calendar (owner 2026-12-25, week/week.py): Sun LONG + SHORT 1, Mon SHORT 2, Tue SHORT 3; one package per run
-    - cron: "7 0 * * *"
-    - cron: "7 3 * * *"
-    - cron: "7 6 * * *"
-    - cron: "7 9 * * *"
-    - cron: "7 14 * * *"
+    - cron: "7 * * * *"      # every hour (owner 2026-12-28: it must start by itself; GitHub skips night runs and starts others 3-4 h late). A run with nothing due ends in seconds; a package being made blocks the next one (week.py)
   workflow_dispatch:
     inputs:
       item: {required: false, default: ""}
