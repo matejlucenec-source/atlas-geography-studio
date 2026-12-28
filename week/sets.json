@@ -9,6 +9,16 @@
     "geo3d/queue/2026-12-30_salton_3_number.json"
    ],
    "title": "This Sea Is a Mistake. It Keeps Coming Back."
+  },
+  {
+   "id": "swiss_beach",
+   "long": "geo3d/queue/2027-01-03_swiss_beach.json",
+   "shorts": [
+    "geo3d/queue/2027-01-04_swiss_1_shock.json",
+    "geo3d/queue/2027-01-05_swiss_2_choice.json",
+    "geo3d/queue/2027-01-06_swiss_3_number.json"
+   ],
+   "title": "We Raised the Sea Until Switzerland Got a Beach"
   }
  ]
 }

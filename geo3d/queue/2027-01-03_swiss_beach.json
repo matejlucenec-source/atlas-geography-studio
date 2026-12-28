@@ -1531,12 +1531,12 @@
    "chapter": "+194 m"
   },
   {
-   "say": "And this is Switzerland's first beach. Locarno. Its lake beach barely moves. It just turns salty. Same palm trees, now on the Mediterranean.",
+   "say": "And this is Switzerland's first beach. Locarno. Its lake beach barely moves. It just turns salty. Same palm trees, now on the Adriatic.",
    "hold": 0.12,
    "hot": [
     "first",
     "salty",
-    "mediterranean"
+    "adriatic"
    ],
    "cam": [
     {
@@ -1794,7 +1794,7 @@
    ]
   },
   {
-   "say": "One of the first, the Maloja, was sunk off Corsica in 1943. Most accounts say by British planes, by mistake. Three sailors died.",
+   "say": "One of the first, the Maloja, was sunk off Corsica in 1943. Switzerland's National Museum says British fighters, by mistake. Three sailors died.",
    "hold": 0.3,
    "hot": [
     "mistake",
@@ -2261,7 +2261,7 @@
   }
  ],
  "twist": "All the ice on Earth gives only about 70 m; Switzerland needs 193 m, and the first beach is in the Italian-speaking south, not on the Rhine. Yet Switzerland has had ocean ships with home port Basel since 1941, and 20 million years ago the Swiss Plateau itself was sea.",
- "status": "NOT READY: tension stayed 5-6/10 in 7 independent reviews (gate: 7). Per PRAVIDLA_DLHE.md the topic is dropped; not in week/sets.json.",
+ "status": "Owner 2026-12-28: send it anyway (exception to the tension gate: 5-6/10 in 7 reviews).",
  "better_than": "Sea-level-rise map videos stop at 'all ice melted'; ours goes past it to the exact level where a landlocked country gets a coast, and ties it to real ships and a real fossil sea.",
  "post": {
   "title": "We Raised the Sea Until Switzerland Got a Beach",
