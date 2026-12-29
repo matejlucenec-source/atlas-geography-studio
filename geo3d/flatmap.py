@@ -89,7 +89,7 @@ def terrain(M, C, sz):
         dem = noise(M.W, M.H, 7, 90, 6) * 2500 * cv2.GaussianBlur(land, (0, 0), 6); g = noise(M.W, M.H, 11, 160)[..., None]
         sat = (np.array([72, 92, 46], np.float32) * (1 - g) + np.array([140, 128, 84], np.float32) * g) * land[..., None] + np.array([22, 48, 78], np.float32) * (1 - land[..., None])
     mpp = 40075016 * math.cos(math.radians(55)) / M.k; gy, gx = np.gradient(cv2.GaussianBlur(dem, (0, 0), 1.0), mpp)
-    sl = np.arctan(np.hypot(gx, gy) * 2.2); asp = np.arctan2(-gx, gy); az, alt = math.radians(315), math.radians(42)
+    sl = np.arctan(np.hypot(gx, gy) * 5.0); asp = np.arctan2(-gx, gy); az, alt = math.radians(315), math.radians(42)
     hs = np.clip(math.sin(alt) * np.cos(sl) + math.cos(alt) * np.sin(sl) * np.cos(az - asp), 0, 1)
     if not real: sat = sat * (.55 + .8 * hs[..., None])
     return sat, hs, real
@@ -97,7 +97,8 @@ def terrain(M, C, sz):
 
 def grade(img, M):
     """the reference's map is a touch darker and warmer than raw satellite, with a vignette"""
-    g = img.mean(2, keepdims=True); img = (img * .82 + g * .18) * .86 + np.array([6, 4, 0], np.float32); img = (img - 128) * 1.08 + 128
+    lum = img.mean(2, keepdims=True); k = np.clip(150 / max(40, float(np.median(lum))), 1, 2.4)       # dark northern forests -> as bright as the Alps in the reference
+    img = 255 * (np.clip(img * k, 0, 255) / 255) ** .85; g = img.mean(2, keepdims=True); img = g + (img - g) * 1.25 + np.array([6, 4, 0], np.float32); img = (img - 128) * 1.06 + 128
     yy, xx = np.mgrid[0:M.H, 0:M.W]; v = 1 - .42 * np.clip(np.hypot((xx - M.W / 2) / M.W, (yy - M.H / 2) / M.H) * 1.5 - .25, 0, 1) ** 1.4
     return np.clip(img * v[..., None], 0, 255)
 
@@ -132,7 +133,7 @@ def slab(img, M, polys, col, hs=None, lift=1.0, flag=None, glow=None, alpha=1.0)
         face = np.frombuffer(s.get_data(), np.uint8).reshape(M.H, s.get_stride() // 4, 4)[:, :M.W, [2, 1, 0]].astype(np.float32)
     else:
         yy, xx = np.mgrid[0:M.H, 0:M.W]; g = ((xx + yy) / (M.W + M.H))[..., None]; c0 = np.minimum(1, np.array(col) * 1.14 + .05) * 255; c1 = np.array(col) * .84 * 255; face = c0 * (1 - g) + c1 * g
-    if hs is not None: h = np.roll(hs, -up, 0)[..., None]; face = np.clip(face * (.72 + .5 * h), 0, 255)
+    if hs is not None: h = np.roll(hs, -up, 0)[..., None]; face = np.clip(face * (.5 + .75 * h), 0, 255)
     img = img * (1 - top[..., None] * alpha) + face * top[..., None] * alpha
     rim = M.mask(polys, 0, -up, stroke=W / 520); img = img * (1 - rim[..., None] * .95 * alpha) + 255 * rim[..., None] * .95 * alpha
     if glow:
@@ -226,13 +227,13 @@ def samples():
     Norway put the money into a state fund instead of spending it"""
     C = countries(); out = os.path.join(HERE, 'thumbs'); W, H = 1920, 1080
     # A: satellite, Norway red and Sweden purple lifted, Norway glowing, the year, Ekofisk rig in the North Sea
-    M = Map(W, H, 11.8, 60.6, 6.0); sat, hs, real = terrain(M, C, 6); img = borders(grade(sat, M), M, C, .3)
+    M = Map(W, H, 11.8, 60.6, 6.0); sat, hs, real = terrain(M, C, 6); img = borders(grade(sat * (.75 + .5 * hs[..., None]), M), M, C, .3)
     img = slab(img, M, C['SWE'], COL['purple'], hs, 1.0); img = slab(img, M, C['NOR'], COL['red'], hs, 1.25, glow=(1, .85, .3))
     s, c, a = cairo_on(img); pin(c, *M.xy(8.6, 61.6), W, 'NO'); pin(c, *M.xy(15.6, 62.6), W, 'SE'); oilrig(c, *M.xy(3.2, 56.9), .9); p = from_cairo(s, a)
     p = heading(p, '1969', italic=True); p = tag(p, *M.xy(8.4, 60.2), 'NORWAY', W); p = tag(p, *M.xy(15.6, 60.9), 'SWEDEN', W, rot=2); p = tag(p, *M.xy(3.2, 56.15), 'EKOFISK', W, bg=(200, 36, 30), big=.8)
     p = subtitle(p, 'Then Norway found oil under the sea.', W, H); finish(p, os.path.join(out, 'flat_A_oil.jpg'), (1920, 1080))
     # B: Norway painted with its flag, coin stacks, a heading and one big line (no number before it is checked)
-    M = Map(W, H, 10.5, 61.2, 5.85); sat, hs, real = terrain(M, C, 6); img = borders(grade(sat, M), M, C, .3)
+    M = Map(W, H, 10.5, 61.2, 5.85); sat, hs, real = terrain(M, C, 6); img = borders(grade(sat * (.75 + .5 * hs[..., None]), M), M, C, .3)
     img = slab(img, M, C['SWE'], (.5, .48, .46), hs, .5, alpha=.6); img = slab(img, M, C['NOR'], COL['red'], hs, 1.6, glow=(1, .9, .45)); s, c, a = cairo_on(img)
     pin(c, *M.xy(9.4, 61.8), W, 'NO'); coins(c, *M.xy(4.0, 61.6), 1.05, 8); coins(c, *M.xy(1.6, 61.0), .8, 5); p = from_cairo(s, a)
     p = heading(p, 'SAVED, NOT SPENT', col=(255, 212, 58)); p = bignum(p, *M.xy(3.0, 59.4), 'THE OIL FUND', W, z=.05); p = subtitle(p, 'Norway put its oil money into one giant fund.', W, H)
