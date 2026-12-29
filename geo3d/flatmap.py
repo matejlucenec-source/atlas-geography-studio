@@ -99,6 +99,7 @@ def grade(img, M):
     """the reference's map is a touch darker and warmer than raw satellite, with a vignette"""
     lum = img.mean(2, keepdims=True); k = np.clip(150 / max(40, float(np.median(lum))), 1, 2.4)       # dark northern forests -> as bright as the Alps in the reference
     img = 255 * (np.clip(img * k, 0, 255) / 255) ** .85; g = img.mean(2, keepdims=True); img = g + (img - g) * 1.25 + np.array([6, 4, 0], np.float32); img = (img - 128) * 1.06 + 128
+    sea = np.clip((img[..., 2] - np.maximum(img[..., 0], img[..., 1]) - 15) / 40, 0, 1)[..., None]; img = img * (1 - sea) + (img.mean(2, keepdims=True) * np.array([.42, .62, .82]) + np.array([8, 22, 36])) * sea   # calm, darker sea like the reference
     yy, xx = np.mgrid[0:M.H, 0:M.W]; v = 1 - .42 * np.clip(np.hypot((xx - M.W / 2) / M.W, (yy - M.H / 2) / M.H) * 1.5 - .25, 0, 1) ** 1.4
     return np.clip(img * v[..., None], 0, 255)
 
