@@ -1,6 +1,7 @@
 # Majiteľova referencia pre Simply Geographic (29. 12. 2026)
 Video: Dewdara, „Why Switzerland Is So Much Richer Than Austria“ (16:9, ~83 s ukážky). Majiteľ: „tento štýl sa mi veľmi páči aj pre náš atlas, také zaujímavé náučné videá“.
-NOVÝ VZHĽAD SA NEPOUŽIJE VO VIDEU, KÝM MAJITEĽ NESCHVÁLI VZORKY (geo3d/thumbs/flat_A_split.jpg, flat_B_cars.jpg, flat_C_short.jpg z geo3d/flatmap.py).
+NOVÝ VZHĽAD SA NEPOUŽIJE VO VIDEU, KÝM MAJITEĽ NESCHVÁLI VZORKY (geo3d/thumbs/flat_A_oil.jpg, flat_B_fund.jpg, flat_C_short.jpg z geo3d/flatmap.py; skutočný satelit len na GitHube: workflow flat-samples.yml -> vetva preview-flat, nič neodosiela).
+Majiteľ 29. 12. po 1. kole: „radšej nech je to o iných krajinách, nie SK CZ. Ale graficky lepšie, o dosť lepšie, na štýl toho videa.“ 2. kolo: Nórsko a Švédsko, satelit, hory vytlačené na doskách.
 
 ## Čo robí (rozbor záberov a prepisu)
 - Krajiny sú HRUBÉ VYSTRČENÉ DOSKY (ako dieliky stolovej hry): jedna sýta farba každá (červená vs. fialová), tmavá bočná stena, tieň, tenký biely okraj, žltá žiara na krajine, o ktorej sa práve hovorí. Niekedy natreté vlajkou.
