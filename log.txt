@@ -1,0 +1,4 @@
+/home/runner/work/atlas-geography-studio/atlas-geography-studio/geo3d/thumbs/flat_A_oil.jpg
+/home/runner/work/atlas-geography-studio/atlas-geography-studio/geo3d/thumbs/flat_B_fund.jpg
+/home/runner/work/atlas-geography-studio/atlas-geography-studio/geo3d/thumbs/flat_C_short.jpg
+real satellite
