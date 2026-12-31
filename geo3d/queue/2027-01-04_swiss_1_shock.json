@@ -864,7 +864,7 @@
  "mood": "mystery",
  "scenes": [
   {
-   "say": "Switzerland gets its first beach when the sea rises a hundred and ninety-four meters.",
+   "say": "Switzerland gets its first beach. The sea rose a hundred and ninety-four meters.",
    "hold": 0.12,
    "hot": [
     "first",
