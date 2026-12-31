@@ -98,6 +98,8 @@ def package(key, slot, video, thumb, title, desc, tags, social):
     up = call('sendVideo', {**size, 'disable_notification': 'true'}, {'video': v, 'thumbnail': small}); call('deleteMessage', {'message_id': up['message_id']}, must=False)
     rt = related(key) if slot != 'LONG' else ''; lg = LANG.get(key, 'en')
     extra = f'\n{RELATED[lg]}: {html.escape(rt)}\n📌 <code>{html.escape(PIN[lg].format(rt))}</code>' if rt else ''      # owner: every Short points to its long (CLAUDE.md H d)
+    if slot == '1': extra += '\n⏰ Zverejni najskôr 3 hodiny po dlhom videu.'      # owner 2026-12-31: Shorts uploaded minutes after another video of the channel stayed at 0-4 views (yt/stats)
+    elif slot != 'LONG': extra += '\n⏰ Nie do 3 hodín po inom videu tohto kanála.'
     call('sendMessage', {'text': f'<b>{head}</b>{extra}', 'parse_mode': 'HTML'}); q = {'disable_notification': 'true'}
     call('sendVideo', {**size, **q, 'video': up['video']['file_id']}); call('sendPhoto', q, {'photo': big})
     for t in (title, desc, tags, social): call('sendMessage', {'text': box(t), 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', **q})

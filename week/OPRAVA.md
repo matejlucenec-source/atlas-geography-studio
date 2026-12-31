@@ -28,6 +28,15 @@ Platí pre každý kanál a každý Short, pred všetkými staršími pravidlami
 7. „Made for kids“ nikde (StoryBox už nemáme, na jeho mieste je 3D Versteht). Vlastná hudba, žiadne licencované skladby.
 8. **Get New Infos každý deň (majiteľ 31. 12.):** okrem sady (dlhé + 3 Shorty) dostane GNI jeden Short navyše v každý deň, keď nejde iný GNI balík. Súbory sa pridávajú do `week/sets.json` pod `"gni_daily"` (poradie = poradie odosielania). Len silné témy (tabuľka nižšie), každá cez `nowmation/topics.py check`. Nič sa nepozastavuje, iba pridáva.
 
+## Čo ukázali skutočné čísla (yt/stats, 31. 12. 2026, 164 verejných videí zo 7 kanálov)
+- Žiadne video nemá „pre deti“, vekový limit ani obmedzenie podľa krajiny: tieto príčiny nulových zhliadnutí sú vylúčené.
+- Shorty s 0–4 zhliadnutiami vznikli takmer vždy, keď boli nahrané pár minút po inom videu toho istého kanála (Simply Geographic 28. 12.: dlhé 19:14, Shorty 21:00 a 21:16 = 1 a 1;
+  nowMation 26. 12.: dlhé 15:21, Short 15:23 = 4; 3D Versteht 30. 12.: dlhé 14:14, Short 14:59 = 2; Geo 26. 12. = 0). Ten istý typ Shortu o deň neskôr: 727–3 491.
+  Pravidlo: Short najskôr 3 hodiny po inom videu toho istého kanála (správa 1 v Telegrame to teraz pripomína). Je to vzor z našich čísel, nie oficiálne pravidlo YouTube.
+- Dĺžka: Shorty nad 60 s mali 7–550 zhliadnutí, 27–45 s väčšinou 500–3 500. Držať 30–45 s (gate: najviac 100 slov EN / 95 SK).
+- Medián Shortov: 3D Versteht 1 320, Simply Geographic 1 240, nowMation 1 063, GNI 1 039, Príbehobox 553, Naučíme sa 535, Quietly Legendary 109 (najslabší).
+- Dlhé videá: medián 1–18 zhliadnutí na všetkých kanáloch (YouTube ich takmer nikomu neukazuje). Shorty musia na dlhé odkazovať (Súvisiace video).
+
 ## Silné témy pre Get New Infos každý deň (fakty overiť pri výrobe, nič nevymýšľať)
 Rodina 1 „čo sa stane TEBE, keď…“ (naše najlepšie Shorty: lietadlo 66,9 %, heslo 69 %) a rodina 2 „obrovská vec a veľké číslo“ (lode cez kopec 73,1 %).
 1. What happens if your phone dies and you can't pay for anything?  2. What happens if you fall asleep on a train to the end of the line?
