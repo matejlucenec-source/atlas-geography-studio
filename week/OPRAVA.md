@@ -20,12 +20,22 @@ Platí pre každý kanál a každý Short, pred všetkými staršími pravidlami
    - Príbehobox: temné príbehy zo Slovenska a strednej Európy, jedna noc / jeden deň, jedna hrozba.
    - Quietly Legendary: jeden skutočný človek, jedna sekunda, ktorá zmenila všetko.
    - Simply Geographic: mapa, ktorá sa pred očami zmení.
-   - 3D Versteht: vec, ktorú máš doma, a čo o nej nevieš.
+   - 3D Versteht (nemecky): ako sa stavia — dom, bazén, studňa, most, tunel, vrstva po vrstve v 3D reze (témy: build3d/TOPICS.md, časť „BAU“).
    - They Sealed the Door: 100–200 ľudí zavretých na jednom mieste, simulácia rozhodne.
 4. **Zdieľanie:** posledná veta buď vracia na prvý záber (slučka), alebo vyzve poslať video konkrétnemu človeku („pošli to kamošovi, ktorý…“). Nikdy „daj odber“ v Shorte.
 5. **Žiadna šablóna:** dva Shorty po sebe na jednom kanáli nesmú začínať rovnakými slovami ani rovnakým prvým záberom.
 6. **Nikdy nemazať a znova nenahrávať** (YouTube to berie ako spam). Short s 0 zhliadnutiami: prepnúť na neverejný, opraviť príčinu, nahrať opravený ako nový.
-7. „Made for kids“ len na StoryBoxe. Vlastná hudba, žiadne licencované skladby.
+7. „Made for kids“ nikde (StoryBox už nemáme, na jeho mieste je 3D Versteht). Vlastná hudba, žiadne licencované skladby.
+8. **Get New Infos každý deň (majiteľ 31. 12.):** okrem sady (dlhé + 3 Shorty) dostane GNI jeden Short navyše v každý deň, keď nejde iný GNI balík. Súbory sa pridávajú do `week/sets.json` pod `"gni_daily"` (poradie = poradie odosielania). Len silné témy (tabuľka nižšie), každá cez `nowmation/topics.py check`. Nič sa nepozastavuje, iba pridáva.
+
+## Silné témy pre Get New Infos každý deň (fakty overiť pri výrobe, nič nevymýšľať)
+Rodina 1 „čo sa stane TEBE, keď…“ (naše najlepšie Shorty: lietadlo 66,9 %, heslo 69 %) a rodina 2 „obrovská vec a veľké číslo“ (lode cez kopec 73,1 %).
+1. What happens if your phone dies and you can't pay for anything?  2. What happens if you fall asleep on a train to the end of the line?
+3. What happens if a plane door opens at 35,000 feet?  4. What happens if you get locked in a car on a hot day? (bez rád o zdraví, len fyzika)
+5. What happens to your money if your bank collapses?  6. What happens if you swallow chewing gum?  7. What happens if you don't sleep for 3 days?
+8. How does a 400 m ship turn without brakes?  9. How do they move a whole house in one piece?  10. How a skyscraper survives a 200 km/h wind.
+11. What happens to your luggage after check-in?  12. What happens if you press the emergency stop on an escalator?
+13. What happens if you stop paying a parking ticket?  (len všeobecne, žiadna právna rada)  14. How an airport stops birds from hitting planes.
 
 ## Čo musí urobiť majiteľ (Claude to nevidí, kľúče na YouTube boli 27. 12. zmazané)
 - Pre každý Short s 0 zhliadnutiami v Štúdiu skontrolovať: Viditeľnosť, „Pre deti“, Autorské práva, a Kanál > Dostupnosť funkcií (upozornenia).
