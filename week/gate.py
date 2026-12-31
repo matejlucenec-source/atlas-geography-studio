@@ -44,15 +44,31 @@ def info(f):
     return (kind, lang, sum(W(t) for t in texts(j)))
 
 
+WEAK = r"^\W*(so|today|hi|hey|welcome|imagine|did you know|in this video|let me|dnes|ahoj|vitaj|predstav si|vedeli ste|vedel si|v tomto videu|heute|hallo|stell dir vor|wusstest du)\b"
+
+
+def lines(f):
+    p = os.path.join(ROOT, f)
+    if not p.endswith('.json'):
+        q = os.path.join(ROOT, 'nori', 'videos', f + '_sk', 'script.json'); return texts(json.load(open(q, encoding='utf-8'))) if os.path.exists(q) else []
+    return texts(json.load(open(p, encoding='utf-8'))) if os.path.exists(p) else []
+
+
 def faults(f):
+    """owner 2026-12-31 (week/OPRAVA.md): Shorts stop at 1.5-3k views because too many people swipe away in the first second"""
     r = info(f)
     if not r or r[0] == 'long' or r[2] == 0: return []
-    kind, lang, n = r; lim = LIMIT.get(lang, 100)
-    return [f'Short má {n} slov, najviac {lim} ({lang}): bude dlhší ako ~45 s'] if n > lim else []
+    kind, lang, n = r; lim = LIMIT.get(lang, 100); bad = [f'Short má {n} slov, najviac {lim} ({lang}): bude dlhší ako ~45 s'] if n > lim else []
+    L = [x for x in lines(f) if x.strip()]
+    if L:
+        s1 = re.split(r'(?<=[.!?…])\s+', L[0].strip())[0]
+        if W(s1) > 12: bad.append(f'prvá veta má {W(s1)} slov (najviac 12): {s1[:60]}')
+        if re.match(WEAK, s1, re.I): bad.append(f'slabý začiatok: {s1[:60]}')
+    return bad
 
 
 if __name__ == '__main__':
     bad = 0
     for f in sys.argv[1:]:
-        r = info(f); fl = faults(f); bad += bool(fl); print(f, r, 'OK' if not fl else 'TOO LONG: ' + fl[0])
+        r = info(f); fl = faults(f); bad += bool(fl); print(f, r, 'OK' if not fl else 'FAULT: ' + ' | '.join(fl))
     sys.exit(1 if bad else 0)

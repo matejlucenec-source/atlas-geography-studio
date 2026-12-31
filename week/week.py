@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """THE ONE calendar of all channels (owner 2026-12-25; the same file in all three repositories).
-Every channel has its day: LONG + SHORT 1; the next day SHORT 2; the day after SHORT 3.
+Every channel has its day: LONG + SHORT 1; SHORT 2 two days later; SHORT 3 four days later (owner 2026-12-31: no channel silent for 4 days).
   Mon Príbehobox | Tue Get New Infos | Wed 3D Versteht | Thu nowMation | Fri Naučíme sa | Sat Quietly Legendary | Sun Simply Geographic
 week/sets.json  {"key": [{"id": "...", "long": "file", "shorts": ["file1", "file2", "file3"]}, ...]}   in the order they are to be sent
 week/log.txt    "date time key slot file start|sent|fail"
@@ -11,6 +11,7 @@ One package at a time, in the order long, 1, 2, 3; after a failure up to 3 tries
 import datetime as D, json, os, subprocess, sys, time
 from zoneinfo import ZoneInfo
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H); sys.path.insert(0, H); Z = ZoneInfo('Europe/Zurich')
+OFF = (0, 2, 4)                                         # days after the long: SHORT 1, 2, 3
 DAY = {'pribehobox': 0, 'gni': 1, '3d': 2, 'nowmation': 3, 'naucime': 4, 'ql': 5, 'geo': 6}; START = '2026-12-26'
 sets = lambda: json.load(open(os.path.join(H, 'sets.json'), encoding='utf-8'))
 def log(): p = os.path.join(H, 'log.txt'); return [l.split() for l in open(p, encoding='utf-8') if len(l.split()) == 6] if os.path.exists(p) else []
@@ -36,7 +37,7 @@ def pick(now, L, S):
             if s: due.append((0, late, key, 'LONG', s['long']))
         if fresh:
             for n, f in enumerate(cur['shorts'], 1):
-                if (key, f) not in sent and (today - sent[(key, cur['long'])]).days >= n - 1: due.append((n, late, key, str(n), f)); break
+                if (key, f) not in sent and (today - sent[(key, cur['long'])]).days >= OFF[n - 1]: due.append((n, late, key, str(n), f)); break
     for _, _, key, slot, f in sorted(due):
         if tries(key, f) < 3: return key, slot, f
 
